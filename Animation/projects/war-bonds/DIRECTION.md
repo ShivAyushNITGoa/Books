@@ -129,3 +129,14 @@ linear trim to wav TP −2.5 → encode `lowpass 16.5k + volume +0.8 dB + AAC 25
 - Same hardened master chain: gain → 4× tanh −4 dB → wav TP −2.5 → lowpass 16.5k +
   AAC 256k → **−15.2 LUFS / −2.0 dBTP**.
 - Production gates 8/8. Preview :3493 picks the new mix up on refresh (no-store).
+
+## Pass-5 (2026-11-25) — sound down again + WebGL fallback + fresh preview port
+
+- **Sound (user: still too loud):** events ×1.0 → **×0.65**, bed ×0.95 → **×0.60**,
+  duck depth 0.58 → **0.65** — cumulative vs pass-3: events −6.9 dB, music under
+  narration ≈ −11 dB. Master re-verified: **−15.3 LUFS / −2.3 dBTP**.
+- **"Visuals not showing":** full asset chain on the live port = all 200; headless
+  renders 29 scenes with 0 console errors → code path healthy. Added a visible
+  on-page banner if WebGL init fails (previously a silent black screen), and moved
+  the preview to a **fresh port** so no stale tab/widget can point at a stopped one.
+- Gates: production 8/8, browser PASS (captionIssues empty).

@@ -10,7 +10,17 @@ const params = new URLSearchParams(location.search);
 const width = Math.max(240, Math.min(1440, parseInt(params.get('width') || '720', 10)));
 const height = Math.round(width * 16 / 9);
 
-const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: false});
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: false});
+} catch (err) {
+  const msg = document.createElement('div');
+  msg.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;'
+    + 'background:#101a2e;color:#fff3d6;font:700 18px/1.5 "Trebuchet MS",sans-serif;text-align:center;padding:24px;z-index:20';
+  msg.textContent = 'WebGL unavailable — enable hardware acceleration and reload.';
+  (document.getElementById('frame') || document.body).appendChild(msg);
+  throw err;
+}
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.setSize(width, height, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
