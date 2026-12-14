@@ -36,15 +36,21 @@ Full render is about 3 minutes on 2 cores (~92 fps); audio synthesis about 2.
 
 ## Design notes that matter
 
-**Cuts land on speech, not on a grid.** `planCuts` only ever cuts at a real
-`s silencedetect` pause, and each scene supplies its own `{min,target,max}`.
-Measured on the output: 179 shots in 11:34.89, ASL 3.88 s, shot-length CV
-0.374, longest shot 7.34 s, 15.5 cuts/min. That is deliberately the opposite of a
-metronome and the opposite of a film that never rests — see
-`Animation/docs/DEEP_ANALYSIS_PASS_2.md`.
+**Cuts land on speech, not on a grid.** `planCuts` prefers the edges of every
+`s silencedetect` pause. Inside a long unbroken phrase it may also cut at a
+post-punctuation word boundary (still taken from the narration's timed word
+list, never an invented timestamp), and a cut is never placed on a guess.
+Each scene supplies its own `{min,target,max}`; `build.js` scales those profiles
+by 0.72 for the fast-paced cut (ASL ~2.2 s) and caps ordinary shots at 3.7 s.
+Measured on the fast-cut plan: 317 shots in 11:34.89, ASL 2.19 s, shot-length
+CV 0.368, 27.4 cuts/min, 9 shots over 4 s (the longest 4.8 s; the deliberate
+end-card hold is 3.7 s). Of 316 internal cuts, 194 are beat boundaries, 51 are
+pause edges, 71 are punctuation-anchored word boundaries, 0 elsewhere.
 
 **Captions are a second copy of the words, so they are sized to be read.** 241
-cues, median 2.8 s, no overlaps, never more than two lines. The burn-in is there
+cues, median 2.8 s, no overlaps, never more than two lines. A cue that
+straddles a cut keeps its real start/end on both shots, so the burn-in does not
+blink off for a phrase that crosses a fast cut. The burn-in is there
 because the brief asked for it; the clean audio track is also shipped, so a soft
 CC version can be made without a re-render.
 

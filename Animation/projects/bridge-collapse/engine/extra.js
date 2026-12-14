@@ -1067,7 +1067,7 @@ export const p7ToDoList = {
 /* ------------------------------ "counting the bridge's own weight" — the weighbridge */
 export const p6WeighIn = {
   part:'loads', profile:{min:2.0,target:2.9,max:5.2},
-  framings:[{x:0,y:14,zoom:1.10},{x:-24,y:6,zoom:1.22}],
+  framings:[{x:0,y:14,zoom:1.06},{x:-24,y:6,zoom:1.12}],
   draw(ctx,t,shot){
     plate('#8f7fc0');
     const ground = 548;
@@ -1108,7 +1108,7 @@ export const p6WeighIn = {
     D.text('BRIDGE SELF-WEIGHT', -210, 196, {size:15, color:withAlpha('#dfe9f2',0.72), depth:0.22});
 
     // ---- a dial gauge pinned into the red, on the right
-    const gx = 392, gy = 330, gr = 96;
+    const gx = 360, gy = 316, gr = 84;
     const needle = -2.5 + 1.05*load + Math.sin(t*7)*0.02;
     ctx.save();
     ctx.fillStyle = '#fdf9ee'; ctx.strokeStyle = withAlpha(C.ink,0.5); ctx.lineWidth = 4;

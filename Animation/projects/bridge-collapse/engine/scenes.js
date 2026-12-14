@@ -3067,3 +3067,4 @@ export const p2Teamwork = {
 
 // playful scenes live in their own module and are re-exported here
 export * from './extra.js';
+export * from './extra2.js';
