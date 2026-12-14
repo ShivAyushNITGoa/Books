@@ -8,7 +8,7 @@ import {Renderer} from '../engine/render.js';
 import * as SC from '../engine/scenes.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const [outName, ...names] = process.argv.slice(2);
+const [outName, ...names] = process.argv.slice(2).filter(a=>a!=='--big');
 const r = await new Renderer(ROOT, {captions:true}).init();
 GlobalFonts.registerFromPath('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf','LBL');
 
@@ -36,7 +36,9 @@ for (const name of names){
 }
 r.plan = realPlan; r.shotAt = realShotAt;
 
-const TW=430, TH=242, pad=6, cols=4;
+// --big gives 2x tiles so small type and 2px details are actually judgeable
+const BIG = process.argv.includes('--big');
+const TW = BIG?860:430, TH = BIG?484:242, pad=6, cols = BIG?2:4;
 const rows = Math.ceil(imgs.length/cols);
 const c = createCanvas(cols*TW+(cols+1)*pad, rows*TH+(rows+1)*pad);
 const x = c.getContext('2d');
