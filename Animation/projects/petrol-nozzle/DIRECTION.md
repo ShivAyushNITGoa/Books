@@ -472,3 +472,61 @@ audit 30/30, pixel scans, QA sheet.
   87 frames **zero flags** (chapter means 97/96/124/104/124, warmth follows
   the script) · **QA10** 34 anchor frames all OK, click-flash spike verified
   (203.9 vs 100.5 pre / 153.4 post).
+
+## Pass 11 — "fuel/nosel should connect to vehicle, a person, more deeply designed tank, nosela and tis mechanism as real"
+
+Scope: four visual deepenings on top of pass-10 (narration/captions/beats/gates
+unchanged) —
+1. **Nozzle ↔ vehicle connection**: a real delivery hose runs from the pump
+   holster to the car's filler, with a proper pistol-grip petrol nozzle held in
+   the tank mouth and a visible fuel pulse travelling pump→car while the VO
+   says fuel is flowing.
+2. **A person**: a stylled attendant stands at the filler holding the nozzle —
+   breathing idle, glances to the pump when flow starts/stops, a small flinch
+   on both CLICKs, weight shift at the closing line.
+3. **Deeper tank**: real cutaway construction — wall thickness + weld beads,
+   internal baffles with portholes, pickup pipe with strainer, float arm that
+   rides the fuel surface, sediment layer, inner ribs, rivet rows.
+4. **Nozzle & mechanism as real**: spec plate, hex bolts, pressure-tap bosses
+   at the throat, hose barb + swivel at the butt with the supply hose attached,
+   corrugated diaphragm, poppet return spring, trigger linkage, chrome sensing
+   bushing — the mechanism reads as machined hardware.
+Acceptance = unchanged gates (production 10/10, framing 30/30, browser PASS,
+pixel scans, QA sheet).
+
+### Pass 11 — BUILD RESULTS
+
+- **Nozzle ↔ vehicle:** the crude box grip became a real pistol nozzle —
+  curved spout with tip ring, body, amber boot, horn, bezier trigger guard,
+  trigger, finger-grooved grip, brass hex swivel — **inserted on the knock**
+  (withdrawn until the flap opens at 5.1, slides home 5.1–5.6). The feed hose
+  now lands on the swivel and carries **two amber fuel-pulse beads**
+  pump → car whenever fuel flows.
+- **A person:** a fuel attendant stands at the filler (0.85 m east of the
+  tank mouth, on the camera's aim line so their shoulder reads frame-left in
+  the closeups and they sit dead-centre in the closing crane): bone shirt +
+  amber sash/cap, id badge, right hand on the grip. Picture-driven idle:
+  breathing, glances to the pump when flow starts (19.2) and stops (65.6),
+  a flinch on both CLICKs, weight-shift + step-back + head-down through the
+  closing line (76.93–79.4). New SOLIDS entry keeps the camera clear.
+- **Deeper tank:** wall liners (thickness reads at the cut), vertical weld
+  beads + top seam, two transverse baffles with porthole stacks, inner ribs,
+  rivet rows, sediment layer, pickup pipe with strainer + wall flange/boss,
+  and a **float on a guide rail whose ball rides the fuel surface** as the
+  tank fills.
+- **Nozzle & mechanism as real:** hex bolts on all three collars, pressure-tap
+  bosses with a gauge disc at the throat, chrome sensing bushing with a
+  perforated screen, spec plate ("AURORA MK-IV · 30:1 · 60 L/MIN"), and the
+  missing **rear body** built out to the SOLIDS edge — ribbed barrel, flange,
+  brass hex swivel, hose barbs, with the **supply hose sagging down onto the
+  post** and a deck supply line running tank boss → east → riser (beaded with
+  fuel pulses while flowing). Mechanism: corrugated diaphragm rim, trigger→
+  latch linkage rod, and a **return spring on the poppet stem** that sits
+  compressed while the valve is held open and releases to full length on the
+  snap (snap travel tuned 0.30 → 0.22 so the poppet faces meet the seat).
+- **Gates:** production **10/10** · framing **30/30** · browser **PASS**
+  (issues 0, settledBounds 0, no orbits, console errors 0, maxAngle 0.73°,
+  maxStep 1.50, meshes 324 → 444) · **framescan10** 87 frames **zero flags**
+  · **qa11** 44 frames **zero flags**, flash spike verified (203.5 vs 97.9 /
+  152.0) · person presence probes: skin pixels t5 115→387, t6 151→765,
+  t7 159→826.

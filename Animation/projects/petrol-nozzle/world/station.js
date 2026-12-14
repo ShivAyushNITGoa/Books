@@ -199,17 +199,43 @@ function buildCar(g) {
   flapPivot.add(flap);
   flapPivot.position.set(0, 0, 0.02);
   fill.add(flapPivot);
-  // inserted nozzle grip + spout (the car IS being filled)
-  const grip = box(0.16, 0.3, 0.34, M.graphitePaint, 0.02, 0.14, 0.3);
-  grip.rotation.x = -0.35;
-  fill.add(grip);
-  const spout = cyl(0.05, 0.05, 0.4, M.alu, 10);
-  spout.rotation.x = Math.PI / 2 - 0.2;
-  spout.position.set(0.02, 0.05, 0.16);
-  fill.add(spout);
+  // real pistol-grip petrol nozzle, inserted on the knock (5.1 → 5.6)
+  const nozzleIn = new T.Group();
+  const spout = tube([
+    [0, 0.04, -0.16], [0, 0.05, 0.1], [0, 0.02, 0.42],
+  ], 0.045, M.alu, 16, 8);
+  nozzleIn.add(spout);
+  const tipRing = new T.Mesh(new T.TorusGeometry(0.055, 0.016, 8, 20), M.chrome);
+  tipRing.position.set(0, 0.04, -0.1);
+  nozzleIn.add(tipRing);
+  nozzleIn.add(at(box(0.15, 0.19, 0.4, M.graphitePaint), 0, 0.05, 0.62));       // body
+  nozzleIn.add(at(box(0.17, 0.21, 0.14, M.amber), 0, 0.05, 0.87));              // amber boot
+  nozzleIn.add(at(box(0.13, 0.07, 0.22, M.alu), 0, 0.16, 0.5));                 // horn
+  const guardPts = [];
+  for (let i = 0; i <= 6; i++) {                                                // trigger guard
+    const u = i / 6;
+    guardPts.push(new T.Vector3(
+      0,
+      (1 - u) * (1 - u) * -0.05 + 2 * (1 - u) * u * -0.30 + u * u * -0.14,
+      (1 - u) * (1 - u) * 0.48 + 2 * (1 - u) * u * 0.60 + u * u * 0.76));
+  }
+  nozzleIn.add(tube(guardPts, 0.018, M.graphite, 14, 6));
+  nozzleIn.add(at(box(0.05, 0.12, 0.045, M.alu), 0, -0.08, 0.6));               // trigger
+  const grip = box(0.12, 0.3, 0.16, M.graphitePaint, 0, -0.26, 0.75);           // grip
+  grip.rotation.x = 0.3;
+  nozzleIn.add(grip);
+  for (const gy of [-0.18, -0.26, -0.34]) {
+    nozzleIn.add(at(box(0.13, 0.025, 0.17, M.graphite), 0, gy, 0.75 + gy * 0.3));
+  }
+  const swivel = cyl(0.05, 0.055, 0.1, M.brass, 6);                              // hose swivel
+  swivel.position.set(0, -0.43, 0.88);
+  swivel.rotation.x = 0.3;
+  nozzleIn.add(swivel);
+  nozzleIn.position.z = 0.55;                                                    // withdrawn until the knock
+  fill.add(nozzleIn);
   const cap = cyl(0.07, 0.07, 0.04, M.graphite, 12);
   cap.rotation.x = Math.PI / 2;
-  cap.position.set(0.26, -0.1, 0.1);
+  cap.position.set(0.3, -0.12, 0.05);
   fill.add(cap);
   car.add(fill);
 
@@ -239,15 +265,26 @@ function buildCar(g) {
     rings.push(ring);
   }
 
-  /* feed hose: pump holster → ground sag → up into the open filler */
-  const hose = tube([
+  /* feed hose: pump holster → ground sag → up into the nozzle swivel,
+     with amber fuel-pulse beads travelling pump → car while fuel flows */
+  const hosePts = [
     [-4.36, 1.1, -6.42], [-3.9, 0.58, -6.18], [-3.2, 0.3, -5.88],
-    [-2.3, 0.32, -5.52], [-1.6, 0.6, -5.3], [-1.05, 1.02, -4.88],
-  ], 0.05, M.rubber, 48, 10);
+    [-2.3, 0.32, -5.5], [-1.7, 0.34, -4.9], [-1.3, 0.44, -4.46],
+    [-1.0, 0.58, -4.18],
+  ];
+  const hose = tube(hosePts, 0.05, M.rubber, 56, 10);
   hose.castShadow = true;
   g.add(hose);
+  const hoseCurve = new T.CatmullRomCurve3(hosePts.map(p => new T.Vector3(...p)));
+  const beads = [];
+  for (let i = 0; i < 2; i++) {
+    const bead = ball(0.07, emissive(0xf7b23c, 2.4));
+    bead.visible = false;
+    g.add(bead);
+    beads.push(bead);
+  }
 
-  return {car, fill, flapPivot, cap, stamp, rings};
+  return {car, fill, flapPivot, cap, stamp, rings, nozzleIn, beads, hoseCurve};
 }
 
 /* ── backdrop: glass garage west, price pylon north ────────────────── */
@@ -400,6 +437,66 @@ function buildPigeons(g) {
   return flock;
 }
 
+/* ── the attendant: a real figure at the filler, picture-driven idle ── */
+function buildPerson(g) {
+  const p = new T.Group();
+  const skin = mat(0xc98d5e, 0.85);
+  const shirt = M.bone, pants = M.graphitePaint;
+  // shoes + legs (built facing −z, toward the car)
+  for (const sx of [-0.12, 0.12]) {
+    p.add(at(box(0.11, 0.07, 0.26, M.graphite), sx, 0.035, -0.06));
+    p.add(at(box(0.14, 0.74, 0.16, pants), sx, 0.44, 0));
+  }
+  p.add(at(box(0.32, 0.16, 0.2, pants), 0, 0.87, 0));
+  // torso on a hip pivot (breathing / lean)
+  const torso = new T.Group();
+  torso.position.y = 0.95;
+  torso.add(at(box(0.37, 0.5, 0.23, shirt), 0, 0.26, 0));
+  torso.add(at(box(0.09, 0.52, 0.02, M.amber), 0.1, 0.26, -0.125));   // safety sash
+  torso.add(at(box(0.37, 0.06, 0.23, M.amber), 0, 0.04, 0));          // belt
+  torso.add(at(box(0.1, 0.14, 0.02, M.graphite), -0.08, 0.3, -0.125)); // id badge
+  p.add(torso);
+  // head on its own pivot (glances to the pump)
+  const head = new T.Group();
+  head.position.y = 1.34;
+  head.add(at(ball(0.115, skin), 0, 0.15, 0));
+  const dome = new T.Mesh(
+    new T.SphereGeometry(0.12, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), M.amber);
+  dome.position.y = 0.17;
+  head.add(dome);
+  head.add(at(box(0.2, 0.03, 0.12, M.amber), 0, 0.17, -0.13));        // brim (north)
+  head.add(at(box(0.03, 0.03, 0.02, M.graphite), -0.045, 0.16, -0.105));
+  head.add(at(box(0.03, 0.03, 0.02, M.graphite), 0.045, 0.16, -0.105)); // eyes
+  p.add(head);
+  // right arm reaches the nozzle grip, left arm hangs
+  const armR = new T.Group();
+  armR.position.set(0.19, 1.32, 0);
+  const upperR = cyl(0.05, 0.045, 0.3, shirt, 8);
+  upperR.position.set(-0.02, -0.14, -0.07);
+  upperR.rotation.x = 0.45;
+  armR.add(upperR);
+  const foreR = cyl(0.042, 0.04, 0.28, skin, 8);
+  foreR.position.set(-0.05, -0.33, -0.17);
+  foreR.rotation.x = 0.75;
+  armR.add(foreR);
+  armR.add(at(ball(0.052, skin), -0.07, -0.45, -0.28));               // hand on the grip
+  p.add(armR);
+  const armL = new T.Group();
+  armL.position.set(-0.19, 1.32, 0);
+  const upperL = cyl(0.05, 0.045, 0.3, shirt, 8);
+  upperL.position.set(0.01, -0.15, 0.01);
+  armL.add(upperL);
+  const foreL = cyl(0.042, 0.04, 0.27, skin, 8);
+  foreL.position.set(0.02, -0.42, 0.02);
+  armL.add(foreL);
+  armL.add(at(ball(0.05, skin), 0.02, -0.56, 0.03));
+  p.add(armL);
+  p.position.set(-0.85, 0, -4.35);
+  p.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.add(p);
+  return {group: p, torso, head};
+}
+
 /* ── assembly ──────────────────────────────────────────────────────── */
 export function buildStation(scene) {
   const group = new T.Group();
@@ -408,6 +505,7 @@ export function buildStation(scene) {
   const pump1 = buildPump(group, -9);
   const pump2 = buildPump(group, -5);
   const hero = buildCar(group);
+  const attendant = buildPerson(group);
   buildBackdrop(group);
   buildProps(group);
   const flock = buildPigeons(group);
@@ -428,11 +526,44 @@ export function buildStation(scene) {
       ring.material.opacity = 0.95 * Math.max(0, 1 - Math.max(0, u - 1) / 0.15);
       ring.quaternion.identity();
     }
-    // flap pops open at the knock (5.1), cap tinkers (6.1)
+    // flap pops open at the knock (5.1), nozzle slides in behind it (5.1–5.6),
+    // cap tinkers (6.1)
     const open = Math.max(0, Math.min(1, (t - 5.1) / 0.4));
     hero.flapPivot.rotation.y = -1.05 * open * open * (3 - 2 * open);
+    const ins = Math.max(0, Math.min(1, (t - 5.1) / 0.5));
+    hero.nozzleIn.position.z = 0.55 * (1 - ins * ins * (3 - 2 * ins));
     const tap = t - 6.1;
     hero.cap.rotation.z = tap >= 0 && tap < 0.6 ? 0.5 * Math.sin(tap * 22) * Math.exp(-tap * 4) : 0;
+    // fuel-pulse beads run pump → car while the fuel flows
+    for (let i = 0; i < hero.beads.length; i++) {
+      const bead = hero.beads[i];
+      const on = state.flow && t > 5.6;
+      bead.visible = on;
+      if (on) {
+        const u = ((t - 5.6) * 0.45 + i / hero.beads.length) % 1;
+        bead.position.copy(hero.hoseCurve.getPointAt(u));
+        const pump = 0.75 + 0.45 * Math.sin(t * 7 + i * 2);
+        bead.scale.setScalar(pump);
+      }
+    }
+    // the attendant: breathing, glances to the pump, click flinch, closing step
+    const breath = Math.sin(t * 1.7) * 0.012;
+    attendant.torso.position.y = 0.95 + breath;
+    attendant.torso.rotation.x = 0.03 + Math.sin(t * 0.9) * 0.015;
+    const glance =
+      Math.max(0, Math.min(1, (t - 19.2) / 0.7)) * (1 - Math.max(0, Math.min(1, (t - 22.5) / 0.8))) +
+      Math.max(0, Math.min(1, (t - 65.6) / 0.6)) * (1 - Math.max(0, Math.min(1, (t - 71.5) / 1.0)));
+    attendant.head.rotation.y = Math.sin(t * 0.45) * 0.05 + glance * 0.55;
+    let flinch = 0;
+    for (const ct of [24.49, 64.19]) {
+      const dt = t - ct;
+      if (dt >= 0 && dt < 0.5) flinch += Math.sin(dt * 18) * Math.exp(-dt * 6) * 0.05;
+    }
+    const step = Math.max(0, Math.min(1, (t - 76.93) / 2.5));
+    const stepEase = step * step * (3 - 2 * step);
+    attendant.group.position.z = -4.35 + 0.35 * stepEase + flinch;
+    attendant.head.rotation.x = 0.12 * stepEase;
+    attendant.group.position.y = Math.abs(Math.sin(t * 1.6)) * 0.008 * (1 - stepEase * 0.6);
     // 'Nope!' stamp slams on (7.34), clears as we leave (8.6–9.2)
     const slam = Math.max(0, Math.min(1, (t - 7.34) / 0.16));
     const clear = 1 - Math.max(0, Math.min(1, (t - 8.6) / 0.6));
@@ -460,7 +591,7 @@ export function buildStation(scene) {
   update(stateAt0());
   return {
     group,
-    stats: {pumps: 2, car: 'fastback', forecourt: 'pergola-day'},
+    stats: {pumps: 2, car: 'fastback', forecourt: 'pergola-day', attendant: 'fuel-attendant'},
     update,
   };
 }

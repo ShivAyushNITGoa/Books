@@ -243,6 +243,12 @@ function buildNozzle(items) {
   diaRod.rotation.z = -Math.PI / 2;
   diaRod.position.x = 0.35;
   diaGroup.add(diaRod);
+  for (const dx of [-0.045, 0.045]) {                       // corrugated rim
+    const corr = new T.Mesh(new T.TorusGeometry(0.5, 0.028, 8, 26), fresh({color: 0x1d2024, roughness: 0.85}));
+    corr.rotation.y = Math.PI / 2;
+    corr.position.x = dx;
+    diaGroup.add(corr);
+  }
   handle.add(diaGroup);
   items.diaphragm = diaGroup;
 
@@ -275,6 +281,7 @@ function buildNozzle(items) {
   for (const gy of [-0.16, -0.3, -0.44]) {
     triggerGroup.add(at(box(0.17, 0.03, 0.35, M.alu), 0, gy, 0));
   }
+  triggerGroup.add(rod([0, 0.18, 0], [-0.13, 0.44, 0], 0.02, M.alu));  // trigger→latch linkage
   handle.add(triggerGroup);
   items.trigger = triggerGroup;
   const guard = new T.Mesh(new T.TorusGeometry(0.44, 0.05, 8, 20, Math.PI), M.graphite);
@@ -298,8 +305,108 @@ function buildNozzle(items) {
   poppetGroup.position.x = 14.23;
   handle.add(poppetGroup);
   items.poppet = poppetGroup;
+  // return spring on the stem: compressed while the valve is held open,
+  // releases to full length as the poppet seats on the snap
+  const poppetSpring = new T.Mesh(
+    new T.TubeGeometry(helixCurve(0, 0.455, 0.085, 6), 90, 0.02, 8),
+    fresh({color: 0xf0a11d, roughness: 0.4, metalness: 0.6}),
+  );
+  poppetSpring.position.x = 14.045;         // helix already runs along +x
+  handle.add(poppetSpring);
+  items.poppetSpring = poppetSpring;
   g.add(handle);
   items.handle = handle;
+
+  /* ── machined hardware: bolts, taps, spec plate, rear barb ── */
+  // hex bolts on the three collars (south-visible quadrants)
+  for (const cx of [2.0, 4.6, 7.4]) {
+    for (const a of [2.1, 3.0, 4.2]) {
+      const bolt = cyl(0.042, 0.042, 0.07, M.steel, 6);
+      bolt.rotation.z = Math.PI / 2;
+      bolt.position.set(cx, 0.51 * Math.sin(a), -0.51 * Math.cos(a));
+      g.add(bolt);
+    }
+  }
+  // pressure-tap bosses at the throat: south face + top, with a gauge disc
+  const tapS = cyl(0.05, 0.05, 0.16, M.brass, 10);
+  tapS.rotation.x = Math.PI / 2;
+  tapS.position.set(6.49, -0.3, 0.41);
+  g.add(tapS);
+  const gauge = cyl(0.085, 0.085, 0.04, M.chrome, 16);
+  gauge.rotation.x = Math.PI / 2;
+  gauge.position.set(6.49, -0.3, 0.51);
+  g.add(gauge);
+  const gaugeFace = cyl(0.068, 0.068, 0.012, mat(0xece7db, 0.5), 16);
+  gaugeFace.rotation.x = Math.PI / 2;
+  gaugeFace.position.set(6.49, -0.3, 0.535);
+  g.add(gaugeFace);
+  const tapT = cyl(0.05, 0.05, 0.15, M.brass, 10);
+  tapT.position.set(6.49, 0.5, 0.12);
+  g.add(tapT);
+  // sensing-hole bushing: chrome outer ring + perforated screen
+  const bush = new T.Mesh(new T.TorusGeometry(0.17, 0.03, 8, 22), M.chrome);
+  bush.position.set(0.38, holeDir.y * 0.5, holeDir.z * 0.5);
+  bush.lookAt(new T.Vector3(0.38 + 2, holeDir.y * 0.5 + holeDir.y, holeDir.z * 0.5 + holeDir.z));
+  g.add(bush);
+  const screen = new T.Mesh(new T.CircleGeometry(0.1, 16), fresh({
+    map: canvasTex('hole-screen', 64, 64, (c, w, h) => {
+      c.fillStyle = '#0a0c0f'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#39404a';
+      for (let y = 6; y < h; y += 11) for (let x = 6; x < w; x += 11) {
+        c.beginPath(); c.arc(x, y, 2.6, 0, Math.PI * 2); c.fill();
+      }
+    }), roughness: 0.6, side: T.DoubleSide,
+  }));
+  screen.position.set(0.38, holeDir.y * 0.47, holeDir.z * 0.47);
+  screen.lookAt(new T.Vector3(0.38 + 2, holeDir.y * 0.47 + holeDir.y, holeDir.z * 0.47 + holeDir.z));
+  g.add(screen);
+  // rear body (world x21.8 → 24.7) with ribs, swivel nut and hose barb
+  const rear = cyl(0.44, 0.44, 2.6, M.graphitePaint, 22);
+  rear.rotation.z = Math.PI / 2;
+  rear.position.x = 15.9;
+  rear.castShadow = true;
+  g.add(rear);
+  for (const rx of [14.9, 15.5, 16.1, 16.7]) {
+    const rib = new T.Mesh(new T.TorusGeometry(0.45, 0.035, 8, 26), M.graphite);
+    rib.rotation.y = Math.PI / 2;
+    rib.position.x = rx;
+    g.add(rib);
+  }
+  const rearFlange = cyl(0.5, 0.5, 0.12, M.steel, 24);
+  rearFlange.rotation.z = Math.PI / 2;
+  rearFlange.position.x = 17.2;
+  g.add(rearFlange);
+  const hexNut = cyl(0.3, 0.34, 0.34, M.brass, 6);
+  hexNut.rotation.z = Math.PI / 2;
+  hexNut.position.x = 17.4;
+  g.add(hexNut);
+  for (const bx of [17.62, 17.78, 17.94]) {
+    const barb = cyl(0.2 - (bx - 17.62) * 0.3, 0.22 - (bx - 17.62) * 0.3, 0.14, M.graphite, 14);
+    barb.rotation.z = Math.PI / 2;
+    barb.position.x = bx;
+    g.add(barb);
+  }
+  const specPlate = sign(1.5, 0.3, (c, w, h) => {
+    c.fillStyle = '#141a20'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#f0a11d'; c.lineWidth = 5; c.strokeRect(4, 4, w - 8, h - 8);
+    c.fillStyle = '#ece7db'; c.font = '700 26px system-ui, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('AURORA MK-IV · 30:1 · 60 L/MIN', w / 2, h / 2);
+  });
+  specPlate.position.set(15.9, -0.06, 0.45);
+  g.add(specPlate);
+  // supply hose: barb → sag → down onto the forecourt supply post
+  const buttHosePts = [
+    [20.15, -3.05, 0], [20.0, -2.5, 0.12], [19.4, -1.6, 0.2],
+    [18.6, -0.6, 0.1], [17.95, 0.02, 0],
+  ];
+  const buttHose = tube(buttHosePts, 0.09, M.rubber, 40, 10);
+  g.add(buttHose);
+  items.buttCurve = new T.CatmullRomCurve3(buttHosePts.map(p => new T.Vector3(...p)));
+  const buttBead = ball(0.1, emissive(0xf7b23c, 2.4));
+  buttBead.visible = false;
+  g.add(buttBead);
+  items.buttBead = buttBead;
 
   return g;
 }
@@ -436,6 +543,88 @@ function buildTank(items) {
   foam.visible = false;
   g.add(foam);
   items.foam = foam;
+
+  /* ── real tank construction: liners, welds, baffles, pickup, float ── */
+  const linerM = mat(0x4a525c, 0.75, 0.35);
+  g.add(at(box(0.05, 3.9, 4.7, linerM), 4.76, 2.95, 6.0));       // west inner face
+  g.add(at(box(4.7, 3.9, 0.05, linerM), 7.0, 2.95, 3.76));       // north inner face
+  g.add(at(box(0.05, 3.9, 4.7, linerM), 9.24, 2.95, 6.0));       // east inner face
+  for (const [wx, wz] of [[4.79, 3.79], [9.21, 3.79], [4.79, 8.21], [9.21, 8.21]]) {
+    const weld = cyl(0.022, 0.022, 3.9, M.steel, 6);
+    weld.position.set(wx, 2.95, wz);
+    g.add(weld);
+  }
+  const weldTop = cyl(0.02, 0.02, 4.5, M.steel, 6);
+  weldTop.rotation.z = Math.PI / 2;
+  weldTop.position.set(7.0, 4.8, 3.8);
+  g.add(weldTop);
+  // transverse baffles with porthole stacks (edge-on from the south cut)
+  for (const bx of [5.9, 8.1]) {
+    g.add(at(box(0.07, 3.7, 4.5, mat(0x39404a, 0.7, 0.5)), bx, 3.0, 6.0));
+    for (const [py, pz] of [[4.0, 5.0], [2.9, 6.0], [4.0, 7.0]]) {
+      const hole = cyl(0.24, 0.24, 0.09, mat(0x10141a, 0.9), 16);
+      hole.rotation.z = Math.PI / 2;
+      hole.position.set(bx, py, pz);
+      g.add(hole);
+      const rim = new T.Mesh(new T.TorusGeometry(0.24, 0.03, 8, 20), M.steel);
+      rim.rotation.y = Math.PI / 2;
+      rim.position.set(bx + 0.05, py, pz);
+      g.add(rim);
+    }
+  }
+  // inner ribs on the north wall + rivet rows
+  for (const ry of [2.0, 3.0, 4.0]) g.add(at(box(4.6, 0.1, 0.06, M.graphite), 7.0, ry, 3.84));
+  for (let rx = 5.2; rx <= 8.9; rx += 0.46) {
+    const rivet = ball(0.03, M.steel, 8);
+    rivet.position.set(rx, 4.62, 3.83);
+    g.add(rivet);
+  }
+  for (let ry = 1.5; ry <= 4.4; ry += 0.42) {
+    const rivet = ball(0.03, M.steel, 8);
+    rivet.position.set(9.22, ry, 7.9);
+    g.add(rivet);
+  }
+  // sediment layer at the bottom of the fuel
+  g.add(at(box(4.3, 0.3, 4.3, mat(0x6b4a12, 0.95, 0.05)), 7.0, 1.16, 6.0));
+  // pickup pipe with strainer + wall outlet boss
+  const pick = cyl(0.085, 0.085, 3.4, M.alu, 12);
+  pick.position.set(8.7, 2.85, 6.7);
+  g.add(pick);
+  g.add(at(cyl(0.13, 0.11, 0.28, M.graphite, 12), 8.7, 1.3, 6.7));
+  const pickRun = cyl(0.085, 0.085, 0.95, M.alu, 12);
+  pickRun.rotation.z = Math.PI / 2;
+  pickRun.position.set(9.2, 4.5, 6.7);
+  g.add(pickRun);
+  g.add(at(cyl(0.15, 0.15, 0.08, M.brass, 12), 9.45, 4.5, 6.7));   // flange
+  const boss = cyl(0.12, 0.12, 0.3, M.brass, 8);
+  boss.rotation.z = Math.PI / 2;
+  boss.position.set(9.6, 4.5, 6.7);
+  g.add(boss);
+  const bossNut = cyl(0.17, 0.17, 0.1, M.steel, 6);
+  bossNut.rotation.z = Math.PI / 2;
+  bossNut.position.set(9.78, 4.5, 6.7);
+  g.add(bossNut);
+  // float on a guide rail: ball rides the fuel surface
+  const rail = cyl(0.025, 0.025, 4.3, M.steel, 8);
+  rail.position.set(9.25, 3.35, 7.45);
+  g.add(rail);
+  const floatBall = ball(0.13, M.bone, 12);
+  floatBall.position.set(8.95, -5, 7.45);
+  floatBall.visible = false;
+  g.add(floatBall);
+  const floatCarriage = new T.Mesh(new T.TorusGeometry(0.06, 0.02, 6, 14), M.steel);
+  floatCarriage.rotation.y = Math.PI / 2;
+  floatCarriage.position.set(9.25, -5, 7.45);
+  floatCarriage.visible = false;
+  g.add(floatCarriage);
+  const floatArm = cyl(0.02, 0.02, 0.3, M.steel, 6);
+  floatArm.rotation.z = Math.PI / 2;
+  floatArm.position.set(9.1, -5, 7.45);
+  floatArm.visible = false;
+  g.add(floatArm);
+  items.floatBall = floatBall;
+  items.floatCarriage = floatCarriage;
+  items.floatArm = floatArm;
   return g;
 }
 
@@ -550,6 +739,26 @@ function buildStage(items) {
     d.position.set(x, 0.017, z);
     g.add(d);
   }
+
+  /* supply line: tank outlet boss → drop → run east along the deck → riser
+     into the supply post (fuel physically travels tank → post → nozzle) */
+  const deckPts = [
+    [9.85, 4.5, 6.7], [10.3, 2.4, 6.7], [10.9, 1.2, 6.7],
+    [14.0, 1.15, 6.7], [20.0, 1.15, 6.7], [26.0, 1.15, 6.7],
+    [26.9, 1.3, 6.72], [27.3, 2.1, 6.7], [27.4, 2.5, 6.55],
+  ];
+  const deckPipe = tube(deckPts, 0.07, M.steel, 72, 10);
+  deckPipe.castShadow = true;
+  g.add(deckPipe);
+  for (const sx of [14.0, 20.0]) {
+    g.add(at(box(0.14, 0.14, 0.2, M.graphite), sx, 1.02, 6.7));   // saddle feet
+  }
+  const deckCurve = new T.CatmullRomCurve3(deckPts.map(p => new T.Vector3(...p)));
+  const deckBead = ball(0.09, emissive(0xf7b23c, 2.4));
+  deckBead.visible = false;
+  g.add(deckBead);
+  items.deckCurve = deckCurve;
+  items.deckBead = deckBead;
   return g;
 }
 
@@ -593,6 +802,16 @@ export function buildExhibit(scene) {
     }
     if (items.flow.length && items.flow[0].material) {
       items.flow[0].material.emissiveIntensity = 2.0 + 1.7 * chWin(26.86, 45.07);
+    }
+    // supply beads: fuel runs tank → post → nozzle while the pump is on
+    if (items.deckBead && items.buttBead) {
+      const on = state.flow && t > 5.6;
+      items.deckBead.visible = on;
+      items.buttBead.visible = on;
+      if (on) {
+        items.deckBead.position.copy(items.deckCurve.getPointAt((t * 0.3) % 1));
+        items.buttBead.position.copy(items.buttCurve.getPointAt((t * 0.3 + 0.4) % 1));
+      }
     }
     if (items.fuel && items.fuel.material) {
       items.fuel.material.emissiveIntensity = 0.45 + 0.55 * chWin(45.07, 66.61);
@@ -724,6 +943,20 @@ export function buildExhibit(scene) {
       items.ripple.scale.set(pr, pr, 1);
       items.ripple.material.emissiveIntensity = 1.2 + 0.7 * Math.sin(t * 8.5);
     }
+    // float + carriage ride the fuel surface up the guide rail
+    if (items.floatBall) {
+      const up = state.riser > 0.03;
+      items.floatBall.visible = up;
+      items.floatCarriage.visible = up;
+      items.floatArm.visible = up;
+      if (up) {
+        const surf = 0.98 + 4.6 * (0.04 + 0.94 * state.riser) + 0.07;
+        items.floatBall.position.y = surf;
+        items.floatCarriage.position.y = surf;
+        items.floatArm.position.y = surf;
+        items.floatBall.rotation.z = Math.sin(t * 3.1) * 0.06;
+      }
+    }
 
     /* diaphragm: held by the draw, pushed by the pressure wave */
     if (items.diaphragm) {
@@ -777,12 +1010,16 @@ export function buildExhibit(scene) {
       let x = 14.23;
       if (state.valveShut) {
         const u = Math.min(1, (t - TIMES.snap) / 0.16);
-        x = 14.23 - 0.3 * (u * u * (3 - 2 * u));
+        x = 14.23 - 0.22 * (u * u * (3 - 2 * u));
         if (t > TIMES.snap + 0.16) {
           x += 0.015 * Math.sin((t - TIMES.snap - 0.16) * 40) * Math.exp(-(t - TIMES.snap - 0.16) * 8);
         }
       }
       items.poppet.position.x = x;
+    }
+    if (items.poppetSpring && items.poppet) {
+      const gap = 14.5 - (items.poppet.position.x + 0.035);
+      items.poppetSpring.scale.x = Math.max(0.4, gap / 0.455);
     }
     /* the CLICK light kick */
     if (clickLight) {
@@ -798,7 +1035,7 @@ export function buildExhibit(scene) {
 
   return {
     group,
-    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1', staging: 'gantry'},
+    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1', staging: 'gantry', tank: 'cutaway-baffled', rear: 'hose-barb'},
     update,
   };
 }

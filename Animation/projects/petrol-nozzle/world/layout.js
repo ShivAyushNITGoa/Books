@@ -70,6 +70,7 @@ export const SOLIDS = [
   ['street block B', [-2, 0, -24], [16, 7, -18]],
   ['price pylon', [7.2, 0, -16.5], [8.4, 6.4, -15.3]],
   ['lamp post', [-13.2, 0, -12.7], [-12.8, 5.4, -12.3]],
+  ['fuel attendant', [-1.3, 0, -4.6], [-0.4, 1.75, -4.1]],
 ];
 
 /** Ground height: level working plain, gentle relief beyond it. */
