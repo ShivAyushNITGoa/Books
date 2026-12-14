@@ -38,6 +38,6 @@ export const POPS = [
   [43.5, 45.2, 'JUST 25¢!',    '#ffd97a'],
   [68.7, 70.6, 'GETS CRAZY',   '#ff5d5d'],
   [71.3, 74.4, '90,000 JEEPS!','#ffd97a'],
-  [99.8, 101.6,'HUGE!',        '#7dffa0'],
+  // (no HUGE! pop: the world label 'HUGE!' owns this beat at 99.8–101.3)
   [103.1,104.6,'25¢ > CANDY',  '#ffd97a'],
 ];

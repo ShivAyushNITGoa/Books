@@ -198,13 +198,29 @@ export function drawCheck(ctx, w, h, color = C.leaf) {
   ctx.lineTo(w * 0.86, h * 0.24); ctx.stroke();
 }
 
-/** Kinetic text sprite. */
+/** Kinetic text sprite. Fits long strings inside the canvas (no mid-word clipping). */
 export function textTex(str, opts = {}) {
-  const size = opts.size || 120;
-  const font = `${opts.weight || 900} ${size}px "Trebuchet MS", "Arial Black", sans-serif`;
   const c = makeCanvas(opts.w || 1024, opts.h || 256);
   const ctx = c.getContext('2d');
-  ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let size = opts.size || 120;
+  const font = s => `${opts.weight || 900} ${s}px "Trebuchet MS", "Arial Black", sans-serif`;
+  const strokeAllow = Math.min(opts.strokeW || 20, 24);
+  const maxW = c.width - 80 - strokeAllow;
+  ctx.font = font(size);
+  let tw = ctx.measureText(str).width;
+  if (tw > maxW) {
+    size = Math.max(18, Math.floor(size * maxW / tw));
+    ctx.font = font(size);
+    tw = ctx.measureText(str).width;
+  }
+  // Vertical fit: the bg pill is size*1.44 tall plus stroke margin.
+  const maxH = c.height - 16 - strokeAllow;
+  if (size * 1.44 > maxH) {
+    size = Math.max(12, Math.floor(maxH / 1.44));
+    ctx.font = font(size);
+    tw = ctx.measureText(str).width;
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (opts.bg) {
     ctx.fillStyle = opts.bg;
     const tw = ctx.measureText(str).width;
@@ -212,10 +228,11 @@ export function textTex(str, opts = {}) {
     ctx.fill();
     if (opts.bgStroke) { ink(ctx, 10); ctx.stroke(); }
   }
-  ctx.font = font;
+  ctx.font = font(size);
   ctx.lineJoin = 'round';
   ctx.strokeStyle = opts.stroke || C.ink;
-  ctx.lineWidth = opts.strokeW || size * 0.16;
+  // Keep the stroke readable but never let it swallow small fitted text.
+  ctx.lineWidth = Math.min(opts.strokeW || size * 0.16, Math.max(3, size * 0.24));
   if (opts.stroke !== 'none') ctx.strokeText(str, c.width / 2, c.height / 2);
   ctx.fillStyle = opts.color || C.cream;
   ctx.fillText(str, c.width / 2, c.height / 2);
@@ -358,10 +375,19 @@ export function drawBond(ctx, w, h) {
   ctx.strokeStyle = C.gold; ctx.lineWidth = 8;
   rr(ctx, w * 0.11, h * 0.13, w * 0.78, h * 0.74, 10); ctx.stroke();
   ctx.fillStyle = C.navy;
-  ctx.font = `900 ${h * 0.13}px "Trebuchet MS", sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const bbudget = w * 0.78 - 16;
+  let s1 = h * 0.13;
+  ctx.font = `900 ${s1}px "Trebuchet MS", sans-serif`;
+  while (ctx.measureText('WAR BOND').width > bbudget && s1 > 8) {
+    s1 -= 1; ctx.font = `900 ${s1}px "Trebuchet MS", sans-serif`;
+  }
   ctx.fillText('WAR BOND', w / 2, h * 0.3);
-  ctx.font = `700 ${h * 0.07}px "Trebuchet MS", sans-serif`;
+  let s2 = h * 0.07;
+  ctx.font = `700 ${s2}px "Trebuchet MS", sans-serif`;
+  while (ctx.measureText('UNITED STATES · 1943').width > bbudget && s2 > 6) {
+    s2 -= 0.5; ctx.font = `700 ${s2}px "Trebuchet MS", sans-serif`;
+  }
   ctx.fillStyle = C.red;
   ctx.fillText('UNITED STATES · 1943', w / 2, h * 0.45);
   // eagle star
@@ -374,7 +400,11 @@ export function drawBond(ctx, w, h) {
   }
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = C.ink;
-  ctx.font = `700 ${h * 0.06}px "Trebuchet MS", sans-serif`;
+  let s3 = h * 0.06;
+  ctx.font = `700 ${s3}px "Trebuchet MS", sans-serif`;
+  while (ctx.measureText('WE OWE YOU + INTEREST').width > bbudget && s3 > 5) {
+    s3 -= 0.5; ctx.font = `700 ${s3}px "Trebuchet MS", sans-serif`;
+  }
   ctx.fillText('WE OWE YOU + INTEREST', w / 2, h * 0.85);
 }
 
@@ -426,9 +456,19 @@ export function drawBooklet(ctx, w, h) {
   ctx.fillStyle = C.blue; ink(ctx, 12);
   rr(ctx, w * 0.1, h * 0.08, w * 0.8, h * 0.84, 12); ctx.fill(); ctx.stroke();
   ctx.fillStyle = C.cream;
-  ctx.font = `900 ${h * 0.11}px "Trebuchet MS", sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tbudget = w * 0.8 - 24;
+  let tf = h * 0.11;
+  ctx.font = `900 ${tf}px "Trebuchet MS", sans-serif`;
+  while (ctx.measureText('WAR SAVINGS').width > tbudget && tf > 10) {
+    tf -= 1; ctx.font = `900 ${tf}px "Trebuchet MS", sans-serif`;
+  }
   ctx.fillText('WAR SAVINGS', w / 2, h * 0.2);
+  let sf = tf * 0.92;
+  ctx.font = `900 ${sf}px "Trebuchet MS", sans-serif`;
+  while (ctx.measureText('STAMPS').width > tbudget && sf > 10) {
+    sf -= 1; ctx.font = `900 ${sf}px "Trebuchet MS", sans-serif`;
+  }
   ctx.fillText('STAMPS', w / 2, h * 0.32);
   // stamp grid slots
   const cols = 4, rows = 5, gx = w * 0.18, gy = h * 0.4, gw = w * 0.64, gh = h * 0.46;

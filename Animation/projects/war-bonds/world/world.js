@@ -48,11 +48,17 @@ function plane(tex, w, h, x = 0, y = 0, z = 0, opts = {}) {
 }
 
 function textMesh(str, opts = {}, w = 900, h = 240) {
-  const canvas = textTex(str, {size: 150, ...opts, w, h});
+  // Canvas aspect must match the plane aspect, or the text gets stretched.
+  const ww = opts.worldW ?? 4.4, wh = opts.worldH ?? 1.16;
+  const cw = w, ch = Math.max(90, Math.round(w * wh / ww));
+  const canvas = textTex(str, {size: 150, ...opts, w: cw, h: ch});
+  // `color` is the painted text color — never tint the whole canvas with it
+  // (a navy text color used to multiply box+text into invisible near-black).
+  const {color: _painted, ...planeOpts} = opts;
   const mesh = plane(texFrom(canvas), opts.worldW ?? 4.4, opts.worldH ?? 1.16,
-    opts.x ?? 0, opts.y ?? 0, opts.z ?? 0.4, opts);
+    opts.x ?? 0, opts.y ?? 0, opts.z ?? 0.4, planeOpts);
   mesh.userData.setText = (next, o2 = {}) => {
-    const c2 = textTex(next, {size: 150, ...opts, ...o2, w, h});
+    const c2 = textTex(next, {size: 150, ...opts, ...o2, w: cw, h: ch});
     if (mesh.material.map) mesh.material.map.dispose();
     mesh.material.map = texFrom(c2);
   };
@@ -193,7 +199,7 @@ export function buildWorld(opts = {}) {
     const bubble = label('CONGRATS! YOU’RE FUNDING A WAR!', {
       size: 100, worldW: 4.7, worldH: 1.0, color: C.ink, bg: C.cream, bgStroke: true,
     });
-    bubble.position.set(0.2, 2.2, MAIN_Z + 1);
+    bubble.position.set(0.02, 2.2, MAIN_Z + 1);
     add(bubble);
     const pointer = plane(painterTex(drawArrow, 320, 240, C.red), 1.1, 0.85, 0.6, -0.6, MAIN_Z + 0.9);
     add(pointer);
@@ -231,7 +237,7 @@ export function buildWorld(opts = {}) {
     const q = plane(painterTex(drawQuarter, 320, 320), 1.0, 1.0, 1.6, 1.8, MAIN_Z + 0.9);
     add(q);
     const excl = label('?!?!', {size: 190, worldW: 2.6, worldH: 1.7, color: C.red, bg: C.cream, bgStroke: true});
-    excl.position.set(1.7, -0.4, MAIN_Z + 1.1);
+    excl.position.set(1.11, -0.4, MAIN_Z + 1.1);
     add(excl);
     const spark = sparkleGroup(8, 5.6, 1, 5, MAIN_Z + 1.2); add(spark);
     endScene(t => {
@@ -261,7 +267,7 @@ export function buildWorld(opts = {}) {
     const kid = makeKid(2.6, 3.3, -1.6, -1.4, MAIN_Z + 0.3);
     add(kid);
     const dream = label('CANDY??', {size: 150, worldW: 3.4, worldH: 1.3, color: C.ink, bg: C.cream, bgStroke: true});
-    dream.position.set(1.1, 2.0, MAIN_Z + 1);
+    dream.position.set(0.95, 2.0, MAIN_Z + 1);
     add(dream);
     const lolli = plane(painterTex(drawCandy, 384, 384, 'lolli'), 1.7, 1.7, 1.1, 0.6, MAIN_Z + 0.9);
     add(lolli);
@@ -292,16 +298,16 @@ export function buildWorld(opts = {}) {
   {
     bg('dusk');
     const chip = label('1943 · THE WAR NEEDS EVERYTHING', {
-      size: 96, worldW: 5.1, worldH: 0.95, color: C.navy, bg: C.gold,
+      size: 96, worldW: 4.8, worldH: 0.95, color: C.navy, bg: C.gold,
     });
-    chip.position.set(0, 3.7, MAIN_Z + 0.6);
+    chip.position.set(-0.24, 3.7, MAIN_Z + 0.6);
     add(chip);
     const flag = plane(painterTex(drawSparkle, 256, 256, C.red), 1.0, 1.0, -2.3, 2.6, MAIN_Z + 0.7);
     add(flag);
     const ship = plane(painterTex(drawShip, 640, 400), 3.3, 2.05, -1.4, 1.2, MID_Z);
     add(ship, midLayer);
-    const money = label('$ $ $', {size: 120, worldW: 3.0, worldH: 1.0, color: C.leaf, bg: C.navy});
-    money.position.set(1.6, -2.6, MAIN_Z + 0.7);
+    const money = label('$ $ $', {size: 120, worldW: 2.7, worldH: 1.0, color: C.leaf, bg: C.navy});
+    money.position.set(0.81, -2.6, MAIN_Z + 0.7);
     add(money);
     const spark = sparkleGroup(5, 5.4, 0.5, 5, MAIN_Z + 1.1); add(spark);
     endScene(t => {
@@ -332,7 +338,7 @@ export function buildWorld(opts = {}) {
     const need = label('SHIPS · PLANES · TANKS', {
       size: 92, worldW: 4.6, worldH: 0.9, color: C.cream, bg: C.red, bgStroke: true,
     });
-    need.position.set(0, 0.6, MAIN_Z + 0.85);
+    need.position.set(-0.15, 0.6, MAIN_Z + 0.85);
     add(need);
     const spark = sparkleGroup(7, 5.6, 1, 5.5, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -361,12 +367,12 @@ export function buildWorld(opts = {}) {
     const shine = plane(painterTex(drawSparkle, 256, 256, C.white), 2.8, 2.8, -0.6, 0.6, MAIN_Z + 0.8, {opacity: 0.85});
     add(shine);
     const owe = label('WE OWE YOU!', {
-      size: 158, worldW: 4.2, worldH: 1.3, color: C.navy, bg: C.gold, bgStroke: true,
+      size: 158, worldW: 4.0, worldH: 1.3, color: C.navy, bg: C.gold, bgStroke: true,
     });
-    owe.position.set(1.3, 2.8, MAIN_Z + 0.9);
+    owe.position.set(0.75, 2.8, MAIN_Z + 0.9);
     add(owe);
-    const bondName = label('WAR BONDS', {size: 110, worldW: 3.4, worldH: 1.0, color: C.cream, bg: C.navy});
-    bondName.position.set(1.4, -2.8, MAIN_Z + 0.9);
+    const bondName = label('WAR BONDS', {size: 110, worldW: 3.0, worldH: 1.0, color: C.cream, bg: C.navy});
+    bondName.position.set(1.15, -2.7, MAIN_Z + 0.9);
     add(bondName);
     const spark = sparkleGroup(6, 5.4, 1.5, 4.5, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -387,15 +393,15 @@ export function buildWorld(opts = {}) {
   {
     bg('mint');
     const oweBig = label('AN IOU!', {size: 170, worldW: 4.0, worldH: 1.5, color: C.navy, bg: C.gold, bgStroke: true});
-    oweBig.position.set(-0.8, 2.4, MAIN_Z + 0.8);
+    oweBig.position.set(-0.33, 2.4, MAIN_Z + 0.8);
     add(oweBig);
     const bondS = plane(painterTex(drawBond, 560, 720), 2.9, 3.7, -1.2, -0.7, MAIN_Z);
     add(bondS);
     const arrows = [0, 1, 2].map(i => plane(painterTex(drawArrow, 320, 240), 1.35, 1.0,
       1.5, 1.3 - i * 1.4, MAIN_Z + 0.7));
     arrows.forEach(a => add(a));
-    const interest = label('+ INTEREST!', {size: 118, worldW: 3.2, worldH: 1.0, color: C.leaf, bg: C.navy});
-    interest.position.set(1.5, -2.7, MAIN_Z + 0.85);
+    const interest = label('+ INTEREST!', {size: 118, worldW: 2.7, worldH: 1.0, color: C.leaf, bg: C.navy});
+    interest.position.set(1.4, -2.7, MAIN_Z + 0.85);
     add(interest);
     const spark = sparkleGroup(5, 5.2, 1, 4.6, MAIN_Z + 1.1); add(spark);
     endScene(t => {
@@ -425,7 +431,7 @@ export function buildWorld(opts = {}) {
     const qStack = plane(painterTex(drawCoinStack, 400, 500, 5), 1.6, 2.0, 1.7, -1.6, MAIN_Z + 0.6);
     add(qStack);
     const pricey = label('SO MUCH MONEY…', {size: 100, worldW: 4.0, worldH: 0.95, color: C.navy, bg: C.pink, bgStroke: true});
-    pricey.position.set(1.2, 2.8, MAIN_Z + 0.9);
+    pricey.position.set(0.35, 2.8, MAIN_Z + 0.9);
     add(pricey);
     const spark = sparkleGroup(5, 5, 1.5, 4, MAIN_Z + 1.1); add(spark);
     endScene(t => {
@@ -496,8 +502,8 @@ export function buildWorld(opts = {}) {
     add(book);
     const flyStamp = plane(painterTex(drawStamp, 320, 320), 1.1, 1.1, -3.6, 2.4, MAIN_Z + 1);
     add(flyStamp);
-    const cents = label('JUST 25¢!', {size: 130, worldW: 3.0, worldH: 1.1, color: C.navy, bg: C.leaf, bgStroke: true});
-    cents.position.set(2.0, -2.6, MAIN_Z + 0.95);
+    const cents = label('JUST 25¢!', {size: 130, worldW: 2.6, worldH: 0.75, color: C.navy, bg: C.leaf, bgStroke: true});
+    cents.position.set(1.5, -2.4, MAIN_Z + 0.95);
     add(cents);
     const kid = makeKid(2.2, 2.9, 2.1, -1.0, MAIN_Z + 0.45);
     add(kid);
@@ -542,7 +548,7 @@ export function buildWorld(opts = {}) {
     fillChip.position.set(0, 3.6, MAIN_Z + 0.9);
     add(fillChip);
     const progress = label('0 / 12', {size: 100, worldW: 2.2, worldH: 0.9, color: C.leaf, bg: C.navy});
-    progress.position.set(0, -3.4, MAIN_Z + 0.95);
+    progress.position.set(0.9, -1.9, MAIN_Z + 0.95);
     add(progress);
     const spark = sparkleGroup(6, 5.6, 1, 5, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -579,7 +585,7 @@ export function buildWorld(opts = {}) {
     const chal = label('THE SAVINGS CHALLENGE', {
       size: 104, worldW: 5.0, worldH: 0.95, color: C.navy, bg: C.cream, bgStroke: true,
     });
-    chal.position.set(0, 3.6, MAIN_Z + 0.8);
+    chal.position.set(-0.09, 3.6, MAIN_Z + 0.8);
     add(chal);
     const book = plane(painterTex(drawBooklet, 560, 720), 3.2, 4.1, -1.5, -0.3, MAIN_Z);
     add(book);
@@ -588,7 +594,7 @@ export function buildWorld(opts = {}) {
     const arrow = plane(painterTex(drawArrow, 320, 240), 1.5, 1.15, 0, -0.2, MAIN_Z + 0.9);
     add(arrow);
     const fill = label('FILL → BOND!', {size: 112, worldW: 3.0, worldH: 1.0, color: C.navy, bg: C.leaf, bgStroke: true});
-    fill.position.set(0, -3.0, MAIN_Z + 0.9);
+    fill.position.set(0, 2.49, MAIN_Z + 0.9);
     add(fill);
     const spark = sparkleGroup(6, 5.4, 1.4, 4.6, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -615,11 +621,11 @@ export function buildWorld(opts = {}) {
     const cross2 = plane(null, 0.18, 3.0, -1.3, -1.0, MAIN_Z + 0.9);
     cross1.material.color.set(C.red); cross2.material.color.set(C.red);
     add(cross1); add(cross2);
-    const nope = label('NOPE — A WAR!', {size: 132, worldW: 3.8, worldH: 1.1, color: C.white, bg: C.red, bgStroke: true});
-    nope.position.set(-1.0, 1.4, MAIN_Z + 1);
+    const nope = label('NOPE — A WAR!', {size: 132, worldW: 3.6, worldH: 1.1, color: C.white, bg: C.red, bgStroke: true});
+    nope.position.set(-0.9, 1.4, MAIN_Z + 1);
     add(nope);
     const think = label('SAVING FOR…?', {size: 100, worldW: 3.2, worldH: 0.9, color: C.navy, bg: C.cream, bgStroke: true});
-    think.position.set(1.7, 2.6, MAIN_Z + 0.9);
+    think.position.set(0.8, 2.6, MAIN_Z + 0.9);
     add(think);
     const kid = makeKid(2.3, 3.0, 1.9, -1.7, MAIN_Z + 0.4);
     add(kid);
@@ -672,7 +678,7 @@ export function buildWorld(opts = {}) {
     bg('cream');
     const school = plane(painterTex(drawSchool, 640, 560), 3.9, 3.4, 0, 1.8, MID_Z);
     add(school, midLayer);
-    const bunt = plane(painterTex(drawBunting, 720, 200), 5.8, 1.6, 0, 3.9, MID_Z);
+    const bunt = plane(painterTex(drawBunting, 720, 200), 4.4, 1.22, 0, 4.85, MID_Z);
     add(bunt, midLayer);
     const cup = plane(painterTex(drawMarchingCup, 400, 480), 1.6, 1.9, -2.3, -0.4, MAIN_Z + 0.6);
     add(cup);
@@ -681,8 +687,8 @@ export function buildWorld(opts = {}) {
     const kidA = makeKid(2.1, 2.7, -1.9, -1.7, MAIN_Z + 0.4, C.blue);
     const kidB = makeKid(2.1, 2.7, 2.1, -1.7, MAIN_Z + 0.4, C.pink);
     add(kidA); add(kidB);
-    const chip = label('SCHOOLS JOIN IN!', {size: 116, worldW: 4.0, worldH: 1.0, color: C.navy, bg: C.gold, bgStroke: true});
-    chip.position.set(0, -3.5, MAIN_Z + 0.9);
+    const chip = label('SCHOOLS JOIN IN!', {size: 116, worldW: 2.7, worldH: 0.6, color: C.navy, bg: C.gold, bgStroke: true});
+    chip.position.set(0, 3.89, MAIN_Z + 0.9);
     add(chip);
     const spark = sparkleGroup(7, 5.6, 1.5, 5, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -788,14 +794,14 @@ export function buildWorld(opts = {}) {
     add(sun, midLayer);
     const cloud1 = plane(painterTex(drawCloud, 480, 260), 2.6, 1.4, -2.0, 3.6, MID_Z);
     add(cloud1, midLayer);
-    const bigNum = label('90,000 JEEPS!', {size: 155, worldW: 5.1, worldH: 1.35, color: C.navy, bg: C.gold, bgStroke: true});
-    bigNum.position.set(0, 3.4, MAIN_Z + 0.95);
+    const bigNum = label('90,000 JEEPS!', {size: 155, worldW: 4.9, worldH: 1.35, color: C.navy, bg: C.gold, bgStroke: true});
+    bigNum.position.set(-0.35, 3.4, MAIN_Z + 0.95);
     add(bigNum);
     const jeep1 = plane(painterTex(drawJeep, 640, 420), 3.6, 2.35, -0.8, -1.4, MAIN_Z + 0.4);
     add(jeep1);
     const sh = shadow(3.2, -0.8, -2.85); add(sh);
-    const digits = label('9…0…0…0…0!', {size: 110, worldW: 3.8, worldH: 1.0, color: C.leaf, bg: C.navy});
-    digits.position.set(1.4, 1.4, MAIN_Z + 0.9);
+    const digits = label('9…0…0…0…0!', {size: 110, worldW: 3.6, worldH: 1.0, color: C.leaf, bg: C.navy});
+    digits.position.set(0.3, 1.4, MAIN_Z + 0.9);
     add(digits);
     const spark = sparkleGroup(7, 5.6, 1.4, 5, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -817,11 +823,11 @@ export function buildWorld(opts = {}) {
   beginScene();
   {
     bg('road');
-    const road = plane(texFrom(bgCanvas('dots')), 7.2, 3.6, 0, -2.9, BG_Z + 0.4);
+    const road = plane(texFrom(bgCanvas('gold')), 7.2, 3.6, 0, -2.9, BG_Z + 0.4);
     road.material.color.set('#7a6248');
     add(road, midLayer);
-    const chip = label('A WHOLE JEEP FLEET!', {size: 112, worldW: 4.6, worldH: 1.0, color: C.navy, bg: C.cream, bgStroke: true});
-    chip.position.set(0, 3.7, MAIN_Z + 0.9);
+    const chip = label('A WHOLE JEEP FLEET!', {size: 112, worldW: 4.5, worldH: 1.0, color: C.navy, bg: C.cream, bgStroke: true});
+    chip.position.set(-0.17, 3.7, MAIN_Z + 0.9);
     add(chip);
     const jeeps = [];
     for (let i = 0; i < 5; i++) {
@@ -867,7 +873,7 @@ export function buildWorld(opts = {}) {
     const jeep = plane(painterTex(drawJeep, 640, 420), 3.8, 2.5, -1.6, -1.6, MAIN_Z + 0.4);
     add(jeep);
     const win = label('JEEPS WIN!', {size: 130, worldW: 3.4, worldH: 1.1, color: C.navy, bg: C.leaf, bgStroke: true});
-    win.position.set(0.6, -3.0, MAIN_Z + 0.95);
+    win.position.set(0, 3.4, MAIN_Z + 0.95);
     add(win);
     const spark = sparkleGroup(7, 5.6, 1.4, 5, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -875,8 +881,10 @@ export function buildWorld(opts = {}) {
       card.visible = cu > 0 && t < 81.7;
       if (card.visible) {
         const flip = seg(t, 79.5, 80.3);
-        card.scale.x = Math.abs(Math.cos(flip * Math.PI)) * 2.3 + 0.001;
-        card.scale.y = 3.0;
+        // geometry already carries 2.3×3.0 — scale must be a unit flip factor,
+        // otherwise the card renders 2.3× oversized and fills the frame.
+        card.scale.x = Math.abs(Math.cos(flip * Math.PI)) + 0.001;
+        card.scale.y = 1;
         card.rotation.z = Math.sin(t * 3) * 0.1;
         card.position.x = 1.6 - ease(seg(t, 80.4, 81.4)) * 1.0;
         card.position.y = 0.5 + Math.sin(t * 4) * 0.1;
@@ -900,10 +908,10 @@ export function buildWorld(opts = {}) {
     const bigArrow = plane(painterTex(drawArrow, 320, 240, C.leaf), 2.2, 1.7, -1.8, 0.6, MAIN_Z + 0.7);
     add(bigArrow);
     const small = label('$100s', {size: 120, worldW: 2.4, worldH: 1.0, color: C.cream, bg: C.slate, bgStroke: true});
-    small.position.set(-1.8, -1.4, MAIN_Z + 0.85);
+    small.position.set(-1.33, -1.7, MAIN_Z + 0.85);
     add(small);
-    const huge = label('$715M?', {size: 150, worldW: 3.6, worldH: 1.3, color: C.leaf, bg: C.navy, bgStroke: true});
-    huge.position.set(1.3, -0.4, MAIN_Z + 0.95);
+    const huge = label('$715M?', {size: 150, worldW: 3.3, worldH: 1.3, color: C.leaf, bg: C.navy, bgStroke: true});
+    huge.position.set(1.05, -0.4, MAIN_Z + 0.95);
     add(huge);
     const spark = sparkleGroup(6, 5.4, 1.4, 4.6, MAIN_Z + 1.15); add(spark);
     endScene(t => {
@@ -949,7 +957,7 @@ export function buildWorld(opts = {}) {
   {
     bg('navy');
     const odo = label('$0', {size: 130, worldW: 5.2, worldH: 1.15, color: C.leaf, bg: C.slate, bgStroke: true});
-    odo.position.set(0, 1.6, MAIN_Z + 0.95);
+    odo.position.set(0.12, 1.6, MAIN_Z + 0.95);
     add(odo);
     const sub = label('WAR BONDS SOLD', {size: 100, worldW: 3.8, worldH: 0.9, color: C.cream, bg: C.navy});
     sub.position.set(0, 3.2, MAIN_Z + 0.85);
@@ -993,7 +1001,7 @@ export function buildWorld(opts = {}) {
     const bigPile = plane(painterTex(drawMoneyPile, 720, 560), 4.6, 3.6, 0, -1.4, MAIN_Z);
     add(bigPile);
     const slice = label('…YET!', {size: 160, worldW: 2.8, worldH: 1.4, color: C.navy, bg: C.gold, bgStroke: true});
-    slice.position.set(1.6, 1.4, MAIN_Z + 1.0);
+    slice.position.set(1.02, 1.4, MAIN_Z + 1.0);
     add(slice);
     const kid = makeKid(2.2, 2.9, -2.1, -1.8, MAIN_Z + 0.45);
     add(kid);
@@ -1139,7 +1147,7 @@ export function buildWorld(opts = {}) {
     const sign = label('THIS IS ANIMATIONJSX!', {
       size: 118, worldW: 5.1, worldH: 1.05, color: C.navy, bg: C.cream, bgStroke: true,
     });
-    sign.position.set(0, -2.5, MAIN_Z + 0.9);
+    sign.position.set(0, -2.2, MAIN_Z + 0.9);
     add(sign);
     const sparks = [0, 1, 2, 3, 4].map(i =>
       plane(painterTex(drawSparkle, 256, 256, i % 2 ? C.gold : C.leaf), 0.95, 0.95, 0, 0, MAIN_Z + 1.2));
@@ -1231,7 +1239,14 @@ function finishWorld(ctx) {
       wipe.visible = false;
     }
     stats.meshes = 0;
-    root.traverse(o => { if (o.isMesh && o.visible) stats.meshes++; });
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      // Labels get their z via position.set AFTER plane() computed renderOrder
+      // from the default z — recompute from live z so nearer art never paints
+      // over a label (the wipe keeps its explicit 999 priority).
+      if (o !== wipe) o.renderOrder = Math.round((o.position.z + 10) * 10);
+      if (o.visible) stats.meshes++;
+    });
   }
 
   return {root, camera, update, stats, scenes, staticRoots: [root]};

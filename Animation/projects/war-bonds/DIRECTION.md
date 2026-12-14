@@ -157,3 +157,37 @@ spoken ends with ≤0.25 s display trail, cue grouping never crosses a segment o
 **words inside one segment 302/302 (100 %), midpoints in speech 302/302 (100 %)**,
 mix↔VO lag 0 ms, cue coverage mean 0.91 / median 1.0 / zero cues <0.5.
 Gates: production 8/8, browser PASS (active-word index valid at15 probes).
+
+## Pass-8 (2026-11-25) — frame-by-frame bug sweep + 2K render approval
+
+**Measured, not eyeballed** (image returns unreliable → PIL color/row probes +
+in-page measurement audit). Fixed:
+- **Text texture fitting:** `textTex` now shrinks font to fit the 900-px canvas
+  (width *and* height), stroke capped — kills mid-word clipping on 27 long labels
+  (CONGRATS 2117 px, WAR NEEDS 1977 px, …).
+- **Canvas aspect = plane aspect** in `textMesh` (ch = 900·worldH/worldW): labels
+  were vertically stretched up to 2.4× (excl, progress, HUGE!).
+- **Captions & pops fit** the safe width before drawing (drawCaptions, drawPop).
+- **Painters fit:** booklet 'WAR SAVINGS/STAMPS' and bond 3-line text fit their cards.
+- **Chip repositions:** progress → booklet tag (0.9,−1.9); FILL → top gap (0,2.49);
+  SCHOOLS → top (0,3.89) + bunting raised/shrunk; JUST 25¢ → (1.5,−2.4) w2.6;
+  JEEPS WIN → top (0,3.4); outro sign → (0,−2.2) — all caption-band collisions gone.
+- **Camera-aware frame audit** (eye ±0.5, zoom ≤1.16): 17 chips pulled inside the
+  frame (money, digits, bigNum, chip1943, excl, pricey, oweBig, think, small, slice,
+  fleet, need, dream, bubble, chal, odo + widths) — worst over-edge now 4 px.
+- **Render-order bug:** `textMesh` computed `renderOrder` from the default z before
+  `position.set` — props (card z0.8) painted over labels (stale order 104).
+  `finishWorld.update` now recomputes renderOrder from live z (wipe keeps 999).
+- **Card double-scale:** flip animation multiplied geometry by 2.3×3.0 → card
+  filled the frame; now a unit flip factor.
+- **Road:** `bgCanvas('dots')`×brown = near-black → `bgCanvas('gold')`×brown =
+  readable dirt road (120,88,48).
+- **POPS:** dropped 'HUGE!' (stacked on the HUGE! world label at 99.8–101.3).
+
+**Verification:** prod 8/8, browser ok/errors[], scan 58/58 errors[], 23/23 PIL
+probes (chip positions, caption edges, road, sign, HUGE pill, booklet title),
+44-chip geometry audit worst 4 px.
+
+**2K render approved (user):** render-policy.json preview-only → approved
+(guard test updated in step); `tools/render2k.mjs` exports 1440×2560 @30 fps,
+in-page setT capture → mjpeg pipe → libx264 crf17 + mix.m4a, smoke-tested 60 frames.

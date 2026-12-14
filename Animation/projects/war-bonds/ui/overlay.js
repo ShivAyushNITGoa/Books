@@ -51,13 +51,24 @@ export function initOverlay(filmCanvas, opts = {}) {
     if (!cue) return;
     const {items, activeIdx} = resolveCue(cue, t);
     const W = cv.width, H = cv.height;
-    const fs = Math.round(H * 0.046);
-    ctx.font = `900 ${fs}px "Trebuchet MS", sans-serif`;
+    let fs = Math.round(H * 0.046);
+    const layout = f => {
+      ctx.font = `900 ${f}px "Trebuchet MS", sans-serif`;
+      const widths = items.map(w => ctx.measureText(w.text).width);
+      const gap = f * 0.28;
+      const total = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
+      return {widths, gap, total};
+    };
+    let lay = layout(fs);
+    const maxW = W * 0.94;
+    let fitGuard = 0;
+    while (lay.total > maxW && fs > H * 0.022 && fitGuard++ < 60) {
+      fs = Math.max(Math.round(H * 0.022), fs - Math.max(1, Math.round(fs * 0.06)));
+      lay = layout(fs);
+    }
+    const {widths, gap, total} = lay;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     const y = H * 0.855;
-    const gap = fs * 0.28;
-    const widths = items.map(w => ctx.measureText(w.text).width);
-    const total = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
     let sx = W / 2 - total / 2;
     for (let i = 0; i < items.length; i++) {
       const w = items[i];
@@ -101,10 +112,16 @@ export function initOverlay(filmCanvas, opts = {}) {
     ctx.translate(W / 2, H * 0.36);
     ctx.rotate(Math.sin(t * 14) * 0.03 * s);
     ctx.scale(s, s);
-    ctx.font = `900 ${Math.round(H * 0.085)}px "Trebuchet MS", sans-serif`;
+    let pfs = Math.round(H * 0.085);
+    let popGuard = 0;
+    ctx.font = `900 ${pfs}px "Trebuchet MS", sans-serif`;
+    while (ctx.measureText(text).width > W * 0.92 && pfs > Math.round(H * 0.03) && popGuard++ < 60) {
+      pfs -= Math.max(1, Math.round(pfs * 0.06));
+      ctx.font = `900 ${pfs}px "Trebuchet MS", sans-serif`;
+    }
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = H * 0.026; ctx.strokeStyle = C.ink;
+    ctx.lineWidth = Math.max(H * 0.012, pfs * 0.3); ctx.strokeStyle = C.ink;
     ctx.strokeText(text, 0, 0);
     ctx.fillStyle = color;
     ctx.fillText(text, 0, 0);

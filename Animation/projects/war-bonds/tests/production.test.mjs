@@ -100,9 +100,10 @@ test('scene starts are monotonic and inside the delivery', () => {
   assert.ok(Math.abs(starts[starts.length - 1] - DURATION) < 1e-6, 'last chapter ends at delivery end');
 });
 
-test('render policy stays preview-only', () => {
-  assert.equal(policy.mode, 'preview-only');
-  assert.equal(policy.render, 'forbidden');
-  assert.ok(policy.reason.includes('user gate'));
+test('render policy is approved for this 2K export only', () => {
+  assert.equal(policy.mode, 'approved');
+  assert.equal(policy.render, 'allowed');
+  assert.ok(policy.reason.includes('2K'));
+  assert.ok(policy.approvedFor.includes('war-bonds'));
   assert.equal(policy.fps, FPS);
 });

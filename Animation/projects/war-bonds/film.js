@@ -101,6 +101,42 @@ async function boot() {
   window.auditCamera = auditCamera;
   window.worldStats = () => ({...world.stats});
   window.filmDuration = () => ({duration: DURATION, fps: FPS, frames: FRAMES});
+  window.__debugState = () => {
+    const t = currentT();
+    const s = stateAt(t);
+    return {t, manualT, scene: s.scene, sceneName: s.sceneName, u: s.u,
+      audioT: audio ? audio.currentTime : null, paused: audio ? audio.paused : null};
+  };
+  window.__sceneVis = () => world.scenes.map((sc, i) => ({
+    i, vis: sc.meshes.filter(m => m.visible).length, n: sc.meshes.length,
+  })).filter(r => r.vis > 0);
+  window.__meshDump = i => world.scenes[i].meshes.map(m => ({
+    p: [+m.position.x.toFixed(2), +m.position.y.toFixed(2)],
+    s: [+m.scale.x.toFixed(2), +m.scale.y.toFixed(2)],
+    v: m.visible,
+    g: m.geometry?.parameters ? [m.geometry.parameters.width, m.geometry.parameters.height] : null,
+    col: m.material?.color?.getHexString?.(),
+    map: !!m.material?.map,
+  }));
+  window.__texInfo = (i, j) => {
+    const m = world.scenes[i].meshes[j];
+    const img = m?.material?.map?.image;
+    if (!img || !img.getContext) return null;
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0);
+    const grid = [];
+    for (let gy = 0; gy < 4; gy++) {
+      const row = [];
+      for (let gx = 0; gx < 8; gx++) {
+        const d = x.getImageData(Math.floor((gx + 0.5) * img.width / 8), Math.floor((gy + 0.5) * img.height / 4), 1, 1).data;
+        row.push(d[3] < 10 ? 'transparent' : `rgb(${d[0]},${d[1]},${d[2]})`);
+      }
+      grid.push(row);
+    }
+    return {w: img.width, h: img.height, grid};
+  };
   if (audio) {
     audio.addEventListener('seeked', () => { if (manualT === null) renderFrame(currentT()); });
   }
