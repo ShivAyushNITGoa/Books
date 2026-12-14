@@ -75,7 +75,7 @@ export const SHOTS = [
     [151.0, [D + 1.0, 1.75, 4.3], [D, 1.6, .9]], [154.7, [D + .9, 1.75, 4.1], [D, 1.6, .9]]]},
   {id: 'button', label: 'Use the door-open button', kind: 'detail', focus: [D + .97, 1.15, -.91], keys: [
     // enters AFTER the hero, aimed at the back-left of the car (the hero steps right, out of frame), then swings to the button
-    [155.8, [D - .4, 1.75, 1.7], [D - .6, 1.45, -2.4], 'via'], [156.8, [D - .36, 1.6, -.3], [D - .35, 1.35, -2.5], 'via'],
+    [155.8, [D - .4, 1.75, 1.7], [D + .15, 1.35, -1.4], 'via'], [156.8, [D - .36, 1.6, -.3], [D + 1.0, 1.3, -1.7], 'via'],   // follows the hero toward the panel (was 1 s of bare back wall)
     [158.45, [D - .62, 1.5, -1.62], [D + 3.35, .63, .15]], [160.1, [D - .55, 1.5, -1.55], [D + 3.4, .63, .2]]]},
   // ───────── PAYOFF: the bank, recap, the friends gag, the logo car
   {id: 'recap', label: 'So why? · the whole bank', kind: 'wide', focus: [-1.5, 1.6, 0], keys: [

@@ -76,7 +76,7 @@ export const HERO = [
   [124.0, 8.8, 2.1, .35], [129.2, 8.8, 2.1, .35],
   [129.36, -9.6, 2.75], [130.4, -8.1, 1.35, PI], [141.0, -8.1, 1.35, PI],
   [142.0, -6.75, 1.85, -2.3], [150.5, -6.75, 1.85, -2.3], [151.3, -8.0, 1.05, 0], [155.1, -8.0, 1.05, 0],
-  [155.9, -7.78, -.6], [156.3, -7.47, -.55, PI / 2],   // in first, so the camera can follow without his head filling the lens [161.6, -7.47, -.55, PI / 2],
+  [155.9, -7.78, -.6], [156.3, -7.47, -.55, PI / 2], [161.6, -7.47, -.55, PI / 2],   // in first, so the camera can follow without his head filling the lens
   [190.3, -2.6, 2.9], [192.1, .2, 2.3, 1.15], [197, .2, 2.3, 1.15],
 ];
 export const HERO_HIDDEN = [[64.2, 124.0], [129.22, 129.34], [161.7, 190.3], [196.95, 999]];
@@ -300,7 +300,7 @@ export function buildWorld(scene) {
         dummyObj.scale.setScalar(age < 0 ? .001 : 1); dummyObj.updateMatrix(); confetti.setMatrixAt(i, dummyObj.matrix);
       }
       confetti.instanceMatrix.needsUpdate = true;
-      lunch.visible = t > B.lunch - .5 && t < 94.2; lunch.scale.setScalar(Math.max(.001, pop(t, B.lunch - .5, .35)));
+      lunch.visible = t > B.lunch - .5 && t < 94.2; lunch.scale.setScalar(Math.max(.001, pop(t, B.lunch - .6, .55)));   // 0.35 s was ~7 frames at 1.17x and read as a jump
       board.visible = inR(t, B.layer - .4, 128.7); board.scale.setScalar(Math.max(.001, pop(t, B.layer - .4, .4)));
       checks.forEach((c, i) => { c.visible = t > B.layer + .4 + i * .45; });
       logoMat.opacity = ramp(B.stay - .4, B.stay + .5, t); logo.visible = logoMat.opacity > .01;
