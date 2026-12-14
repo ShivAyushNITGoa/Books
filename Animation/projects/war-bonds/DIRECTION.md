@@ -61,3 +61,41 @@ required (outro), preview opened, **no render until explicit approval**.
 
 **Open for pass-2:** richer per-scene micro-gags if user wants, tighter music variation,
 logo bug watermark option. **Render stays forbidden until the user says otherwise.**
+
+## Pass-2 (2026-11-25) — user review round: captions, scene count, visuals, sound
+
+**User asked:** (1) better visuals everywhere, (2) 3–4 word captions with the spoken
+word highlighted, (3) more scenes matching the narration, (4) better sound design.
+
+**Captions** — rebuilt `narration.json` on a fresh VAD pass (52 segments / 98.5 s speech):
+word times now sit inside real speech bursts, grouped into strict **3–4 word cues**
+(77 cues: 71×4 + 6×3; zero 2-word cues). Overlay karaoke rewritten: active word =
+gold + 1.1× pop, already-spoken = cream, upcoming = 62 % cream, ink stroke throughout.
+
+**Scenes** — 13 → **29 hard cuts**, one per narration beat:
+kid · teacher · what · candy · warbill · fleet · bonds · iou · $25 · piggy ·
+stamps · fill · challenge · bicycle · actualwar · schools · pennies · crazy(1s) ·
+90k · parade · cards · bigger · report · odometer · notwar · huge · showdown ·
+chapter · outro. Timing/shots/choreography rewritten (29 CHAPTERS, 33 camera keys).
+Every cut keeps the colour-swipe wipe (cream/gold/pink cycle).
+
+**Visual polish** — gradient skies + sprinkle patterns (`bgCanvasGrad`), cream clouds,
+doodle stars, bunting, spirit cup, ground shadows under characters, breathing/idle
+motion, deterministic twinkling sparkle fields per scene, per-scene micro-gags
+(fly-in stamps with landing counter, odometer roll, card flip, high-five lean,
+candy uppercut). Whites tamed (clouds/dream/karaoke → cream) after pixel QA.
+
+**Sound v2** — 179 events (was 94): scene-cut whooshes on all 28 cuts (alternating
+up/down), woodblock+xylo accents on every word pop, foley per gag (swish/zip/slide
+whistle/register cha/typewriter-ish ticks/crowd yay/choir/fanfare), engine bed under
+the parade. Music bed now **style-aware** per section: intro xylo → march snare
+rolls → quirky offbeat comps → bouncy → party → four-on-the-floor drive →
+brass fanfare (Truman) → stop-time (showdown) → warm outro, with tom fills every
+4 bars. Delivery `mix.m4a` re-loudnormed: **−15.5 LUFS / −1.7 dBTP**.
+
+**Gates (green)** — production **8/8**; browser **PASS** (0 errors, 29 scenes,
+audit ok, probes clean); framescan **58**: max blown **0.029**, min bright **0.552**,
+min color 22.7, every Δ>60 lands on a cut boundary (no mid-scene flashes).
+
+**Render still FORBIDDEN until the user says otherwise.** Preview :3491 serves the
+new cut live (no-store headers).

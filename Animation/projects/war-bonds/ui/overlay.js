@@ -32,26 +32,34 @@ export function initOverlay(filmCanvas, opts = {}) {
     const cue = narration.captions.find(c => t >= c.start && t < c.end);
     if (!cue) return;
     const W = cv.width, H = cv.height;
-    const fs = Math.round(H * 0.042);
+    const fs = Math.round(H * 0.046);
     ctx.font = `900 ${fs}px "Trebuchet MS", sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     const y = H * 0.855;
-    // active word highlight
-    let x = W / 2;
     const words = cue.words;
-    const widths = words.map(w => ctx.measureText(w.text + ' ').width);
-    const total = widths.reduce((a, b) => a + b, 0);
-    let sx = x - total / 2;
-    const active = words.find(w => t >= w.start && t < w.end);
+    const gap = fs * 0.28;
+    const widths = words.map(w => ctx.measureText(w.text).width);
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+    let sx = W / 2 - total / 2;
+    const activeIdx = words.findIndex(w => t >= w.start && t < w.end);
     for (let i = 0; i < words.length; i++) {
       const w = words[i];
-      const cx = sx + widths[i] / 2;
-      ctx.lineWidth = fs * 0.32; ctx.lineJoin = 'round';
+      const isActive = i === activeIdx;
+      const isSpoken = activeIdx >= 0 ? i < activeIdx : t >= w.end;
+      ctx.save();
+      if (isActive) {
+        // pop the spoken word: slightly larger + gold
+        ctx.translate(sx + widths[i] / 2, y);
+        ctx.scale(1.1, 1.1);
+        ctx.translate(-(sx + widths[i] / 2), -y);
+      }
+      ctx.lineWidth = fs * 0.34; ctx.lineJoin = 'round';
       ctx.strokeStyle = C.ink;
-      ctx.strokeText(w.text, cx, y);
-      ctx.fillStyle = active === w ? C.gold : C.cream;
-      ctx.fillText(w.text, cx, y);
-      sx += widths[i];
+      ctx.strokeText(w.text, sx, y);
+      ctx.fillStyle = isActive ? C.gold : isSpoken ? C.cream : 'rgba(255,243,214,0.62)';
+      ctx.fillText(w.text, sx, y);
+      ctx.restore();
+      sx += widths[i] + gap;
     }
   }
 

@@ -606,3 +606,124 @@ export function drawBook(ctx, w, h) {
   ctx.fillStyle = '#b83b25';
   rr(ctx, w * 0.08, h * 0.1, w * 0.1, h * 0.8, 8); ctx.fill(); ctx.stroke();
 }
+
+/* ——— pass-2 polish painters ——— */
+
+export function bgCanvasGrad(kind, w = 720, h = 1280) {
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d');
+  const tops = {
+    navy: '#16233d', dusk: '#232f55', slate: '#2c3f6e',
+    sky: '#8fd4ef', mint: '#e7fbef', cream: '#fff6e2',
+    pink: '#ffe9f2', gold: '#fff1c9', rays: '#131e36',
+    road: '#a8d8f0', stage: '#243358',
+  };
+  const bots = {
+    navy: '#0b1120', dusk: '#121a36', slate: '#1b2a4e',
+    sky: '#cdeeff', mint: '#c9f2d8', cream: '#ffe9c4',
+    pink: '#ffd3e6', gold: '#ffe08a', rays: '#0c1426',
+    road: '#7ec3e8', stage: '#0d1428',
+  };
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, tops[kind] || tops.navy);
+  g.addColorStop(1, bots[kind] || bots.navy);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  // decorative sprinkle by kind
+  if (kind === 'rays') {
+    ctx.save(); ctx.translate(w * 0.5, h * 0.42);
+    for (let i = 0; i < 16; i++) {
+      ctx.rotate((Math.PI * 2) / 16);
+      ctx.fillStyle = i % 2 ? 'rgba(245,166,35,0.18)' : 'rgba(245,166,35,0.05)';
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(w * 1.7, -w * 0.14); ctx.lineTo(w * 1.7, w * 0.14);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  } else if (kind === 'sky' || kind === 'mint' || kind === 'gold' || kind === 'cream' || kind === 'pink') {
+    // soft dots
+    ctx.fillStyle = 'rgba(18,32,58,0.07)';
+    for (let y = 36; y < h; y += 84) for (let x = 36 + ((y / 84) % 2) * 42; x < w; x += 84) {
+      ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (kind === 'dusk' || kind === 'navy' || kind === 'slate' || kind === 'stage') {
+    // stars
+    for (let i = 0; i < 70; i++) {
+      const x = (i * 137.5) % w, y = (i * 89.7) % h;
+      ctx.fillStyle = i % 5 ? 'rgba(255,255,255,0.55)' : 'rgba(255,233,150,0.8)';
+      ctx.beginPath(); ctx.arc(x, y, (i % 3) + 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (kind === 'road') {
+    ctx.fillStyle = 'rgba(18,32,58,0.12)';
+    for (let x = 0; x < w; x += 60) ctx.fillRect(x, h * 0.62, 30, 8);
+  }
+  return c;
+}
+
+export function drawCloud(ctx, w, h) {
+  ctx.fillStyle = 'rgba(255,243,214,0.95)';
+  ink(ctx, 8);
+  const puffs = [[0.28, 0.55, 0.2], [0.5, 0.42, 0.26], [0.72, 0.55, 0.2], [0.5, 0.6, 0.24]];
+  ctx.beginPath();
+  for (const [px, py, pr] of puffs) {
+    ctx.moveTo(w * (px + pr), h * py);
+    ctx.arc(w * px, h * py, w * pr, 0, Math.PI * 2);
+  }
+  ctx.fill(); ctx.stroke();
+}
+
+export function drawDoodleStar(ctx, w, h, color = '#ffd97a') {
+  ctx.strokeStyle = color; ctx.lineWidth = Math.min(w, h) * 0.1;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 ? r * 0.45 : r;
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+}
+
+export function drawShadowTex(ctx, w, h) {
+  const g = ctx.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+  g.addColorStop(0, 'rgba(10,14,26,0.45)');
+  g.addColorStop(1, 'rgba(10,14,26,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+export function drawBunting(ctx, w, h) {
+  // triangular flag string for school/celebration scenes
+  const n = 8;
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(0, h * 0.2);
+  ctx.quadraticCurveTo(w / 2, h * 0.55, w, h * 0.2); ctx.stroke();
+  const cols = [C.red, C.gold, C.blue, C.leaf, C.pink];
+  for (let i = 0; i < n; i++) {
+    const u = (i + 0.5) / n;
+    const x = u * w;
+    const y = h * (0.2 + 0.35 * (4 * u * (1 - u)));
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.beginPath();
+    ctx.moveTo(x - 18, y); ctx.lineTo(x + 18, y); ctx.lineTo(x, y + 46);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke();
+  }
+}
+
+export function drawMarchingCup(ctx, w, h) {
+  // spirit cup / pennant for schools
+  ctx.fillStyle = C.gold; ink(ctx, 10);
+  ctx.beginPath();
+  ctx.moveTo(w * 0.2, h * 0.2); ctx.lineTo(w * 0.8, h * 0.2);
+  ctx.lineTo(w * 0.68, h * 0.7); ctx.lineTo(w * 0.32, h * 0.7);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.cream;
+  ctx.font = `900 ${h * 0.16}px "Trebuchet MS", sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('GO!', w / 2, h * 0.44);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(w * 0.5, h * 0.7); ctx.lineTo(w * 0.5, h * 0.92); ctx.stroke();
+}

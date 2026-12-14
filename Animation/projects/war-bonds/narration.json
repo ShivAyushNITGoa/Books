@@ -13,2043 +13,2050 @@
  "captions": [
   {
    "start": 0.14,
-   "end": 1.58,
+   "end": 1.696,
    "text": "Imagine being a 10-year-old",
    "words": [
     {
      "w": "Imagine",
      "start": 0.14,
-     "end": 0.556
+     "end": 0.594
     },
     {
      "w": "being",
-     "start": 0.556,
-     "end": 0.87
+     "start": 0.594,
+     "end": 0.918
     },
     {
      "w": "a",
-     "start": 0.87,
-     "end": 0.982
+     "start": 0.918,
+     "end": 0.983
     },
     {
      "w": "10-year-old",
-     "start": 0.982,
-     "end": 1.58
+     "start": 0.983,
+     "end": 1.696
     }
    ]
   },
   {
-   "start": 1.6,
-   "end": 2.4819999999999998,
-   "text": "kid in 1943… You",
+   "start": 1.696,
+   "end": 2.344,
+   "text": "kid in 1943…",
    "words": [
     {
      "w": "kid",
-     "start": 1.6,
-     "end": 1.813
+     "start": 1.696,
+     "end": 1.89
     },
     {
      "w": "in",
-     "start": 1.813,
-     "end": 1.975
+     "start": 1.89,
+     "end": 2.02
     },
     {
      "w": "1943…",
-     "start": 1.975,
-     "end": 2.29
-    },
-    {
-     "w": "You",
-     "start": 2.29,
-     "end": 2.4819999999999998
+     "start": 2.02,
+     "end": 2.344
     }
    ]
   },
   {
-   "start": 2.502,
-   "end": 3.436,
-   "text": "bring 25 cents to",
+   "start": 2.344,
+   "end": 3.317,
+   "text": "You bring 25 cents",
    "words": [
     {
+     "w": "You",
+     "start": 2.344,
+     "end": 2.539
+    },
+    {
      "w": "bring",
-     "start": 2.502,
-     "end": 2.817
+     "start": 2.539,
+     "end": 2.863
     },
     {
      "w": "25",
-     "start": 2.817,
-     "end": 2.979
+     "start": 2.863,
+     "end": 2.992
     },
     {
      "w": "cents",
-     "start": 2.979,
-     "end": 3.293
-    },
-    {
-     "w": "to",
-     "start": 3.293,
-     "end": 3.436
+     "start": 2.992,
+     "end": 3.317
     }
    ]
   },
   {
-   "start": 3.456,
-   "end": 5.113,
-   "text": "school And your teacher",
+   "start": 3.317,
+   "end": 4.674,
+   "text": "to school. And your",
    "words": [
     {
-     "w": "school",
-     "start": 3.456,
-     "end": 3.821
+     "w": "to",
+     "start": 3.317,
+     "end": 3.446
+    },
+    {
+     "w": "school.",
+     "start": 3.446,
+     "end": 3.9
     },
     {
      "w": "And",
-     "start": 3.821,
-     "end": 4.454
+     "start": 3.9,
+     "end": 4.415
     },
     {
      "w": "your",
-     "start": 4.454,
-     "end": 4.717
-    },
-    {
-     "w": "teacher",
-     "start": 4.717,
-     "end": 5.113
+     "start": 4.415,
+     "end": 4.674
     }
    ]
   },
   {
-   "start": 5.133,
-   "end": 8.08,
-   "text": "says… Congratulations! You're helping",
+   "start": 4.674,
+   "end": 6.829,
+   "text": "teacher says… Congratulations!",
    "words": [
     {
+     "w": "teacher",
+     "start": 4.674,
+     "end": 5.128
+    },
+    {
      "w": "says…",
-     "start": 5.133,
-     "end": 5.447
+     "start": 5.128,
+     "end": 5.452
     },
     {
      "w": "Congratulations!",
-     "start": 5.447,
-     "end": 6.759
-    },
+     "start": 5.452,
+     "end": 6.829
+    }
+   ]
+  },
+  {
+   "start": 6.829,
+   "end": 8.695,
+   "text": "You're helping fund World",
+   "words": [
     {
      "w": "You're",
-     "start": 6.759,
-     "end": 7.124
+     "start": 6.829,
+     "end": 7.218
     },
     {
      "w": "helping",
-     "start": 7.124,
-     "end": 8.08
+     "start": 7.218,
+     "end": 8.112
+    },
+    {
+     "w": "fund",
+     "start": 8.112,
+     "end": 8.371
+    },
+    {
+     "w": "World",
+     "start": 8.371,
+     "end": 8.695
     }
    ]
   },
   {
-   "start": 8.1,
-   "end": 9.434000000000001,
-   "text": "fund World War II!",
+   "start": 8.695,
+   "end": 9.648,
+   "text": "War II! Wait…",
    "words": [
     {
-     "w": "fund",
-     "start": 8.1,
-     "end": 8.364
-    },
-    {
-     "w": "World",
-     "start": 8.364,
-     "end": 8.678
-    },
-    {
      "w": "War",
-     "start": 8.678,
-     "end": 9.241
+     "start": 8.695,
+     "end": 9.13
     },
     {
      "w": "II!",
-     "start": 9.241,
-     "end": 9.434000000000001
+     "start": 9.13,
+     "end": 9.324
+    },
+    {
+     "w": "Wait…",
+     "start": 9.324,
+     "end": 9.648
     }
    ]
   },
   {
-   "start": 9.454,
-   "end": 11.21,
-   "text": "Wait… WHAT?! I thought",
+   "start": 9.648,
+   "end": 10.621,
+   "text": "WHAT?! I thought I",
    "words": [
     {
-     "w": "Wait…",
-     "start": 9.454,
-     "end": 9.768
-    },
-    {
      "w": "WHAT?!",
-     "start": 9.768,
-     "end": 10.133
+     "start": 9.648,
+     "end": 10.037
     },
     {
      "w": "I",
-     "start": 10.133,
-     "end": 10.245
+     "start": 10.037,
+     "end": 10.102
     },
     {
      "w": "thought",
-     "start": 10.245,
-     "end": 11.21
+     "start": 10.102,
+     "end": 10.556
+    },
+    {
+     "w": "I",
+     "start": 10.556,
+     "end": 10.621
     }
    ]
   },
   {
-   "start": 11.23,
-   "end": 13.065000000000001,
-   "text": "I was buying candy!",
+   "start": 10.621,
+   "end": 12.753,
+   "text": "was buying candy!",
    "words": [
     {
-     "w": "I",
-     "start": 11.23,
-     "end": 11.342
-    },
-    {
      "w": "was",
-     "start": 11.342,
-     "end": 12.025
+     "start": 10.621,
+     "end": 11.275
     },
     {
      "w": "buying",
-     "start": 12.025,
-     "end": 12.72
+     "start": 11.275,
+     "end": 12.084
     },
     {
      "w": "candy!",
-     "start": 12.72,
-     "end": 13.065000000000001
+     "start": 12.084,
+     "end": 12.753
     }
    ]
   },
   {
-   "start": 13.085,
-   "end": 14.791,
-   "text": "Well during World War",
+   "start": 12.753,
+   "end": 14.185,
+   "text": "Well, during World War",
    "words": [
     {
-     "w": "Well",
-     "start": 13.085,
-     "end": 13.348
+     "w": "Well,",
+     "start": 12.753,
+     "end": 13.077
     },
     {
      "w": "during",
-     "start": 13.348,
-     "end": 13.713
+     "start": 13.077,
+     "end": 13.466
     },
     {
      "w": "World",
-     "start": 13.713,
-     "end": 14.318
+     "start": 13.466,
+     "end": 13.791
     },
     {
      "w": "War",
-     "start": 14.318,
-     "end": 14.791
+     "start": 13.791,
+     "end": 14.185
     }
    ]
   },
   {
-   "start": 14.811,
-   "end": 16.176000000000002,
-   "text": "II the US government",
+   "start": 14.185,
+   "end": 15.532,
+   "text": "II, the US government",
    "words": [
     {
-     "w": "II",
-     "start": 14.811,
-     "end": 14.973
+     "w": "II,",
+     "start": 14.185,
+     "end": 14.38
     },
     {
      "w": "the",
-     "start": 14.973,
-     "end": 15.186
+     "start": 14.38,
+     "end": 14.574
     },
     {
      "w": "US",
-     "start": 15.186,
-     "end": 15.348
+     "start": 14.574,
+     "end": 14.884
     },
     {
      "w": "government",
-     "start": 15.348,
-     "end": 16.176000000000002
+     "start": 14.884,
+     "end": 15.532
     }
    ]
   },
   {
-   "start": 16.196,
-   "end": 17.535,
+   "start": 15.532,
+   "end": 17.118,
    "text": "needed an enormous amount",
    "words": [
     {
      "w": "needed",
-     "start": 16.196,
-     "end": 16.561
+     "start": 15.532,
+     "end": 15.921
     },
     {
      "w": "an",
-     "start": 16.561,
-     "end": 16.723
+     "start": 15.921,
+     "end": 16.211
     },
     {
      "w": "enormous",
-     "start": 16.723,
-     "end": 17.189
+     "start": 16.211,
+     "end": 16.729
     },
     {
      "w": "amount",
-     "start": 17.189,
-     "end": 17.535
+     "start": 16.729,
+     "end": 17.118
     }
    ]
   },
   {
-   "start": 17.555,
-   "end": 18.386,
+   "start": 17.118,
+   "end": 17.896,
    "text": "of money to pay",
    "words": [
     {
      "w": "of",
-     "start": 17.555,
-     "end": 17.717
+     "start": 17.118,
+     "end": 17.248
     },
     {
      "w": "money",
-     "start": 17.717,
-     "end": 18.031
+     "start": 17.248,
+     "end": 17.572
     },
     {
      "w": "to",
-     "start": 18.031,
-     "end": 18.193
+     "start": 17.572,
+     "end": 17.702
     },
     {
      "w": "pay",
-     "start": 18.193,
-     "end": 18.386
+     "start": 17.702,
+     "end": 17.896
     }
    ]
   },
   {
-   "start": 18.406,
-   "end": 19.954,
-   "text": "for ships planes weapons",
+   "start": 17.896,
+   "end": 19.452,
+   "text": "for ships, planes, weapons,",
    "words": [
     {
      "w": "for",
-     "start": 18.406,
-     "end": 18.619
+     "start": 17.896,
+     "end": 18.091
     },
     {
-     "w": "ships",
-     "start": 18.619,
+     "w": "ships,",
+     "start": 18.091,
+     "end": 18.48
+    },
+    {
+     "w": "planes,",
+     "start": 18.48,
      "end": 18.933
     },
     {
-     "w": "planes",
+     "w": "weapons,",
      "start": 18.933,
-     "end": 19.298
-    },
-    {
-     "w": "weapons",
-     "start": 19.298,
-     "end": 19.954
+     "end": 19.452
     }
    ]
   },
   {
-   "start": 19.974,
-   "end": 21.438,
-   "text": "and supplies So it",
+   "start": 19.452,
+   "end": 20.869,
+   "text": "and supplies. So it",
    "words": [
     {
      "w": "and",
-     "start": 19.974,
-     "end": 20.187
+     "start": 19.452,
+     "end": 19.867
     },
     {
-     "w": "supplies",
-     "start": 20.187,
-     "end": 20.914
+     "w": "supplies.",
+     "start": 19.867,
+     "end": 20.61
     },
     {
      "w": "So",
-     "start": 20.914,
-     "end": 21.296
+     "start": 20.61,
+     "end": 20.74
     },
     {
      "w": "it",
-     "start": 21.296,
-     "end": 21.438
+     "start": 20.74,
+     "end": 20.869
     }
    ]
   },
   {
-   "start": 21.458,
-   "end": 23.492,
+   "start": 20.869,
+   "end": 23.089,
    "text": "started selling something called",
    "words": [
     {
      "w": "started",
-     "start": 21.458,
-     "end": 21.874
+     "start": 20.869,
+     "end": 21.423
     },
     {
      "w": "selling",
-     "start": 21.874,
-     "end": 22.629
+     "start": 21.423,
+     "end": 21.877
     },
     {
      "w": "something",
-     "start": 22.629,
-     "end": 23.147
+     "start": 21.877,
+     "end": 22.7
     },
     {
      "w": "called",
-     "start": 23.147,
-     "end": 23.492
+     "start": 22.7,
+     "end": 23.089
     }
    ]
   },
   {
-   "start": 23.512,
-   "end": 25.313,
-   "text": "War Bonds Basically Americans",
+   "start": 23.089,
+   "end": 25.065,
+   "text": "War Bonds. Basically, Americans",
    "words": [
     {
      "w": "War",
-     "start": 23.512,
-     "end": 23.724
+     "start": 23.089,
+     "end": 23.284
     },
     {
-     "w": "Bonds",
-     "start": 23.724,
-     "end": 24.039
+     "w": "Bonds.",
+     "start": 23.284,
+     "end": 23.673
     },
     {
-     "w": "Basically",
-     "start": 24.039,
-     "end": 24.556
+     "w": "Basically,",
+     "start": 23.673,
+     "end": 24.321
     },
     {
      "w": "Americans",
-     "start": 24.556,
-     "end": 25.313
+     "start": 24.321,
+     "end": 25.065
     }
    ]
   },
   {
-   "start": 25.333,
-   "end": 26.586000000000002,
+   "start": 25.065,
+   "end": 26.192,
    "text": "lent money to the",
    "words": [
     {
      "w": "lent",
-     "start": 25.333,
-     "end": 25.917
+     "start": 25.065,
+     "end": 25.324
     },
     {
      "w": "money",
-     "start": 25.917,
-     "end": 26.231
+     "start": 25.324,
+     "end": 25.868
     },
     {
      "w": "to",
-     "start": 26.231,
-     "end": 26.393
+     "start": 25.868,
+     "end": 25.998
     },
     {
      "w": "the",
-     "start": 26.393,
-     "end": 26.586000000000002
+     "start": 25.998,
+     "end": 26.192
     }
    ]
   },
   {
-   "start": 26.606,
-   "end": 28.437,
-   "text": "government which promised to",
+   "start": 26.192,
+   "end": 28.098,
+   "text": "government, which promised to",
    "words": [
     {
-     "w": "government",
-     "start": 26.606,
-     "end": 27.174
+     "w": "government,",
+     "start": 26.192,
+     "end": 26.905
     },
     {
      "w": "which",
-     "start": 27.174,
-     "end": 27.828
+     "start": 26.905,
+     "end": 27.229
     },
     {
      "w": "promised",
-     "start": 27.828,
-     "end": 28.295
+     "start": 27.229,
+     "end": 27.968
     },
     {
      "w": "to",
-     "start": 28.295,
-     "end": 28.437
+     "start": 27.968,
+     "end": 28.098
     }
    ]
   },
   {
-   "start": 28.457,
-   "end": 29.491,
+   "start": 28.098,
+   "end": 29.135,
    "text": "pay them back later",
    "words": [
     {
      "w": "pay",
-     "start": 28.457,
-     "end": 28.67
+     "start": 28.098,
+     "end": 28.292
     },
     {
      "w": "them",
-     "start": 28.67,
-     "end": 28.933
+     "start": 28.292,
+     "end": 28.552
     },
     {
      "w": "back",
-     "start": 28.933,
-     "end": 29.197
+     "start": 28.552,
+     "end": 28.811
     },
     {
      "w": "later",
-     "start": 29.197,
-     "end": 29.491
+     "start": 28.811,
+     "end": 29.135
     }
    ]
   },
   {
-   "start": 29.511,
-   "end": 31.019000000000002,
-   "text": "with interest But there",
+   "start": 29.135,
+   "end": 30.696,
+   "text": "with interest. But there",
    "words": [
     {
      "w": "with",
-     "start": 29.511,
-     "end": 30.045
+     "start": 29.135,
+     "end": 29.394
     },
     {
-     "w": "interest",
-     "start": 30.045,
-     "end": 30.511
+     "w": "interest.",
+     "start": 29.394,
+     "end": 30.178
     },
     {
      "w": "But",
-     "start": 30.511,
-     "end": 30.724
+     "start": 30.178,
+     "end": 30.372
     },
     {
      "w": "there",
-     "start": 30.724,
-     "end": 31.019000000000002
+     "start": 30.372,
+     "end": 30.696
     }
    ]
   },
   {
-   "start": 31.039,
-   "end": 32.665,
-   "text": "was one problem… Even",
+   "start": 30.696,
+   "end": 31.984,
+   "text": "was one problem…",
    "words": [
     {
      "w": "was",
-     "start": 31.039,
-     "end": 31.742
+     "start": 30.696,
+     "end": 30.891
     },
     {
      "w": "one",
-     "start": 31.742,
-     "end": 31.954
+     "start": 30.891,
+     "end": 31.085
     },
     {
      "w": "problem…",
-     "start": 31.954,
-     "end": 32.421
-    },
-    {
-     "w": "Even",
-     "start": 32.421,
-     "end": 32.665
+     "start": 31.085,
+     "end": 31.984
     }
    ]
   },
   {
-   "start": 32.685,
-   "end": 33.465999999999994,
-   "text": "a $25 bond was",
+   "start": 31.984,
+   "end": 32.762,
+   "text": "Even a $25 bond",
    "words": [
     {
+     "w": "Even",
+     "start": 31.984,
+     "end": 32.243
+    },
+    {
      "w": "a",
-     "start": 32.685,
-     "end": 32.796
+     "start": 32.243,
+     "end": 32.308
     },
     {
      "w": "$25",
-     "start": 32.796,
-     "end": 33.009
+     "start": 32.308,
+     "end": 32.503
     },
     {
      "w": "bond",
-     "start": 33.009,
-     "end": 33.273
-    },
-    {
-     "w": "was",
-     "start": 33.273,
-     "end": 33.465999999999994
+     "start": 32.503,
+     "end": 32.762
     }
    ]
   },
   {
-   "start": 33.486,
-   "end": 34.266999999999996,
-   "text": "a lot of money",
+   "start": 32.762,
+   "end": 33.345,
+   "text": "was a lot of",
    "words": [
     {
+     "w": "was",
+     "start": 32.762,
+     "end": 32.956
+    },
+    {
      "w": "a",
-     "start": 33.486,
-     "end": 33.597
+     "start": 32.956,
+     "end": 33.021
     },
     {
      "w": "lot",
-     "start": 33.597,
-     "end": 33.81
+     "start": 33.021,
+     "end": 33.216
     },
     {
      "w": "of",
-     "start": 33.81,
-     "end": 33.972
-    },
-    {
-     "w": "money",
-     "start": 33.972,
-     "end": 34.266999999999996
+     "start": 33.216,
+     "end": 33.345
     }
    ]
   },
   {
-   "start": 34.287,
-   "end": 35.117999999999995,
-   "text": "for a kid whose",
+   "start": 33.345,
+   "end": 34.123,
+   "text": "money for a kid",
    "words": [
     {
+     "w": "money",
+     "start": 33.345,
+     "end": 33.67
+    },
+    {
      "w": "for",
-     "start": 34.287,
-     "end": 34.499
+     "start": 33.67,
+     "end": 33.864
     },
     {
      "w": "a",
-     "start": 34.499,
-     "end": 34.611
+     "start": 33.864,
+     "end": 33.929
     },
     {
      "w": "kid",
-     "start": 34.611,
-     "end": 34.824
-    },
-    {
-     "w": "whose",
-     "start": 34.824,
-     "end": 35.117999999999995
+     "start": 33.929,
+     "end": 34.123
     }
    ]
   },
   {
-   "start": 35.138,
-   "end": 36.68,
-   "text": "entire bank account consisted",
+   "start": 34.123,
+   "end": 35.55,
+   "text": "whose entire bank account",
    "words": [
     {
+     "w": "whose",
+     "start": 34.123,
+     "end": 34.448
+    },
+    {
      "w": "entire",
-     "start": 35.138,
-     "end": 35.503
+     "start": 34.448,
+     "end": 34.836
     },
     {
      "w": "bank",
-     "start": 35.503,
-     "end": 35.767
+     "start": 34.836,
+     "end": 35.096
     },
     {
      "w": "account",
-     "start": 35.767,
-     "end": 36.183
-    },
-    {
-     "w": "consisted",
-     "start": 36.183,
-     "end": 36.68
+     "start": 35.096,
+     "end": 35.55
     }
    ]
   },
   {
-   "start": 36.7,
-   "end": 37.836,
-   "text": "of three quarters and",
+   "start": 35.55,
+   "end": 37.105,
+   "text": "consisted of three quarters",
    "words": [
     {
+     "w": "consisted",
+     "start": 35.55,
+     "end": 36.133
+    },
+    {
      "w": "of",
-     "start": 36.7,
-     "end": 36.862
+     "start": 36.133,
+     "end": 36.263
     },
     {
      "w": "three",
-     "start": 36.862,
-     "end": 37.176
+     "start": 36.263,
+     "end": 36.587
     },
     {
      "w": "quarters",
-     "start": 37.176,
-     "end": 37.643
-    },
-    {
-     "w": "and",
-     "start": 37.643,
-     "end": 37.836
+     "start": 36.587,
+     "end": 37.105
     }
    ]
   },
   {
-   "start": 37.856,
-   "end": 39.461,
-   "text": "a chewing gum wrapper",
+   "start": 37.105,
+   "end": 38.013,
+   "text": "and a chewing gum",
    "words": [
     {
+     "w": "and",
+     "start": 37.105,
+     "end": 37.3
+    },
+    {
      "w": "a",
-     "start": 37.856,
-     "end": 37.967
+     "start": 37.3,
+     "end": 37.365
     },
     {
      "w": "chewing",
-     "start": 37.967,
-     "end": 38.383
+     "start": 37.365,
+     "end": 37.819
     },
     {
      "w": "gum",
-     "start": 38.383,
-     "end": 39.066
-    },
-    {
-     "w": "wrapper",
-     "start": 39.066,
-     "end": 39.461
+     "start": 37.819,
+     "end": 38.013
     }
    ]
   },
   {
-   "start": 39.481,
-   "end": 40.971999999999994,
-   "text": "So the government introduced",
+   "start": 38.013,
+   "end": 39.864,
+   "text": "wrapper. So the government",
    "words": [
     {
+     "w": "wrapper.",
+     "start": 38.013,
+     "end": 38.532
+    },
+    {
      "w": "So",
-     "start": 39.481,
-     "end": 39.644
+     "start": 38.532,
+     "end": 39.021
     },
     {
      "w": "the",
-     "start": 39.644,
-     "end": 39.857
+     "start": 39.021,
+     "end": 39.216
     },
     {
      "w": "government",
-     "start": 39.857,
-     "end": 40.424
-    },
-    {
-     "w": "introduced",
-     "start": 40.424,
-     "end": 40.971999999999994
+     "start": 39.216,
+     "end": 39.864
     }
    ]
   },
   {
-   "start": 40.992,
-   "end": 42.529999999999994,
-   "text": "War Savings Stamps Some",
+   "start": 39.864,
+   "end": 41.815,
+   "text": "introduced War Savings Stamps.",
    "words": [
     {
+     "w": "introduced",
+     "start": 39.864,
+     "end": 40.512
+    },
+    {
      "w": "War",
-     "start": 40.992,
-     "end": 41.205
+     "start": 40.512,
+     "end": 40.707
     },
     {
      "w": "Savings",
-     "start": 41.205,
-     "end": 41.921
+     "start": 40.707,
+     "end": 41.161
     },
     {
-     "w": "Stamps",
-     "start": 41.921,
-     "end": 42.286
-    },
-    {
-     "w": "Some",
-     "start": 42.286,
-     "end": 42.529999999999994
+     "w": "Stamps.",
+     "start": 41.161,
+     "end": 41.815
     }
    ]
   },
   {
-   "start": 42.55,
-   "end": 43.894,
-   "text": "cost just 25 cents!",
+   "start": 41.815,
+   "end": 42.722,
+   "text": "Some cost just 25",
    "words": [
     {
+     "w": "Some",
+     "start": 41.815,
+     "end": 42.074
+    },
+    {
      "w": "cost",
-     "start": 42.55,
-     "end": 42.813
+     "start": 42.074,
+     "end": 42.333
     },
     {
      "w": "just",
-     "start": 42.813,
-     "end": 43.077
+     "start": 42.333,
+     "end": 42.592
     },
     {
      "w": "25",
-     "start": 43.077,
-     "end": 43.239
-    },
-    {
-     "w": "cents!",
-     "start": 43.239,
-     "end": 43.894
+     "start": 42.592,
+     "end": 42.722
     }
    ]
   },
   {
-   "start": 43.914,
-   "end": 45.202,
-   "text": "Kids could collect these",
+   "start": 42.722,
+   "end": 44.368,
+   "text": "cents! Kids could collect",
    "words": [
     {
+     "w": "cents!",
+     "start": 42.722,
+     "end": 43.111
+    },
+    {
      "w": "Kids",
-     "start": 43.914,
-     "end": 44.178
+     "start": 43.111,
+     "end": 43.37
     },
     {
      "w": "could",
-     "start": 44.178,
-     "end": 44.492
+     "start": 43.37,
+     "end": 43.915
     },
     {
      "w": "collect",
-     "start": 44.492,
-     "end": 44.908
-    },
-    {
-     "w": "these",
-     "start": 44.908,
-     "end": 45.202
+     "start": 43.915,
+     "end": 44.368
     }
    ]
   },
   {
-   "start": 45.222,
-   "end": 46.458999999999996,
-   "text": "little stamps and stick",
+   "start": 44.368,
+   "end": 45.665,
+   "text": "these little stamps and",
    "words": [
     {
+     "w": "these",
+     "start": 44.368,
+     "end": 44.693
+    },
+    {
      "w": "little",
-     "start": 45.222,
-     "end": 45.587
+     "start": 44.693,
+     "end": 45.082
     },
     {
      "w": "stamps",
-     "start": 45.587,
-     "end": 45.952
+     "start": 45.082,
+     "end": 45.47
     },
     {
      "w": "and",
-     "start": 45.952,
-     "end": 46.165
-    },
-    {
-     "w": "stick",
-     "start": 46.165,
-     "end": 46.458999999999996
+     "start": 45.47,
+     "end": 45.665
     }
    ]
   },
   {
-   "start": 46.479,
-   "end": 48.159,
-   "text": "them into special booklets",
+   "start": 45.665,
+   "end": 46.962,
+   "text": "stick them into special",
    "words": [
     {
+     "w": "stick",
+     "start": 45.665,
+     "end": 45.989
+    },
+    {
      "w": "them",
-     "start": 46.479,
-     "end": 46.743
+     "start": 45.989,
+     "end": 46.248
     },
     {
      "w": "into",
-     "start": 46.743,
-     "end": 47.297
+     "start": 46.248,
+     "end": 46.508
     },
     {
      "w": "special",
-     "start": 47.297,
-     "end": 47.712
-    },
-    {
-     "w": "booklets",
-     "start": 47.712,
-     "end": 48.159
+     "start": 46.508,
+     "end": 46.962
     }
    ]
   },
   {
-   "start": 48.179,
-   "end": 49.827999999999996,
-   "text": "Once they collected enough",
+   "start": 46.962,
+   "end": 49.047,
+   "text": "booklets. Once they collected",
    "words": [
     {
+     "w": "booklets.",
+     "start": 46.962,
+     "end": 47.725
+    },
+    {
      "w": "Once",
-     "start": 48.179,
-     "end": 48.702
+     "start": 47.725,
+     "end": 47.984
     },
     {
      "w": "they",
-     "start": 48.702,
-     "end": 48.966
+     "start": 47.984,
+     "end": 48.244
     },
     {
      "w": "collected",
-     "start": 48.966,
-     "end": 49.483
-    },
-    {
-     "w": "enough",
-     "start": 49.483,
-     "end": 49.827999999999996
+     "start": 48.244,
+     "end": 49.047
     }
    ]
   },
   {
-   "start": 49.848,
-   "end": 50.831999999999994,
-   "text": "they could use the",
+   "start": 49.047,
+   "end": 50.279,
+   "text": "enough, they could use",
    "words": [
     {
+     "w": "enough,",
+     "start": 49.047,
+     "end": 49.501
+    },
+    {
      "w": "they",
-     "start": 49.848,
-     "end": 50.112
+     "start": 49.501,
+     "end": 49.76
     },
     {
      "w": "could",
-     "start": 50.112,
-     "end": 50.426
+     "start": 49.76,
+     "end": 50.084
     },
     {
      "w": "use",
-     "start": 50.426,
-     "end": 50.639
-    },
-    {
-     "w": "the",
-     "start": 50.639,
-     "end": 50.831999999999994
+     "start": 50.084,
+     "end": 50.279
     }
    ]
   },
   {
-   "start": 50.852,
-   "end": 52.864999999999995,
-   "text": "completed booklet toward buying",
+   "start": 50.279,
+   "end": 52.16,
+   "text": "the completed booklet toward",
    "words": [
     {
+     "w": "the",
+     "start": 50.279,
+     "end": 50.473
+    },
+    {
      "w": "completed",
-     "start": 50.852,
-     "end": 51.369
+     "start": 50.473,
+     "end": 51.057
     },
     {
      "w": "booklet",
-     "start": 51.369,
-     "end": 52.155
+     "start": 51.057,
+     "end": 51.511
     },
     {
      "w": "toward",
-     "start": 52.155,
-     "end": 52.52
-    },
-    {
-     "w": "buying",
-     "start": 52.52,
-     "end": 52.864999999999995
+     "start": 51.511,
+     "end": 52.16
     }
    ]
   },
   {
-   "start": 52.885,
-   "end": 54.165,
-   "text": "a war bond It",
+   "start": 52.16,
+   "end": 53.132,
+   "text": "buying a war bond.",
    "words": [
     {
+     "w": "buying",
+     "start": 52.16,
+     "end": 52.549
+    },
+    {
      "w": "a",
-     "start": 52.885,
-     "end": 52.996
+     "start": 52.549,
+     "end": 52.613
     },
     {
      "w": "war",
-     "start": 52.996,
-     "end": 53.209
+     "start": 52.613,
+     "end": 52.808
     },
     {
-     "w": "bond",
-     "start": 53.209,
-     "end": 53.473
-    },
-    {
-     "w": "It",
-     "start": 53.473,
-     "end": 54.165
+     "w": "bond.",
+     "start": 52.808,
+     "end": 53.132
     }
    ]
   },
   {
-   "start": 54.185,
-   "end": 55.422,
-   "text": "was basically a savings",
+   "start": 53.132,
+   "end": 54.544,
+   "text": "It was basically a",
    "words": [
     {
+     "w": "It",
+     "start": 53.132,
+     "end": 53.262
+    },
+    {
      "w": "was",
-     "start": 54.185,
-     "end": 54.398
+     "start": 53.262,
+     "end": 53.456
     },
     {
      "w": "basically",
-     "start": 54.398,
-     "end": 54.915
+     "start": 53.456,
+     "end": 54.48
     },
     {
      "w": "a",
-     "start": 54.915,
-     "end": 55.027
-    },
-    {
-     "w": "savings",
-     "start": 55.027,
-     "end": 55.422
+     "start": 54.48,
+     "end": 54.544
     }
    ]
   },
   {
-   "start": 55.442,
-   "end": 57.443,
-   "text": "challenge… Except the reward",
+   "start": 54.544,
+   "end": 56.63,
+   "text": "savings challenge… Except the",
    "words": [
     {
+     "w": "savings",
+     "start": 54.544,
+     "end": 54.998
+    },
+    {
      "w": "challenge…",
-     "start": 55.442,
-     "end": 56.01
+     "start": 54.998,
+     "end": 55.647
     },
     {
      "w": "Except",
-     "start": 56.01,
-     "end": 56.885
+     "start": 55.647,
+     "end": 56.036
     },
     {
      "w": "the",
-     "start": 56.885,
-     "end": 57.098
-    },
-    {
-     "w": "reward",
-     "start": 57.098,
-     "end": 57.443
+     "start": 56.036,
+     "end": 56.63
     }
    ]
   },
   {
-   "start": 57.463,
-   "end": 58.937999999999995,
-   "text": "wasn't a new bicycle",
+   "start": 56.63,
+   "end": 57.667,
+   "text": "reward wasn't a new",
    "words": [
     {
+     "w": "reward",
+     "start": 56.63,
+     "end": 57.019
+    },
+    {
      "w": "wasn't",
-     "start": 57.463,
-     "end": 57.828
+     "start": 57.019,
+     "end": 57.408
     },
     {
      "w": "a",
-     "start": 57.828,
-     "end": 57.94
+     "start": 57.408,
+     "end": 57.473
     },
     {
      "w": "new",
-     "start": 57.94,
-     "end": 58.152
-    },
-    {
-     "w": "bicycle",
-     "start": 58.152,
-     "end": 58.937999999999995
+     "start": 57.473,
+     "end": 57.667
     }
    ]
   },
   {
-   "start": 58.958,
-   "end": 59.992999999999995,
-   "text": "It was helping fund",
+   "start": 57.667,
+   "end": 59.244,
+   "text": "bicycle. It was helping",
    "words": [
     {
+     "w": "bicycle.",
+     "start": 57.667,
+     "end": 58.186
+    },
+    {
      "w": "It",
-     "start": 58.958,
-     "end": 59.12
+     "start": 58.186,
+     "end": 58.316
     },
     {
      "w": "was",
-     "start": 59.12,
-     "end": 59.333
+     "start": 58.316,
+     "end": 58.51
     },
     {
      "w": "helping",
-     "start": 59.333,
-     "end": 59.749
-    },
-    {
-     "w": "fund",
-     "start": 59.749,
-     "end": 59.992999999999995
+     "start": 58.51,
+     "end": 59.244
     }
    ]
   },
   {
-   "start": 60.013,
-   "end": 61.398999999999994,
-   "text": "an actual war! Schools",
+   "start": 59.244,
+   "end": 60.381,
+   "text": "fund an actual war!",
    "words": [
     {
+     "w": "fund",
+     "start": 59.244,
+     "end": 59.503
+    },
+    {
      "w": "an",
-     "start": 60.013,
-     "end": 60.375
+     "start": 59.503,
+     "end": 59.633
     },
     {
      "w": "actual",
-     "start": 60.375,
-     "end": 60.74
+     "start": 59.633,
+     "end": 60.022
     },
     {
      "w": "war!",
-     "start": 60.74,
-     "end": 61.004
-    },
-    {
-     "w": "Schools",
-     "start": 61.004,
-     "end": 61.398999999999994
+     "start": 60.022,
+     "end": 60.381
     }
    ]
   },
   {
-   "start": 61.419,
-   "end": 63.251999999999995,
-   "text": "joined the campaign encouraging",
+   "start": 60.381,
+   "end": 62.002,
+   "text": "Schools joined the campaign,",
    "words": [
     {
+     "w": "Schools",
+     "start": 60.381,
+     "end": 60.835
+    },
+    {
      "w": "joined",
-     "start": 61.419,
-     "end": 61.784
+     "start": 60.835,
+     "end": 61.224
     },
     {
      "w": "the",
-     "start": 61.784,
-     "end": 61.997
+     "start": 61.224,
+     "end": 61.418
     },
     {
-     "w": "campaign",
-     "start": 61.997,
-     "end": 62.654
-    },
-    {
-     "w": "encouraging",
-     "start": 62.654,
-     "end": 63.251999999999995
+     "w": "campaign,",
+     "start": 61.418,
+     "end": 62.002
     }
    ]
   },
   {
-   "start": 63.272,
-   "end": 65.049,
-   "text": "students to save their",
+   "start": 62.002,
+   "end": 64.183,
+   "text": "encouraging students to save",
    "words": [
     {
+     "w": "encouraging",
+     "start": 62.002,
+     "end": 62.775
+    },
+    {
      "w": "students",
-     "start": 63.272,
-     "end": 64.329
+     "start": 62.775,
+     "end": 63.294
     },
     {
      "w": "to",
-     "start": 64.329,
-     "end": 64.491
+     "start": 63.294,
+     "end": 63.423
     },
     {
      "w": "save",
-     "start": 64.491,
-     "end": 64.754
-    },
-    {
-     "w": "their",
-     "start": 64.754,
-     "end": 65.049
+     "start": 63.423,
+     "end": 64.183
     }
    ]
   },
   {
-   "start": 65.069,
-   "end": 66.99900000000001,
-   "text": "pocket money and contribute",
+   "start": 64.183,
+   "end": 65.414,
+   "text": "their pocket money and",
    "words": [
     {
+     "w": "their",
+     "start": 64.183,
+     "end": 64.507
+    },
+    {
      "w": "pocket",
-     "start": 65.069,
-     "end": 65.434
+     "start": 64.507,
+     "end": 64.896
     },
     {
      "w": "money",
-     "start": 65.434,
-     "end": 66.238
+     "start": 64.896,
+     "end": 65.22
     },
     {
      "w": "and",
-     "start": 66.238,
-     "end": 66.451
-    },
-    {
-     "w": "contribute",
-     "start": 66.451,
-     "end": 66.99900000000001
+     "start": 65.22,
+     "end": 65.414
     }
    ]
   },
   {
-   "start": 67.019,
-   "end": 68.677,
-   "text": "together And here's where",
+   "start": 65.414,
+   "end": 67.83,
+   "text": "contribute together. And here's",
    "words": [
     {
-     "w": "together",
-     "start": 67.019,
-     "end": 67.805
+     "w": "contribute",
+     "start": 65.414,
+     "end": 66.443
+    },
+    {
+     "w": "together.",
+     "start": 66.443,
+     "end": 67.026
     },
     {
      "w": "And",
-     "start": 67.805,
-     "end": 68.018
+     "start": 67.026,
+     "end": 67.221
     },
     {
      "w": "here's",
-     "start": 68.018,
-     "end": 68.383
-    },
-    {
-     "w": "where",
-     "start": 68.383,
-     "end": 68.677
+     "start": 67.221,
+     "end": 67.83
     }
    ]
   },
   {
-   "start": 68.697,
-   "end": 69.732,
-   "text": "things get CRAZY In",
+   "start": 67.83,
+   "end": 69.126,
+   "text": "where things get CRAZY.",
    "words": [
     {
+     "w": "where",
+     "start": 67.83,
+     "end": 68.154
+    },
+    {
      "w": "things",
-     "start": 68.697,
-     "end": 69.062
+     "start": 68.154,
+     "end": 68.543
     },
     {
      "w": "get",
-     "start": 69.062,
-     "end": 69.275
+     "start": 68.543,
+     "end": 68.737
     },
     {
-     "w": "CRAZY",
-     "start": 69.275,
-     "end": 69.59
-    },
-    {
-     "w": "In",
-     "start": 69.59,
-     "end": 69.732
+     "w": "CRAZY.",
+     "start": 68.737,
+     "end": 69.126
     }
    ]
   },
   {
-   "start": 69.752,
-   "end": 71.24300000000001,
-   "text": "1943 schools helped purchase",
+   "start": 69.126,
+   "end": 70.423,
+   "text": "In 1943, schools helped",
    "words": [
     {
-     "w": "1943",
-     "start": 69.752,
-     "end": 70.016
+     "w": "In",
+     "start": 69.126,
+     "end": 69.256
+    },
+    {
+     "w": "1943,",
+     "start": 69.256,
+     "end": 69.58
     },
     {
      "w": "schools",
-     "start": 70.016,
-     "end": 70.431
+     "start": 69.58,
+     "end": 70.034
     },
     {
      "w": "helped",
-     "start": 70.431,
-     "end": 70.796
-    },
-    {
-     "w": "purchase",
-     "start": 70.796,
-     "end": 71.24300000000001
+     "start": 70.034,
+     "end": 70.423
     }
    ]
   },
   {
-   "start": 71.263,
-   "end": 73.96300000000001,
-   "text": "around 90,000 Jeeps through",
+   "start": 70.423,
+   "end": 72.043,
+   "text": "purchase around 90,000 Jeeps",
    "words": [
     {
+     "w": "purchase",
+     "start": 70.423,
+     "end": 70.941
+    },
+    {
      "w": "around",
-     "start": 71.263,
-     "end": 71.628
+     "start": 70.941,
+     "end": 71.33
     },
     {
      "w": "90,000",
-     "start": 71.628,
-     "end": 71.993
+     "start": 71.33,
+     "end": 71.719
     },
     {
      "w": "Jeeps",
-     "start": 71.993,
-     "end": 73.197
-    },
-    {
-     "w": "through",
-     "start": 73.197,
-     "end": 73.96300000000001
+     "start": 71.719,
+     "end": 72.043
     }
    ]
   },
   {
-   "start": 73.983,
-   "end": 74.967,
-   "text": "war bond and stamp",
+   "start": 72.043,
+   "end": 74.225,
+   "text": "through war bond and",
    "words": [
     {
+     "w": "through",
+     "start": 72.043,
+     "end": 73.277
+    },
+    {
      "w": "war",
-     "start": 73.983,
-     "end": 74.196
+     "start": 73.277,
+     "end": 73.772
     },
     {
      "w": "bond",
-     "start": 74.196,
-     "end": 74.459
+     "start": 73.772,
+     "end": 74.031
     },
     {
      "w": "and",
-     "start": 74.459,
-     "end": 74.672
-    },
-    {
-     "w": "stamp",
-     "start": 74.672,
-     "end": 74.967
+     "start": 74.031,
+     "end": 74.225
     }
    ]
   },
   {
-   "start": 74.987,
-   "end": 76.748,
-   "text": "purchases! That's right While",
+   "start": 74.225,
+   "end": 76.076,
+   "text": "stamp purchases! That's right.",
    "words": [
     {
+     "w": "stamp",
+     "start": 74.225,
+     "end": 74.55
+    },
+    {
      "w": "purchases!",
-     "start": 74.987,
-     "end": 75.554
+     "start": 74.55,
+     "end": 75.198
     },
     {
      "w": "That's",
-     "start": 75.554,
-     "end": 76.139
+     "start": 75.198,
+     "end": 75.587
     },
     {
-     "w": "right",
-     "start": 76.139,
-     "end": 76.454
-    },
-    {
-     "w": "While",
-     "start": 76.454,
-     "end": 76.748
+     "w": "right.",
+     "start": 75.587,
+     "end": 76.076
     }
    ]
   },
   {
-   "start": 76.768,
-   "end": 78.345,
-   "text": "some kids were trading",
+   "start": 76.076,
+   "end": 77.178,
+   "text": "While some kids were",
    "words": [
     {
+     "w": "While",
+     "start": 76.076,
+     "end": 76.4
+    },
+    {
      "w": "some",
-     "start": 76.768,
-     "end": 77.032
+     "start": 76.4,
+     "end": 76.659
     },
     {
      "w": "kids",
-     "start": 77.032,
-     "end": 77.295
+     "start": 76.659,
+     "end": 76.919
     },
     {
      "w": "were",
-     "start": 77.295,
-     "end": 77.559
-    },
-    {
-     "w": "trading",
-     "start": 77.559,
-     "end": 78.345
+     "start": 76.919,
+     "end": 77.178
     }
    ]
   },
   {
-   "start": 78.365,
-   "end": 80.013,
-   "text": "baseball cards other kids",
+   "start": 77.178,
+   "end": 79.184,
+   "text": "trading baseball cards, other",
    "words": [
     {
-     "w": "baseball",
-     "start": 78.365,
-     "end": 78.831
+     "w": "trading",
+     "start": 77.178,
+     "end": 77.632
     },
     {
-     "w": "cards",
-     "start": 78.831,
-     "end": 79.145
+     "w": "baseball",
+     "start": 77.632,
+     "end": 78.47
+    },
+    {
+     "w": "cards,",
+     "start": 78.47,
+     "end": 78.859
     },
     {
      "w": "other",
-     "start": 79.145,
-     "end": 79.77
-    },
-    {
-     "w": "kids",
-     "start": 79.77,
-     "end": 80.013
+     "start": 78.859,
+     "end": 79.184
     }
    ]
   },
   {
-   "start": 80.033,
-   "end": 81.068,
-   "text": "were helping fund a",
+   "start": 79.184,
+   "end": 80.635,
+   "text": "kids were helping fund",
    "words": [
     {
+     "w": "kids",
+     "start": 79.184,
+     "end": 79.663
+    },
+    {
      "w": "were",
-     "start": 80.033,
-     "end": 80.297
+     "start": 79.663,
+     "end": 79.922
     },
     {
      "w": "helping",
-     "start": 80.297,
-     "end": 80.713
+     "start": 79.922,
+     "end": 80.376
     },
     {
      "w": "fund",
-     "start": 80.713,
-     "end": 80.976
-    },
-    {
-     "w": "a",
-     "start": 80.976,
-     "end": 81.068
+     "start": 80.376,
+     "end": 80.635
     }
    ]
   },
   {
-   "start": 81.088,
-   "end": 82.072,
-   "text": "Jeep fleet! And it",
+   "start": 80.635,
+   "end": 81.348,
+   "text": "a Jeep fleet!",
    "words": [
     {
+     "w": "a",
+     "start": 80.635,
+     "end": 80.7
+    },
+    {
      "w": "Jeep",
-     "start": 81.088,
-     "end": 81.351
+     "start": 80.7,
+     "end": 80.959
     },
     {
      "w": "fleet!",
-     "start": 81.351,
-     "end": 81.716
-    },
+     "start": 80.959,
+     "end": 81.348
+    }
+   ]
+  },
+  {
+   "start": 81.348,
+   "end": 82.191,
+   "text": "And it gets even",
+   "words": [
     {
      "w": "And",
-     "start": 81.716,
-     "end": 81.929
+     "start": 81.348,
+     "end": 81.543
     },
     {
      "w": "it",
-     "start": 81.929,
-     "end": 82.072
-    }
-   ]
-  },
-  {
-   "start": 82.092,
-   "end": 83.275,
-   "text": "gets even bigger A",
-   "words": [
+     "start": 81.543,
+     "end": 81.673
+    },
     {
      "w": "gets",
-     "start": 82.092,
-     "end": 82.355
+     "start": 81.673,
+     "end": 81.932
     },
     {
      "w": "even",
-     "start": 82.355,
-     "end": 82.619
-    },
+     "start": 81.932,
+     "end": 82.191
+    }
+   ]
+  },
+  {
+   "start": 82.191,
+   "end": 83.762,
+   "text": "bigger. A report presented",
+   "words": [
     {
-     "w": "bigger",
-     "start": 82.619,
-     "end": 83.184
+     "w": "bigger.",
+     "start": 82.191,
+     "end": 82.645
     },
     {
      "w": "A",
-     "start": 83.184,
-     "end": 83.275
-    }
-   ]
-  },
-  {
-   "start": 83.295,
-   "end": 85.15700000000001,
-   "text": "report presented to President",
-   "words": [
+     "start": 82.645,
+     "end": 82.71
+    },
     {
      "w": "report",
-     "start": 83.295,
-     "end": 83.66
+     "start": 82.71,
+     "end": 83.179
     },
     {
      "w": "presented",
-     "start": 83.66,
-     "end": 84.178
-    },
+     "start": 83.179,
+     "end": 83.762
+    }
+   ]
+  },
+  {
+   "start": 83.762,
+   "end": 85.214,
+   "text": "to President Truman in",
+   "words": [
     {
      "w": "to",
-     "start": 84.178,
-     "end": 84.34
+     "start": 83.762,
+     "end": 83.892
     },
     {
      "w": "President",
-     "start": 84.34,
-     "end": 85.15700000000001
+     "start": 83.892,
+     "end": 84.475
+    },
+    {
+     "w": "Truman",
+     "start": 84.475,
+     "end": 85.084
+    },
+    {
+     "w": "in",
+     "start": 85.084,
+     "end": 85.214
     }
    ]
   },
   {
-   "start": 85.177,
-   "end": 86.414,
-   "text": "Truman in 1945 credited",
+   "start": 85.214,
+   "end": 87.563,
+   "text": "1945 credited America's schoolchildren",
    "words": [
     {
-     "w": "Truman",
-     "start": 85.177,
-     "end": 85.542
-    },
-    {
-     "w": "in",
-     "start": 85.542,
-     "end": 85.704
-    },
-    {
      "w": "1945",
-     "start": 85.704,
-     "end": 85.968
+     "start": 85.214,
+     "end": 85.473
     },
     {
      "w": "credited",
-     "start": 85.968,
-     "end": 86.414
-    }
-   ]
-  },
-  {
-   "start": 86.434,
-   "end": 88.381,
-   "text": "America's schoolchildren with helping",
-   "words": [
+     "start": 85.473,
+     "end": 85.992
+    },
     {
      "w": "America's",
-     "start": 86.434,
-     "end": 86.951
+     "start": 85.992,
+     "end": 86.575
     },
     {
      "w": "schoolchildren",
-     "start": 86.951,
-     "end": 87.722
-    },
+     "start": 86.575,
+     "end": 87.563
+    }
+   ]
+  },
+  {
+   "start": 87.563,
+   "end": 88.795,
+   "text": "with helping fund $715",
+   "words": [
     {
      "w": "with",
-     "start": 87.722,
-     "end": 87.985
+     "start": 87.563,
+     "end": 87.822
     },
     {
      "w": "helping",
-     "start": 87.985,
-     "end": 88.381
-    }
-   ]
-  },
-  {
-   "start": 88.401,
-   "end": 90.00800000000001,
-   "text": "fund $715 million worth",
-   "words": [
+     "start": 87.822,
+     "end": 88.276
+    },
     {
      "w": "fund",
-     "start": 88.401,
-     "end": 88.665
+     "start": 88.276,
+     "end": 88.535
     },
     {
      "w": "$715",
-     "start": 88.665,
-     "end": 88.928
-    },
+     "start": 88.535,
+     "end": 88.795
+    }
+   ]
+  },
+  {
+   "start": 88.795,
+   "end": 90.177,
+   "text": "million worth of war",
+   "words": [
     {
      "w": "million",
-     "start": 88.928,
-     "end": 89.344
+     "start": 88.795,
+     "end": 89.249
     },
     {
      "w": "worth",
-     "start": 89.344,
-     "end": 90.00800000000001
+     "start": 89.249,
+     "end": 89.853
+    },
+    {
+     "w": "of",
+     "start": 89.853,
+     "end": 89.982
+    },
+    {
+     "w": "war",
+     "start": 89.982,
+     "end": 90.177
     }
    ]
   },
   {
-   "start": 90.028,
-   "end": 91.316,
-   "text": "of war equipment through",
+   "start": 90.177,
+   "end": 91.668,
+   "text": "equipment through war bond",
    "words": [
     {
-     "w": "of",
-     "start": 90.028,
-     "end": 90.191
-    },
-    {
-     "w": "war",
-     "start": 90.191,
-     "end": 90.404
-    },
-    {
      "w": "equipment",
-     "start": 90.404,
-     "end": 90.921
+     "start": 90.177,
+     "end": 90.76
     },
     {
      "w": "through",
-     "start": 90.921,
-     "end": 91.316
-    }
-   ]
-  },
-  {
-   "start": 91.336,
-   "end": 92.675,
-   "text": "war bond purchases during",
-   "words": [
+     "start": 90.76,
+     "end": 91.214
+    },
     {
      "w": "war",
-     "start": 91.336,
-     "end": 91.549
+     "start": 91.214,
+     "end": 91.409
     },
     {
      "w": "bond",
-     "start": 91.549,
-     "end": 91.813
-    },
+     "start": 91.409,
+     "end": 91.668
+    }
+   ]
+  },
+  {
+   "start": 91.668,
+   "end": 93.224,
+   "text": "purchases during the school",
+   "words": [
     {
      "w": "purchases",
-     "start": 91.813,
-     "end": 92.33
+     "start": 91.668,
+     "end": 92.251
     },
     {
      "w": "during",
-     "start": 92.33,
-     "end": 92.675
-    }
-   ]
-  },
-  {
-   "start": 92.695,
-   "end": 93.882,
-   "text": "the school year ending",
-   "words": [
+     "start": 92.251,
+     "end": 92.64
+    },
     {
      "w": "the",
-     "start": 92.695,
-     "end": 92.908
+     "start": 92.64,
+     "end": 92.835
     },
     {
      "w": "school",
-     "start": 92.908,
-     "end": 93.273
-    },
+     "start": 92.835,
+     "end": 93.224
+    }
+   ]
+  },
+  {
+   "start": 93.224,
+   "end": 94.776,
+   "text": "year ending June 1945.",
+   "words": [
     {
      "w": "year",
-     "start": 93.273,
-     "end": 93.537
+     "start": 93.224,
+     "end": 93.483
     },
     {
      "w": "ending",
-     "start": 93.537,
-     "end": 93.882
-    }
-   ]
-  },
-  {
-   "start": 93.902,
-   "end": 95.35600000000001,
-   "text": "June 1945 Of course",
-   "words": [
+     "start": 93.483,
+     "end": 93.872
+    },
     {
      "w": "June",
-     "start": 93.902,
-     "end": 94.585
+     "start": 93.872,
+     "end": 94.131
     },
     {
-     "w": "1945",
-     "start": 94.585,
-     "end": 94.849
-    },
-    {
-     "w": "Of",
-     "start": 94.849,
-     "end": 95.011
-    },
-    {
-     "w": "course",
-     "start": 95.011,
-     "end": 95.35600000000001
+     "w": "1945.",
+     "start": 94.131,
+     "end": 94.776
     }
    ]
   },
   {
-   "start": 95.376,
-   "end": 96.613,
-   "text": "kids didn't finance the",
+   "start": 94.776,
+   "end": 96.007,
+   "text": "Of course, kids didn't",
    "words": [
     {
+     "w": "Of",
+     "start": 94.776,
+     "end": 94.905
+    },
+    {
+     "w": "course,",
+     "start": 94.905,
+     "end": 95.359
+    },
+    {
      "w": "kids",
-     "start": 95.376,
-     "end": 95.64
+     "start": 95.359,
+     "end": 95.618
     },
     {
      "w": "didn't",
-     "start": 95.64,
-     "end": 96.005
-    },
+     "start": 95.618,
+     "end": 96.007
+    }
+   ]
+  },
+  {
+   "start": 96.007,
+   "end": 97.584,
+   "text": "finance the entire war.",
+   "words": [
     {
      "w": "finance",
-     "start": 96.005,
-     "end": 96.421
+     "start": 96.007,
+     "end": 96.461
     },
     {
      "w": "the",
-     "start": 96.421,
-     "end": 96.613
+     "start": 96.461,
+     "end": 96.656
+    },
+    {
+     "w": "entire",
+     "start": 96.656,
+     "end": 97.045
+    },
+    {
+     "w": "war.",
+     "start": 97.045,
+     "end": 97.584
     }
    ]
   },
   {
-   "start": 96.633,
-   "end": 98.23100000000001,
-   "text": "entire war But millions",
+   "start": 97.584,
+   "end": 98.816,
+   "text": "But millions of little",
    "words": [
     {
-     "w": "entire",
-     "start": 96.633,
-     "end": 96.998
-    },
-    {
-     "w": "war",
-     "start": 96.998,
-     "end": 97.571
-    },
-    {
      "w": "But",
-     "start": 97.571,
-     "end": 97.784
+     "start": 97.584,
+     "end": 97.778
     },
     {
      "w": "millions",
-     "start": 97.784,
-     "end": 98.23100000000001
-    }
-   ]
-  },
-  {
-   "start": 98.251,
-   "end": 99.792,
-   "text": "of little contributions added",
-   "words": [
+     "start": 97.778,
+     "end": 98.297
+    },
     {
      "w": "of",
-     "start": 98.251,
-     "end": 98.413
+     "start": 98.297,
+     "end": 98.427
     },
     {
      "w": "little",
-     "start": 98.413,
-     "end": 98.778
-    },
+     "start": 98.427,
+     "end": 98.816
+    }
+   ]
+  },
+  {
+   "start": 98.816,
+   "end": 100.242,
+   "text": "contributions added up to",
+   "words": [
     {
      "w": "contributions",
-     "start": 98.778,
-     "end": 99.498
+     "start": 98.816,
+     "end": 99.658
     },
     {
      "w": "added",
-     "start": 99.498,
-     "end": 99.792
-    }
-   ]
-  },
-  {
-   "start": 99.812,
-   "end": 101.298,
-   "text": "up to something HUGE!",
-   "words": [
+     "start": 99.658,
+     "end": 99.983
+    },
     {
      "w": "up",
-     "start": 99.812,
-     "end": 99.974
+     "start": 99.983,
+     "end": 100.112
     },
     {
      "w": "to",
-     "start": 99.974,
-     "end": 100.137
-    },
+     "start": 100.112,
+     "end": 100.242
+    }
+   ]
+  },
+  {
+   "start": 100.242,
+   "end": 101.993,
+   "text": "something HUGE! Turns out,",
+   "words": [
     {
      "w": "something",
-     "start": 100.137,
-     "end": 101.004
+     "start": 100.242,
+     "end": 101.045
     },
     {
      "w": "HUGE!",
-     "start": 101.004,
-     "end": 101.298
+     "start": 101.045,
+     "end": 101.369
+    },
+    {
+     "w": "Turns",
+     "start": 101.369,
+     "end": 101.734
+    },
+    {
+     "w": "out,",
+     "start": 101.734,
+     "end": 101.993
     }
    ]
   },
   {
-   "start": 101.318,
-   "end": 102.302,
-   "text": "Turns out 25 cents",
+   "start": 101.993,
+   "end": 102.901,
+   "text": "25 cents could do",
    "words": [
     {
-     "w": "Turns",
-     "start": 101.318,
-     "end": 101.632
-    },
-    {
-     "w": "out",
-     "start": 101.632,
-     "end": 101.845
-    },
-    {
      "w": "25",
-     "start": 101.845,
-     "end": 102.008
+     "start": 101.993,
+     "end": 102.123
     },
     {
      "w": "cents",
-     "start": 102.008,
-     "end": 102.302
-    }
-   ]
-  },
-  {
-   "start": 102.322,
-   "end": 103.10300000000001,
-   "text": "could do a lot",
-   "words": [
+     "start": 102.123,
+     "end": 102.447
+    },
     {
      "w": "could",
-     "start": 102.322,
-     "end": 102.636
+     "start": 102.447,
+     "end": 102.771
     },
     {
      "w": "do",
-     "start": 102.636,
-     "end": 102.798
-    },
+     "start": 102.771,
+     "end": 102.901
+    }
+   ]
+  },
+  {
+   "start": 102.901,
+   "end": 103.678,
+   "text": "a lot more than",
+   "words": [
     {
      "w": "a",
-     "start": 102.798,
-     "end": 102.91
+     "start": 102.901,
+     "end": 102.965
     },
     {
      "w": "lot",
-     "start": 102.91,
-     "end": 103.10300000000001
-    }
-   ]
-  },
-  {
-   "start": 103.123,
-   "end": 104.208,
-   "text": "more than buy candy!",
-   "words": [
+     "start": 102.965,
+     "end": 103.16
+    },
     {
      "w": "more",
-     "start": 103.123,
-     "end": 103.386
+     "start": 103.16,
+     "end": 103.419
     },
     {
      "w": "than",
-     "start": 103.386,
-     "end": 103.65
-    },
+     "start": 103.419,
+     "end": 103.678
+    }
+   ]
+  },
+  {
+   "start": 103.678,
+   "end": 104.916,
+   "text": "buy candy! And that",
+   "words": [
     {
      "w": "buy",
-     "start": 103.65,
-     "end": 103.863
+     "start": 103.678,
+     "end": 103.873
     },
     {
      "w": "candy!",
-     "start": 103.863,
-     "end": 104.208
-    }
-   ]
-  },
-  {
-   "start": 104.228,
-   "end": 105.37,
-   "text": "And that was one",
-   "words": [
+     "start": 103.873,
+     "end": 104.262
+    },
     {
      "w": "And",
-     "start": 104.228,
-     "end": 104.701
+     "start": 104.262,
+     "end": 104.656
     },
     {
      "w": "that",
-     "start": 104.701,
-     "end": 104.965
-    },
-    {
-     "w": "was",
-     "start": 104.965,
-     "end": 105.178
-    },
-    {
-     "w": "one",
-     "start": 105.178,
-     "end": 105.37
+     "start": 104.656,
+     "end": 104.916
     }
    ]
   },
   {
-   "start": 105.39,
-   "end": 106.729,
-   "text": "remarkable chapter in the",
+   "start": 104.916,
+   "end": 106.407,
+   "text": "was one remarkable chapter",
    "words": [
     {
+     "w": "was",
+     "start": 104.916,
+     "end": 105.11
+    },
+    {
+     "w": "one",
+     "start": 105.11,
+     "end": 105.305
+    },
+    {
      "w": "remarkable",
-     "start": 105.39,
-     "end": 105.958
+     "start": 105.305,
+     "end": 105.953
     },
     {
      "w": "chapter",
-     "start": 105.958,
-     "end": 106.374
-    },
+     "start": 105.953,
+     "end": 106.407
+    }
+   ]
+  },
+  {
+   "start": 106.407,
+   "end": 107.314,
+   "text": "in the history of",
+   "words": [
     {
      "w": "in",
-     "start": 106.374,
+     "start": 106.407,
      "end": 106.536
     },
     {
      "w": "the",
      "start": 106.536,
-     "end": 106.729
-    }
-   ]
-  },
-  {
-   "start": 106.749,
-   "end": 108.628,
-   "text": "history of money business",
-   "words": [
+     "end": 106.731
+    },
     {
      "w": "history",
-     "start": 106.749,
-     "end": 107.165
+     "start": 106.731,
+     "end": 107.185
     },
     {
      "w": "of",
-     "start": 107.165,
-     "end": 107.607
-    },
-    {
-     "w": "money",
-     "start": 107.607,
-     "end": 107.921
-    },
-    {
-     "w": "business",
-     "start": 107.921,
-     "end": 108.628
+     "start": 107.185,
+     "end": 107.314
     }
    ]
   },
   {
-   "start": 108.648,
-   "end": 110.428,
-   "text": "and everyday Americans This",
+   "start": 107.314,
+   "end": 109.34,
+   "text": "money, business, and everyday",
    "words": [
     {
+     "w": "money,",
+     "start": 107.314,
+     "end": 107.883
+    },
+    {
+     "w": "business,",
+     "start": 107.883,
+     "end": 108.627
+    },
+    {
      "w": "and",
-     "start": 108.648,
-     "end": 108.861
+     "start": 108.627,
+     "end": 108.821
     },
     {
      "w": "everyday",
-     "start": 108.861,
-     "end": 109.327
-    },
-    {
-     "w": "Americans",
-     "start": 109.327,
-     "end": 110.184
-    },
-    {
-     "w": "This",
-     "start": 110.184,
-     "end": 110.428
+     "start": 108.821,
+     "end": 109.34
     }
    ]
   },
   {
-   "start": 110.448,
-   "end": 111.50501133786848,
-   "text": "is AnimationJsx!",
+   "start": 109.34,
+   "end": 111.51,
+   "text": "Americans. This is AnimationJsx!",
    "words": [
     {
+     "w": "Americans.",
+     "start": 109.34,
+     "end": 110.208
+    },
+    {
+     "w": "This",
+     "start": 110.208,
+     "end": 110.468
+    },
+    {
      "w": "is",
-     "start": 110.448,
-     "end": 110.61
+     "start": 110.468,
+     "end": 110.597
     },
     {
      "w": "AnimationJsx!",
-     "start": 110.61,
-     "end": 111.33
+     "start": 110.597,
+     "end": 111.51
     }
    ]
   }
