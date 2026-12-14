@@ -326,8 +326,23 @@ export const p4Spider = {
   framings:[{x:0,y:40,zoom:1.0},{x:-60,y:50,zoom:1.12}],
   draw(ctx,t,shot){
     D.skyGradient(C.skyTop, C.skyBot);
-    D.hills(600, 50, 5.5, C.hillMid, 0.2, 80);
+    // low cloud bank, drawn inline: clouds() lives in scenes.js
+    for (let i=0;i<4;i++){
+      const bx = -560+i*380 + Math.sin(t*0.12+i)*40, by = 176 + (i%2)*26;
+      for (let k=0;k<4;k++){
+        const lx=bx+(k-1.5)*54, ly=by-Math.sin(k)*12;
+        circle(lx, ly, 30+((k*7)%10), withAlpha('#ffffff',0.55), null, 0, -0.7);
+      }
+    }
+    D.hills(392,56,5.5,C.hillFar,-0.72,86);
+    D.hills(430,42,2.6,C.hillMid,-0.56,76);
+    water(452,t,{depth:0.12,calm:0.7,h:900});
     const dy=470, L=-560, R=560, top=dy-190, bot=dy-10;
+    // the truss stands on two piers, over water, in a valley
+    for (const px of [L+120, R-120]){
+      pier(px, bot+16, 560, 34, {depth:0.04, color:C.concreteMid});
+      D.groundShadow(px, 456, 44, 9, 0.16, 0.045);
+    }
     const T = S.trussMembers(L,R,top,bot,12,{depth:0.05});
     S.drawMembers(T.members, {depth:0.05, color:withAlpha(C.steel,0.92), thick:5});
     S.deck(L,R,bot,{depth:0.05, thick:10, rail:false});
@@ -347,9 +362,22 @@ export const p4Spider = {
     P.strokeStyle = 'rgba(240,246,252,0.85)'; P.lineWidth = 2.6;
     P.beginPath(); P.moveTo(ax,ay); P.lineTo(ax + sway*90, ay+96); P.stroke();
     P.restore();
-    BD.critter(150 + sway*30, bot+130, 2.6, {kind:'spider', depth:0.3, t});
+    // web anchored from the deck down to the spider
+    for (const dx of [-64,-22,22,64])
+      line([[150+dx*0.7, bot+2],[150+sway*30+dx, bot+96]], withAlpha('#ffffff',0.42), 1.6, 0.11);
+    BD.critter(150 + sway*30, bot+126, 3.1, {kind:'spider', depth:0.3, t});
+    // a lamp on the deck, and a few birds getting out of the way
+    for (const lx2 of [-260, 300]){
+      line([[lx2, bot-16],[lx2, bot-64]], C.steelDark, 3, 0.11);
+      line([[lx2, bot-64],[lx2+14, bot-64]], C.steelDark, 2.6, 0.11);
+      circle(lx2+16, bot-62, 3.4, withAlpha(C.amberLight,0.95), null, 0, 0.115);
+    }
+    for (let i=0;i<3;i++){
+      const bx = -120+i*130+t*14, by = 176+i*22+Math.sin(t*2+i)*4;
+      line([[bx-7,by],[bx,by-4],[bx+7,by]], withAlpha(C.ink,0.4), 1.8, 0.08);
+    }
     // COMIC label
-    BD.kapow('BIG SPIDER', 120, 250, {size:40, color:'#f8a72b', rot:-0.05, alpha:0.95});
+    BD.kapow('BIG SPIDER', -330, 596, {size:34, color:'#f8a72b', rot:-0.05, alpha:0.95});
     // tiny cars that will not cross
     for (let i=0;i<4;i++){
       const x=-420+i*120;
@@ -357,7 +385,7 @@ export const p4Spider = {
       // hazard lights blinking in a panic
       if (Math.sin(t*8+i) > 0.3) circle(x-26, bot-30, 4.5, C.amberLight, null, 0, 0.12);
     }
-    label('TRUSS BRIDGE (NOW OCCUPIED)', 0, top-56, '#fff', 0.13, 14);
+    label('TRUSS BRIDGE · NOW OCCUPIED', 0, top-52, '#fff', 0.13, 13);
   }
 };
 
@@ -416,6 +444,21 @@ export const p7Wardrobe = {
   draw(ctx,t,shot){
     plate('#3d7bbf');
     const creep = clamp((shot.p-0.05)/0.7);
+    // bedroom floor, a skirting board and a rug, so the joke has a room
+    poly([[-660,600],[660,600],[660,700],[-660,700]], withAlpha('#8d6a44',0.5), null, 0, 0.06);
+    line([[-660,600],[660,600]], withAlpha('#3d2a18',0.45), 3, 0.065);
+    line([[-660,586],[660,586]], withAlpha('#3d2a18',0.22), 2, 0.065);
+    poly([[-60,612],[380,612],[380,690],[-100,690]], withAlpha('#c8552f',0.28), null, 0, 0.062);
+    for (let i=0;i<10;i++)
+      line([[-50+i*42,612],[-70+i*42,690]], withAlpha('#e8b04a',0.16), 3, 0.0625);
+    D.groundShadow(-180, 604, 118, 14, 0.24, 0.13);
+    D.groundShadow(150, 604, 62, 12, 0.24, 0.31);
+    // a wall with a picture rail and a tiny framed photo
+    line([[-660,300],[660,300]], withAlpha('#26456b',0.30), 3, 0.055);
+    box(-470, 380, 96, 74, '#f2e4c8',
+      {top:'#fbf1dd', side:'#cbb894', sideW:8, sideH:5,
+       stroke:withAlpha('#22303f',0.5), lw:2, depth:0.056});
+    circle(-470, 386, 18, withAlpha('#5b7fa8',0.8), null, 0, 0.057);
     // a wardrobe and a shirt that no longer fit the person
     const P=D.ctx();
     const wx=-180, wy=430;
@@ -463,9 +506,12 @@ export const p7Wardrobe = {
       if (u<=0.03) continue;
       circle(ex + 40 + u*190, torsoTop + 20 - u*150 + u*u*260, 7, '#fff6e6', C.ink, 1.8, 0.44);
     }
-    // height ruler
-    line([[-60,150],[-60,600]], C.inkSoft, 3, 0.1);
-    for (let i=0;i<=9;i++) line([[-60, 600-i*50],[-34, 600-i*50]], C.inkSoft, 2.4, 0.1);
+    // height ruler, mounted on the wall at 600, with numbers
+    line([[-60,214],[-60,600]], C.inkSoft, 3, 0.1);
+    for (let i=0;i<=9;i++){
+      line([[-60, 600-i*43],[-34, 600-i*43]], C.inkSoft, 2.4, 0.1);
+      if (i%2===0) D.text((i*10)+' cm', 22, 600-i*43, {size:10.5, color:withAlpha(C.ink,0.6), depth:0.1, align:'left'});
+    }
     label('MORNING PROBLEM', 150, 128, '#fff', 0.1, 14);
     // the "growing" arrow
     arrow(ex+120, 600, 0, -260*creep, C.tension, 6, 0.34);
@@ -650,8 +696,21 @@ export const p6Safety = {
         {top:shade(C.okay,0.2), side:shade(C.okay,-0.22), sideW:14, sideH:8,
          stroke:withAlpha(C.ink,0.35), lw:1.4, depth:0.18});
     }
-    label('SAFETY MARGIN', 230, 180, '#fff', 0.18, 15);
-    BD.kapow('OVER-PREPARED', 250, 170, {size:30, color:'#4a9d6e', rot:-0.04});
+    // a plinth under the stack and a bracket showing what the margin buys
+    box(230, 542, 300, 26, '#c9d3dc',
+      {top:'#e2e9ef', side:'#9aa5b1', sideW:14, sideH:8,
+       stroke:'rgba(40,48,58,0.4)', lw:1.6, depth:0.17});
+    // the same load without the margin: a dotted outline beside the green stack
+    for (let i=0;i<3;i++)
+      box(230, 520-i*42, 240, 34, withAlpha('#ffffff',0.22),
+        {stroke:withAlpha(C.ink,0.30), lw:1.6, depth:0.175});
+    D.groundShadow(230, 560, 160, 14, 0.2, 0.17);
+    line([[88,300],[88,522]], withAlpha(C.ink,0.35), 2, 0.18);
+    line([[80,300],[96,300]], withAlpha(C.ink,0.35), 2, 0.18);
+    line([[80,522],[96,522]], withAlpha(C.ink,0.35), 2, 0.18);
+    D.text('1.4x', 88, 276, {size:17, color:withAlpha(C.ink,0.75), depth:0.18});
+    label('SAFETY MARGIN', 230, 232, '#fff', 0.18, 13);
+    BD.kapow('OVER-PREPARED', -60, 132, {size:30, color:'#4a9d6e', rot:-0.04});
   }
 };
 
