@@ -2306,33 +2306,59 @@ export const p9Recap = {
       const x=-740+i*120, y=566+Math.sin(i*1.7)*5;
       line([[x,y],[x+84,y]], withAlpha('#ffffff',0.16), 2.2, -0.19);
     }
-    // five nodes around the hero bridge, lighting up in sequence
+    // the bridge itself: deck, piers, parapet, lamps, traffic
+    heroBridge(0, 468, 430, {depth:0.1, towers:false, t});
+    for (const px of [-250,-60,150,320]){
+      line([[px,470],[px,548]], C.concreteMid, 15, 0.11);
+      D.groundShadow(px, 552, 34, 7, 0.16, 0.11);
+    }
+    line([[-430,450],[430,450]], C.concreteLight||C.concrete, 2.6, 0.12);
+    for (let x=-420;x<=420;x+=60) line([[x,450],[x,462]], withAlpha(C.ink,0.26), 1.6, 0.12);
+    for (const lx of [-330,-110,110,330]){
+      line([[lx,450],[lx,412]], C.steelDark, 2.6, 0.12);
+      line([[lx,412],[lx+11,412]], C.steelDark, 2.2, 0.12);
+      circle(lx+13, 410, 3, withAlpha(C.amberLight,0.95), null, 0, 0.125);
+    }
+    for (let i=0;i<3;i++)
+      vehicle(i===1?'truck':'car', -300+i*300+((t*70)%120), 456, 0.8,
+              {depth:0.115, squash:0.18, t});
+    // a barge slipping under the deck, to sell "above the river"
+    {
+      const bx=-30+Math.sin(t*0.4)*70;
+      poly([[bx-66,562],[bx-58,542],[bx+52,542],[bx+60,562]], '#7d94a4',
+           withAlpha('#2c4453',0.7), 1.6, 0.06);
+      poly([[bx-58,542],[bx-52,534],[bx+46,534],[bx+52,542]], withAlpha('#e8eef4',0.9), null, 0, 0.062);
+      for (let k=0;k<3;k++)
+        poly([[bx-44+k*32,534],[bx-44+k*32,514],[bx-22+k*32,514],[bx-22+k*32,534]],
+             withAlpha(k%2?'#cf6a56':'#2f6f8a',0.92), null, 0, 0.064);
+      poly([[bx+6,534],[bx+6,508],[bx+30,508],[bx+30,534]], withAlpha('#dfe8f0',0.92), null, 0, 0.066);
+      line([[bx+18,508],[bx+18,494]], withAlpha(C.ink,0.5), 2, 0.066);
+      for (let k=0;k<3;k++)
+        line([[bx-96-k*16,566],[bx-68-k*16,566]], withAlpha('#ffffff',0.34-k*0.08), 2, 0.055);
+      D.groundShadow(bx, 566, 66, 8, 0.18, 0.058);
+    }
+    // five callouts in a shallow fan, each pointing at the part it names
     const items=[
-      {lbl:'SHAPE DISTRIBUTES', a:-2.4},
-      {lbl:'TRUSSES TRANSFER', a:-1.2},
-      {lbl:'TENSION + COMPRESSION', a:0.1},
-      {lbl:'FOUNDATIONS', a:1.4},
-      {lbl:'CONNECTIONS', a:2.5},
+      {lbl:'SHAPE DISTRIBUTES',    x:-436, y:258, ax:-320, ay:452},
+      {lbl:'CONNECTIONS',          x:-218, y:196, ax:-150, ay:452},
+      {lbl:'TRUSSES TRANSFER',     x:   0, y:186, ax:  20, ay:452},
+      {lbl:'TENSION + COMPRESSION',x: 238, y:206, ax: 180, ay:452},
+      {lbl:'FOUNDATIONS',          x: 442, y:268, ax: 330, ay:534},
     ];
-    // central bridge, small
-    heroBridge(0, 468, 380, {depth:0.1, towers:false, t});
-    const R=200;
     items.forEach((it,i)=>{
       const a=clamp(shot.p*5.4-i*0.9);
       if(a<=0) return;
-      const x=cx+Math.cos(it.a)*R*2.0, y=cy+Math.sin(it.a)*R*0.82;
       ctx.save(); ctx.globalAlpha=a;
-      // leader from the node to the part of the bridge it names
-      const ax = cx+Math.cos(it.a)*R*1.55, ay = 432+Math.sin(it.a)*24;
-      line([[x,y],[ax,ay]], withAlpha(C.amberDeep,0.6),2.2,0.12);
-      circle(x,y,20, withAlpha(C.amber,0.16), null, 0, 0.19);
-      circle(x,y,11,C.amber,C.ink,1.6,0.2);
-      circle(x-3,y-3,3, withAlpha('#ffffff',0.7), null, 0, 0.21);
-      label(it.lbl, x, y-40, '#fff', 0.22, 14);
+      line([[it.x,it.y+16],[it.ax,it.ay]], withAlpha(C.amberDeep,0.65), 2.2, 0.12);
+      circle(it.ax,it.ay,5.5,C.amberDeep,withAlpha('#ffffff',0.6),1.4,0.13);
+      circle(it.x,it.y,20, withAlpha(C.amber,0.16), null, 0, 0.19);
+      circle(it.x,it.y,11,C.amber,C.ink,1.6,0.2);
+      circle(it.x-3,it.y-3,3, withAlpha('#ffffff',0.7), null, 0, 0.21);
+      label(it.lbl, it.x, it.y-38, '#fff', 0.22, 12.5);
       ctx.restore();
     });
     // the road stays above the river
-    text('ABOVE THE RIVER', 0, 70, {size:24, color:C.ink, depth:0.15});
+    text('ABOVE THE RIVER', 0, 64, {size:23, color:C.ink, depth:0.15});
     text('NOT INSIDE IT', 0, 660, {size:24, color:'#f7fbfe', depth:0.15});
   }
 };
