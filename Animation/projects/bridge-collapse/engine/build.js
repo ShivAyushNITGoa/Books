@@ -15,8 +15,12 @@ import * as SC from './scenes.js';
 // sentence index -> scene. Times are resolved from the narration table.
 const BEATS = [
   [0,'titleCard'],[1,'openCarPass'],[3,'openStand'],[5,'openPressure'],[6,'openLookDown'],
-  [7,'p1Layers'],[10,'openLookDown'],[11,'p1System'],[12,'openHeroMetal'],[13,'openMuscles'],
-  [14,'openGravity'],[15,'openStand'],[16,'p1System'],
+  // "I'm done. And collapse into the water?"
+  [9,'openQuit'],[10,'openLookDown'],
+  [7,'p1Layers'],[11,'p1System'],
+  // "Is it made of superhero metal? / Does it have secret muscles? / convincing gravity"
+  [12,'openSuperMetal'],[13,'openSecretMuscles'],[14,'openGravityBribe'],
+  [15,'openStand'],[16,'p1System'],
   [18,'p1Layers'],[19,'p1System'],[20,'p1Layers'],[21,'p1System'],[24,'p1System'],[25,'p1Layers'],
   [26,'p1PassParcel'],[28,'p2Many'],[30,'p2Many'],[31,'p2Stick'],[34,'p2Many'],[36,'p2Many'],
   [38,'p2Teamwork'],
@@ -24,23 +28,39 @@ const BEATS = [
   [51,'p3Tension'],[53,'p3Tension'],[54,'p3Tension'],
   [56,'p3ConcreteSteel'],[58,'p3ConcreteSteel'],[59,'p3ConcreteSteel'],[61,'p3ConcreteSteel'],
   [66,'p4Triangles'],[67,'p4Geom'],[69,'p4Triangles'],[70,'p4Triangles'],[71,'p4Geom'],
-  [72,'p4Triangles'],[74,'p4Triangles'],[75,'p4Triangles'],[77,'p4Triangles'],[78,'p4Triangles'],[80,'p4Triangles'],
+  [72,'p4Triangles'],[74,'p4Triangles'],[75,'p4Triangles'],[77,'p4Triangles'],
+  [78,'p4Triangles'],
+  // "Except this spiderweb is specifically designed to carry trucks... / a spider the size of a bus"
+  [80,'p4Spider'],
   [81,'p5Beam'],[82,'p5Beam'],[83,'p5Beam'],[85,'p5Beam'],[87,'p5Beam'],[89,'p5Beam'],[91,'p5Beam'],
-  [92,'p5Arch'],[93,'p5Arch'],[95,'p5Arch'],[96,'p5Arch'],[98,'p5Arch'],[100,'p5Arch'],
+  [92,'p5Arch'],[93,'p5Arch'],[95,'p5Arch'],[96,'p5Arch'],
+  // "It's like leaning against a wall. / You push on the wall and the wall pushes back. / the wall is holding an entire bridge"
+  [98,'p5LeanWall'],[99,'p5LeanWall'],[100,'p5WallBridge'],
   [101,'p5Suspension'],[102,'p5Suspension'],[103,'p5Suspension'],[104,'p5Suspension'],[106,'p5Suspension'],[108,'p5Suspension'],
-  [109,'p5CableStayed'],[110,'p5CableStayed'],[112,'p5CableStayed'],
+  [109,'p5CableStayed'],[110,'p5CableStayed'],
+  // "They can look a little like giant musical instruments. / nobody should attempt to play one."
+  [112,'p5Orchestra'],[113,'p5Music'],
   [114,'p6Truck'],[116,'p6Truck'],[118,'p6Truck'],[119,'p6Truck'],
   [120,'p6Uneven'],[122,'p6Uneven'],[123,'p6Uneven'],
-  [126,'p6SelfWeight'],[128,'p6SelfWeight'],[129,'p6SelfWeight'],[130,'p6SelfWeight'],
-  [132,'p7Wind'],[134,'p7Wind'],[136,'p7Wind'],[137,'p7Wind'],[139,'p7Wind'],
-  [140,'p7Heat'],[141,'p7Heat'],[142,'p7Heat'],[143,'p7Heat'],[145,'p7Heat'],[146,'p7Heat'],[147,'p7Heat'],
+  // "The bridge has to carry itself, before it even starts carrying you."
+  [126,'p6WeighIn'],[128,'p6SelfWeight'],[129,'p6SelfWeight'],[130,'p6SelfWeight'],
+  // "better to be over-prepared than... a little too optimistic"
+  [131,'p6Safety'],
+  // "holding cars isn't the bridge's only problem... nature isn't following instructions"
+  [132,'p7ToDoList'],[134,'p7ToDoList'],[135,'p7ToDoList'],
+  [136,'p7Wind'],[137,'p7Wind'],[139,'p7Wind'],
+  [140,'p7Heat'],[141,'p7Heat'],[142,'p7Heat'],[143,'p7Wardrobe'],[145,'p7Heat'],[146,'p7Heat'],[147,'p7Heat'],
   [148,'p7Quake'],[149,'p7Quake'],[150,'p7Quake'],[151,'p7Quake'],
-  [153,'p8Fatigue'],[155,'p8Inspect'],[156,'p8Fatigue'],[157,'p8Inspect'],[159,'p8Inspect'],
+  // "the occasional truck driver who thinks the speed limit is a suggestion"
+  [152,'p7SpeedLimit'],
+  [153,'p8Fatigue'],[155,'p8Inspect'],[156,'p8Tired'],[157,'p8Inspect'],[159,'p8Inspect'],
   [160,'p8Fatigue'],[162,'p8Fatigue'],[163,'p8Fatigue'],
   [164,'p8Scour'],[165,'p8Scour'],[166,'p8Scour'],
   [167,'p8Inspect'],[168,'p8Inspect'],
-  [170,'p9Recap'],[172,'p9Recap'],[173,'p9Recap'],[179,'p9Recap'],[181,'p9Recap'],
-  [183,'endCard'],[187,'endCard'],[188,'endCard'],[193,'endCard'],[195,'endCard'],
+  // recap: the six ingredients, one at a time
+  [170,'p9Recap'],[172,'p9Recipe'],[173,'p9Recap'],[174,'p9Recap'],[175,'p9Recap'],
+  [176,'p9Recap'],[177,'p9Recap'],[179,'p9Recap'],[181,'p9Recap'],
+  [183,'endCard'],[187,'p9Superheroes'],[189,'p9Superheroes'],[191,'endCard'],[193,'endCard'],[195,'endCard'],
 ];
 
 const SCENES = Object.fromEntries(Object.entries(SC).filter(([,v])=>v && typeof v.draw==='function'));

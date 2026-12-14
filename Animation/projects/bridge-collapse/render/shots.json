@@ -5,7 +5,7 @@
  "height": 720,
  "totalSeconds": 694.89,
  "totalFrames": 16677,
- "shotCount": 172,
+ "shotCount": 179,
  "shots": [
   {
    "i": 0,
@@ -17,7 +17,7 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": 0,
+    "y": 26,
     "zoom": 1,
     "rot": 0
    },
@@ -182,9 +182,9 @@
    "i": 6,
    "scene": "openLookDown",
    "t0": 16.051,
-   "t1": 20.231,
-   "dur": 4.18,
-   "frames": 100,
+   "t1": 18.63,
+   "dur": 2.579,
+   "frames": 62,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -200,28 +200,28 @@
     {
      "text": "basically holding all of them above a river.",
      "s": 17.256,
-     "e": 20.231
+     "e": 18.63
     }
    ],
    "talking": true
   },
   {
    "i": 7,
-   "scene": "p1Layers",
-   "t0": 20.231,
-   "t1": 25.547,
-   "dur": 5.316,
-   "frames": 128,
-   "framing": 0,
+   "scene": "openLookDown",
+   "t0": 18.63,
+   "t1": 22.347,
+   "dur": 3.717,
+   "frames": 89,
+   "framing": 1,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "y": 60,
+    "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 33.83280249545351,
-   "driftY": 9.416523748775944,
-   "dolly": 0.048059239487629385,
+   "driftX": 11.258048321586102,
+   "driftY": 3.3387053173501045,
+   "dolly": 0.06740516230231151,
    "transition": "cut",
    "captions": [
     {
@@ -232,8 +232,51 @@
     {
      "text": "Why doesn't the bridge simply say, you know what?",
      "s": 21.436,
-     "e": 25.023
-    },
+     "e": 22.347
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 8,
+   "scene": "openLookDown",
+   "t0": 22.347,
+   "t1": 25.023,
+   "dur": 2.676,
+   "frames": 64,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 33.96730059944093,
+   "driftY": 9.452734776772559,
+   "dolly": 0.04991979653015733,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 9,
+   "scene": "openQuit",
+   "t0": 25.023,
+   "t1": 25.547,
+   "dur": 0.524,
+   "frames": 13,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 25.28333518281579,
+   "driftY": 7.114744087681174,
+   "dolly": 0.05215944113908336,
+   "transition": "cut",
+   "captions": [
     {
      "text": "I'm done.",
      "s": 25.023,
@@ -243,7 +286,7 @@
    "talking": true
   },
   {
-   "i": 8,
+   "i": 10,
    "scene": "openLookDown",
    "t0": 25.547,
    "t1": 27.525,
@@ -256,9 +299,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 33.96730059944093,
-   "driftY": 9.452734776772559,
-   "dolly": 0.04991979653015733,
+   "driftX": 24.96332994615659,
+   "driftY": 7.028588831657544,
+   "dolly": 0.05457014717860148,
    "transition": "cut",
    "captions": [
     {
@@ -270,7 +313,7 @@
    "talking": true
   },
   {
-   "i": 9,
+   "i": 11,
    "scene": "p1System",
    "t0": 27.525,
    "t1": 33.943,
@@ -283,9 +326,9 @@
     "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 31.554689024109393,
-   "driftY": 8.80318550649099,
-   "dolly": 0.038720832036342474,
+   "driftX": 14.85030957031995,
+   "driftY": 4.305852576624602,
+   "dolly": 0.036420308884698896,
    "transition": "cut",
    "captions": [
     {
@@ -302,8 +345,8 @@
    "talking": true
   },
   {
-   "i": 10,
-   "scene": "openHeroMetal",
+   "i": 12,
+   "scene": "openSuperMetal",
    "t0": 33.943,
    "t1": 35.95,
    "dur": 2.007,
@@ -311,13 +354,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -30,
-    "zoom": 1.05,
+    "y": -20,
+    "zoom": 1.06,
     "rot": 0
    },
-   "driftX": 28.28485731408,
-   "driftY": 7.922846199944615,
-   "dolly": 0.03628407532116398,
+   "driftX": 22.12437951611355,
+   "driftY": 6.2642560235690325,
+   "dolly": 0.024630082286894322,
    "transition": "cut",
    "captions": [
     {
@@ -329,8 +372,8 @@
    "talking": true
   },
   {
-   "i": 11,
-   "scene": "openMuscles",
+   "i": 13,
+   "scene": "openSecretMuscles",
    "t0": 35.95,
    "t1": 37.544,
    "dur": 1.594,
@@ -338,13 +381,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "y": 20,
+    "zoom": 1.1,
     "rot": 0
    },
-   "driftX": 32.51758973905817,
-   "driftY": 9.062428006669506,
-   "dolly": 0.03259510163217783,
+   "driftX": 30.075425267219543,
+   "driftY": 8.404922187328339,
+   "dolly": 0.03525942749576643,
    "transition": "cut",
    "captions": [
     {
@@ -356,8 +399,8 @@
    "talking": true
   },
   {
-   "i": 12,
-   "scene": "openGravity",
+   "i": 14,
+   "scene": "openGravityBribe",
    "t0": 37.544,
    "t1": 42.093,
    "dur": 4.549,
@@ -369,9 +412,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 15.993453597649932,
-   "driftY": 4.613622122444212,
-   "dolly": 0.021463290641549976,
+   "driftX": 33.32009433070198,
+   "driftY": 9.278486935188994,
+   "dolly": 0.06501504817744717,
    "transition": "cut",
    "captions": [
     {
@@ -383,7 +426,7 @@
    "talking": true
   },
   {
-   "i": 13,
+   "i": 15,
    "scene": "openStand",
    "t0": 42.093,
    "t1": 45.878,
@@ -396,9 +439,9 @@
     "zoom": 1.05,
     "rot": 0
    },
-   "driftX": 13.055792983155698,
-   "driftY": 3.8227134954649955,
-   "dolly": 0.0685381308128126,
+   "driftX": 11.532626884058118,
+   "driftY": 3.412630314938724,
+   "dolly": 0.04288311986485496,
    "transition": "cut",
    "captions": [
     {
@@ -410,7 +453,7 @@
    "talking": true
   },
   {
-   "i": 14,
+   "i": 16,
    "scene": "p1System",
    "t0": 45.878,
    "t1": 48.676,
@@ -423,9 +466,9 @@
     "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 29.931055635679513,
-   "driftY": 8.366053440375254,
-   "dolly": 0.047196587051730604,
+   "driftX": 27.62172465585172,
+   "driftY": 7.744310484267771,
+   "dolly": 0.03262374580837786,
    "transition": "cut",
    "captions": [
     {
@@ -442,7 +485,7 @@
    "talking": true
   },
   {
-   "i": 15,
+   "i": 17,
    "scene": "p1Layers",
    "t0": 48.676,
    "t1": 52.431,
@@ -455,9 +498,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 31.9426873694174,
-   "driftY": 8.90764659945853,
-   "dolly": 0.02360909739974886,
+   "driftX": 19.63897165423259,
+   "driftY": 5.595107753062621,
+   "dolly": 0.03775784004712478,
    "transition": "cut",
    "captions": [
     {
@@ -469,7 +512,7 @@
    "talking": true
   },
   {
-   "i": 16,
+   "i": 18,
    "scene": "p1System",
    "t0": 52.431,
    "t1": 58.485,
@@ -482,9 +525,9 @@
     "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 27.62172465585172,
-   "driftY": 7.744310484267771,
-   "dolly": 0.03262374580837786,
+   "driftX": 24.115406217053533,
+   "driftY": 6.800301673822105,
+   "dolly": 0.045586577458307145,
    "transition": "cut",
    "captions": [
     {
@@ -501,7 +544,7 @@
    "talking": true
   },
   {
-   "i": 17,
+   "i": 19,
    "scene": "p1Layers",
    "t0": 58.485,
    "t1": 60.797,
@@ -514,9 +557,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 19.63897165423259,
-   "driftY": 5.595107753062621,
-   "dolly": 0.03775784004712478,
+   "driftX": 20.60923720523715,
+   "driftY": 5.856333093717694,
+   "dolly": 0.06893279211828486,
    "transition": "cut",
    "captions": [
     {
@@ -528,7 +571,7 @@
    "talking": true
   },
   {
-   "i": 18,
+   "i": 20,
    "scene": "p1System",
    "t0": 60.797,
    "t1": 65.117,
@@ -541,9 +584,9 @@
     "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 24.115406217053533,
-   "driftY": 6.800301673822105,
-   "dolly": 0.045586577458307145,
+   "driftX": 17.3441800638102,
+   "driftY": 4.9772792479489,
+   "dolly": 0.03887171419803054,
    "transition": "cut",
    "captions": [
     {
@@ -560,22 +603,22 @@
    "talking": true
   },
   {
-   "i": 19,
+   "i": 21,
    "scene": "p1System",
    "t0": 65.117,
    "t1": 71.487,
    "dur": 6.37,
    "frames": 153,
-   "framing": 3,
+   "framing": 1,
    "cam": {
-    "x": 0,
-    "y": 40,
-    "zoom": 1.55,
+    "x": -110,
+    "y": 0,
+    "zoom": 1.45,
     "rot": 0
    },
-   "driftX": 15.471585172694176,
-   "driftY": 4.473119084956124,
-   "dolly": 0.06596321805147455,
+   "driftX": 10.168408900033683,
+   "driftY": 3.045340857701376,
+   "dolly": 0.06651589611312375,
    "transition": "cut",
    "captions": [
     {
@@ -592,7 +635,7 @@
    "talking": true
   },
   {
-   "i": 20,
+   "i": 22,
    "scene": "p1System",
    "t0": 71.487,
    "t1": 75.964,
@@ -605,9 +648,9 @@
     "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 17.3441800638102,
-   "driftY": 4.9772792479489,
-   "dolly": 0.03887171419803054,
+   "driftX": 22.6503616143018,
+   "driftY": 6.405866588465869,
+   "dolly": 0.02731200696900487,
    "transition": "cut",
    "captions": [
     {
@@ -619,7 +662,7 @@
    "talking": true
   },
   {
-   "i": 21,
+   "i": 23,
    "scene": "p1Layers",
    "t0": 75.964,
    "t1": 81.39,
@@ -632,9 +675,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 15.309421138837934,
-   "driftY": 4.429459537379444,
-   "dolly": 0.020913740519899877,
+   "driftX": 16.77818633057177,
+   "driftY": 4.824896319769323,
+   "dolly": 0.02534566314890981,
    "transition": "cut",
    "captions": [
     {
@@ -651,7 +694,7 @@
    "talking": true
   },
   {
-   "i": 22,
+   "i": 24,
    "scene": "p1PassParcel",
    "t0": 81.39,
    "t1": 84.477,
@@ -664,9 +707,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 28.988805888220668,
-   "driftY": 8.11237081605941,
-   "dolly": 0.03235684306593612,
+   "driftX": 28.740773098077625,
+   "driftY": 8.045592757174745,
+   "dolly": 0.06278604098362849,
    "transition": "cut",
    "captions": [
     {
@@ -678,22 +721,22 @@
    "talking": true
   },
   {
-   "i": 23,
+   "i": 25,
    "scene": "p1PassParcel",
    "t0": 84.477,
    "t1": 89.57,
    "dur": 5.093,
    "frames": 122,
-   "framing": 2,
+   "framing": 1,
    "cam": {
-    "x": -110,
-    "y": 20,
-    "zoom": 1.1,
+    "x": 120,
+    "y": -30,
+    "zoom": 1.15,
     "rot": 0
    },
-   "driftX": 14.872944035101682,
-   "driftY": 4.311946470988914,
-   "dolly": 0.06406751382630319,
+   "driftX": 24.382404810748994,
+   "driftY": 6.872185910586268,
+   "dolly": 0.04198117797961459,
    "transition": "cut",
    "captions": [
     {
@@ -710,66 +753,12 @@
    "talking": true
   },
   {
-   "i": 24,
+   "i": 26,
    "scene": "p2Many",
    "t0": 89.57,
    "t1": 91.971,
    "dur": 2.401,
    "frames": 58,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 1,
-    "rot": 0
-   },
-   "driftX": 32.76123979175463,
-   "driftY": 9.128026097780094,
-   "dolly": 0.03947518128436059,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "Here's the first major trick bridges use.",
-     "s": 89.57,
-     "e": 91.971
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 25,
-   "scene": "p2Many",
-   "t0": 91.971,
-   "t1": 96.773,
-   "dur": 4.802,
-   "frames": 115,
-   "framing": 1,
-   "cam": {
-    "x": -70,
-    "y": -10,
-    "zoom": 1.2,
-    "rot": 0
-   },
-   "driftX": 25.428794582840055,
-   "driftY": 7.153906233841553,
-   "dolly": 0.06692033613100648,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "They don't just let one tiny section handle all the weight.",
-     "s": 92.664,
-     "e": 96.773
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 26,
-   "scene": "p2Many",
-   "t0": 96.773,
-   "t1": 99.324,
-   "dur": 2.551,
-   "frames": 61,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -783,6 +772,60 @@
    "transition": "cut",
    "captions": [
     {
+     "text": "Here's the first major trick bridges use.",
+     "s": 89.57,
+     "e": 91.971
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 27,
+   "scene": "p2Many",
+   "t0": 91.971,
+   "t1": 96.773,
+   "dur": 4.802,
+   "frames": 115,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 25.585572701413184,
+   "driftY": 7.19611572730355,
+   "dolly": 0.04209253539331258,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They don't just let one tiny section handle all the weight.",
+     "s": 92.664,
+     "e": 96.773
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 28,
+   "scene": "p2Many",
+   "t0": 96.773,
+   "t1": 99.324,
+   "dur": 2.551,
+   "frames": 61,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 27.574171595275402,
+   "driftY": 7.731507737189531,
+   "dolly": 0.02264194349292666,
+   "transition": "cut",
+   "captions": [
+    {
      "text": "They distribute loads across the structure.",
      "s": 96.773,
      "e": 99.324
@@ -791,7 +834,7 @@
    "talking": true
   },
   {
-   "i": 27,
+   "i": 29,
    "scene": "p2Stick",
    "t0": 99.324,
    "t1": 102.482,
@@ -804,9 +847,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 17.580659419298172,
-   "driftY": 5.040946766734123,
-   "dolly": 0.03971548856236041,
+   "driftX": 31.36272925371304,
+   "driftY": 8.751504029845819,
+   "dolly": 0.03073301989817992,
    "transition": "cut",
    "captions": [
     {
@@ -818,22 +861,22 @@
    "talking": true
   },
   {
-   "i": 28,
+   "i": 30,
    "scene": "p2Stick",
    "t0": 102.482,
    "t1": 104.454,
    "dur": 1.972,
    "frames": 47,
-   "framing": 0,
+   "framing": 1,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "y": -20,
+    "zoom": 1.25,
     "rot": 0
    },
-   "driftX": 23.84285954432562,
-   "driftY": 6.726923723472282,
-   "dolly": 0.06351335340179504,
+   "driftX": 16.65940929017961,
+   "driftY": 4.792917885817587,
+   "dolly": 0.03769612920470536,
    "transition": "cut",
    "captions": [
     {
@@ -845,7 +888,7 @@
    "talking": true
   },
   {
-   "i": 29,
+   "i": 31,
    "scene": "p2Many",
    "t0": 104.454,
    "t1": 110.325,
@@ -858,9 +901,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 10.20978660788387,
-   "driftY": 3.0564810098148882,
-   "dolly": 0.06676839264575392,
+   "driftX": 19.11471610236913,
+   "driftY": 5.4539620275609195,
+   "dolly": 0.06059215019224212,
    "transition": "cut",
    "captions": [
     {
@@ -877,7 +920,7 @@
    "talking": true
   },
   {
-   "i": 30,
+   "i": 32,
    "scene": "p2Many",
    "t0": 110.325,
    "t1": 116.645,
@@ -890,9 +933,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 28.397233977448195,
-   "driftY": 7.953101455466822,
-   "dolly": 0.059075346617028124,
+   "driftX": 28.20305331191048,
+   "driftY": 7.90082204551436,
+   "dolly": 0.020914332550019028,
    "transition": "cut",
    "captions": [
     {
@@ -914,7 +957,7 @@
    "talking": true
   },
   {
-   "i": 31,
+   "i": 33,
    "scene": "p2Many",
    "t0": 116.645,
    "t1": 120.565,
@@ -927,9 +970,9 @@
     "zoom": 1.05,
     "rot": 0
    },
-   "driftX": 19.11471610236913,
-   "driftY": 5.4539620275609195,
-   "dolly": 0.06059215019224212,
+   "driftX": 24.76082501001656,
+   "driftY": 6.9740682719275355,
+   "dolly": 0.027491201511584223,
    "transition": "cut",
    "captions": [
     {
@@ -941,28 +984,28 @@
    "talking": true
   },
   {
-   "i": 32,
+   "i": 34,
    "scene": "p2Many",
    "t0": 120.565,
    "t1": 122.985,
    "dur": 2.42,
    "frames": 58,
-   "framing": 1,
+   "framing": 2,
    "cam": {
-    "x": -70,
-    "y": -10,
-    "zoom": 1.2,
+    "x": 80,
+    "y": 10,
+    "zoom": 1.05,
     "rot": 0
    },
-   "driftX": 28.20305331191048,
-   "driftY": 7.90082204551436,
-   "dolly": 0.020914332550019028,
+   "driftX": 16.76044541178271,
+   "driftY": 4.820119918556884,
+   "dolly": 0.03592785191023722,
    "transition": "cut",
    "captions": [],
    "talking": true
   },
   {
-   "i": 33,
+   "i": 35,
    "scene": "p2Teamwork",
    "t0": 122.985,
    "t1": 126.105,
@@ -975,9 +1018,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 10.909929612651467,
-   "driftY": 3.2449810495600104,
-   "dolly": 0.022733098529279232,
+   "driftX": 11.384515917859972,
+   "driftY": 3.3727542855776846,
+   "dolly": 0.0597805460379459,
    "transition": "cut",
    "captions": [
     {
@@ -994,23 +1037,23 @@
    "talking": true
   },
   {
-   "i": 34,
+   "i": 36,
    "scene": "p2Teamwork",
    "t0": 126.105,
    "t1": 128.612,
    "dur": 2.507,
    "frames": 60,
-   "framing": 0,
+   "framing": 1,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "y": -10,
+    "zoom": 1.2,
     "rot": 0
    },
-   "driftX": 14.16486303973943,
-   "driftY": 4.1213092799298465,
-   "dolly": 0.06344335744390264,
-   "transition": "cut",
+   "driftX": 24.120241957250983,
+   "driftY": 6.8016036038752645,
+   "dolly": 0.04413469762541354,
+   "transition": "dissolve",
    "captions": [
     {
      "text": "instead of trying to carry everything alone.",
@@ -1021,22 +1064,22 @@
    "talking": true
   },
   {
-   "i": 35,
+   "i": 37,
    "scene": "p2Teamwork",
    "t0": 128.612,
    "t1": 132.021,
    "dur": 3.409,
    "frames": 82,
-   "framing": 1,
+   "framing": 0,
    "cam": {
     "x": 0,
-    "y": -10,
-    "zoom": 1.2,
+    "y": 0,
+    "zoom": 1,
     "rot": 0
    },
-   "driftX": 11.384515917859972,
-   "driftY": 3.3727542855776846,
-   "dolly": 0.0597805460379459,
+   "driftX": 10.500359699130058,
+   "driftY": 3.134712226688862,
+   "dolly": 0.024704208753537387,
    "transition": "cut",
    "captions": [
     {
@@ -1053,23 +1096,23 @@
    "talking": true
   },
   {
-   "i": 36,
+   "i": 38,
    "scene": "p2Teamwork",
    "t0": 132.021,
    "t1": 135.93,
    "dur": 3.909,
    "frames": 94,
-   "framing": 1,
+   "framing": 0,
    "cam": {
     "x": 0,
-    "y": -10,
-    "zoom": 1.2,
+    "y": 0,
+    "zoom": 1,
     "rot": 0
    },
-   "driftX": 24.120241957250983,
-   "driftY": 6.8016036038752645,
-   "dolly": 0.04413469762541354,
-   "transition": "dissolve",
+   "driftX": 28.169399061240256,
+   "driftY": 7.89176128571853,
+   "dolly": 0.05905720177572221,
+   "transition": "cut",
    "captions": [
     {
      "text": "they're passing around several thousand tons of responsibility.",
@@ -1080,7 +1123,7 @@
    "talking": true
   },
   {
-   "i": 37,
+   "i": 39,
    "scene": "p3Compression",
    "t0": 135.93,
    "t1": 138.693,
@@ -1093,9 +1136,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 11.483542172703892,
-   "driftY": 3.3994152003433555,
-   "dolly": 0.06195483890362084,
+   "driftX": 20.694120557047427,
+   "driftY": 5.879186303820461,
+   "dolly": 0.029281076828483493,
    "transition": "cut",
    "captions": [
     {
@@ -1107,22 +1150,22 @@
    "talking": true
   },
   {
-   "i": 38,
+   "i": 40,
    "scene": "p3Compression",
    "t0": 138.693,
    "t1": 142.895,
    "dur": 4.202,
    "frames": 101,
-   "framing": 0,
+   "framing": 2,
    "cam": {
-    "x": 0,
+    "x": -90,
     "y": 0,
-    "zoom": 1,
+    "zoom": 1.1,
     "rot": 0
    },
-   "driftX": 15.914102960843593,
-   "driftY": 4.59225848945789,
-   "dolly": 0.037186063760891556,
+   "driftX": 30.73121301177889,
+   "driftY": 8.581480426248163,
+   "dolly": 0.057964163185097284,
    "transition": "cut",
    "captions": [
     {
@@ -1134,7 +1177,7 @@
    "talking": true
   },
   {
-   "i": 39,
+   "i": 41,
    "scene": "p3Compression",
    "t0": 142.895,
    "t1": 146.197,
@@ -1147,9 +1190,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 20.694120557047427,
-   "driftY": 5.879186303820461,
-   "dolly": 0.029281076828483493,
+   "driftX": 20.627411319408566,
+   "driftY": 5.861226124456152,
+   "dolly": 0.06765468421392143,
    "transition": "cut",
    "captions": [
     {
@@ -1166,28 +1209,28 @@
    "talking": true
   },
   {
-   "i": 40,
+   "i": 42,
    "scene": "p3Compression",
    "t0": 146.197,
    "t1": 148.345,
    "dur": 2.148,
    "frames": 52,
-   "framing": 2,
+   "framing": 1,
    "cam": {
-    "x": -90,
-    "y": 0,
-    "zoom": 1.1,
+    "x": 0,
+    "y": -30,
+    "zoom": 1.35,
     "rot": 0
    },
-   "driftX": 30.73121301177889,
-   "driftY": 8.581480426248163,
-   "dolly": 0.057964163185097284,
+   "driftX": 28.061773490626365,
+   "driftY": 7.862785170553252,
+   "dolly": 0.05697108437772841,
    "transition": "cut",
    "captions": [],
    "talking": true
   },
   {
-   "i": 41,
+   "i": 43,
    "scene": "p3Compression",
    "t0": 148.345,
    "t1": 152.218,
@@ -1200,9 +1243,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 20.627411319408566,
-   "driftY": 5.861226124456152,
-   "dolly": 0.06765468421392143,
+   "driftX": 12.117079734802246,
+   "driftY": 3.5699830055236816,
+   "dolly": 0.06983848769916222,
    "transition": "cut",
    "captions": [
     {
@@ -1219,7 +1262,7 @@
    "talking": true
   },
   {
-   "i": 42,
+   "i": 44,
    "scene": "p3Compression",
    "t0": 152.218,
    "t1": 156.549,
@@ -1232,9 +1275,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 28.061773490626365,
-   "driftY": 7.862785170553252,
-   "dolly": 0.05697108437772841,
+   "driftX": 34.11252163304016,
+   "driftY": 9.491832747356966,
+   "dolly": 0.06102507348870859,
    "transition": "cut",
    "captions": [
     {
@@ -1246,23 +1289,23 @@
    "talking": true
   },
   {
-   "i": 43,
+   "i": 45,
    "scene": "p3Compression",
    "t0": 156.549,
    "t1": 159.067,
    "dur": 2.518,
    "frames": 60,
-   "framing": 0,
+   "framing": 2,
    "cam": {
-    "x": 0,
+    "x": -90,
     "y": 0,
-    "zoom": 1,
+    "zoom": 1.1,
     "rot": 0
    },
-   "driftX": 12.117079734802246,
-   "driftY": 3.5699830055236816,
-   "dolly": 0.06983848769916222,
-   "transition": "cut",
+   "driftX": 14.720843494404107,
+   "driftY": 4.27099632541649,
+   "dolly": 0.054543651354033496,
+   "transition": "dissolve",
    "captions": [
     {
      "text": "That's also compression.",
@@ -1273,7 +1316,7 @@
    "talking": true
   },
   {
-   "i": 44,
+   "i": 46,
    "scene": "p3Compression",
    "t0": 159.067,
    "t1": 162.444,
@@ -1286,9 +1329,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 34.11252163304016,
-   "driftY": 9.491832747356966,
-   "dolly": 0.06102507348870859,
+   "driftX": 30.875775238499045,
+   "driftY": 8.620401025749743,
+   "dolly": 0.04788665450643748,
    "transition": "cut",
    "captions": [
     {
@@ -1305,28 +1348,28 @@
    "talking": true
   },
   {
-   "i": 45,
+   "i": 47,
    "scene": "p3Compression",
    "t0": 162.444,
    "t1": 164.448,
    "dur": 2.004,
    "frames": 48,
-   "framing": 2,
+   "framing": 1,
    "cam": {
-    "x": -90,
-    "y": 0,
-    "zoom": 1.1,
+    "x": 0,
+    "y": -30,
+    "zoom": 1.35,
     "rot": 0
    },
-   "driftX": 14.720843494404107,
-   "driftY": 4.27099632541649,
-   "dolly": 0.054543651354033496,
-   "transition": "dissolve",
+   "driftX": 15.579633938148618,
+   "driftY": 4.502209137193859,
+   "dolly": 0.04883467697538436,
+   "transition": "cut",
    "captions": [],
    "talking": true
   },
   {
-   "i": 46,
+   "i": 48,
    "scene": "p3Tension",
    "t0": 164.448,
    "t1": 166.891,
@@ -1339,9 +1382,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 15.555939179845154,
-   "driftY": 4.49582977918908,
-   "dolly": 0.05859300425974652,
+   "driftX": 20.275150140281767,
+   "driftY": 5.766386576229706,
+   "dolly": 0.06435154900420458,
    "transition": "cut",
    "captions": [
     {
@@ -1358,7 +1401,7 @@
    "talking": true
   },
   {
-   "i": 47,
+   "i": 49,
    "scene": "p3Tension",
    "t0": 166.891,
    "t1": 170.837,
@@ -1371,9 +1414,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 23.2310058507137,
-   "driftY": 6.562193882884458,
-   "dolly": 0.046246734906453646,
+   "driftX": 25.31396887032315,
+   "driftY": 7.122991618933156,
+   "dolly": 0.05305845445720479,
    "transition": "cut",
    "captions": [
     {
@@ -1385,7 +1428,7 @@
    "talking": true
   },
   {
-   "i": 48,
+   "i": 50,
    "scene": "p3Tension",
    "t0": 170.837,
    "t1": 173.29,
@@ -1398,9 +1441,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 20.275150140281767,
-   "driftY": 5.766386576229706,
-   "dolly": 0.06435154900420458,
+   "driftX": 31.614865189883858,
+   "driftY": 8.819386781891808,
+   "dolly": 0.03145174368284643,
    "transition": "cut",
    "captions": [
     {
@@ -1417,7 +1460,7 @@
    "talking": true
   },
   {
-   "i": 49,
+   "i": 51,
    "scene": "p3ConcreteSteel",
    "t0": 173.29,
    "t1": 176.27,
@@ -1430,9 +1473,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 23.547022953629494,
-   "driftY": 6.647275410592556,
-   "dolly": 0.04445503865601495,
+   "driftX": 32.75665144994855,
+   "driftY": 9.126790774986148,
+   "dolly": 0.055149491019546984,
    "transition": "cut",
    "captions": [
     {
@@ -1444,7 +1487,7 @@
    "talking": true
   },
   {
-   "i": 50,
+   "i": 52,
    "scene": "p3ConcreteSteel",
    "t0": 176.27,
    "t1": 181.572,
@@ -1457,9 +1500,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 34.41371111664921,
-   "driftY": 9.572922223713249,
-   "dolly": 0.03182942531304434,
+   "driftX": 12.071955395396799,
+   "driftY": 3.5578341449145228,
+   "dolly": 0.06987951796501875,
    "transition": "cut",
    "captions": [
     {
@@ -1471,7 +1514,7 @@
    "talking": true
   },
   {
-   "i": 51,
+   "i": 53,
    "scene": "p3ConcreteSteel",
    "t0": 181.572,
    "t1": 187.257,
@@ -1484,9 +1527,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 32.75665144994855,
-   "driftY": 9.126790774986148,
-   "dolly": 0.055149491019546984,
+   "driftX": 25.321945664472878,
+   "driftY": 7.1251392173580825,
+   "dolly": 0.06710783269256354,
    "transition": "cut",
    "captions": [
     {
@@ -1503,7 +1546,7 @@
    "talking": true
   },
   {
-   "i": 52,
+   "i": 54,
    "scene": "p3ConcreteSteel",
    "t0": 187.257,
    "t1": 191.819,
@@ -1516,9 +1559,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 12.071955395396799,
-   "driftY": 3.5578341449145228,
-   "dolly": 0.06987951796501875,
+   "driftX": 26.256389250513166,
+   "driftY": 7.376720182830468,
+   "dolly": 0.04339361907215789,
    "transition": "cut",
    "captions": [
     {
@@ -1535,22 +1578,22 @@
    "talking": true
   },
   {
-   "i": 53,
+   "i": 55,
    "scene": "p3ConcreteSteel",
    "t0": 191.819,
    "t1": 196.327,
    "dur": 4.508,
    "frames": 108,
-   "framing": 1,
+   "framing": 2,
    "cam": {
-    "x": 0,
-    "y": -40,
-    "zoom": 1.3,
+    "x": 90,
+    "y": 10,
+    "zoom": 1.1,
     "rot": 0
    },
-   "driftX": 25.321945664472878,
-   "driftY": 7.1251392173580825,
-   "dolly": 0.06710783269256354,
+   "driftX": 34.82057682191953,
+   "driftY": 9.682462990516797,
+   "dolly": 0.045080158852506436,
    "transition": "cut",
    "captions": [
     {
@@ -1562,7 +1605,7 @@
    "talking": true
   },
   {
-   "i": 54,
+   "i": 56,
    "scene": "p3ConcreteSteel",
    "t0": 196.327,
    "t1": 202.47,
@@ -1575,9 +1618,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 26.256389250513166,
-   "driftY": 7.376720182830468,
-   "dolly": 0.04339361907215789,
+   "driftX": 31.050450252834707,
+   "driftY": 8.667428914224729,
+   "dolly": 0.04489726417697966,
    "transition": "cut",
    "captions": [
     {
@@ -1599,22 +1642,22 @@
    "talking": true
   },
   {
-   "i": 55,
+   "i": 57,
    "scene": "p3ConcreteSteel",
    "t0": 202.47,
    "t1": 206.118,
    "dur": 3.648,
    "frames": 88,
-   "framing": 0,
+   "framing": 1,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "y": -40,
+    "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 34.82057682191953,
-   "driftY": 9.682462990516797,
-   "dolly": 0.045080158852506436,
+   "driftX": 16.779441834427416,
+   "driftY": 4.8252343400381505,
+   "dolly": 0.04355370603036136,
    "transition": "cut",
    "captions": [
     {
@@ -1631,28 +1674,28 @@
    "talking": true
   },
   {
-   "i": 56,
+   "i": 58,
    "scene": "p3ConcreteSteel",
    "t0": 206.118,
    "t1": 209.23,
    "dur": 3.112,
    "frames": 75,
-   "framing": 1,
+   "framing": 2,
    "cam": {
-    "x": 0,
-    "y": -40,
-    "zoom": 1.3,
+    "x": 90,
+    "y": 10,
+    "zoom": 1.1,
     "rot": 0
    },
-   "driftX": 31.050450252834707,
-   "driftY": 8.667428914224729,
-   "dolly": 0.04489726417697966,
+   "driftX": 24.366724935825914,
+   "driftY": 6.867964405799285,
+   "dolly": 0.05177446107147261,
    "transition": "cut",
    "captions": [],
    "talking": true
   },
   {
-   "i": 57,
+   "i": 59,
    "scene": "p4Triangles",
    "t0": 209.23,
    "t1": 213.693,
@@ -1665,9 +1708,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 16.757771786302328,
-   "driftY": 4.819400096312165,
-   "dolly": 0.06797843672567978,
+   "driftX": 33.52296530967578,
+   "driftY": 9.33310604491271,
+   "dolly": 0.028581245387904346,
    "transition": "cut",
    "captions": [
     {
@@ -1679,7 +1722,7 @@
    "talking": true
   },
   {
-   "i": 58,
+   "i": 60,
    "scene": "p4Geom",
    "t0": 213.693,
    "t1": 217.774,
@@ -1692,9 +1735,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 17.13189180707559,
-   "driftY": 4.920124717289582,
-   "dolly": 0.06942718840902672,
+   "driftX": 16.794370028190315,
+   "driftY": 4.829253469128162,
+   "dolly": 0.04905776764964685,
    "transition": "cut",
    "captions": [
     {
@@ -1711,7 +1754,7 @@
    "talking": true
   },
   {
-   "i": 59,
+   "i": 61,
    "scene": "p4Triangles",
    "t0": 217.774,
    "t1": 219.923,
@@ -1724,9 +1767,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 33.52296530967578,
-   "driftY": 9.33310604491271,
-   "dolly": 0.028581245387904346,
+   "driftX": 22.183181467000395,
+   "driftY": 6.280087318038568,
+   "dolly": 0.05501342171803117,
    "transition": "cut",
    "captions": [
     {
@@ -1738,7 +1781,7 @@
    "talking": true
   },
   {
-   "i": 60,
+   "i": 62,
    "scene": "p4Triangles",
    "t0": 219.923,
    "t1": 223.042,
@@ -1751,9 +1794,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 24.09307382069528,
-   "driftY": 6.794289105571806,
-   "dolly": 0.037499155213590714,
+   "driftX": 14.432535719592124,
+   "driftY": 4.193375001428649,
+   "dolly": 0.026290759518742563,
    "transition": "cut",
    "captions": [
     {
@@ -1765,7 +1808,7 @@
    "talking": true
   },
   {
-   "i": 61,
+   "i": 63,
    "scene": "p4Geom",
    "t0": 223.042,
    "t1": 229.511,
@@ -1778,9 +1821,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 12.597178517840803,
-   "driftY": 3.6992403701879084,
-   "dolly": 0.0612080166162923,
+   "driftX": 12.96905534202233,
+   "driftY": 3.7993610536213964,
+   "dolly": 0.062384314455557616,
    "transition": "cut",
    "captions": [
     {
@@ -1802,7 +1845,7 @@
    "talking": true
   },
   {
-   "i": 62,
+   "i": 64,
    "scene": "p4Geom",
    "t0": 229.511,
    "t1": 234.449,
@@ -1815,9 +1858,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 26.728365311399102,
-   "driftY": 7.503790660761297,
-   "dolly": 0.06889509482309222,
+   "driftX": 25.450169693678617,
+   "driftY": 7.159661071375012,
+   "dolly": 0.05487700195983053,
    "transition": "cut",
    "captions": [
     {
@@ -1829,7 +1872,7 @@
    "talking": true
   },
   {
-   "i": 63,
+   "i": 65,
    "scene": "p4Triangles",
    "t0": 234.449,
    "t1": 237.405,
@@ -1842,9 +1885,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 25.927578688133508,
-   "driftY": 7.288194262189791,
-   "dolly": 0.05503773512784392,
+   "driftX": 16.834556400310248,
+   "driftY": 4.840072877006605,
+   "dolly": 0.051860962137579916,
    "transition": "cut",
    "captions": [
     {
@@ -1856,22 +1899,22 @@
    "talking": true
   },
   {
-   "i": 64,
+   "i": 66,
    "scene": "p4Triangles",
    "t0": 237.405,
    "t1": 243.16,
    "dur": 5.755,
    "frames": 138,
-   "framing": 2,
+   "framing": 3,
    "cam": {
-    "x": 100,
-    "y": 20,
-    "zoom": 1.05,
+    "x": 0,
+    "y": -50,
+    "zoom": 1.25,
     "rot": 0
    },
-   "driftX": 24.017992234788835,
-   "driftY": 6.774074832443148,
-   "dolly": 0.04830823956755921,
+   "driftX": 35.062944553326815,
+   "driftY": 9.747715841280296,
+   "dolly": 0.04973648357437924,
    "transition": "cut",
    "captions": [
     {
@@ -1888,7 +1931,7 @@
    "talking": true
   },
   {
-   "i": 65,
+   "i": 67,
    "scene": "p4Triangles",
    "t0": 243.16,
    "t1": 248.147,
@@ -1901,9 +1944,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 16.834556400310248,
-   "driftY": 4.840072877006605,
-   "dolly": 0.051860962137579916,
+   "driftX": 24.676004179753363,
+   "driftY": 6.951231894548982,
+   "dolly": 0.026533711508382112,
    "transition": "cut",
    "captions": [
     {
@@ -1920,7 +1963,7 @@
    "talking": true
   },
   {
-   "i": 66,
+   "i": 68,
    "scene": "p4Triangles",
    "t0": 248.147,
    "t1": 251.08,
@@ -1933,9 +1976,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 35.062944553326815,
-   "driftY": 9.747715841280296,
-   "dolly": 0.04973648357437924,
+   "driftX": 33.54782179556787,
+   "driftY": 9.339798175729811,
+   "dolly": 0.038528412631712854,
    "transition": "cut",
    "captions": [
     {
@@ -1952,66 +1995,12 @@
    "talking": true
   },
   {
-   "i": 67,
+   "i": 69,
    "scene": "p4Triangles",
    "t0": 251.08,
    "t1": 254.631,
    "dur": 3.551,
    "frames": 85,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 1,
-    "rot": 0
-   },
-   "driftX": 24.676004179753363,
-   "driftY": 6.951231894548982,
-   "dolly": 0.026533711508382112,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "And together, they help transfer the load through the structure.",
-     "s": 251.08,
-     "e": 254.631
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 68,
-   "scene": "p4Triangles",
-   "t0": 254.631,
-   "t1": 258.03,
-   "dur": 3.399,
-   "frames": 82,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 1,
-    "rot": 0
-   },
-   "driftX": 33.54782179556787,
-   "driftY": 9.339798175729811,
-   "dolly": 0.038528412631712854,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "Think of it like building a giant metal spiderweb.",
-     "s": 254.631,
-     "e": 258.03
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 69,
-   "scene": "p4Triangles",
-   "t0": 258.03,
-   "t1": 261.392,
-   "dur": 3.362,
-   "frames": 81,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2025,9 +2014,9 @@
    "transition": "cut",
    "captions": [
     {
-     "text": "Except this spiderweb is specifically designed to carry trucks.",
-     "s": 258.395,
-     "e": 261.392
+     "text": "And together, they help transfer the load through the structure.",
+     "s": 251.08,
+     "e": 254.631
     }
    ],
    "talking": true
@@ -2035,10 +2024,10 @@
   {
    "i": 70,
    "scene": "p4Triangles",
-   "t0": 261.392,
-   "t1": 266.05,
-   "dur": 4.658,
-   "frames": 112,
+   "t0": 254.631,
+   "t1": 258.03,
+   "dur": 3.399,
+   "frames": 82,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2052,6 +2041,60 @@
    "transition": "cut",
    "captions": [
     {
+     "text": "Think of it like building a giant metal spiderweb.",
+     "s": 254.631,
+     "e": 258.03
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 71,
+   "scene": "p4Triangles",
+   "t0": 258.03,
+   "t1": 261.392,
+   "dur": 3.362,
+   "frames": 81,
+   "framing": 2,
+   "cam": {
+    "x": 100,
+    "y": 20,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 16.34798392513767,
+   "driftY": 4.709072595229372,
+   "dolly": 0.06984942814335228,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Except this spiderweb is specifically designed to carry trucks.",
+     "s": 258.395,
+     "e": 261.392
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 72,
+   "scene": "p4Spider",
+   "t0": 261.392,
+   "t1": 266.05,
+   "dur": 4.658,
+   "frames": 112,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 40,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 19.856972084846348,
+   "driftY": 5.653800176689401,
+   "dolly": 0.033055505545344206,
+   "transition": "cut",
+   "captions": [
+    {
      "text": "And hopefully, it doesn't have a spider the size of a bus living in it.",
      "s": 261.392,
      "e": 266.05
@@ -2060,7 +2103,7 @@
    "talking": true
   },
   {
-   "i": 71,
+   "i": 73,
    "scene": "p5Beam",
    "t0": 266.05,
    "t1": 268.632,
@@ -2073,9 +2116,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 17.17712521413341,
-   "driftY": 4.932302942266688,
-   "dolly": 0.04519371523521841,
+   "driftX": 15.096114618703723,
+   "driftY": 4.372030858881772,
+   "dolly": 0.033244164967909454,
    "transition": "cut",
    "captions": [
     {
@@ -2087,7 +2130,7 @@
    "talking": true
   },
   {
-   "i": 72,
+   "i": 74,
    "scene": "p5Beam",
    "t0": 268.632,
    "t1": 271.132,
@@ -2100,9 +2143,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 25.932196341454983,
-   "driftY": 7.289437476545572,
-   "dolly": 0.02538762320065871,
+   "driftX": 28.75968677410856,
+   "driftY": 8.050684900721535,
+   "dolly": 0.04862944173393771,
    "transition": "cut",
    "captions": [
     {
@@ -2114,7 +2157,7 @@
    "talking": true
   },
   {
-   "i": 73,
+   "i": 75,
    "scene": "p5Beam",
    "t0": 271.132,
    "t1": 275.951,
@@ -2127,9 +2170,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 15.096114618703723,
-   "driftY": 4.372030858881772,
-   "dolly": 0.033244164967909454,
+   "driftX": 23.19625068688765,
+   "driftY": 6.552836723392829,
+   "dolly": 0.043001743585336955,
    "transition": "cut",
    "captions": [
     {
@@ -2146,22 +2189,22 @@
    "talking": true
   },
   {
-   "i": 74,
+   "i": 76,
    "scene": "p5Beam",
    "t0": 275.951,
    "t1": 279.901,
    "dur": 3.95,
    "frames": 95,
-   "framing": 0,
+   "framing": 1,
    "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 0.95,
+    "x": -100,
+    "y": 10,
+    "zoom": 1.15,
     "rot": 0
    },
-   "driftX": 28.75968677410856,
-   "driftY": 8.050684900721535,
-   "dolly": 0.04862944173393771,
+   "driftX": 22.541178634855896,
+   "driftY": 6.376471170922741,
+   "dolly": 0.055867551341652874,
    "transition": "cut",
    "captions": [
     {
@@ -2173,7 +2216,7 @@
    "talking": true
   },
   {
-   "i": 75,
+   "i": 77,
    "scene": "p5Beam",
    "t0": 279.901,
    "t1": 283.829,
@@ -2186,9 +2229,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 23.19625068688765,
-   "driftY": 6.552836723392829,
-   "dolly": 0.043001743585336955,
+   "driftX": 13.206060355529189,
+   "driftY": 3.863170095719397,
+   "dolly": 0.03105219350429252,
    "transition": "cut",
    "captions": [
     {
@@ -2205,7 +2248,7 @@
    "talking": true
   },
   {
-   "i": 76,
+   "i": 78,
    "scene": "p5Beam",
    "t0": 283.829,
    "t1": 287.757,
@@ -2218,9 +2261,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 22.541178634855896,
-   "driftY": 6.376471170922741,
-   "dolly": 0.055867551341652874,
+   "driftX": 14.66825112933293,
+   "driftY": 4.256836842512712,
+   "dolly": 0.0663412208831869,
    "transition": "cut",
    "captions": [
     {
@@ -2237,7 +2280,7 @@
    "talking": true
   },
   {
-   "i": 77,
+   "i": 79,
    "scene": "p5Beam",
    "t0": 287.757,
    "t1": 293.531,
@@ -2250,9 +2293,9 @@
     "zoom": 1.05,
     "rot": 0
    },
-   "driftX": 13.206060355529189,
-   "driftY": 3.863170095719397,
-   "dolly": 0.03105219350429252,
+   "driftX": 30.281094012781978,
+   "driftY": 8.46029454190284,
+   "dolly": 0.05932349809911103,
    "transition": "cut",
    "captions": [
     {
@@ -2264,60 +2307,12 @@
    "talking": true
   },
   {
-   "i": 78,
+   "i": 80,
    "scene": "p5Beam",
    "t0": 293.531,
    "t1": 298.326,
    "dur": 4.795,
    "frames": 115,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 0.95,
-    "rot": 0
-   },
-   "driftX": 14.66825112933293,
-   "driftY": 4.256836842512712,
-   "dolly": 0.0663412208831869,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "The top and bottom portions of a bending beam experience different forces.",
-     "s": 293.531,
-     "e": 298.066
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 79,
-   "scene": "p5Beam",
-   "t0": 298.326,
-   "t1": 301.87,
-   "dur": 3.544,
-   "frames": 85,
-   "framing": 1,
-   "cam": {
-    "x": -100,
-    "y": 10,
-    "zoom": 1.15,
-    "rot": 0
-   },
-   "driftX": 30.281094012781978,
-   "driftY": 8.46029454190284,
-   "dolly": 0.05932349809911103,
-   "transition": "cut",
-   "captions": [],
-   "talking": true
-  },
-  {
-   "i": 80,
-   "scene": "p5Beam",
-   "t0": 301.87,
-   "t1": 307.011,
-   "dur": 5.141,
-   "frames": 123,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2331,6 +2326,54 @@
    "transition": "cut",
    "captions": [
     {
+     "text": "The top and bottom portions of a bending beam experience different forces.",
+     "s": 293.531,
+     "e": 298.066
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 81,
+   "scene": "p5Beam",
+   "t0": 298.326,
+   "t1": 301.87,
+   "dur": 3.544,
+   "frames": 85,
+   "framing": 1,
+   "cam": {
+    "x": -100,
+    "y": 10,
+    "zoom": 1.15,
+    "rot": 0
+   },
+   "driftX": 14.91744128242135,
+   "driftY": 4.3239264991134405,
+   "dolly": 0.04587964852573351,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 82,
+   "scene": "p5Beam",
+   "t0": 301.87,
+   "t1": 307.011,
+   "dur": 5.141,
+   "frames": 123,
+   "framing": 2,
+   "cam": {
+    "x": 90,
+    "y": -10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 22.098633653949946,
+   "driftY": 6.257324445294216,
+   "dolly": 0.044481765879318125,
+   "transition": "cut",
+   "captions": [
+    {
      "text": "the upper region is compressed, while the lower region is stretched.",
      "s": 302.539,
      "e": 307.011
@@ -2339,7 +2382,7 @@
    "talking": true
   },
   {
-   "i": 81,
+   "i": 83,
    "scene": "p5Beam",
    "t0": 307.011,
    "t1": 310.83,
@@ -2352,9 +2395,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 14.91744128242135,
-   "driftY": 4.3239264991134405,
-   "dolly": 0.04587964852573351,
+   "driftX": 34.542418228928,
+   "driftY": 9.607574138557538,
+   "dolly": 0.04815514374524355,
    "transition": "cut",
    "captions": [
     {
@@ -2371,7 +2414,7 @@
    "talking": true
   },
   {
-   "i": 82,
+   "i": 84,
    "scene": "p5Arch",
    "t0": 310.83,
    "t1": 312.373,
@@ -2384,9 +2427,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 15.938380420207977,
-   "driftY": 4.598794728517532,
-   "dolly": 0.040994621433783324,
+   "driftX": 26.650919299572706,
+   "driftY": 7.482939811423421,
+   "dolly": 0.05604061214718968,
    "transition": "cut",
    "captions": [
     {
@@ -2398,66 +2441,12 @@
    "talking": true
   },
   {
-   "i": 83,
+   "i": 85,
    "scene": "p5Arch",
    "t0": 312.373,
    "t1": 316.874,
    "dur": 4.501,
    "frames": 108,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 0.95,
-    "rot": 0
-   },
-   "driftX": 15.648347987793386,
-   "driftY": 4.520709073636681,
-   "dolly": 0.04827090899227188,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "These bridges use a curved arch to transfer loads mainly through compression.",
-     "s": 312.373,
-     "e": 316.874
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 84,
-   "scene": "p5Arch",
-   "t0": 316.874,
-   "t1": 322.1,
-   "dur": 5.226,
-   "frames": 125,
-   "framing": 2,
-   "cam": {
-    "x": -110,
-    "y": -10,
-    "zoom": 1.05,
-    "rot": 0
-   },
-   "driftX": 26.650919299572706,
-   "driftY": 7.482939811423421,
-   "dolly": 0.05604061214718968,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "The forces travel along the arch toward the supports at either end.",
-     "s": 317.305,
-     "e": 321.647
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 85,
-   "scene": "p5Arch",
-   "t0": 322.1,
-   "t1": 323.252,
-   "dur": 1.152,
-   "frames": 28,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2471,6 +2460,60 @@
    "transition": "cut",
    "captions": [
     {
+     "text": "These bridges use a curved arch to transfer loads mainly through compression.",
+     "s": 312.373,
+     "e": 316.874
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 86,
+   "scene": "p5Arch",
+   "t0": 316.874,
+   "t1": 322.1,
+   "dur": 5.226,
+   "frames": 125,
+   "framing": 2,
+   "cam": {
+    "x": -110,
+    "y": -10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 24.31019322294742,
+   "driftY": 6.852744329255074,
+   "dolly": 0.042970741416793315,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The forces travel along the arch toward the supports at either end.",
+     "s": 317.305,
+     "e": 321.647
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 87,
+   "scene": "p5Arch",
+   "t0": 322.1,
+   "t1": 323.252,
+   "dur": 1.152,
+   "frames": 28,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 24.304317638278008,
+   "driftY": 6.851162441074848,
+   "dolly": 0.06456148160388693,
+   "transition": "cut",
+   "captions": [
+    {
      "text": "But here's the catch.",
      "s": 322.1,
      "e": 323.252
@@ -2479,7 +2522,7 @@
    "talking": true
   },
   {
-   "i": 86,
+   "i": 88,
    "scene": "p5Arch",
    "t0": 323.252,
    "t1": 327.891,
@@ -2492,9 +2535,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 24.31019322294742,
-   "driftY": 6.852744329255074,
-   "dolly": 0.042970741416793315,
+   "driftX": 22.655889571178705,
+   "driftY": 6.407354884548113,
+   "dolly": 0.04660727808251977,
    "transition": "cut",
    "captions": [
     {
@@ -2511,22 +2554,22 @@
    "talking": true
   },
   {
-   "i": 87,
+   "i": 89,
    "scene": "p5Arch",
    "t0": 327.891,
    "t1": 330.838,
    "dur": 2.947,
    "frames": 71,
-   "framing": 0,
+   "framing": 1,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 0.95,
+    "y": 20,
+    "zoom": 1.2,
     "rot": 0
    },
-   "driftX": 24.304317638278008,
-   "driftY": 6.851162441074848,
-   "dolly": 0.06456148160388693,
+   "driftX": 15.553932140115649,
+   "driftY": 4.4952894223388284,
+   "dolly": 0.06987028860487045,
    "transition": "cut",
    "captions": [
     {
@@ -2538,29 +2581,51 @@
    "talking": true
   },
   {
-   "i": 88,
-   "scene": "p5Arch",
+   "i": 90,
+   "scene": "p5LeanWall",
    "t0": 330.838,
-   "t1": 336.783,
-   "dur": 5.945,
-   "frames": 143,
+   "t1": 333.17,
+   "dur": 2.332,
+   "frames": 56,
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 0.95,
+    "y": 10,
+    "zoom": 1,
     "rot": 0
    },
-   "driftX": 22.655889571178705,
-   "driftY": 6.407354884548113,
-   "dolly": 0.04660727808251977,
+   "driftX": 30.56094699539244,
+   "driftY": 8.53563957568258,
+   "dolly": 0.04506871270015836,
    "transition": "cut",
    "captions": [
     {
      "text": "It's like leaning against a wall.",
      "s": 330.838,
      "e": 333.17
-    },
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 91,
+   "scene": "p5LeanWall",
+   "t0": 333.17,
+   "t1": 336.783,
+   "dur": 3.613,
+   "frames": 87,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 33.17648077523336,
+   "driftY": 9.239821747178212,
+   "dolly": 0.05199849771335721,
+   "transition": "cut",
+   "captions": [
     {
      "text": "You push on the wall, and the wall pushes back.",
      "s": 333.17,
@@ -2570,8 +2635,8 @@
    "talking": true
   },
   {
-   "i": 89,
-   "scene": "p5Arch",
+   "i": 92,
+   "scene": "p5WallBridge",
    "t0": 336.783,
    "t1": 339.816,
    "dur": 3.033,
@@ -2579,13 +2644,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 0.95,
+    "y": -36,
+    "zoom": 1.14,
     "rot": 0
    },
-   "driftX": 15.553932140115649,
-   "driftY": 4.4952894223388284,
-   "dolly": 0.06987028860487045,
+   "driftX": 12.206848672125489,
+   "driftY": 3.594151565572247,
+   "dolly": 0.05081390355946497,
    "transition": "cut",
    "captions": [
     {
@@ -2597,93 +2662,12 @@
    "talking": true
   },
   {
-   "i": 90,
+   "i": 93,
    "scene": "p5Suspension",
    "t0": 339.816,
    "t1": 341.177,
    "dur": 1.361,
    "frames": 33,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": -10,
-    "zoom": 0.9,
-    "rot": 0
-   },
-   "driftX": 10.187247184570879,
-   "driftY": 3.0504127035383135,
-   "dolly": 0.040840648561716084,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "Then: suspension bridges.",
-     "s": 339.816,
-     "e": 340.841
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 91,
-   "scene": "p5Suspension",
-   "t0": 341.177,
-   "t1": 345.53,
-   "dur": 4.353,
-   "frames": 104,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": -10,
-    "zoom": 0.9,
-    "rot": 0
-   },
-   "driftX": 22.714585329871625,
-   "driftY": 6.423157588811591,
-   "dolly": 0.05721855417825282,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "These are the giants you often see crossing huge rivers and valleys.",
-     "s": 341.177,
-     "e": 345.53
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 92,
-   "scene": "p5Suspension",
-   "t0": 345.53,
-   "t1": 349.217,
-   "dur": 3.687,
-   "frames": 88,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": -10,
-    "zoom": 0.9,
-    "rot": 0
-   },
-   "driftX": 12.162567701656371,
-   "driftY": 3.5822297658305615,
-   "dolly": 0.042549935127608476,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "They use enormous main cables suspended between towers.",
-     "s": 345.53,
-     "e": 349.217
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 93,
-   "scene": "p5Suspension",
-   "t0": 349.217,
-   "t1": 352.132,
-   "dur": 2.915,
-   "frames": 70,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2697,9 +2681,9 @@
    "transition": "cut",
    "captions": [
     {
-     "text": "The roadway hangs from smaller vertical cables called suspenders.",
-     "s": 349.217,
-     "e": 352.132
+     "text": "Then: suspension bridges.",
+     "s": 339.816,
+     "e": 340.841
     }
    ],
    "talking": true
@@ -2707,15 +2691,15 @@
   {
    "i": 94,
    "scene": "p5Suspension",
-   "t0": 352.132,
-   "t1": 356.544,
-   "dur": 4.412,
-   "frames": 106,
-   "framing": 1,
+   "t0": 341.177,
+   "t1": 345.53,
+   "dur": 4.353,
+   "frames": 104,
+   "framing": 0,
    "cam": {
-    "x": -80,
-    "y": -40,
-    "zoom": 1.05,
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
     "rot": 0
    },
    "driftX": 34.29698903625831,
@@ -2724,9 +2708,9 @@
    "transition": "cut",
    "captions": [
     {
-     "text": "The load travels from the deck, through the suspenders,",
-     "s": 352.928,
-     "e": 356.544
+     "text": "These are the giants you often see crossing huge rivers and valleys.",
+     "s": 341.177,
+     "e": 345.53
     }
    ],
    "talking": true
@@ -2734,10 +2718,10 @@
   {
    "i": 95,
    "scene": "p5Suspension",
-   "t0": 356.544,
-   "t1": 360.488,
-   "dur": 3.944,
-   "frames": 95,
+   "t0": 345.53,
+   "t1": 349.217,
+   "dur": 3.687,
+   "frames": 88,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2751,9 +2735,9 @@
    "transition": "cut",
    "captions": [
     {
-     "text": "to the main cables, then toward the towers and cable anchorages.",
-     "s": 356.708,
-     "e": 360.488
+     "text": "They use enormous main cables suspended between towers.",
+     "s": 345.53,
+     "e": 349.217
     }
    ],
    "talking": true
@@ -2761,10 +2745,10 @@
   {
    "i": 96,
    "scene": "p5Suspension",
-   "t0": 360.488,
-   "t1": 363.349,
-   "dur": 2.861,
-   "frames": 69,
+   "t0": 349.217,
+   "t1": 353.949,
+   "dur": 4.732,
+   "frames": 114,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2778,9 +2762,14 @@
    "transition": "cut",
    "captions": [
     {
-     "text": "The cables carry tension, while the towers mainly carry compression.",
-     "s": 360.488,
-     "e": 363.349
+     "text": "The roadway hangs from smaller vertical cables called suspenders.",
+     "s": 349.217,
+     "e": 352.928
+    },
+    {
+     "text": "The load travels from the deck, through the suspenders,",
+     "s": 352.928,
+     "e": 353.949
     }
    ],
    "talking": true
@@ -2788,10 +2777,10 @@
   {
    "i": 97,
    "scene": "p5Suspension",
-   "t0": 363.349,
-   "t1": 368.81,
-   "dur": 5.461,
-   "frames": 131,
+   "t0": 353.949,
+   "t1": 360.488,
+   "dur": 6.539,
+   "frames": 157,
    "framing": 2,
    "cam": {
     "x": 60,
@@ -2805,9 +2794,9 @@
    "transition": "cut",
    "captions": [
     {
-     "text": "Basically, it's an enormous hanging system holding an enormous road.",
-     "s": 364.663,
-     "e": 368.81
+     "text": "to the main cables, then toward the towers and cable anchorages.",
+     "s": 356.708,
+     "e": 360.488
     }
    ],
    "talking": true
@@ -2815,10 +2804,10 @@
   {
    "i": 98,
    "scene": "p5Suspension",
-   "t0": 368.81,
-   "t1": 370.756,
-   "dur": 1.946,
-   "frames": 47,
+   "t0": 360.488,
+   "t1": 363.349,
+   "dur": 2.861,
+   "frames": 69,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -2832,6 +2821,60 @@
    "transition": "cut",
    "captions": [
     {
+     "text": "The cables carry tension, while the towers mainly carry compression.",
+     "s": 360.488,
+     "e": 363.349
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 99,
+   "scene": "p5Suspension",
+   "t0": 363.349,
+   "t1": 368.81,
+   "dur": 5.461,
+   "frames": 131,
+   "framing": 1,
+   "cam": {
+    "x": -80,
+    "y": -40,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 18.934327739756554,
+   "driftY": 5.405395929934457,
+   "dolly": 0.04815478355623782,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Basically, it's an enormous hanging system holding an enormous road.",
+     "s": 364.663,
+     "e": 368.81
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 100,
+   "scene": "p5Suspension",
+   "t0": 368.81,
+   "t1": 370.756,
+   "dur": 1.946,
+   "frames": 47,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 25.79265277646482,
+   "driftY": 7.251868055202067,
+   "dolly": 0.051213433062657715,
+   "transition": "cut",
+   "captions": [
+    {
      "text": "And somehow, it all works.",
      "s": 368.81,
      "e": 370.756
@@ -2840,7 +2883,7 @@
    "talking": true
   },
   {
-   "i": 99,
+   "i": 101,
    "scene": "p5CableStayed",
    "t0": 370.756,
    "t1": 372.181,
@@ -2853,9 +2896,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 19.189794243779033,
-   "driftY": 5.474175373325124,
-   "dolly": 0.02654358813771978,
+   "driftX": 11.289927421603352,
+   "driftY": 3.347288151970133,
+   "dolly": 0.02248512022662908,
    "transition": "cut",
    "captions": [
     {
@@ -2867,7 +2910,7 @@
    "talking": true
   },
   {
-   "i": 100,
+   "i": 102,
    "scene": "p5CableStayed",
    "t0": 372.181,
    "t1": 376.784,
@@ -2880,9 +2923,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 19.988768432289362,
-   "driftY": 5.68928380869329,
-   "dolly": 0.053844710746780045,
+   "driftX": 11.509268033783883,
+   "driftY": 3.4063413937110454,
+   "dolly": 0.059376094203908006,
    "transition": "cut",
    "captions": [
     {
@@ -2899,22 +2942,22 @@
    "talking": true
   },
   {
-   "i": 101,
+   "i": 103,
    "scene": "p5CableStayed",
    "t0": 376.784,
    "t1": 382.461,
    "dur": 5.677,
    "frames": 136,
-   "framing": 2,
+   "framing": 0,
    "cam": {
-    "x": 70,
-    "y": 10,
-    "zoom": 1.05,
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 11.289927421603352,
-   "driftY": 3.347288151970133,
-   "dolly": 0.02248512022662908,
+   "driftX": 33.09231737162918,
+   "driftY": 9.217162369284779,
+   "dolly": 0.05791265623876825,
    "transition": "cut",
    "captions": [
     {
@@ -2926,29 +2969,51 @@
    "talking": true
   },
   {
-   "i": 102,
-   "scene": "p5CableStayed",
+   "i": 104,
+   "scene": "p5Orchestra",
    "t0": 382.461,
-   "t1": 388.54,
-   "dur": 6.079,
-   "frames": 146,
+   "t1": 386.332,
+   "dur": 3.871,
+   "frames": 93,
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 0.95,
+    "y": -6,
+    "zoom": 1.04,
     "rot": 0
    },
-   "driftX": 11.509268033783883,
-   "driftY": 3.4063413937110454,
-   "dolly": 0.059376094203908006,
+   "driftX": 18.770030085463077,
+   "driftY": 5.361161946086213,
+   "dolly": 0.05786733349552378,
    "transition": "cut",
    "captions": [
     {
      "text": "They can look a little like giant musical instruments.",
      "s": 382.461,
      "e": 385.891
-    },
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 105,
+   "scene": "p5Music",
+   "t0": 386.332,
+   "t1": 388.54,
+   "dur": 2.208,
+   "frames": 53,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.53263424662873,
+   "driftY": 9.066478451015428,
+   "dolly": 0.025897924827877433,
+   "transition": "cut",
+   "captions": [
     {
      "text": "Except nobody should attempt to play one.",
      "s": 386.332,
@@ -2958,7 +3023,7 @@
    "talking": true
   },
   {
-   "i": 103,
+   "i": 106,
    "scene": "p6Truck",
    "t0": 388.54,
    "t1": 394.902,
@@ -2971,9 +3036,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 30.0447155283764,
-   "driftY": 8.396654180716723,
-   "dolly": 0.0476073110057041,
+   "driftX": 27.2644600761123,
+   "driftY": 7.648123866645619,
+   "dolly": 0.02737478907685727,
    "transition": "cut",
    "captions": [
     {
@@ -2990,7 +3055,7 @@
    "talking": true
   },
   {
-   "i": 104,
+   "i": 107,
    "scene": "p6Truck",
    "t0": 394.902,
    "t1": 401.577,
@@ -3003,9 +3068,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 28.535435357131064,
-   "driftY": 7.990309519227594,
-   "dolly": 0.027203629973810168,
+   "driftX": 32.13551528006792,
+   "driftY": 8.959561806172132,
+   "dolly": 0.05949022995075211,
    "transition": "cut",
    "captions": [
     {
@@ -3022,7 +3087,7 @@
    "talking": true
   },
   {
-   "i": 105,
+   "i": 108,
    "scene": "p6Truck",
    "t0": 401.577,
    "t1": 406.239,
@@ -3035,9 +3100,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 26.338677891530097,
-   "driftY": 7.398874816950411,
-   "dolly": 0.03558573768706992,
+   "driftX": 27.05407253978774,
+   "driftY": 7.591481068404391,
+   "dolly": 0.026103463156614454,
    "transition": "cut",
    "captions": [
     {
@@ -3049,7 +3114,7 @@
    "talking": true
   },
   {
-   "i": 106,
+   "i": 109,
    "scene": "p6Truck",
    "t0": 406.239,
    "t1": 411.761,
@@ -3062,9 +3127,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 27.2644600761123,
-   "driftY": 7.648123866645619,
-   "dolly": 0.02737478907685727,
+   "driftX": 33.03258309420198,
+   "driftY": 9.20108006382361,
+   "dolly": 0.03955610896693543,
    "transition": "cut",
    "captions": [
     {
@@ -3081,7 +3146,7 @@
    "talking": true
   },
   {
-   "i": 107,
+   "i": 110,
    "scene": "p6Uneven",
    "t0": 411.761,
    "t1": 417.043,
@@ -3094,9 +3159,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 13.775019461289048,
-   "driftY": 4.0163513934239745,
-   "dolly": 0.024533593240194024,
+   "driftX": 26.47321346728131,
+   "driftY": 7.435095933498815,
+   "dolly": 0.03433074265951291,
    "transition": "cut",
    "captions": [
     {
@@ -3113,7 +3178,7 @@
    "talking": true
   },
   {
-   "i": 108,
+   "i": 111,
    "scene": "p6Uneven",
    "t0": 417.043,
    "t1": 421.018,
@@ -3126,9 +3191,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 34.80323565239087,
-   "driftY": 9.677794214105234,
-   "dolly": 0.023648233599960804,
+   "driftX": 25.53597297426313,
+   "driftY": 7.182761954609305,
+   "dolly": 0.052365250447764994,
    "transition": "cut",
    "captions": [
     {
@@ -3140,7 +3205,7 @@
    "talking": true
   },
   {
-   "i": 109,
+   "i": 112,
    "scene": "p6Uneven",
    "t0": 421.018,
    "t1": 427.614,
@@ -3153,9 +3218,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 25.979788042139262,
-   "driftY": 7.302250626729801,
-   "dolly": 0.06367576674558223,
+   "driftX": 24.168142651673406,
+   "driftY": 6.814499944681302,
+   "dolly": 0.05127982275327668,
    "transition": "cut",
    "captions": [
     {
@@ -3177,7 +3242,7 @@
    "talking": true
   },
   {
-   "i": 110,
+   "i": 113,
    "scene": "p6Uneven",
    "t0": 427.614,
    "t1": 430.914,
@@ -3190,9 +3255,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 26.47321346728131,
-   "driftY": 7.435095933498815,
-   "dolly": 0.03433074265951291,
+   "driftX": 22.866694055031985,
+   "driftY": 6.464109937893227,
+   "dolly": 0.04973710123915226,
    "transition": "cut",
    "captions": [
     {
@@ -3204,7 +3269,7 @@
    "talking": true
   },
   {
-   "i": 111,
+   "i": 114,
    "scene": "p6Uneven",
    "t0": 430.914,
    "t1": 435.243,
@@ -3217,9 +3282,9 @@
     "zoom": 1.2,
     "rot": 0
    },
-   "driftX": 25.53597297426313,
-   "driftY": 7.182761954609305,
-   "dolly": 0.052365250447764994,
+   "driftX": 35.016193218994886,
+   "driftY": 9.735128943575546,
+   "dolly": 0.05046583442483098,
    "transition": "cut",
    "captions": [
     {
@@ -3231,8 +3296,8 @@
    "talking": true
   },
   {
-   "i": 112,
-   "scene": "p6SelfWeight",
+   "i": 115,
+   "scene": "p6WeighIn",
    "t0": 435.243,
    "t1": 438.897,
    "dur": 3.654,
@@ -3240,13 +3305,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "y": 14,
+    "zoom": 1.1,
     "rot": 0
    },
-   "driftX": 23.917188020423055,
-   "driftY": 6.7469352362677455,
-   "dolly": 0.03693185229087249,
+   "driftX": 11.76514483243227,
+   "driftY": 3.4752313010394573,
+   "dolly": 0.05312545762164518,
    "transition": "cut",
    "captions": [
     {
@@ -3258,7 +3323,7 @@
    "talking": true
   },
   {
-   "i": 113,
+   "i": 116,
    "scene": "p6SelfWeight",
    "t0": 438.897,
    "t1": 443.349,
@@ -3271,9 +3336,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 28.156905599869788,
-   "driftY": 7.888397661503404,
-   "dolly": 0.05079771270276979,
+   "driftX": 13.549416009802371,
+   "driftY": 3.9556120026391,
+   "dolly": 0.06283802328864113,
    "transition": "cut",
    "captions": [
     {
@@ -3285,7 +3350,7 @@
    "talking": true
   },
   {
-   "i": 114,
+   "i": 117,
    "scene": "p6SelfWeight",
    "t0": 443.349,
    "t1": 449.354,
@@ -3298,9 +3363,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 18.119656992610544,
-   "driftY": 5.186061498010531,
-   "dolly": 0.027058940071146936,
+   "driftX": 32.10751950182021,
+   "driftY": 8.952024481259286,
+   "dolly": 0.06781487822765485,
    "transition": "cut",
    "captions": [
     {
@@ -3317,12 +3382,12 @@
    "talking": true
   },
   {
-   "i": 115,
+   "i": 118,
    "scene": "p6SelfWeight",
    "t0": 449.354,
-   "t1": 454.498,
-   "dur": 5.144,
-   "frames": 123,
+   "t1": 454.209,
+   "dur": 4.855,
+   "frames": 117,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -3330,9 +3395,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 32.06391338631511,
-   "driftY": 8.940284373238683,
-   "dolly": 0.061752639901824294,
+   "driftX": 26.596495642792434,
+   "driftY": 7.468287288444117,
+   "dolly": 0.03666316072223708,
    "transition": "cut",
    "captions": [
     {
@@ -3349,22 +3414,49 @@
    "talking": true
   },
   {
-   "i": 116,
-   "scene": "p6SelfWeight",
-   "t0": 454.498,
+   "i": 119,
+   "scene": "p6Safety",
+   "t0": 454.209,
+   "t1": 456.463,
+   "dur": 2.254,
+   "frames": 54,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 11.987523357383907,
+   "driftY": 3.5351024423725903,
+   "dolly": 0.04336501196259633,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "It's better to be over-prepared,",
+     "s": 454.209,
+     "e": 456.463
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 120,
+   "scene": "p6Safety",
+   "t0": 456.463,
    "t1": 460.18,
-   "dur": 5.682,
-   "frames": 136,
+   "dur": 3.717,
+   "frames": 89,
    "framing": 1,
    "cam": {
     "x": 0,
-    "y": 20,
-    "zoom": 1.18,
+    "y": -10,
+    "zoom": 1.2,
     "rot": 0
    },
-   "driftX": 13.549416009802371,
-   "driftY": 3.9556120026391,
-   "dolly": 0.06283802328864113,
+   "driftX": 25.327973158098757,
+   "driftY": 7.126762004103512,
+   "dolly": 0.027737913460005075,
    "transition": "cut",
    "captions": [
     {
@@ -3376,29 +3468,51 @@
    "talking": true
   },
   {
-   "i": 117,
-   "scene": "p7Wind",
+   "i": 121,
+   "scene": "p7ToDoList",
    "t0": 460.18,
-   "t1": 465.837,
-   "dur": 5.657,
-   "frames": 136,
+   "t1": 463.427,
+   "dur": 3.247,
+   "frames": 78,
    "framing": 0,
    "cam": {
     "x": 0,
     "y": 0,
-    "zoom": 0.95,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 21.617225483991206,
-   "driftY": 6.127714553382248,
-   "dolly": 0.024053459956776352,
+   "driftX": 10.780611910391599,
+   "driftY": 3.2101647451054305,
+   "dolly": 0.02922941192984581,
    "transition": "cut",
    "captions": [
     {
      "text": "You might think that holding cars is the bridge's only problem.",
      "s": 460.18,
-     "e": 464.764
-    },
+     "e": 463.427
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 122,
+   "scene": "p7ToDoList",
+   "t0": 463.427,
+   "t1": 465.837,
+   "dur": 2.41,
+   "frames": 58,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1.02,
+    "rot": 0
+   },
+   "driftX": 23.299204618204385,
+   "driftY": 6.580555089516565,
+   "dolly": 0.0338095538597554,
+   "transition": "cut",
+   "captions": [
     {
      "text": "Absolutely not.",
      "s": 465.218,
@@ -3408,60 +3522,61 @@
    "talking": true
   },
   {
-   "i": 118,
-   "scene": "p7Wind",
+   "i": 123,
+   "scene": "p7ToDoList",
    "t0": 465.837,
-   "t1": 468.674,
-   "dur": 2.837,
-   "frames": 68,
+   "t1": 468.246,
+   "dur": 2.409,
+   "frames": 58,
    "framing": 0,
    "cam": {
     "x": 0,
     "y": 0,
-    "zoom": 0.95,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 34.11069928854704,
-   "driftY": 9.49134211614728,
-   "dolly": 0.03355127235874534,
+   "driftX": 11.948388628195971,
+   "driftY": 3.5245661691296846,
+   "dolly": 0.032149048352148386,
    "transition": "cut",
    "captions": [
     {
      "text": "Bridges have to deal with nature too.",
      "s": 465.837,
      "e": 468.246
-    },
-    {
-     "text": "And nature is not particularly interested in following engineering instructions.",
-     "s": 468.246,
-     "e": 468.674
     }
    ],
    "talking": true
   },
   {
-   "i": 119,
-   "scene": "p7Wind",
-   "t0": 468.674,
+   "i": 124,
+   "scene": "p7ToDoList",
+   "t0": 468.246,
    "t1": 472.785,
-   "dur": 4.111,
-   "frames": 99,
+   "dur": 4.539,
+   "frames": 109,
    "framing": 0,
    "cam": {
     "x": 0,
     "y": 0,
-    "zoom": 0.95,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 34.78108801180497,
-   "driftY": 9.671831387793645,
-   "dolly": 0.06357458832673729,
+   "driftX": 29.15264755534008,
+   "driftY": 8.156482034130022,
+   "dolly": 0.032027285364456475,
    "transition": "cut",
-   "captions": [],
+   "captions": [
+    {
+     "text": "And nature is not particularly interested in following engineering instructions.",
+     "s": 468.246,
+     "e": 472.785
+    }
+   ],
    "talking": true
   },
   {
-   "i": 120,
+   "i": 125,
    "scene": "p7Wind",
    "t0": 472.785,
    "t1": 474.305,
@@ -3474,9 +3589,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 18.60311403265223,
-   "driftY": 5.316223008790985,
-   "dolly": 0.020019862968474626,
+   "driftX": 34.19154272414744,
+   "driftY": 9.513107656501234,
+   "dolly": 0.0387658709124662,
    "transition": "cut",
    "captions": [
     {
@@ -3488,7 +3603,7 @@
    "talking": true
   },
   {
-   "i": 121,
+   "i": 126,
    "scene": "p7Wind",
    "t0": 474.305,
    "t1": 476.893,
@@ -3501,9 +3616,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 29.57286853622645,
-   "driftY": 8.269618452060968,
-   "dolly": 0.06690758156357333,
+   "driftX": 30.02284678304568,
+   "driftY": 8.390766441589221,
+   "dolly": 0.02551210972480476,
    "transition": "cut",
    "captions": [
     {
@@ -3515,22 +3630,22 @@
    "talking": true
   },
   {
-   "i": 122,
+   "i": 127,
    "scene": "p7Wind",
    "t0": 476.893,
    "t1": 481.641,
    "dur": 4.748,
    "frames": 114,
-   "framing": 2,
+   "framing": 1,
    "cam": {
-    "x": 110,
-    "y": 10,
-    "zoom": 1.05,
+    "x": -120,
+    "y": -20,
+    "zoom": 1.12,
     "rot": 0
    },
-   "driftX": 24.594328713603318,
-   "driftY": 6.929242345970124,
-   "dolly": 0.046593864720780406,
+   "driftX": 19.201168976258487,
+   "driftY": 5.477237801300362,
+   "dolly": 0.03308599066687748,
    "transition": "cut",
    "captions": [
     {
@@ -3542,7 +3657,7 @@
    "talking": true
   },
   {
-   "i": 123,
+   "i": 128,
    "scene": "p7Wind",
    "t0": 481.641,
    "t1": 485.177,
@@ -3555,9 +3670,9 @@
     "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 33.10001250403002,
-   "driftY": 9.21923413570039,
-   "dolly": 0.031224297946318987,
+   "driftX": 16.32645631209016,
+   "driftY": 4.703276699408889,
+   "dolly": 0.05901226887246594,
    "transition": "cut",
    "captions": [
     {
@@ -3569,22 +3684,22 @@
    "talking": true
   },
   {
-   "i": 124,
+   "i": 129,
    "scene": "p7Wind",
    "t0": 485.177,
    "t1": 489.488,
    "dur": 4.311,
    "frames": 103,
-   "framing": 1,
+   "framing": 0,
    "cam": {
-    "x": -120,
-    "y": -20,
-    "zoom": 1.12,
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
     "rot": 0
    },
-   "driftX": 25.491616721265018,
-   "driftY": 7.170819886494428,
-   "dolly": 0.023586755914147946,
+   "driftX": 33.74247054941952,
+   "driftY": 9.392203609459102,
+   "dolly": 0.062378482315689335,
    "transition": "cut",
    "captions": [
     {
@@ -3596,7 +3711,7 @@
    "talking": true
   },
   {
-   "i": 125,
+   "i": 130,
    "scene": "p7Heat",
    "t0": 489.488,
    "t1": 490.693,
@@ -3605,13 +3720,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 44,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 26.997893140185624,
-   "driftY": 7.576355845434591,
-   "dolly": 0.06014660638058558,
+   "driftX": 31.078077796846628,
+   "driftY": 8.674867099151015,
+   "dolly": 0.05033874245593324,
    "transition": "cut",
    "captions": [
     {
@@ -3623,7 +3738,7 @@
    "talking": true
   },
   {
-   "i": 126,
+   "i": 131,
    "scene": "p7Heat",
    "t0": 490.693,
    "t1": 493.639,
@@ -3632,13 +3747,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 44,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 28.66326432256028,
-   "driftY": 8.024725009920076,
-   "dolly": 0.05077263890299946,
+   "driftX": 28.529192960821092,
+   "driftY": 7.988628874067217,
+   "dolly": 0.05875109576620162,
    "transition": "cut",
    "captions": [
     {
@@ -3650,7 +3765,7 @@
    "talking": true
   },
   {
-   "i": 127,
+   "i": 132,
    "scene": "p7Heat",
    "t0": 493.639,
    "t1": 498.526,
@@ -3659,13 +3774,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 44,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 25.840154841542244,
-   "driftY": 7.264657072722912,
-   "dolly": 0.054446382732130594,
+   "driftX": 20.407367376144975,
+   "driftY": 5.801983524346724,
+   "dolly": 0.031828719335608185,
    "transition": "cut",
    "captions": [
     {
@@ -3677,29 +3792,51 @@
    "talking": true
   },
   {
-   "i": 128,
-   "scene": "p7Heat",
+   "i": 133,
+   "scene": "p7Wardrobe",
    "t0": 498.526,
-   "t1": 504.918,
-   "dur": 6.392,
-   "frames": 153,
+   "t1": 501.283,
+   "dur": 2.757,
+   "frames": 66,
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 0,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 35.999014117289335,
-   "driftY": 9.999734570039436,
-   "dolly": 0.06970351766096429,
+   "driftX": 16.273819083813578,
+   "driftY": 4.689105137949809,
+   "dolly": 0.04727476613363252,
    "transition": "cut",
    "captions": [
     {
      "text": "Imagine waking up every morning and growing a little longer.",
      "s": 498.526,
-     "e": 502.057
-    },
+     "e": 501.283
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 134,
+   "scene": "p7Wardrobe",
+   "t0": 501.283,
+   "t1": 504.918,
+   "dur": 3.635,
+   "frames": 87,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1.02,
+    "rot": 0
+   },
+   "driftX": 31.533458043355495,
+   "driftY": 8.797469473211095,
+   "dolly": 0.05599437164375559,
+   "transition": "cut",
+   "captions": [
     {
      "text": "That would be inconvenient for your wardrobe.",
      "s": 502.057,
@@ -3709,7 +3846,7 @@
    "talking": true
   },
   {
-   "i": 129,
+   "i": 135,
    "scene": "p7Heat",
    "t0": 504.918,
    "t1": 510.232,
@@ -3718,13 +3855,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 44,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 11.34153678547591,
-   "driftY": 3.3611829807050526,
-   "dolly": 0.02554236356401816,
+   "driftX": 28.229412173386663,
+   "driftY": 7.90791866206564,
+   "dolly": 0.04566654746187851,
    "transition": "cut",
    "captions": [
     {
@@ -3741,7 +3878,7 @@
    "talking": true
   },
   {
-   "i": 130,
+   "i": 136,
    "scene": "p7Heat",
    "t0": 510.232,
    "t1": 514.822,
@@ -3750,13 +3887,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 44,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 31.078077796846628,
-   "driftY": 8.674867099151015,
-   "dolly": 0.05033874245593324,
+   "driftX": 32.84433420281857,
+   "driftY": 9.150397669989616,
+   "dolly": 0.03826725327409804,
    "transition": "cut",
    "captions": [
     {
@@ -3768,7 +3905,7 @@
    "talking": true
   },
   {
-   "i": 131,
+   "i": 137,
    "scene": "p7Heat",
    "t0": 514.822,
    "t1": 520.928,
@@ -3777,13 +3914,13 @@
    "framing": 0,
    "cam": {
     "x": 0,
-    "y": -40,
-    "zoom": 1.45,
+    "y": 44,
+    "zoom": 1.02,
     "rot": 0
    },
-   "driftX": 28.529192960821092,
-   "driftY": 7.988628874067217,
-   "dolly": 0.05875109576620162,
+   "driftX": 15.196191305760294,
+   "driftY": 4.398974582320079,
+   "dolly": 0.06646783338394016,
    "transition": "cut",
    "captions": [
     {
@@ -3800,7 +3937,7 @@
    "talking": true
   },
   {
-   "i": 132,
+   "i": 138,
    "scene": "p7Quake",
    "t0": 520.928,
    "t1": 523.128,
@@ -3813,9 +3950,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 28.715167364571244,
-   "driftY": 8.038698905846104,
-   "dolly": 0.029134993865154682,
+   "driftX": 16.406625074334443,
+   "driftY": 4.724860596936196,
+   "dolly": 0.021172077760566028,
    "transition": "cut",
    "captions": [
     {
@@ -3827,7 +3964,7 @@
    "talking": true
   },
   {
-   "i": 133,
+   "i": 139,
    "scene": "p7Quake",
    "t0": 523.128,
    "t1": 526.023,
@@ -3840,9 +3977,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 25.919643942266703,
-   "driftY": 7.28605798445642,
-   "dolly": 0.05573649520985782,
+   "driftX": 10.60983570292592,
+   "driftY": 3.1641865354031324,
+   "dolly": 0.05204292530426756,
    "transition": "cut",
    "captions": [
     {
@@ -3854,7 +3991,7 @@
    "talking": true
   },
   {
-   "i": 134,
+   "i": 140,
    "scene": "p7Quake",
    "t0": 526.023,
    "t1": 530.694,
@@ -3867,9 +4004,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 17.47288482123986,
-   "driftY": 5.011930528795347,
-   "dolly": 0.02603500542929396,
+   "driftX": 20.6466361139901,
+   "driftY": 5.866402030689642,
+   "dolly": 0.02512636349303648,
    "transition": "cut",
    "captions": [
     {
@@ -3881,7 +4018,7 @@
    "talking": true
   },
   {
-   "i": 135,
+   "i": 141,
    "scene": "p7Quake",
    "t0": 530.694,
    "t1": 534.035,
@@ -3894,9 +4031,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 30.579989697784185,
-   "driftY": 8.540766457095742,
-   "dolly": 0.045347155251074585,
+   "driftX": 24.1721517611295,
+   "driftY": 6.815579320304096,
+   "dolly": 0.06706951291300357,
    "transition": "cut",
    "captions": [
     {
@@ -3913,12 +4050,12 @@
    "talking": true
   },
   {
-   "i": 136,
+   "i": 142,
    "scene": "p7Quake",
    "t0": 534.035,
-   "t1": 537.592,
-   "dur": 3.557,
-   "frames": 85,
+   "t1": 538.682,
+   "dur": 4.647,
+   "frames": 112,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -3926,96 +4063,96 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 18.052902807015926,
-   "driftY": 5.168089217273518,
-   "dolly": 0.02788116971962154,
+   "driftX": 15.05675220163539,
+   "driftY": 4.361433285055682,
+   "dolly": 0.06425236141541973,
    "transition": "cut",
    "captions": [
     {
      "text": "and other measures to manage those forces.",
      "s": 536.019,
-     "e": 537.592
+     "e": 538.682
     }
    ],
    "talking": true
   },
   {
-   "i": 137,
-   "scene": "p7Quake",
-   "t0": 537.592,
-   "t1": 541.329,
-   "dur": 3.737,
-   "frames": 90,
-   "framing": 1,
+   "i": 143,
+   "scene": "p7SpeedLimit",
+   "t0": 538.682,
+   "t1": 542.015,
+   "dur": 3.333,
+   "frames": 80,
+   "framing": 0,
    "cam": {
     "x": 0,
-    "y": 10,
-    "zoom": 1.18,
+    "y": 0,
+    "zoom": 1.05,
     "rot": 0
    },
-   "driftX": 32.62038937630132,
-   "driftY": 9.090104832081124,
-   "dolly": 0.05492338394280523,
+   "driftX": 32.875361380167305,
+   "driftY": 9.158751140814275,
+   "dolly": 0.04946963252034038,
    "transition": "cut",
    "captions": [
     {
      "text": "Basically, bridges have to prepare for cars, wind, heat, earthquakes,",
      "s": 538.682,
-     "e": 541.329
+     "e": 542.015
     }
    ],
    "talking": true
   },
   {
-   "i": 138,
-   "scene": "p7Quake",
-   "t0": 541.329,
-   "t1": 544.781,
-   "dur": 3.452,
-   "frames": 83,
+   "i": 144,
+   "scene": "p7SpeedLimit",
+   "t0": 542.015,
+   "t1": 544.799,
+   "dur": 2.784,
+   "frames": 67,
    "framing": 1,
    "cam": {
     "x": 0,
-    "y": 10,
-    "zoom": 1.18,
+    "y": 0,
+    "zoom": 1.22,
     "rot": 0
    },
-   "driftX": 16.406625074334443,
-   "driftY": 4.724860596936196,
-   "dolly": 0.021172077760566028,
+   "driftX": 32.47398596024141,
+   "driftY": 9.050688527757302,
+   "dolly": 0.04280434974236414,
    "transition": "cut",
    "captions": [
     {
      "text": "and the occasional truck driver who thinks the speed limit is merely a suggestion.",
      "s": 543.076,
-     "e": 544.781
+     "e": 544.799
     }
    ],
    "talking": true
   },
   {
-   "i": 139,
-   "scene": "p7Quake",
-   "t0": 544.781,
+   "i": 145,
+   "scene": "p7SpeedLimit",
+   "t0": 544.799,
    "t1": 547.47,
-   "dur": 2.689,
-   "frames": 65,
+   "dur": 2.671,
+   "frames": 64,
    "framing": 0,
    "cam": {
     "x": 0,
     "y": 0,
-    "zoom": 1,
+    "zoom": 1.05,
     "rot": 0
    },
-   "driftX": 10.60983570292592,
-   "driftY": 3.1641865354031324,
-   "dolly": 0.05204292530426756,
+   "driftX": 15.094436979386955,
+   "driftY": 4.3715791867580265,
+   "dolly": 0.05768594606081025,
    "transition": "cut",
    "captions": [],
    "talking": true
   },
   {
-   "i": 140,
+   "i": 146,
    "scene": "p8Fatigue",
    "t0": 547.47,
    "t1": 553.398,
@@ -4028,9 +4165,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 14.684769820887595,
-   "driftY": 4.26128418254666,
-   "dolly": 0.06107448719441891,
+   "driftX": 30.400372884236276,
+   "driftY": 8.492408084217459,
+   "dolly": 0.06415170053252951,
    "transition": "cut",
    "captions": [
     {
@@ -4047,7 +4184,7 @@
    "talking": true
   },
   {
-   "i": 141,
+   "i": 147,
    "scene": "p8Inspect",
    "t0": 553.398,
    "t1": 558.522,
@@ -4060,9 +4197,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 30.608343600761145,
-   "driftY": 8.548400200204924,
-   "dolly": 0.025135544808581472,
+   "driftX": 20.16614910773933,
+   "driftY": 5.737040144391358,
+   "dolly": 0.050850223032757644,
    "transition": "cut",
    "captions": [
     {
@@ -4074,8 +4211,8 @@
    "talking": true
   },
   {
-   "i": 142,
-   "scene": "p8Fatigue",
+   "i": 148,
+   "scene": "p8Tired",
    "t0": 558.522,
    "t1": 560.798,
    "dur": 2.276,
@@ -4087,9 +4224,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 16.014589246362448,
-   "driftY": 4.619312489405274,
-   "dolly": 0.03543753329897299,
+   "driftX": 26.262631834484637,
+   "driftY": 7.3784008785150945,
+   "dolly": 0.03776618724688888,
    "transition": "cut",
    "captions": [
     {
@@ -4101,7 +4238,7 @@
    "talking": true
   },
   {
-   "i": 143,
+   "i": 149,
    "scene": "p8Inspect",
    "t0": 560.798,
    "t1": 565.988,
@@ -4114,9 +4251,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 26.620495120994747,
-   "driftY": 7.474748686421663,
-   "dolly": 0.05459678039653226,
+   "driftX": 10.656886617653072,
+   "driftY": 3.1768540893681347,
+   "dolly": 0.04803943204926327,
    "transition": "cut",
    "captions": [
     {
@@ -4133,12 +4270,12 @@
    "talking": true
   },
   {
-   "i": 144,
+   "i": 150,
    "scene": "p8Inspect",
    "t0": 565.988,
-   "t1": 569.072,
-   "dur": 3.084,
-   "frames": 74,
+   "t1": 570.399,
+   "dur": 4.411,
+   "frames": 106,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -4146,43 +4283,43 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 10.241144408471882,
-   "driftY": 3.0649234945885837,
-   "dolly": 0.023971840254962445,
+   "driftX": 33.938715449068695,
+   "driftY": 9.445038774749264,
+   "dolly": 0.059320330962073065,
    "transition": "cut",
    "captions": [
     {
      "text": "Engineers and inspection teams look for problems such as cracks,",
      "s": 565.988,
-     "e": 569.072
+     "e": 569.162
+    },
+    {
+     "text": "corrosion, damaged connections, worn bearings,",
+     "s": 569.162,
+     "e": 570.399
     }
    ],
    "talking": true
   },
   {
-   "i": 145,
+   "i": 151,
    "scene": "p8Inspect",
-   "t0": 569.072,
+   "t0": 570.399,
    "t1": 575.51,
-   "dur": 6.438,
-   "frames": 155,
-   "framing": 0,
+   "dur": 5.111,
+   "frames": 123,
+   "framing": 1,
    "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 1,
+    "x": 80,
+    "y": -16,
+    "zoom": 1.16,
     "rot": 0
    },
-   "driftX": 29.569927553646266,
-   "driftY": 8.26882664905861,
-   "dolly": 0.03153120575472713,
+   "driftX": 34.593679771292955,
+   "driftY": 9.62137532304041,
+   "dolly": 0.0467965053091757,
    "transition": "cut",
    "captions": [
-    {
-     "text": "corrosion, damaged connections, worn bearings,",
-     "s": 569.162,
-     "e": 572.336
-    },
     {
      "text": "and water-related damage around foundations.",
      "s": 572.336,
@@ -4192,12 +4329,12 @@
    "talking": true
   },
   {
-   "i": 146,
+   "i": 152,
    "scene": "p8Fatigue",
    "t0": 575.51,
-   "t1": 579.802,
-   "dur": 4.292,
-   "frames": 103,
+   "t1": 579.851,
+   "dur": 4.341,
+   "frames": 104,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -4205,9 +4342,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 30.400372884236276,
-   "driftY": 8.492408084217459,
-   "dolly": 0.06415170053252951,
+   "driftX": 26.68234898056835,
+   "driftY": 7.491401648614556,
+   "dolly": 0.02671484598424286,
    "transition": "cut",
    "captions": [
     {
@@ -4218,18 +4355,18 @@
     {
      "text": "When vehicles repeatedly cross a bridge,",
      "s": 578.37,
-     "e": 579.802
+     "e": 579.851
     }
    ],
    "talking": true
   },
   {
-   "i": 147,
+   "i": 153,
    "scene": "p8Fatigue",
-   "t0": 579.802,
+   "t0": 579.851,
    "t1": 583.561,
-   "dur": 3.759,
-   "frames": 90,
+   "dur": 3.71,
+   "frames": 89,
    "framing": 1,
    "cam": {
     "x": -60,
@@ -4237,9 +4374,9 @@
     "zoom": 1.3,
     "rot": 0
    },
-   "driftX": 32.150763569865376,
-   "driftY": 8.963667114963755,
-   "dolly": 0.026461072620004418,
+   "driftX": 28.06243059039116,
+   "driftY": 7.862962082028389,
+   "dolly": 0.037705941142048685,
    "transition": "cut",
    "captions": [
     {
@@ -4251,7 +4388,7 @@
    "talking": true
   },
   {
-   "i": 148,
+   "i": 154,
    "scene": "p8Fatigue",
    "t0": 583.561,
    "t1": 588.734,
@@ -4264,9 +4401,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 13.562708116136491,
-   "driftY": 3.9591906466521323,
-   "dolly": 0.061564594872761516,
+   "driftX": 25.554361216258258,
+   "driftY": 7.187712635146454,
+   "dolly": 0.053912699751090254,
    "transition": "cut",
    "captions": [
     {
@@ -4283,7 +4420,7 @@
    "talking": true
   },
   {
-   "i": 149,
+   "i": 155,
    "scene": "p8Fatigue",
    "t0": 588.734,
    "t1": 594.627,
@@ -4296,9 +4433,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 24.56867423048243,
-   "driftY": 6.922335369745269,
-   "dolly": 0.06885485663544387,
+   "driftX": 21.479001324623823,
+   "driftY": 6.090500356629491,
+   "dolly": 0.04144532341044396,
    "transition": "cut",
    "captions": [
     {
@@ -4315,7 +4452,7 @@
    "talking": true
   },
   {
-   "i": 150,
+   "i": 156,
    "scene": "p8Scour",
    "t0": 594.627,
    "t1": 597.378,
@@ -4328,9 +4465,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 12.692690792959183,
-   "driftY": 3.724955213489011,
-   "dolly": 0.05612857951084152,
+   "driftX": 26.796289197169244,
+   "driftY": 7.522077860776335,
+   "dolly": 0.05338724514469505,
    "transition": "cut",
    "captions": [
     {
@@ -4342,7 +4479,7 @@
    "talking": true
   },
   {
-   "i": 151,
+   "i": 157,
    "scene": "p8Scour",
    "t0": 597.378,
    "t1": 602.682,
@@ -4355,9 +4492,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 31.044848986901343,
-   "driftY": 8.665920881088823,
-   "dolly": 0.030946445621084423,
+   "driftX": 14.646285102702677,
+   "driftY": 4.250922912266105,
+   "dolly": 0.02081270997179672,
    "transition": "cut",
    "captions": [
     {
@@ -4369,7 +4506,7 @@
    "talking": true
   },
   {
-   "i": 152,
+   "i": 158,
    "scene": "p8Scour",
    "t0": 602.682,
    "t1": 607.567,
@@ -4382,9 +4519,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 18.1393602816388,
-   "driftY": 5.191366229671985,
-   "dolly": 0.03906210756860674,
+   "driftX": 12.504337138030678,
+   "driftY": 3.6742446140851825,
+   "dolly": 0.06479777248343453,
    "transition": "cut",
    "captions": [
     {
@@ -4401,7 +4538,7 @@
    "talking": true
   },
   {
-   "i": 153,
+   "i": 159,
    "scene": "p8Inspect",
    "t0": 607.567,
    "t1": 612.695,
@@ -4414,9 +4551,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 11.404869774822146,
-   "driftY": 3.378234170144424,
-   "dolly": 0.05110283636488021,
+   "driftX": 26.67635380104184,
+   "driftY": 7.489787561818957,
+   "dolly": 0.04494721048278734,
    "transition": "cut",
    "captions": [
     {
@@ -4433,7 +4570,7 @@
    "talking": true
   },
   {
-   "i": 154,
+   "i": 160,
    "scene": "p8Inspect",
    "t0": 612.695,
    "t1": 617.63,
@@ -4446,9 +4583,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 21.9142533862032,
-   "driftY": 6.2076836039777845,
-   "dolly": 0.06370734620606527,
+   "driftX": 26.23239148547873,
+   "driftY": 7.370259246090427,
+   "dolly": 0.06882419112836942,
    "transition": "cut",
    "captions": [
     {
@@ -4465,7 +4602,7 @@
    "talking": true
   },
   {
-   "i": 155,
+   "i": 161,
    "scene": "p9Recap",
    "t0": 617.63,
    "t1": 624.968,
@@ -4478,9 +4615,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 12.756879385560751,
-   "driftY": 3.7422367576509714,
-   "dolly": 0.05932092764880509,
+   "driftX": 19.57957419892773,
+   "driftY": 5.579116130480543,
+   "dolly": 0.060631397592369476,
    "transition": "cut",
    "captions": [
     {
@@ -4497,8 +4634,8 @@
    "talking": true
   },
   {
-   "i": 156,
-   "scene": "p9Recap",
+   "i": 162,
+   "scene": "p9Recipe",
    "t0": 624.968,
    "t1": 628.469,
    "dur": 3.501,
@@ -4510,9 +4647,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 15.785793364048004,
-   "driftY": 4.557713598012924,
-   "dolly": 0.06321319536538796,
+   "driftX": 11.293029133230448,
+   "driftY": 3.3481232281774282,
+   "dolly": 0.06512414751807229,
    "transition": "cut",
    "captions": [
     {
@@ -4524,12 +4661,12 @@
    "talking": true
   },
   {
-   "i": 157,
+   "i": 163,
    "scene": "p9Recap",
    "t0": 628.469,
-   "t1": 631.617,
-   "dur": 3.148,
-   "frames": 76,
+   "t1": 630.311,
+   "dur": 1.842,
+   "frames": 44,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -4537,58 +4674,26 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 32.47811070550233,
-   "driftY": 9.051799036096781,
-   "dolly": 0.044084549420513215,
+   "driftX": 35.209307773504406,
+   "driftY": 9.787121323635802,
+   "dolly": 0.06482948194490747,
    "transition": "cut",
    "captions": [
     {
      "text": "The shape distributes forces.",
      "s": 628.469,
      "e": 630.311
-    },
-    {
-     "text": "Beams and trusses transfer loads.",
-     "s": 630.311,
-     "e": 631.617
     }
    ],
    "talking": true
   },
   {
-   "i": 158,
+   "i": 164,
    "scene": "p9Recap",
-   "t0": 631.617,
-   "t1": 635.055,
-   "dur": 3.438,
-   "frames": 83,
-   "framing": 2,
-   "cam": {
-    "x": -70,
-    "y": 0,
-    "zoom": 1.05,
-    "rot": 0
-   },
-   "driftX": 33.068562894593924,
-   "driftY": 9.210766933159903,
-   "dolly": 0.02466698269592598,
-   "transition": "cut",
-   "captions": [
-    {
-     "text": "Tension and compression help structural members do their jobs.",
-     "s": 632.288,
-     "e": 635.055
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 159,
-   "scene": "p9Recap",
-   "t0": 635.055,
-   "t1": 638.487,
-   "dur": 3.432,
-   "frames": 82,
+   "t0": 630.311,
+   "t1": 632.288,
+   "dur": 1.977,
+   "frames": 47,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -4596,36 +4701,90 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 34.19451207993552,
-   "driftY": 9.513907098444179,
-   "dolly": 0.029595132095273584,
+   "driftX": 25.091861770488322,
+   "driftY": 7.06319355359301,
+   "dolly": 0.052421885128133006,
    "transition": "cut",
    "captions": [
     {
-     "text": "Foundations transfer forces safely into the ground.",
-     "s": 636.229,
-     "e": 638.487
+     "text": "Beams and trusses transfer loads.",
+     "s": 630.311,
+     "e": 632.288
     }
    ],
    "talking": true
   },
   {
-   "i": 160,
+   "i": 165,
    "scene": "p9Recap",
-   "t0": 638.487,
-   "t1": 644.945,
-   "dur": 6.458,
-   "frames": 155,
-   "framing": 2,
+   "t0": 632.288,
+   "t1": 636.229,
+   "dur": 3.941,
+   "frames": 95,
+   "framing": 0,
    "cam": {
-    "x": -70,
+    "x": 0,
     "y": 0,
-    "zoom": 1.05,
+    "zoom": 1,
     "rot": 0
    },
-   "driftX": 23.342987964861095,
-   "driftY": 6.592342913616449,
-   "dolly": 0.06399772088509054,
+   "driftX": 24.32992092007771,
+   "driftY": 6.858055632328615,
+   "dolly": 0.056662084935233004,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Tension and compression help structural members do their jobs.",
+     "s": 632.288,
+     "e": 636.229
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 166,
+   "scene": "p9Recap",
+   "t0": 636.229,
+   "t1": 639.261,
+   "dur": 3.032,
+   "frames": 73,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.48681356199086,
+   "driftY": 9.054142112843692,
+   "dolly": 0.057749724171590064,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Foundations transfer forces safely into the ground.",
+     "s": 636.229,
+     "e": 639.261
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 167,
+   "scene": "p9Recap",
+   "t0": 639.261,
+   "t1": 644.945,
+   "dur": 5.684,
+   "frames": 136,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 20.0435001142323,
+   "driftY": 5.704019261524081,
+   "dolly": 0.05071799153694884,
    "transition": "cut",
    "captions": [
     {
@@ -4642,7 +4801,7 @@
    "talking": true
   },
   {
-   "i": 161,
+   "i": 168,
    "scene": "p9Recap",
    "t0": 644.945,
    "t1": 651.975,
@@ -4655,9 +4814,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 19.57957419892773,
-   "driftY": 5.579116130480543,
-   "dolly": 0.060631397592369476,
+   "driftX": 10.407460658811033,
+   "driftY": 3.1097009466029704,
+   "dolly": 0.05283151893410831,
    "transition": "cut",
    "captions": [
     {
@@ -4674,7 +4833,7 @@
    "talking": true
   },
   {
-   "i": 162,
+   "i": 169,
    "scene": "p9Recap",
    "t0": 651.975,
    "t1": 654.264,
@@ -4687,9 +4846,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 30.92103207902983,
-   "driftY": 8.6325855597388,
-   "dolly": 0.06819437932455913,
+   "driftX": 22.43541109468788,
+   "driftY": 6.34799529472366,
+   "dolly": 0.06069820756558329,
    "transition": "cut",
    "captions": [
     {
@@ -4706,7 +4865,7 @@
    "talking": true
   },
   {
-   "i": 163,
+   "i": 170,
    "scene": "endCard",
    "t0": 654.264,
    "t1": 658.979,
@@ -4719,9 +4878,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 14.6284149880521,
-   "driftY": 4.2461117275524884,
-   "dolly": 0.05350705119082705,
+   "driftX": 31.919377498794347,
+   "driftY": 8.901370865060017,
+   "dolly": 0.05537785490043462,
    "transition": "cut",
    "captions": [
     {
@@ -4738,22 +4897,22 @@
    "talking": true
   },
   {
-   "i": 164,
+   "i": 171,
    "scene": "endCard",
    "t0": 658.979,
    "t1": 662.192,
    "dur": 3.213,
    "frames": 77,
-   "framing": 1,
+   "framing": 0,
    "cam": {
-    "x": -40,
-    "y": -14,
-    "zoom": 1.08,
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
     "rot": 0
    },
-   "driftX": 20.292330368887633,
-   "driftY": 5.771012022392824,
-   "dolly": 0.059023595477920035,
+   "driftX": 25.91242157155648,
+   "driftY": 7.284113500034437,
+   "dolly": 0.03670351759530604,
    "transition": "cut",
    "captions": [
     {
@@ -4765,39 +4924,12 @@
    "talking": true
   },
   {
-   "i": 165,
+   "i": 172,
    "scene": "endCard",
    "t0": 662.192,
-   "t1": 665.916,
-   "dur": 3.724,
-   "frames": 89,
-   "framing": 0,
-   "cam": {
-    "x": 0,
-    "y": 0,
-    "zoom": 1,
-    "rot": 0
-   },
-   "driftX": 10.9013364110142,
-   "driftY": 3.2426674952730536,
-   "dolly": 0.0210730383801274,
-   "transition": "dissolve",
-   "captions": [
-    {
-     "text": "that's constantly handling weight, forces, movement,",
-     "s": 663.544,
-     "e": 665.916
-    }
-   ],
-   "talking": true
-  },
-  {
-   "i": 166,
-   "scene": "endCard",
-   "t0": 665.916,
-   "t1": 672.127,
-   "dur": 6.211,
-   "frames": 149,
+   "t1": 668.698,
+   "dur": 6.506,
+   "frames": 156,
    "framing": 1,
    "cam": {
     "x": -40,
@@ -4805,16 +4937,43 @@
     "zoom": 1.08,
     "rot": 0
    },
-   "driftX": 10.793349283281714,
-   "driftY": 3.2135940378066152,
-   "dolly": 0.05303567278198898,
+   "driftX": 29.31559086870402,
+   "driftY": 8.200351387728006,
+   "dolly": 0.04395365363918245,
    "transition": "cut",
    "captions": [
     {
+     "text": "that's constantly handling weight, forces, movement,",
+     "s": 663.544,
+     "e": 666.416
+    },
+    {
      "text": "and the occasional ridiculously heavy truck.",
      "s": 666.416,
-     "e": 669.288
-    },
+     "e": 668.698
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 173,
+   "scene": "endCard",
+   "t0": 668.698,
+   "t1": 672.127,
+   "dur": 3.429,
+   "frames": 82,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 16.717712678946555,
+   "driftY": 4.808614952024072,
+   "dolly": 0.059386193302925674,
+   "transition": "cut",
+   "captions": [
     {
      "text": "All without asking you to hold it up.",
      "s": 669.288,
@@ -4824,12 +4983,12 @@
    "talking": true
   },
   {
-   "i": 167,
-   "scene": "endCard",
+   "i": 174,
+   "scene": "p9Superheroes",
    "t0": 672.127,
-   "t1": 674.986,
-   "dur": 2.859,
-   "frames": 69,
+   "t1": 677.996,
+   "dur": 5.869,
+   "frames": 141,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -4837,26 +4996,31 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 13.083838503807783,
-   "driftY": 3.830264212563634,
-   "dolly": 0.06931406363612042,
+   "driftX": 17.21513318736106,
+   "driftY": 4.94253585813567,
+   "dolly": 0.06956883643753826,
    "transition": "cut",
    "captions": [
     {
      "text": "Honestly, bridges deserve a little more appreciation.",
      "s": 672.127,
      "e": 674.986
+    },
+    {
+     "text": "They're basically the superheroes of transportation.",
+     "s": 674.986,
+     "e": 677.586
     }
    ],
    "talking": true
   },
   {
-   "i": 168,
-   "scene": "endCard",
-   "t0": 674.986,
-   "t1": 680.489,
-   "dur": 5.503,
-   "frames": 132,
+   "i": 175,
+   "scene": "p9Superheroes",
+   "t0": 677.996,
+   "t1": 679.676,
+   "dur": 1.68,
+   "frames": 40,
    "framing": 0,
    "cam": {
     "x": 0,
@@ -4864,16 +5028,11 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 11.020895533729345,
-   "driftY": 3.274856489850208,
-   "dolly": 0.05048218456096948,
+   "driftX": 11.418054266367108,
+   "driftY": 3.3817838409449905,
+   "dolly": 0.04698303565848619,
    "transition": "cut",
    "captions": [
-    {
-     "text": "They're basically the superheroes of transportation.",
-     "s": 674.986,
-     "e": 677.586
-    },
     {
      "text": "No cape.",
      "s": 677.996,
@@ -4883,34 +5042,34 @@
      "text": "No dramatic entrance.",
      "s": 678.558,
      "e": 679.676
-    },
-    {
-     "text": "Just a lot of steel, concrete, mathematics, and engineering.",
-     "s": 679.676,
-     "e": 680.489
     }
    ],
    "talking": true
   },
   {
-   "i": 169,
+   "i": 176,
    "scene": "endCard",
-   "t0": 680.489,
+   "t0": 679.676,
    "t1": 686.14,
-   "dur": 5.651,
-   "frames": 136,
-   "framing": 2,
+   "dur": 6.464,
+   "frames": 155,
+   "framing": 0,
    "cam": {
-    "x": 30,
-    "y": 6,
-    "zoom": 1.02,
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
     "rot": 0
    },
-   "driftX": 23.30852188449353,
-   "driftY": 6.58306358428672,
-   "dolly": 0.028847275853622706,
+   "driftX": 33.15395011147484,
+   "driftY": 9.233755799243227,
+   "dolly": 0.026040370382834226,
    "transition": "cut",
    "captions": [
+    {
+     "text": "Just a lot of steel, concrete, mathematics, and engineering.",
+     "s": 679.676,
+     "e": 682.982
+    },
     {
      "text": "And that's how the world stays connected.",
      "s": 682.982,
@@ -4920,7 +5079,7 @@
    "talking": true
   },
   {
-   "i": 170,
+   "i": 177,
    "scene": "endCard",
    "t0": 686.14,
    "t1": 693.173,
@@ -4933,9 +5092,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 31.919377498794347,
-   "driftY": 8.901370865060017,
-   "dolly": 0.05537785490043462,
+   "driftX": 18.467521008569747,
+   "driftY": 5.279717194614932,
+   "dolly": 0.025482657870743424,
    "transition": "cut",
    "captions": [
     {
@@ -4957,7 +5116,7 @@
    "talking": true
   },
   {
-   "i": 171,
+   "i": 178,
    "scene": "endCard",
    "t0": 693.173,
    "t1": 694.89,
@@ -4970,9 +5129,9 @@
     "zoom": 1,
     "rot": 0
    },
-   "driftX": 25.91242157155648,
-   "driftY": 7.284113500034437,
-   "dolly": 0.03670351759530604,
+   "driftX": 29.232332048006356,
+   "driftY": 8.177935551386327,
+   "dolly": 0.05777293147286401,
    "transition": "cut",
    "captions": [
     {

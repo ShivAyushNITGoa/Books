@@ -11,32 +11,75 @@ const {poly, line, circle, box, roundRect, text, label, shade, withAlpha, ground
 export function water(yTop, t, {depth=0.35, h=520, calm=1, color=C.water}={}){
   const P = D.ctx();
   const top = D.p(-1600, yTop, depth)[1];
-  const g = P.createLinearGradient(0, top, 0, top + h*D.sc(1,depth)*1.1);
-  g.addColorStop(0, color); g.addColorStop(1, shade(color,-0.16));
-  D.ctx().fillStyle = g;
-  D.ctx().fillRect(0, top, 3000, 3000);
-  // ripple bands, denser toward the horizon
-  const c = D.ctx();
-  c.save();
-  for (let i=0;i<26;i++){
-    const f = i/26;
-    const yy = yTop + 6 + f*f*240;
-    const w = 40 + f*170;
-    const [x0,y0] = D.p(-1500 + ((i*137 + t*(16+f*30)) % 3000), yy, depth);
-    c.strokeStyle = withAlpha(C.waterLight, 0.30*(1-f*0.55)*calm);
-    c.lineWidth = D.sc(1.1+f*2.4, depth);
-    c.beginPath();
-    c.moveTo(x0, y0);
-    c.quadraticCurveTo(x0 + D.sc(w*0.5,depth), y0 - D.sc(3+f*3,depth), x0 + D.sc(w,depth), y0);
-    c.stroke();
+  const bottom = top + D.sc(h, depth);
+  const g = P.createLinearGradient(0, top, 0, bottom);
+  g.addColorStop(0, shade(color, 0.16));
+  g.addColorStop(0.35, color);
+  g.addColorStop(1, shade(color, -0.22));
+  P.fillStyle = g;
+  P.fillRect(0, top, 3200, 3200);
+
+  // horizontal depth bands: cheap aerial perspective, reads as distance
+  for (let i=0;i<7;i++){
+    const y = yTop + 4 + Math.pow(i/7, 1.7)*240;
+    P.strokeStyle = withAlpha(C.waterLight, 0.20 - i*0.022);
+    P.lineWidth = D.sc(1.4, depth);
+    const [x0,y0] = D.p(-1600, y, depth);
+    P.beginPath(); P.moveTo(x0, y0); P.lineTo(x0 + 3400*D.sc(1,depth), y0); P.stroke();
   }
-  c.restore();
+
+  // ripples: tight near the horizon, long in the foreground
+  P.save();
+  for (let i=0;i<34;i++){
+    const f = i/34;
+    const yy = yTop + 5 + f*f*250;
+    const w = 46 + f*210;
+    const [x0,y0] = D.p(-1600 + ((i*173 + t*(14+f*26)) % 3200), yy, depth);
+    P.strokeStyle = withAlpha(C.waterLight, (0.34 - f*0.19)*calm);
+    P.lineWidth = D.sc(1.0 + f*2.6, depth);
+    P.beginPath();
+    P.moveTo(x0, y0);
+    P.quadraticCurveTo(x0 + D.sc(w*0.5,depth), y0 - D.sc(2.6+f*3.4,depth), x0 + D.sc(w,depth), y0);
+    P.stroke();
+  }
+  P.restore();
+
+  // sun glitter: sparse bright specks in the upper band
+  P.save();
+  for (let i=0;i<26;i++){
+    const f = (i%9)/9;
+    const yy = yTop + 6 + f*f*160;
+    const xx = -1600 + ((i*263 + t*(9+i%5*4)) % 3200);
+    const [x0,y0] = D.p(xx, yy, depth);
+    const a = 0.30*calm*(0.4+0.6*Math.sin(i*2.1 + t*2.4));
+    if (a <= 0.02) continue;
+    P.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+    P.beginPath();
+    P.ellipse(x0, y0, D.sc(5+i%4*3, depth), D.sc(1.3, depth), 0, 0, Math.PI*2);
+    P.fill();
+  }
+  P.restore();
 }
 
 /* --------------------------------------------------------------- terrain -- */
 export function terrain(baseY, {depth=0.5, color=C.grass, dark=C.grassDark, seed=1, amp=34, step=54}={}){
   D.hills(baseY, amp, seed, color, depth, step);
-  D.hills(baseY+16, amp*0.5, seed+7.7, dark, depth, step*1.3);
+  D.hills(baseY+14, amp*0.48, seed+7.7, dark, depth, step*1.3);
+  // grass texture: short strokes following the slope
+  const P = D.ctx();
+  P.save();
+  for (let i=0;i<90;i++){
+    const x = -900 + ((i*137 + seed*61) % 1800);
+    const n = Math.sin(x*0.0021+seed)*0.55 + Math.sin(x*0.0057+seed*2.3)*0.3;
+    const y = baseY - n*amp + 6 + (i%7)*4;
+    const [px,py] = D.p(x, y, depth);
+    P.strokeStyle = withAlpha(shade(color,-0.22), 0.35);
+    P.lineWidth = D.sc(1.2, depth);
+    P.beginPath();
+    P.moveTo(px, py); P.lineTo(px + D.sc(2.5,depth), py - D.sc(4,depth));
+    P.stroke();
+  }
+  P.restore();
 }
 
 /* -------------------------------------------------------------- vehicles -- */
@@ -196,5 +239,19 @@ export function force(from, to, color, {depth=0, lw=4, text:txt=null, size=13}={
 }
 
 export {poly, line, circle, box, roundRect, text, label, shade, withAlpha, groundShadow, arrow};
+
+/** Directional cast shadow, matching the light coming from upper-left. */
+export function cast(wx, wy, w, o={}){
+  const {depth=0, alpha=0.16, skew=0.22, squash=0.10}={};
+  const [x,y] = D.p(wx, wy, depth);
+  const W2 = w*D.sc(1,depth);
+  const P = D.ctx();
+  P.save();
+  P.fillStyle = `rgba(46,40,30,${alpha})`;
+  P.beginPath();
+  P.ellipse(x - W2*0.10, y + W2*squash, W2*0.55, W2*0.14, 0, 0, Math.PI*2);
+  P.fill();
+  P.restore();
+}
 
 export const easeBack = x => { x=clamp(x)-1; return 1+(2.70158)*x*x*x+(1.70158)*x*x; };

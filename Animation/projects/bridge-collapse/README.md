@@ -38,14 +38,44 @@ Full render is about 3 minutes on 2 cores (~92 fps); audio synthesis about 2.
 
 **Cuts land on speech, not on a grid.** `planCuts` only ever cuts at a real
 `s silencedetect` pause, and each scene supplies its own `{min,target,max}`.
-Measured on the output: ASL 4.04 s, shot-length CV 0.355, longest shot 7.34 s,
-14.8 cuts/min. That is deliberately the opposite of a metronome and the opposite
-of a film that never rests — see `Animation/docs/DEEP_ANALYSIS_PASS_2.md`.
+Measured on the output: 179 shots in 11:34.89, ASL 3.88 s, shot-length CV
+0.374, longest shot 7.34 s, 15.5 cuts/min. That is deliberately the opposite of a
+metronome and the opposite of a film that never rests — see
+`Animation/docs/DEEP_ANALYSIS_PASS_2.md`.
 
-**Captions are a second copy of the words, so they are sized to be read.** 244
+**Captions are a second copy of the words, so they are sized to be read.** 241
 cues, median 2.8 s, no overlaps, never more than two lines. The burn-in is there
 because the brief asked for it; the clean audio track is also shipped, so a soft
 CC version can be made without a re-render.
+
+**Comedy is keyed to the script, not sprinkled on top.** Every gag in
+`engine/extra.js` answers a specific line, and the beat table in
+`engine/build.js` is the only place that maps a sentence to a scene. Examples:
+"collapse into the water?" → a bridge that gives up and quits; "is it made of
+superhero metal?" → a girder in a cape; "convincing gravity to behave" → gravity
+being bribed; "a spider the size of a bus" → a very large spider living in the
+truss; "it's like leaning against a wall" → an arch leaning on an unimpressed
+wall; "nobody should attempt to play one" → a cable-stayed bridge as a harp with
+a tiny conductor; "the bridge has to carry itself" → a weighbridge dialling up
+the bridge's own weight; "nature is not particularly interested in following
+engineering instructions" → a clipboard to-do list; "growing a little longer…
+inconvenient for your wardrobe" → a narrator outgrowing his clothes; "the
+occasional truck driver" → a 30 km/h sign and a truck ignoring it; "does it
+eventually become tired?" → new bridge against a forty-year-old one; "a
+combination of clever engineering decisions" → a recipe card stamped NOT MAGIC.
+
+**Every frame is audited, not sampled.** `tools/audit.js` walks the whole film
+(`node tools/audit.js 4` → 4,164 frames) and flags EMPTY / FLAT / WASH / EDGE /
+TONES per scene, plus any scene that throws. It uses `toRGBA()` rather than
+`getImageData()`, which leaks ~3.7 MB per call in this canvas build and OOM-kills
+the process. Current result: 48 scenes, **zero flagged frames**.
+
+**Two drawing bugs that had film-wide reach.** `shade()`/`withAlpha()` used to
+`parseInt()` their input, so any `rgba()` colour became black — that is why a
+see-through x-ray pier rendered as a solid black bar. Both now parse hex, `rgb()`
+and `rgba()`. Water fills also defaulted to 520 px deep, which was shorter than
+the visible valley, leaving a hard horizontal seam under the surface in every
+river shot; depths are now set per shot.
 
 **The logo is used as asked — inside the circle.** The source PNG has black
 corners outside the amber ring, so it is masked with a supersampled ellipse

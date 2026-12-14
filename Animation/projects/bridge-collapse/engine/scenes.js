@@ -9,6 +9,7 @@ import {C} from './palette.js';
 import {clamp, smooth, mix, easeOut, easeIn, easeInOut, easeOutBack, lerp3} from './camera.js';
 import * as D from './draw.js';
 import * as S from './shapes.js';
+import * as BD from './backdrop.js';
 
 const {poly, line, circle, box, roundRect, text, label, shade, withAlpha, groundShadow, arrow, vehicle, hand,
        deck, girder, pier, footing, soil, water, terrain, trussMembers, drawMembers, force} = S;
@@ -70,58 +71,92 @@ function heroBridge(cx, deckY, span, {depth=0, towers=true, t=0}={}){
 /* ======================================================== 00 TITLE ==== */
 export const titleCard = {
   part:'title', profile:{min:9,max:12,target:10},
-  framings:[{x:0,y:0,zoom:1}],
+  framings:[{x:0,y:26,zoom:1.0}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const p = shot.p;
-    // drawn bridge line-art that builds itself
-    const u = easeOut(clamp(p*1.9));
-    const deckY=470, L=-560, R=560;
-    const pts=[]; const n=44;
-    for(let i=0;i<=n*u;i++){
-      const x=L+(R-L)*i/n;
-      pts.push([x, deckY - Math.sin((x/ (R-L))*Math.PI*1.0) * 0]);
-    }
-    ctx.save();
-    ctx.lineCap='round';
-    // arch
-    ctx.strokeStyle=C.amber; ctx.lineWidth=6;
-    ctx.beginPath();
-    for(let i=0;i<=n*u;i++){
-      const x=L+(R-L)*i/n, y=deckY+30 - Math.sin((i/n)*Math.PI)*158;
-      i?ctx.lineTo(...D.p(x,y)):ctx.moveTo(...D.p(x,y));
-    }
-    ctx.stroke();
-    // deck
-    ctx.strokeStyle=C.ink; ctx.lineWidth=7;
-    ctx.beginPath();
-    const u2 = easeOut(clamp((p-0.12)*1.9));
-    for(let i=0;i<=n*u2;i++){
-      const x=L+(R-L)*i/n,i2=i;
-      i2?ctx.lineTo(...D.p(x,deckY)):ctx.moveTo(...D.p(x,deckY));
-    }
-    ctx.stroke();
-    // hangers
-    ctx.lineWidth=2.5; ctx.strokeStyle=withAlpha(C.ink,0.45);
-    for(let i=1;i<n*u2;i++){
-      const x=L+(R-L)*i/n, y=deckY+30 - Math.sin((i/n)*Math.PI)*158;
-      if (y<deckY-10){ ctx.beginPath(); ctx.moveTo(...D.p(x,y)); ctx.lineTo(...D.p(x,deckY)); ctx.stroke(); }
+    const n = 44, L=-560, R=560, deckY=492;
+
+    // ---- soft sunburst behind the title, so the plate has a centre of gravity
+    const glow = clamp(p*1.4);
+    ctx.save(); ctx.globalAlpha = 0.95*glow;
+    for (let i=0;i<36;i++){
+      const a = i/36*TAU + t*0.05;
+      poly([[0,300],[Math.cos(a)*1500, 300+Math.sin(a)*1500],
+            [Math.cos(a+0.045)*1500, 300+Math.sin(a+0.045)*1500]],
+           withAlpha(C.amber, i%2?0.16:0.085), null, 0, -0.2);
     }
     ctx.restore();
-    // title
-    const ta = clamp((p-0.30)/0.26);
+
+    // ---- the bridge draws itself: arch, deck, then hangers
+    const u  = easeOut(clamp(p*2.2));
+    const u2 = easeOut(clamp((p-0.10)*2.2));
+    const archY = (i)=> deckY - Math.sin((i/n)*Math.PI)*168;
+    ctx.save();
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    // arch, with a dark under-stroke so it sits on the paper
+    for (const [col,wid] of [[withAlpha(C.ink,0.16),11],[C.amber,6.5]]){
+      ctx.strokeStyle=col; ctx.lineWidth=wid;
+      ctx.beginPath();
+      for(let i=0;i<=n*u;i++){ const x=L+(R-L)*i/n; i?ctx.lineTo(...D.p(x,archY(i))):ctx.moveTo(...D.p(x,archY(i))); }
+      ctx.stroke();
+    }
+    // deck
+    ctx.strokeStyle=C.ink; ctx.lineWidth=9;
+    ctx.beginPath();
+    for(let i=0;i<=n*u2;i++){ const x=L+(R-L)*i/n; i?ctx.lineTo(...D.p(x,deckY)):ctx.moveTo(...D.p(x,deckY)); }
+    ctx.stroke();
+    // deck wearing course
+    ctx.strokeStyle=withAlpha('#ffffff',0.30); ctx.lineWidth=2.4;
+    ctx.beginPath();
+    for(let i=0;i<=n*u2;i++){ const x=L+(R-L)*i/n; i?ctx.lineTo(...D.p(x,deckY-4)):ctx.moveTo(...D.p(x,deckY-4)); }
+    ctx.stroke();
+    // hangers, growing outward from the crown
+    const hg = easeOut(clamp((p-0.34)*2.4));
+    ctx.lineWidth=2.6; ctx.strokeStyle=withAlpha(C.ink,0.42);
+    for(let i=1;i<n;i++){
+      const d = Math.abs(i/n-0.5);
+      if (d > hg*0.5) continue;
+      const x=L+(R-L)*i/n, y=archY(i);
+      if (y<deckY-6){ ctx.beginPath(); ctx.moveTo(...D.p(x,y)); ctx.lineTo(...D.p(x,deckY)); ctx.stroke(); }
+    }
+    // abutments
+    for (const s of [-1,1]){
+      const ax = s*(R+18);
+      box(ax, deckY+54, 64, 108, C.concreteMid,
+        {top:shade(C.concreteMid,0.16), side:shade(C.concreteMid,-0.24), sideW:14, sideH:9,
+         stroke:withAlpha(C.ink,0.36), lw:1.4, depth:0.02});
+    }
+    ctx.restore();
+
+    // ---- little cars start crossing once the deck is up
+    const cv = clamp((p-0.62)/0.34);
+    if (cv>0){
+      for (let i=0;i<3;i++){
+        const uu = (cv*1.15 + i*0.33) % 1;
+        const x = L + (R-L)*uu;
+        vehicle(i===1?'truck':'car', x, deckY-20, 0.82, {depth:0.05, squash:0.12, t});
+      }
+    }
+
+    // ---- title
+    const ta = clamp((p-0.28)/0.26);
     if (ta>0){
       ctx.save(); ctx.globalAlpha=easeOut(ta);
       const dy = (1-easeOut(ta))*26;
-      D.textScreen('HOW DO BRIDGES', D.WIDTH/2, 96+dy, {size:38, color:C.inkSoft, align:'center', font:'CaptionHeavy'});
-      D.textScreen('AVOID COLLAPSING', D.WIDTH/2, 168+dy, {size:80, color:C.ink, align:'center', font:'CaptionHeavy'});
-      D.textScreen('UNDER THOUSANDS OF CARS?', D.WIDTH/2, 228+dy, {size:26, color:C.inkSoft, align:'center', font:'CaptionHeavy'});
+      D.textScreen('HOW DO BRIDGES', D.WIDTH/2, 92+dy, {size:38, color:C.inkSoft, align:'center', font:'CaptionHeavy'});
+      D.textScreen('AVOID COLLAPSING', D.WIDTH/2, 164+dy, {size:80, color:C.ink, align:'center', font:'CaptionHeavy'});
+      // rule under the title, drawn outward from the middle
+      const rw = 300*easeOut(clamp((ta-0.3)/0.5));
+      if (rw>2){ line([[D.WIDTH/2-rw, 216+dy],[D.WIDTH/2+rw, 216+dy]], withAlpha(C.amberDeep,0.75), 3.5, 0); }
+      D.textScreen('UNDER THOUSANDS OF CARS?', D.WIDTH/2, 244+dy, {size:26, color:C.inkSoft, align:'center', font:'CaptionHeavy'});
       ctx.restore();
     }
     const la = clamp((p-0.55)/0.2);
     if (la>0){
       ctx.save(); ctx.globalAlpha=easeOut(la);
-      D.textScreen('Mr. Syn', D.WIDTH/2, 596, {size:26, color:C.amberDeep, align:'center'});
+      D.textScreen('Mr. Syn', D.WIDTH/2, 622, {size:27, color:C.amberDeep, align:'center'});
+      D.textScreen('ENGINEERING, EXPLAINED', D.WIDTH/2, 650, {size:14, color:C.inkSoft, align:'center'});
       ctx.restore();
     }
   }
@@ -139,7 +174,7 @@ export const openStand = {
     // far valley
     D.hills(430,60,2.1,C.hillFar,-0.7,70);
     D.hills(470,44,5.3,C.hillMid,-0.4,60);
-    water(470, t, {depth:0.2, calm:0.8});
+    water(470, t, {depth:0.2, calm:0.8, h:900});
     // the bridge in the middle distance
     const dy=456;
     heroBridge(230, dy, 600, {depth:0.05, t});
@@ -191,7 +226,7 @@ export const openLookDown = {
     sky('day');
     // high angle: river with the bridge as a thin ribbon + shadow
     const horizon=210;
-    water(horizon, t, {depth:-0.2, calm:1.2, h:600});
+    water(horizon, t, {depth:-0.2, calm:1.2, h:760});
     // bridge seen from above, wide enough to read
     const yR = 400 + Math.sin(p*Math.PI)*16;
     poly([[-780,yR-40],[780,yR-70],[780,yR+30],[-780,yR+60]], C.concreteMid, withAlpha(C.ink,0.35),1.6,0.0);
@@ -224,7 +259,7 @@ export const p1System = {
     {x:0,y:10,zoom:1.3},{x:-110,y:0,zoom:1.45},{x:90,y:-20,zoom:1.38},{x:0,y:40,zoom:1.55},
   ],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // schematic: labelled bridge elevation in isometric-ish 2.5D
     const dy=430;
     const L=-520,R=520;
@@ -273,7 +308,14 @@ export const p1PassParcel = {
   part:'system', profile:{min:2.0,target:3.0,max:6.0},
   framings:[{x:0,y:0,zoom:1.0},{x:120,y:-30,zoom:1.15},{x:-110,y:20,zoom:1.1}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
+    // soft backdrop pool so the ring of hands has a stage (nested, feathered)
+    for (let i=0;i<4;i++){
+      const w = 620 - i*120, h = 540 - i*90;
+      poly([[-w,330-h*0.5],[w,330-h*0.5],[w,330+h*0.5],[-w,330+h*0.5]],
+           withAlpha('#ffffff', 0.05+0.03*i), null, 0, -0.3);
+    }
+    D.groundShadow(0, 540, 380, 44, 0.10, 0.1);
     // four hands in a ring, passing a parcel (the load) clockwise
     const cx=0, cy=330, R=170;
     const u=(t*0.5)%1;
@@ -295,6 +337,17 @@ export const p1PassParcel = {
     line([[px-29,py-10],[px+29,py-10]], shade(C.amberDeep,-0.35), 2, 0.45);
     line([[px,py-22],[px,py+22]], shade(C.amberDeep,-0.35), 2, 0.45);
     label('YOUR CAR', px, py-52, '#fff', 0.46, 12);
+    // stack of identical parcels waiting their turn, and one already dropped
+    for (let i=0;i<3;i++)
+      box(-420, 500-i*26, 54, 22, C.amberDeep,
+        {top:shade(C.amber,0.2), side:shade(C.amberDeep,-0.2), sideW:12, sideH:8,
+         stroke:shade(C.amberDeep,-0.4), lw:1.4, depth:0.15});
+    box(392, 486, 62, 46, '#b9503f',
+      {top:'#cf6a56', side:'#8e3a2d', sideW:14, sideH:9, stroke:'#6d2b21', lw:1.5, depth:0.15});
+    // tape and a smudged "handle with care" stamp
+    line([[392,464],[392,508]], '#f0e2c8', 5, 0.16);
+    line([[361,486],[423,486]], '#f0e2c8', 5, 0.16);
+    D.text('THIS WAY UP', 392, 520, {size:11, color:withAlpha(C.ink,0.55), depth:0.16});
     // warning stamp when it nearly drops
     const near = clamp(1-Math.abs(f-0.5)*2.4);
     if (near>0.25){
@@ -310,10 +363,19 @@ export const p2Stick = {
   part:'spread', profile:{min:1.6,target:2.4,max:4.5},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-20,zoom:1.25},{x:60,y:10,zoom:1.1}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const ground=470;
+    // contact shadow so the stick is standing on something
+    D.groundShadow(0, ground+42, 190, 16, 0.16, 0.14);
+    // a second, sadder stick lying in the background for scale
+    box(-300, ground+118, 210, 10, '#c09a6b',{top:'#d3ab7c',side:'#a47f52',sideW:8,sideH:5,stroke:'#8a6740',lw:1.2,depth:-0.15});
+    line([[-404,ground+112],[-330,ground+108],[-262,ground+114],[-196,ground+109]], '#8a6740', 2, -0.15);
     // single thin stick
     box(0, ground+30, 300, 12, '#b98b57',{top:'#cda271',side:'#9a7043',sideW:10,sideH:6,stroke:'#7d5a35',lw:1.3});
+    // grain lines + knots, so the stick reads as wood
+    for (let i=0;i<5;i++) line([[-140+i*26, ground+34],[-100+i*26, ground+32]], withAlpha('#8a6740',0.5), 1.5, 0.2);
+    circle(-64, ground+34, 3.4, withAlpha('#8a6740',0.6), null, 0, 0.2);
+    circle(88, ground+33, 2.6, withAlpha('#8a6740',0.6), null, 0, 0.2);
     // load box descending
     const drop = shot.p<0.52 ? easeIn(clamp(shot.p/0.52)) : 1;
     const breaking = shot.p>0.55;
@@ -328,6 +390,14 @@ export const p2Stick = {
       }
     } else {
       box(0, ground+30, 300, 12, '#b98b57',{top:'#cda271',side:'#9a7043',sideW:10,sideH:6,stroke:'#7d5a35',lw:1.3});
+    }
+    // strain marks: the stick complains before it gives up
+    if (!breaking && shot.p>0.20){
+      const st = clamp((shot.p-0.20)/0.30);
+      for (let i=0;i<3;i++){
+        const a = 0.25+st*0.5;
+        line([[-36+i*36, ground+14],[ -28+i*36, ground+14-a*18]], withAlpha(C.tension,a), 2.4, 0.2);
+      }
     }
     const fallU = clamp((shot.p-0.60)/0.34);
     const boxY = mix(70, ground-24, drop) + fallU*fallU*230;
@@ -345,6 +415,17 @@ export const p2Stick = {
       P.strokeStyle=shade(C.amberDeep,-0.3); P.lineWidth=2.4; P.stroke();
       P.restore();
     }
+    // dashed fall path and a "1 STICK" callout, so the empty air has meaning
+    if (shot.p<0.62){
+      for (let i=0;i<9;i++){
+        const y = 96 + i*38;
+        if (y > mix(70, ground-24, drop)) break;
+        line([[0, y],[0, y+16]], withAlpha(C.inkSoft,0.28), 2, 0.05);
+      }
+    }
+    D.text('ONE STICK', -190, ground-58, {size:17, color:withAlpha(C.ink,0.62), depth:0.2});
+    line([[-190, ground-44],[-96, ground+16]], withAlpha(C.ink,0.35), 1.6, 0.2);
+    D.text('ONE BOX', 150, mix(70, ground-24, drop)-72, {size:15, color:withAlpha(C.ink,0.55), depth:0.2});
     // CRACK
     if (breaking && shot.p<0.78){
       const a=clamp(1-(shot.p-0.55)/0.23);
@@ -352,7 +433,15 @@ export const p2Stick = {
       ctx.font='bold 84px FilmBold'; ctx.fillStyle=C.tension; ctx.textAlign='center';
       ctx.rotate(-0.06+Math.sin(t*30)*0.02);
       ctx.fillText('CRACK!', 0, 0); ctx.restore();
-      // shards
+      // splinters
+      for (let i=0;i<9;i++){
+        const a2 = -0.4 - i*0.18 + Math.sin(i*2.1)*0.3;
+        const d2 = sag*(70+i*22);
+        line([[Math.cos(a2)*d2, ground+26+Math.sin(a2)*d2*0.55],
+              [Math.cos(a2)*(d2+22), ground+26+Math.sin(a2)*(d2+22)*0.55]],
+             '#8a6740', 3.2, 0.25);
+      }
+    // shards
       for (let i=0;i<7;i++){
         const ang=-Math.PI/2 + (i-3)*0.34;
         const rr=sag*160;
@@ -369,7 +458,7 @@ export const p2Many = {
   part:'spread', profile:{min:2.2,target:3.2,max:6.0},
   framings:[{x:0,y:0,zoom:1.0},{x:-70,y:-10,zoom:1.2},{x:80,y:10,zoom:1.05}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const ground=430;
     // three supports + a continuous beam
     const xs=[-260,0,260];
@@ -421,7 +510,7 @@ export const p3Compression = {
   part:'forces', profile:{min:1.8,target:2.8,max:5.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-30,zoom:1.35},{x:-90,y:0,zoom:1.1}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const cy=330;
     // spring between hands, squeezing
     const sq1 = 0.5+0.5*Math.sin(t*2.2);
@@ -465,7 +554,7 @@ export const p3Tension = {
   part:'forces', profile:{min:1.8,target:2.8,max:5.0},
   framings:[{x:0,y:0,zoom:1.0},{x:40,y:-20,zoom:1.3},{x:-60,y:0,zoom:1.12}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const cy=310;
     const stretch = 0.5+0.5*Math.sin(t*2.0+1);
     const halfW = mix(150, 250, stretch);
@@ -503,7 +592,7 @@ export const p3ConcreteSteel = {
   part:'forces', profile:{min:2.2,target:3.2,max:6.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-40,zoom:1.3},{x:90,y:10,zoom:1.1}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // a beam in section, bending: compression top, tension bottom
     const bend = 0.5+0.5*Math.sin(t*1.5);
     const L=-440,R=440, y=360;
@@ -579,7 +668,7 @@ export const p4Geom = {
   part:'truss', profile:{min:1.8,target:2.6,max:5.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:0,zoom:1.2}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const squash = Math.sin(t*1.6)*0.5+0.5;
     // left: square frame shearing
     const cx1=-280;
@@ -616,7 +705,7 @@ export const p5Beam = {
   draw(ctx,t,shot){
     sky(); clouds(140,-0.6,t,4,0.6);
     D.hills(400,50,3.3,C.hillFar,-0.6,80);
-    water(430,t,{depth:0.25, calm:0.7});
+    water(430,t,{depth:0.25, calm:0.7, h:900});
     const dy=380, L=-520,R=520;
     // beam + supports
     const bend = 1.0;
@@ -653,7 +742,7 @@ export const p5Arch = {
   draw(ctx,t,shot){
     sky('warm');
     D.hills(430,64,7.1,C.hillFar,-0.7,70);
-    water(470,t,{depth:0.25,calm:0.9});
+    water(470,t,{depth:0.25,calm:0.9, h:900});
     const dy=380, L=-520,R=520;
     // arch
     const arc=[];
@@ -700,7 +789,7 @@ export const p5Suspension = {
   draw(ctx,t,shot){
     sky(); clouds(110,-0.7,t,5,0.7);
     D.hills(420,70,1.7,C.hillFar,-0.7,80);
-    water(460,t,{depth:0.25,calm:0.8});
+    water(460,t,{depth:0.25,calm:0.8, h:900});
     const dy=400, L=-560,R=560;
     const tw=250; // tower x
     // towers
@@ -760,7 +849,7 @@ export const p5CableStayed = {
   framings:[{x:0,y:0,zoom:0.95},{x:-60,y:-30,zoom:1.15},{x:70,y:10,zoom:1.05}],
   draw(ctx,t,shot){
     sky('warm'); clouds(120,-0.7,t,4,0.55);
-    water(470,t,{depth:0.3,calm:0.8});
+    water(470,t,{depth:0.3,calm:0.8, h:900});
     D.hills(430,50,9.2,C.hillMid,-0.5,80);
     const dy=380,L=-560,R=560, tw=0;
     // single pylon
@@ -800,7 +889,7 @@ export const p6Truck = {
   framings:[{x:0,y:0,zoom:1.0},{x:-120,y:10,zoom:1.2},{x:0,y:-40,zoom:1.1}],
   draw(ctx,t,shot){
     sky(); clouds(130,-0.6,t,4,0.6);
-    water(500,t,{depth:0.35,calm:0.6});
+    water(500,t,{depth:0.35,calm:0.6, h:900});
     D.hills(470,40,4.4,C.hillMid,-0.5,70);
     const dy=430,L=-620,R=620;
     deck(L,R,dy,{depth:0.1, thick:18});
@@ -837,7 +926,7 @@ export const p6Uneven = {
   part:'loads', profile:{min:2.0,target:3.0,max:6.0},
   framings:[{x:0,y:0,zoom:1.0},{x:-80,y:0,zoom:1.2}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const dy=330,L=-540,R=540;
     // plan view of the deck
     poly([[L,dy-100],[R,dy-100],[R,dy+100],[L,dy+100]], C.asphalt, withAlpha(C.ink,0.35),1.6,0.1);
@@ -877,7 +966,7 @@ export const p6SelfWeight = {
   part:'loads', profile:{min:2.2,target:3.4,max:7.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:20,zoom:1.18},{x:-90,y:-10,zoom:1.1}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const dy=470,L=-430,R=430;
     soil(L-70,R+70,dy+150,{depth:0.15,h:130,color:'#c8b295'});
     for (const x of [L+100,-110,120,R-100]) pier(x, dy+16, dy+152, 26,{depth:0.15});
@@ -918,7 +1007,7 @@ export const p7Wind = {
     sky('#e7edf2');
     clouds(120,-0.75,t*3.2,5,0.5);
     D.hills(470,44,6.6,C.hillMid,-0.55,70);
-    water(500,t*1.7,{depth:0.3,calm:0.5});
+    water(500,t*1.7,{depth:0.3,calm:0.5, h:900});
     const dy=400,L=-540,R=540,tw=210;
     const towerTop=dy-300;
     const sway = Math.sin(t*1.9)*5.5;
@@ -977,30 +1066,50 @@ export const p7Wind = {
 }
 export const p7Heat = {
   part:'nature', profile:{min:2.2,target:3.4,max:7.0},
-  framings:[{x:0,y:-40,zoom:1.45},{x:0,y:-40,zoom:1.85},{x:-60,y:-20,zoom:1.6}],
+  // zoom stays under ~1.25: at 1.45+ the deck halves ran off both sides and the
+  // joint - the entire subject of the shot - was the only thing left visible
+  framings:[{x:0,y:44,zoom:1.02},{x:0,y:40,zoom:1.20},{x:-52,y:52,zoom:1.10}],
   draw(ctx,t,shot){
     const cycle=(shot.p*1.0)%1;                 // one heat/cold cycle per shot
     const hot = 0.5+0.5*Math.cos(cycle*TAU);
     sky(hot>0.42?'warm':'#e8f0f7');
     const P=D.ctx();
+    // ---- landscape. Without this the shot was 70% pale sky and read as washed out
+    D.hills(300, 44, 4.4, '#c2d2dd', -0.72, 90);
+    D.hills(338, 34, 8.1, '#b2c5d2', -0.54, 80);
+    D.hills(372, 24, 2.6, '#a6bac8', -0.38, 70);
+    // the bank the bridge spring off, with earth texture
+    poly([[-1500,720],[-1500,486],[-520,486],[-520,720]], withAlpha('#cdbca4',0.98), null, 0, 0.08);
+    poly([[ 520,720],[ 520,486],[ 1500,486],[1500,720]], withAlpha('#cdbca4',0.98), null, 0, 0.08);
+    for (let i=0;i<14;i++){
+      const y = 500+i*16;
+      line([[-1500+i*10,y],[-520, y+7]], withAlpha('#9d8869',0.22), 1.7, 0.09);
+      line([[ 520, y+7],[ 1500-i*10, y]], withAlpha('#9d8869',0.22), 1.7, 0.09);
+    }
+    // the valley floor, pale so the dark deck reads against it
+    poly([[-540,720],[-540,604],[0,588],[540,604],[540,720]], withAlpha('#cbd6dd',0.95), null, 0, -0.1);
     // sun / frost
     if (hot>0.30){
       P.save(); P.globalAlpha=(hot-0.30)/0.70;
-      circle(360,-110,74, C.amberLight, null, 0, 0);
+      circle(-352,96,58, C.amberLight, withAlpha(C.amber,0.5), 3, 0);
       for(let i=0;i<14;i++){
-        const a=i/14*TAU, r1=92,r2=124;
-        line([[360+Math.cos(a)*r1,-110+Math.sin(a)*r1],[360+Math.cos(a)*r2,-110+Math.sin(a)*r2]],
+        const a=i/14*TAU, r1=74,r2=100;
+        line([[-352+Math.cos(a)*r1,96+Math.sin(a)*r1],[-352+Math.cos(a)*r2,96+Math.sin(a)*r2]],
           withAlpha(C.amber,0.75),3,0);
       }
       P.restore();
     } else {
       P.save(); P.globalAlpha=(0.30-hot)/0.30;
       for(let i=0;i<70;i++) circle((i*211)%1500-750,(i*137)%560-40,2.6,'#ffffff',null,0,0);
+      // snow caps on the banks
+      for (const sgn of [-1,1]){
+        poly([[sgn*1500,470],[sgn*470,470],[sgn*470,486],[sgn*1500,482]], withAlpha('#ffffff',0.55*(0.30-hot)/0.30), null, 0, 0.10);
+      }
       P.restore();
     }
-    const dy=430,L=-470,R=470;
+    const dy=452,L=-580,R=580;
     // two deck halves with a joint that opens in the heat and closes in the cold
-    const gap = 10 + hot*86;
+    const gap = 12 + hot*116;
     deck(L, -gap, dy, {depth:0.1, rail:false});
     deck( gap,  R, dy, {depth:0.1, rail:false});
     // a darker wearing course on each half so the joint reads as a road
@@ -1009,21 +1118,67 @@ export const p7Heat = {
       box((x0+x1)/2, dy-7, Math.abs(x1-x0), 9, C.asphaltDark,
         {top:'#5f656e', side:C.asphaltDark, depth:0.12});
     }
+    // bearings and piers below, so the deck is supported by something
+    for (const x of [L+96, -gap-150, gap+150, R-96]){
+      const bx = Math.abs(x) > Math.abs(gap)+100 ? x : x;
+      box(bx, dy+34, 40, 26, C.steelDark,
+        {top:shade(C.steelLight,0.1), side:shade(C.steelDark,-0.24), sideW:9, sideH:6,
+         stroke:withAlpha(C.ink,0.4), lw:1.2, depth:0.1});
+      const pierTop = dy+46;
+      S.pier(bx, pierTop, 640, 44, {depth:0.08, color:C.concreteMid});
+    }
+    D.groundShadow(0, 646, 520, 22, 0.14, 0.06);
     for (const s of [-1,1]) box(s*(R-46), dy+38, 44, 30, C.steelDark,
       {top:shade(C.steelDark,0.2),side:shade(C.steelDark,-0.22),sideW:10,sideH:6,
        stroke:withAlpha(C.ink,0.4),lw:1.2,depth:0.1});
-    // interlocking finger joint
-    line([[-gap*0.5,dy-4],[-gap*0.5,dy+26]], C.ink, 3.6, 0.12);
-    line([[ gap*0.5,dy-4],[ gap*0.5,dy+26]], C.ink, 3.6, 0.12);
-    for(let i=0;i<5;i++){
-      const y=dy+2+i*5;
-      line([[-gap*0.5,y],[-gap*0.5+Math.min(gap,44)*0.5,y+2]], C.steelLight, 2.4, 0.13);
-      line([[ gap*0.5,y],[ gap*0.5-Math.min(gap,44)*0.5,y+2]], C.steelLight, 2.4, 0.13);
+    // interlocking finger joint: an end plate on each half, with a comb of teeth
+    // reaching across. Closed, the teeth mesh; open, they bare their gaps.
+    const plateW = 16, plateH = 44;
+    const reach = Math.min(34, gap*0.5 + 8);
+    // dark slot behind, so the opening reads as a hole and not a seam
+    box(0, dy+22, gap+6, plateH, '#1e2228', {depth:0.09});
+    for (const side of [-1,1]){
+      box(side*(gap*0.5+plateW*0.5), dy+22, plateW, plateH, C.steelDark,
+        {top:shade(C.steelDark,0.22), side:shade(C.steelDark,-0.24), sideW:7, sideH:5,
+         stroke:withAlpha(C.ink,0.45), lw:1.3, depth:0.12});
+      for (let i=0;i<4;i++){
+        const y = dy+6+i*11;
+        const tw2 = 7;
+        const tlen = reach + (i%2 ? 4 : 0);
+        box(side*(gap*0.5 - tlen*0.5), y, tlen, tw2, C.steelLight,
+          {top:shade(C.steelLight,0.18), side:shade(C.steelLight,-0.26), sideW:5, sideH:3,
+           stroke:withAlpha(C.ink,0.4), lw:1.1, depth:0.13});
+      }
+      // bolt heads on the end plate
+      for (let i=0;i<3;i++) circle(side*(gap*0.5+plateW*0.5), dy+10+i*13, 2.6, withAlpha(C.ink,0.55), null, 0, 0.14);
     }
     // movement arrows scaled by the gap
     const m=clamp(gap/96);
     arrow(-gap*0.5-30-m*30, dy+70, -34-m*46, 0, hot>0.5?C.tension:C.compression, 5, 0.2);
     arrow( gap*0.5+30+m*30, dy+70,  34+m*46, 0, hot>0.5?C.tension:C.compression, 5, 0.2);
+    // thermometer: the whole point, in one glance
+    {
+      const tx = D.WIDTH-118, ty = 108, th = 176, tw = 26;
+      const fill = 0.10 + hot*0.90;
+      ctx.save();
+      ctx.fillStyle = withAlpha('#ffffff', 0.82);
+      ctx.strokeStyle = withAlpha(C.ink, 0.30); ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.roundRect(tx-tw/2, ty, tw, th, tw/2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(tx, ty+th+16, 24, 0, TAU); ctx.fill(); ctx.stroke();
+      const fh = (th-10)*fill;
+      const g = ctx.createLinearGradient(0, ty+th, 0, ty);
+      g.addColorStop(0, '#4f8fc0'); g.addColorStop(0.5, C.amberLight); g.addColorStop(1, C.tension);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.roundRect(tx-tw/2+5, ty+th-5-fh, tw-10, fh, (tw-10)/2); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx, ty+th+16, 17, 0, TAU); ctx.fill();
+      for (let i=0;i<=6;i++){
+        const y2 = ty+10 + i*(th-24)/6;
+        ctx.strokeStyle = withAlpha(C.ink, 0.34); ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(tx+tw/2+2, y2); ctx.lineTo(tx+tw/2+10, y2); ctx.stroke();
+      }
+      ctx.restore();
+      D.textScreen((hot>0.5?'+':'−')+Math.round(2+hot*34)+'°C', tx, ty+th+62, {size:20, color:C.inkSoft});
+    }
     D.textScreen(hot>0.5?'HEAT — THE DECK GROWS':'COLD — THE DECK SHRINKS', D.WIDTH/2, 168,
       {size:30, color:C.ink});
     D.textScreen(hot>0.5?`joint open  ${(gap*1.4).toFixed(0)} mm`:'joint closed', D.WIDTH/2, 212,
@@ -1093,7 +1248,7 @@ export const p8Fatigue = {
   part:'age', profile:{min:2.2,target:3.4,max:7.0},
   framings:[{x:0,y:0,zoom:1.0},{x:-60,y:0,zoom:1.3},{x:60,y:-10,zoom:1.14}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const dy=400,L=-560,R=560;
     // deck the traffic runs on, seen edge-on, with the girder beneath
     deck(L,R,dy-100,{depth:0.1, thick:14, rail:false});
@@ -1124,10 +1279,19 @@ export const p8Fatigue = {
     circle(tip[0]+8,tip[1]-6, 74, withAlpha('#ffffff',0.06), C.ink, 4.5, 0.3);
     line([[tip[0]+58,tip[1]+48],[tip[0]+112,tip[1]+102]], C.ink, 7, 0.3);
     label('FATIGUE CRACK', tip[0]+30, tip[1]-104, '#fff', 0.32, 13);
-    // cycle counter, fixed to the frame so it never drifts off
+    // cycle counter on its own plate, in screen space so the camera never moves it
     const cycles=Math.floor(t*23);
-    D.textScreen(cycles.toLocaleString('en-GB'), 108, 86, {size:38, color:C.ink, align:'left'});
-    D.textScreen('LOAD CYCLES', 110, 118, {size:15, color:C.inkSoft, align:'left'});
+    const str = cycles.toLocaleString('en-GB');
+    const cw = Math.max(196, D.measure(str, 52) + 70);
+    ctx.save();
+    ctx.fillStyle = withAlpha('#fffaf0', 0.94);
+    ctx.strokeStyle = withAlpha(C.ink, 0.16); ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(44, 40, cw, 112, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = withAlpha(C.ink, 0.07);
+    ctx.beginPath(); ctx.roundRect(44, 40, cw, 34, [12,12,0,0]); ctx.fill();
+    ctx.restore();
+    D.textScreen(str, 44 + cw/2, 100, {size:52, color:C.ink, align:'center'});
+    D.textScreen('LOAD CYCLES', 44 + cw/2, 134, {size:15, color:C.inkSoft, align:'center'});
   }
 }
 export const p8Scour = {
@@ -1189,7 +1353,7 @@ export const p8Inspect = {
   draw(ctx,t,shot){
     sky();
     D.hills(440,44,11.3,C.hillFar,-0.6,70);
-    water(480,t,{depth:0.3,calm:0.7});
+    water(480,t,{depth:0.3,calm:0.7, h:900});
     const dy=400,L=-560,R=560;
     deck(L,R,dy,{depth:0.1});
     for(let i=0;i<4;i++) pier(L+(R-L)*(i+1)/5, dy+18, dy+220, 26,{depth:0.1});
@@ -1227,7 +1391,7 @@ export const p9Recap = {
   part:'reveal', profile:{min:2.6,target:3.8,max:8.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-20,zoom:1.1},{x:-70,y:0,zoom:1.05}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     const cx=0, cy=330;
     // five nodes around the hero bridge, lighting up in sequence
     const items=[
@@ -1291,7 +1455,7 @@ export const endCard = {
       const x=-580+ i*146 + ((t*60)%146);
       circle(x, dy-8, 3.4, i%2?'#ffe2a8':'#fff3cf', null,0,-0.18);
     }
-    water(560, t, {depth:-0.1, calm:0.7, color:'#43637f'});
+    water(560, t, {depth:-0.1, calm:0.7, color:'#43637f', h:900});
     // end badge
     const a=clamp((shot.p-0.12)/0.3);
     if(a>0){
@@ -1376,7 +1540,7 @@ export const openCarPass = {
     sky(); clouds(150,-0.6,t,3,0.55);
     D.hills(360,40,3.1,C.hillFar,-0.6,80);
     const dy=330,L=-700,R=700;
-    water(430,t,{depth:0.25,calm:0.6});
+    water(430,t,{depth:0.25,calm:0.6, h:900});
     for (let i=0;i<3;i++) pier(L-40+(R-L+80)*(i+1)/4, dy+18, dy+150, 30,{depth:0.15});
     deck(L,R,dy,{depth:0.15, thick:20});
     girder(L+30,R-30, dy+30,{depth:0.15});
@@ -1397,7 +1561,7 @@ export const openPlatform = {
   draw(ctx,t,shot){
     sky(); clouds(120,-0.7,t,4,0.6);
     D.hills(400,54,3.9,C.hillFar,-0.7,74);
-    water(420, t, {depth:0.2, calm:0.85, h:460});
+    water(420, t, {depth:0.2, calm:0.85, h:900});
     const dy=300, L=-640,R=640;
     // a very deep deck section: this is the platform
     box(0, dy+50, R-L, 100, C.concreteMid,
@@ -1427,7 +1591,7 @@ export const openPressure = {
   framings:[{x:0,y:0,zoom:1.02},{x:-70,y:0,zoom:1.18},{x:80,y:10,zoom:1.1}],
   draw(ctx,t,shot){
     sky(); clouds(110,-0.7,t,4,0.65);
-    water(490,t,{depth:0.35,calm:0.7});
+    water(490,t,{depth:0.35,calm:0.7, h:900});
     const dy=420,L=-600,R=600;
     deck(L,R,dy,{depth:0.1, thick:18});
     for (let i=0;i<4;i++) pier(L+(R-L)*(i+0.5)/4, dy+18, dy+190, 28,{depth:0.1});
@@ -1462,7 +1626,7 @@ export const openHeroMetal = {
   part:'open', profile:{min:1.6,target:2.4,max:4.5},
   framings:[{x:0,y:-30,zoom:1.05},{x:0,y:-40,zoom:1.2}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // cape + mask over a bridge, and a flexing metal girder
     const flex = Math.sin(t*3.4)*0.12;
     // masked bridge
@@ -1515,7 +1679,7 @@ export const openMuscles = {
   part:'open', profile:{min:1.6,target:2.4,max:4.5},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:0,zoom:1.16}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // cutaway of a pier, x-ray, with muscles inside
     const dy=0;
     const x=0, top=180, bot=560;
@@ -1555,7 +1719,7 @@ export const openGravity = {
   part:'open', profile:{min:1.8,target:2.6,max:5.0},
   framings:[{x:0,y:0,zoom:1.0},{x:-40,y:-10,zoom:1.14}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // Gravity: a small round creature being politely talked down.
     const bounce = Math.abs(Math.sin(t*1.9))*16;
     const gy = 330-bounce;
@@ -1607,7 +1771,7 @@ export const p1Layers = {
   part:'system', profile:{min:2.2,target:3.4,max:7.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:40,zoom:1.16},{x:-60,y:-30,zoom:1.05}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // the requested cutaway: layers separate and float
     const sep = easeInOut(clamp(shot.p*2.2-0.35));
     const dy=340;
@@ -1656,7 +1820,7 @@ export const p2Teamwork = {
   part:'spread', profile:{min:1.8,target:2.6,max:5.0},
   framings:[{x:0,y:0,zoom:1.0},{x:0,y:-10,zoom:1.2}],
   draw(ctx,t,shot){
-    sky('paper');
+    BD.paperPlate({tint:'#f8a72b'});
     // four girder "players" passing a ton-weight ball
     const cx=0, cy=330, R=150;
     const u=(t*0.55)%1;
@@ -1682,3 +1846,6 @@ export const p2Teamwork = {
     label('SEVERAL THOUSAND TONS', 0, 180, '#fff', 0.4, 14);
   }
 };
+
+// playful scenes live in their own module and are re-exported here
+export * from './extra.js';

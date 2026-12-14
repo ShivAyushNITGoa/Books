@@ -1,7 +1,7 @@
 // Palette + type. Colours are tuned to the Animation Jsx badge (navy / amber)
 // so the film and the logo feel like one object.
 export const C = {
-  skyTop:'#dceaf4', skyBot:'#f6f8f7', skyNight:'#1b2740',
+  skyTop:'#bfd8ec', skyBot:'#eef2ee', skyNight:'#1b2740',
   hillFar:'#b9cdd8', hillMid:'#9fbcbe', hillNear:'#7ea79b',
   grass:'#a8c49a', grassDark:'#8fae82',
   water:'#4b7fa6', waterDeep:'#39678a', waterLight:'#79a8c4',
@@ -11,7 +11,7 @@ export const C = {
   amber:'#f8a72b', amberDeep:'#e8873a', amberLight:'#ffc65e',
   navy:'#16233f', navyMid:'#25355c',
   tension:'#d94f45', compression:'#3d7bbf', okay:'#4a9d6e', warn:'#e0a32e',
-  ink:'#232830', inkSoft:'#4a525e', paper:'#fdfaf2',
+  ink:'#1d222b', inkSoft:'#4a525e', paper:'#f7efdf', paperDeep:'#e8dcc4', paperMid:'#f1e7d4',
   white:'#ffffff', black:'#10141a', shadow:'rgba(28,38,52,0.18)',
 };
 export const FONT = { body:'FilmBody', bold:'FilmBold' };

@@ -60,16 +60,33 @@ export function box(wx,wy,w,h,fill,{top=null,side=null,sideW=0,sideH=0,stroke=nu
   return roundRect(wx,wy,w,h,Math.min(2,Math.min(w,h)*0.08),fill,stroke,lw,depth);
 }
 /** lighten (a>0) or darken (a<0) a hex colour */
-export function shade(hex,a){
-  const n = hex.replace('#',''); const v = parseInt(n.length===3?n.split('').map(c=>c+c).join(''):n,16);
-  const r = clamp(((v>>16)&255) + 255*a, 0, 255);
-  const g = clamp(((v>>8)&255) + 255*a, 0, 255);
-  const b = clamp((v&255) + 255*a, 0, 255);
-  return `rgb(${r|0},${g|0},${b|0})`;
+// Colour maths. These accept hex, rgb() and rgba() input, because scenes pass
+// translucent colours to the box/pier builders and parseInt('rgba(210,...)') is
+// NaN - which silently produced black. That bug turned a see-through x-ray pier
+// into a solid black bar.
+const RGB_RE = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i;
+function parseColor(c){
+  if (typeof c === 'string' && c[0] === '#'){
+    const n = c.slice(1);
+    const h = n.length === 3 ? n.split('').map(x=>x+x).join('') : n;
+    const v = parseInt(h, 16);
+    if (!Number.isFinite(v)) return [0,0,0,1];
+    return [(v>>16)&255, (v>>8)&255, v&255, 1];
+  }
+  const m = typeof c === 'string' ? RGB_RE.exec(c) : null;
+  if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+  return [0,0,0,1];
 }
-export function withAlpha(hex,a){
-  const n = hex.replace('#',''); const v = parseInt(n.length===3?n.split('').map(c=>c+c).join(''):n,16);
-  return `rgba(${(v>>16)&255},${(v>>8)&255},${v&255},${a})`;
+export function shade(color,a){
+  const [r0,g0,b0,al] = parseColor(color);
+  const r = clamp(r0 + 255*a, 0, 255) | 0;
+  const g = clamp(g0 + 255*a, 0, 255) | 0;
+  const b = clamp(b0 + 255*a, 0, 255) | 0;
+  return al >= 0.999 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`;
+}
+export function withAlpha(color,a){
+  const [r,g,b,al] = parseColor(color);
+  return `rgba(${r},${g},${b},${(al*a).toFixed(3)})`;
 }
 export function text(str,wx,wy,{size=18,color=C.ink,weight='bold',align='center',depth=0,maxWidth=null,font='FilmBold',baseline='middle'}={}){
   const [x,y]=p(wx,wy,depth);
@@ -90,17 +107,35 @@ export function measure(str,size,font='FilmBold',weight='bold'){
   CTX.save(); CTX.font=`${weight} ${size}px ${font}`;
   const w=CTX.measureText(str).width; CTX.restore(); return w;
 }
-/** soft contact shadow on the ground plane */
+/** soft contact shadow on the ground plane.
+ *  Skia can throw on a radial gradient if the canvas state has been reshaped by a
+ *  previous fill (and the failure then disables every later gradient on that
+ *  canvas), so this falls back to a flat ellipse rather than taking the frame down. */
 export function groundShadow(wx,wy,rx,ry,alpha=0.18,depth=0){
   const [x,y]=p(wx,wy,depth), RX=sc(rx,depth), RY=sc(ry,depth);
-  const g=CTX.createRadialGradient(x,y,0,x,y,Math.max(RX,RY));
-  g.addColorStop(0,`rgba(26,36,50,${alpha})`); g.addColorStop(1,'rgba(26,36,50,0)');
-  CTX.save(); CTX.translate(x,y); CTX.scale(1,RY/Math.max(RX,RY));
-  CTX.beginPath(); CTX.arc(0,0,RX,0,Math.PI*2); CTX.fillStyle=g; CTX.fill(); CTX.restore();
+  const R = Math.max(RX,RY, 0.6);
+  CTX.save();
+  CTX.translate(x,y);
+  CTX.scale(1, Math.max(0.02, RY/R));
+  let g=null;
+  try {
+    g=CTX.createRadialGradient(0,0,0,0,0,R);
+    g.addColorStop(0,`rgba(26,36,50,${alpha})`);
+    g.addColorStop(0.65,`rgba(26,36,50,${alpha*0.45})`);
+    g.addColorStop(1,'rgba(26,36,50,0)');
+  } catch(e){ g=null }
+  CTX.beginPath(); CTX.arc(0,0,R,0,Math.PI*2);
+  CTX.fillStyle = g || `rgba(26,36,50,${alpha*0.6})`;
+  CTX.fill();
+  CTX.restore();
 }
 export function skyGradient(top,bot){
-  const g=CTX.createLinearGradient(0,-H*0.2,0,H*1.05);
-  g.addColorStop(0,top); g.addColorStop(1,bot); CTX.fillStyle=g; CTX.fillRect(0,0,W*2,H*2);
+  try {
+    const g=CTX.createLinearGradient(0,-H*0.2,0,H*1.05);
+    g.addColorStop(0,top); g.addColorStop(1,bot);
+    CTX.fillStyle=g; CTX.fillRect(0,0,W*2,H*2); return;
+  } catch(e){ /* fall through to a flat fill */ }
+  CTX.fillStyle=bot; CTX.fillRect(0,0,W*2,H*2);
 }
 export function fillScreen(color){CTX.fillStyle=color;CTX.fillRect(0,0,W*2,H*2);}
 /** jagged natural hill silhouette */

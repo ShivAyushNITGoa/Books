@@ -60,8 +60,14 @@ export class Renderer {
     ctx.save();
 
     // camera: authored base + authored drift + authored dolly
-    const local = t - shot.t0;
-    const frac = clamp(local / Math.max(shot.dur,1e-6));
+    // Guard the progress value: a missing or zero duration used to produce NaN,
+    // which reached the canvas as a gradient argument and crashed the renderer
+    // with an opaque Skia error rather than a useful one.
+    const dur = Number.isFinite(shot.dur) && shot.dur > 0
+      ? shot.dur : Math.max(1e-3, (shot.t1 ?? 0) - (shot.t0 ?? 0));
+    const local = t - (shot.t0 ?? 0);
+    const frac = clamp(Number.isFinite(dur) && dur > 0 ? local/dur : 0);
+    if (!Number.isFinite(frac)) throw new Error('bad shot timing: '+JSON.stringify({t0:shot.t0,t1:shot.t1,dur:shot.dur}));
     const driftU = t;              // drift is continuous across cuts, like a slow rig
     const cam = {
       x: shot.cam.x + Math.sin(driftU*0.361 + idx*1.7) * shot.driftX,
@@ -70,6 +76,9 @@ export class Renderer {
       rot: shot.cam.rot || 0,
     };
     // shake hooks for impact moments
+    if (!Number.isFinite(cam.x) || !Number.isFinite(cam.y) || !Number.isFinite(cam.zoom)){
+      throw new Error('non-finite camera '+JSON.stringify(cam));
+    }
     if (this.shake && this.shake.t > 0){
       const k = this.shake.t;
       cam.x += Math.sin(frame*2.7)*this.shake.a*k;
