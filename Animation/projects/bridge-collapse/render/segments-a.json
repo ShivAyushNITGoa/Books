@@ -1,0 +1,26 @@
+[
+ {
+  "id": "opening",
+  "text": "Imagine standing on a bridge. A car drives past. Then another. Then a massive truck. Then another truck. And suddenly, thousands of vehicles are moving across the same structure. Now imagine looking down, and realising you are standing on top of a giant platform that is basically holding all of them above a river. So here's a question. Why doesn't the bridge simply say, you know what? I'm done. And collapse into the water? How can a relatively thin-looking road support thousands of cars, enormous trucks, and sometimes even trains? Is it made of superhero metal? Does it have secret muscles? Or are engineers just really, really good at convincing gravity to behave? Well, the answer is much more interesting than you think. Let's take a look."
+ },
+ {
+  "id": "part1",
+  "text": "First, let's understand something. A bridge isn't simply a road placed between two cliffs. It's an entire structural system designed to carry loads and safely transfer them into the ground. And every single part has a job. Imagine driving your car across a bridge. Your car pushes down on the road surface. That force gets transferred to strong supporting structures underneath, such as beams or girders. Those structures transfer the forces to supports called piers and abutments. And finally, those supports transfer the loads into the foundations, and into the ground. Basically, the bridge is playing an enormous game of pass-the-parcel. Except the parcel is your car, and dropping it is definitely not an option."
+ },
+ {
+  "id": "part2",
+  "text": "Here's the first major trick bridges use. They don't just let one tiny section handle all the weight. They distribute loads across the structure. Imagine placing a heavy box on a single wooden stick. Crack! Not a great idea. Now imagine placing that same box on several strong supports connected together. Much better. Bridges use carefully designed beams, girders, trusses, and other structural elements to distribute forces. When vehicles travel across the bridge, their weight is transferred through these components to the supports. And the clever part? Different parts of the bridge work together, instead of trying to carry everything alone. It's teamwork. Except instead of passing a football, they're passing around several thousand tons of responsibility."
+ },
+ {
+  "id": "part3a",
+  "text": "Now we get to one of the coolest parts of bridge engineering. Two forces called tension, and compression. Let's start with compression. Compression happens when something gets squeezed or pushed together. Imagine squeezing a spring between your hands. That's compression. Now imagine two people trying to crush a giant metal can from opposite directions. That's also compression. Bridge columns and many other structural components are designed to handle compressive forces. But what about tension? Tension is the opposite. It's a pulling force that tries to stretch something apart. Imagine pulling on a rubber band. That's tension."
+ },
+ {
+  "id": "part3b",
+  "text": "Different bridge designs use these forces in different ways. And engineers carefully choose materials and shapes to handle them. For example, concrete is generally very good at resisting compression, but much weaker in tension. That's why reinforced concrete contains steel bars. The concrete handles much of the compression, while the steel reinforcement helps resist tension. Together, they make a much stronger structural material. It's basically a superhero partnership. Concrete brings the muscles. Steel brings the stretching skills. And together, they stop your bridge from having a very bad day."
+ },
+ {
+  "id": "part4",
+  "text": "Have you ever noticed that some bridges are filled with triangles? No, engineers aren't secretly obsessed with geometry. Well, maybe a little. But there's a very good reason. Triangles are incredibly useful in structural engineering. Unlike a simple four-sided frame, a triangle made from connected structural members can maintain its shape under loads, without changing its geometry, assuming the joints and members are appropriately designed. This makes triangles especially useful in truss bridges. A truss is a framework made from connected members arranged into triangular patterns. When a vehicle moves across the bridge, these members carry forces through the framework. Some members experience tension. Others experience compression. And together, they help transfer the load through the structure. Think of it like building a giant metal spiderweb. Except this spiderweb is specifically designed to carry trucks. And hopefully, it doesn't have a spider the size of a bus living in it."
+ }
+]

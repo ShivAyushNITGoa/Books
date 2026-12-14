@@ -1,0 +1,4987 @@
+{
+ "project": "bridge-collapse",
+ "fps": 24,
+ "width": 1280,
+ "height": 720,
+ "totalSeconds": 694.89,
+ "totalFrames": 16677,
+ "shotCount": 172,
+ "shots": [
+  {
+   "i": 0,
+   "scene": "titleCard",
+   "t0": 0,
+   "t1": 2.357,
+   "dur": 2.357,
+   "frames": 57,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 35.59595234692097,
+   "driftY": 9.891217939555645,
+   "dolly": 0.03626321618678048,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine standing on a bridge.",
+     "s": 0,
+     "e": 2.357
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 1,
+   "scene": "openCarPass",
+   "t0": 2.357,
+   "t1": 4.614,
+   "dur": 2.257,
+   "frames": 54,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 60,
+    "zoom": 1.35,
+    "rot": 0
+   },
+   "driftX": 31.779292887542397,
+   "driftY": 8.86365577741526,
+   "dolly": 0.05078115910757333,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "A car drives past.",
+     "s": 2.357,
+     "e": 3.334
+    },
+    {
+     "text": "Then another.",
+     "s": 3.647,
+     "e": 4.282
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 2,
+   "scene": "openStand",
+   "t0": 4.614,
+   "t1": 7.081,
+   "dur": 2.467,
+   "frames": 59,
+   "framing": 0,
+   "cam": {
+    "x": -40,
+    "y": 10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 13.374813820235431,
+   "driftY": 3.908603720832616,
+   "dolly": 0.06464693837799132,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Then a massive truck.",
+     "s": 4.614,
+     "e": 5.651
+    },
+    {
+     "text": "Then another truck.",
+     "s": 5.947,
+     "e": 6.753
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 3,
+   "scene": "openPressure",
+   "t0": 7.081,
+   "t1": 9.869,
+   "dur": 2.788,
+   "frames": 67,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1.02,
+    "rot": 0
+   },
+   "driftX": 22.26903007691726,
+   "driftY": 6.303200405323878,
+   "dolly": 0.0653663262538612,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And suddenly, thousands of vehicles are moving across the same structure.",
+     "s": 7.081,
+     "e": 9.869
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 4,
+   "scene": "openPressure",
+   "t0": 9.869,
+   "t1": 11.306,
+   "dur": 1.437,
+   "frames": 34,
+   "framing": 2,
+   "cam": {
+    "x": 80,
+    "y": 10,
+    "zoom": 1.1,
+    "rot": 0
+   },
+   "driftX": 19.520872798282653,
+   "driftY": 5.563311907229945,
+   "dolly": 0.05010821375064552,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 5,
+   "scene": "openLookDown",
+   "t0": 11.306,
+   "t1": 16.051,
+   "dur": 4.745,
+   "frames": 114,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 22.912683653179556,
+   "driftY": 6.476491752779111,
+   "dolly": 0.047848101523704833,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Now imagine looking down,",
+     "s": 11.306,
+     "e": 14.281
+    },
+    {
+     "text": "and realising you are standing on top of a giant platform that is",
+     "s": 14.281,
+     "e": 16.051
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 6,
+   "scene": "openLookDown",
+   "t0": 16.051,
+   "t1": 20.231,
+   "dur": 4.18,
+   "frames": 100,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 10.897251843474805,
+   "driftY": 3.2415678040124476,
+   "dolly": 0.03036404522601515,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "basically holding all of them above a river.",
+     "s": 17.256,
+     "e": 20.231
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 7,
+   "scene": "p1Layers",
+   "t0": 20.231,
+   "t1": 25.547,
+   "dur": 5.316,
+   "frames": 128,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 33.83280249545351,
+   "driftY": 9.416523748775944,
+   "dolly": 0.048059239487629385,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "So here's a question.",
+     "s": 20.231,
+     "e": 21.436
+    },
+    {
+     "text": "Why doesn't the bridge simply say, you know what?",
+     "s": 21.436,
+     "e": 25.023
+    },
+    {
+     "text": "I'm done.",
+     "s": 25.023,
+     "e": 25.547
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 8,
+   "scene": "openLookDown",
+   "t0": 25.547,
+   "t1": 27.525,
+   "dur": 1.978,
+   "frames": 47,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 33.96730059944093,
+   "driftY": 9.452734776772559,
+   "dolly": 0.04991979653015733,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And collapse into the water?",
+     "s": 25.547,
+     "e": 27.525
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 9,
+   "scene": "p1System",
+   "t0": 27.525,
+   "t1": 33.943,
+   "dur": 6.418,
+   "frames": 154,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 31.554689024109393,
+   "driftY": 8.80318550649099,
+   "dolly": 0.038720832036342474,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "How can a relatively thin-looking road support thousands of cars,",
+     "s": 27.525,
+     "e": 30.734
+    },
+    {
+     "text": "enormous trucks, and sometimes even trains?",
+     "s": 30.734,
+     "e": 33.943
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 10,
+   "scene": "openHeroMetal",
+   "t0": 33.943,
+   "t1": 35.95,
+   "dur": 2.007,
+   "frames": 48,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -30,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 28.28485731408,
+   "driftY": 7.922846199944615,
+   "dolly": 0.03628407532116398,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Is it made of superhero metal?",
+     "s": 33.943,
+     "e": 35.95
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 11,
+   "scene": "openMuscles",
+   "t0": 35.95,
+   "t1": 37.544,
+   "dur": 1.594,
+   "frames": 38,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.51758973905817,
+   "driftY": 9.062428006669506,
+   "dolly": 0.03259510163217783,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Does it have secret muscles?",
+     "s": 35.95,
+     "e": 37.224
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 12,
+   "scene": "openGravity",
+   "t0": 37.544,
+   "t1": 42.093,
+   "dur": 4.549,
+   "frames": 109,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 15.993453597649932,
+   "driftY": 4.613622122444212,
+   "dolly": 0.021463290641549976,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Or are engineers just really, really good at convincing gravity to behave?",
+     "s": 37.544,
+     "e": 42.093
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 13,
+   "scene": "openStand",
+   "t0": 42.093,
+   "t1": 45.878,
+   "dur": 3.785,
+   "frames": 91,
+   "framing": 0,
+   "cam": {
+    "x": -40,
+    "y": 10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 13.055792983155698,
+   "driftY": 3.8227134954649955,
+   "dolly": 0.0685381308128126,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Well, the answer is much more interesting than you think.",
+     "s": 42.093,
+     "e": 45.49
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 14,
+   "scene": "p1System",
+   "t0": 45.878,
+   "t1": 48.676,
+   "dur": 2.798,
+   "frames": 67,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 29.931055635679513,
+   "driftY": 8.366053440375254,
+   "dolly": 0.047196587051730604,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Let's take a look.",
+     "s": 45.878,
+     "e": 46.74
+    },
+    {
+     "text": "First, let's understand something.",
+     "s": 46.74,
+     "e": 48.676
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 15,
+   "scene": "p1Layers",
+   "t0": 48.676,
+   "t1": 52.431,
+   "dur": 3.755,
+   "frames": 90,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 31.9426873694174,
+   "driftY": 8.90764659945853,
+   "dolly": 0.02360909739974886,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "A bridge isn't simply a road placed between two cliffs.",
+     "s": 48.676,
+     "e": 52.092
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 16,
+   "scene": "p1System",
+   "t0": 52.431,
+   "t1": 58.485,
+   "dur": 6.054,
+   "frames": 145,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 27.62172465585172,
+   "driftY": 7.744310484267771,
+   "dolly": 0.03262374580837786,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "It's an entire structural system designed to carry loads and safely",
+     "s": 52.431,
+     "e": 55.458
+    },
+    {
+     "text": "transfer them into the ground.",
+     "s": 55.458,
+     "e": 58.485
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 17,
+   "scene": "p1Layers",
+   "t0": 58.485,
+   "t1": 60.797,
+   "dur": 2.312,
+   "frames": 55,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 19.63897165423259,
+   "driftY": 5.595107753062621,
+   "dolly": 0.03775784004712478,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And every single part has a job.",
+     "s": 58.485,
+     "e": 60.797
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 18,
+   "scene": "p1System",
+   "t0": 60.797,
+   "t1": 65.117,
+   "dur": 4.32,
+   "frames": 104,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 24.115406217053533,
+   "driftY": 6.800301673822105,
+   "dolly": 0.045586577458307145,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine driving your car across a bridge.",
+     "s": 60.797,
+     "e": 63.431
+    },
+    {
+     "text": "Your car pushes down on the road surface.",
+     "s": 63.431,
+     "e": 65.117
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 19,
+   "scene": "p1System",
+   "t0": 65.117,
+   "t1": 71.487,
+   "dur": 6.37,
+   "frames": 153,
+   "framing": 3,
+   "cam": {
+    "x": 0,
+    "y": 40,
+    "zoom": 1.55,
+    "rot": 0
+   },
+   "driftX": 15.471585172694176,
+   "driftY": 4.473119084956124,
+   "dolly": 0.06596321805147455,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "That force gets transferred to strong supporting structures underneath,",
+     "s": 66.117,
+     "e": 68.802
+    },
+    {
+     "text": "such as beams or girders.",
+     "s": 68.802,
+     "e": 71.487
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 20,
+   "scene": "p1System",
+   "t0": 71.487,
+   "t1": 75.964,
+   "dur": 4.477,
+   "frames": 107,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 17.3441800638102,
+   "driftY": 4.9772792479489,
+   "dolly": 0.03887171419803054,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Those structures transfer the forces to supports called piers and abutments.",
+     "s": 71.487,
+     "e": 75.964
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 21,
+   "scene": "p1Layers",
+   "t0": 75.964,
+   "t1": 81.39,
+   "dur": 5.426,
+   "frames": 130,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 15.309421138837934,
+   "driftY": 4.429459537379444,
+   "dolly": 0.020913740519899877,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And finally, those supports transfer the loads into the foundations,",
+     "s": 75.964,
+     "e": 78.677
+    },
+    {
+     "text": "and into the ground.",
+     "s": 78.677,
+     "e": 81.39
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 22,
+   "scene": "p1PassParcel",
+   "t0": 81.39,
+   "t1": 84.477,
+   "dur": 3.087,
+   "frames": 74,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 28.988805888220668,
+   "driftY": 8.11237081605941,
+   "dolly": 0.03235684306593612,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Basically, the bridge is playing an enormous game of pass-the-parcel.",
+     "s": 81.39,
+     "e": 84.477
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 23,
+   "scene": "p1PassParcel",
+   "t0": 84.477,
+   "t1": 89.57,
+   "dur": 5.093,
+   "frames": 122,
+   "framing": 2,
+   "cam": {
+    "x": -110,
+    "y": 20,
+    "zoom": 1.1,
+    "rot": 0
+   },
+   "driftX": 14.872944035101682,
+   "driftY": 4.311946470988914,
+   "dolly": 0.06406751382630319,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Except the parcel is your car,",
+     "s": 85.28,
+     "e": 87.425
+    },
+    {
+     "text": "and dropping it is definitely not an option.",
+     "s": 87.425,
+     "e": 89.57
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 24,
+   "scene": "p2Many",
+   "t0": 89.57,
+   "t1": 91.971,
+   "dur": 2.401,
+   "frames": 58,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.76123979175463,
+   "driftY": 9.128026097780094,
+   "dolly": 0.03947518128436059,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Here's the first major trick bridges use.",
+     "s": 89.57,
+     "e": 91.971
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 25,
+   "scene": "p2Many",
+   "t0": 91.971,
+   "t1": 96.773,
+   "dur": 4.802,
+   "frames": 115,
+   "framing": 1,
+   "cam": {
+    "x": -70,
+    "y": -10,
+    "zoom": 1.2,
+    "rot": 0
+   },
+   "driftX": 25.428794582840055,
+   "driftY": 7.153906233841553,
+   "dolly": 0.06692033613100648,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They don't just let one tiny section handle all the weight.",
+     "s": 92.664,
+     "e": 96.773
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 26,
+   "scene": "p2Many",
+   "t0": 96.773,
+   "t1": 99.324,
+   "dur": 2.551,
+   "frames": 61,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 22.790553368162364,
+   "driftY": 6.4436105221975595,
+   "dolly": 0.04327388542471454,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They distribute loads across the structure.",
+     "s": 96.773,
+     "e": 99.324
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 27,
+   "scene": "p2Stick",
+   "t0": 99.324,
+   "t1": 102.482,
+   "dur": 3.158,
+   "frames": 76,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 17.580659419298172,
+   "driftY": 5.040946766734123,
+   "dolly": 0.03971548856236041,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine placing a heavy box on a single wooden stick.",
+     "s": 99.324,
+     "e": 102.482
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 28,
+   "scene": "p2Stick",
+   "t0": 102.482,
+   "t1": 104.454,
+   "dur": 1.972,
+   "frames": 47,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 23.84285954432562,
+   "driftY": 6.726923723472282,
+   "dolly": 0.06351335340179504,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Not a great idea.",
+     "s": 103.162,
+     "e": 104.454
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 29,
+   "scene": "p2Many",
+   "t0": 104.454,
+   "t1": 110.325,
+   "dur": 5.871,
+   "frames": 141,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 10.20978660788387,
+   "driftY": 3.0564810098148882,
+   "dolly": 0.06676839264575392,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Now imagine placing that same box on several strong supports connected together.",
+     "s": 104.454,
+     "e": 109.281
+    },
+    {
+     "text": "Much better.",
+     "s": 109.281,
+     "e": 110.325
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 30,
+   "scene": "p2Many",
+   "t0": 110.325,
+   "t1": 116.645,
+   "dur": 6.32,
+   "frames": 152,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 28.397233977448195,
+   "driftY": 7.953101455466822,
+   "dolly": 0.059075346617028124,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Bridges use carefully designed beams, girders, trusses,",
+     "s": 110.325,
+     "e": 113.113
+    },
+    {
+     "text": "and other structural elements to distribute forces.",
+     "s": 113.113,
+     "e": 115.9
+    },
+    {
+     "text": "When vehicles travel across the bridge,",
+     "s": 115.9,
+     "e": 116.645
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 31,
+   "scene": "p2Many",
+   "t0": 116.645,
+   "t1": 120.565,
+   "dur": 3.92,
+   "frames": 94,
+   "framing": 2,
+   "cam": {
+    "x": 80,
+    "y": 10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 19.11471610236913,
+   "driftY": 5.4539620275609195,
+   "dolly": 0.06059215019224212,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "their weight is transferred through these components to the supports.",
+     "s": 119.169,
+     "e": 120.565
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 32,
+   "scene": "p2Many",
+   "t0": 120.565,
+   "t1": 122.985,
+   "dur": 2.42,
+   "frames": 58,
+   "framing": 1,
+   "cam": {
+    "x": -70,
+    "y": -10,
+    "zoom": 1.2,
+    "rot": 0
+   },
+   "driftX": 28.20305331191048,
+   "driftY": 7.90082204551436,
+   "dolly": 0.020914332550019028,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 33,
+   "scene": "p2Teamwork",
+   "t0": 122.985,
+   "t1": 126.105,
+   "dur": 3.12,
+   "frames": 75,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 10.909929612651467,
+   "driftY": 3.2449810495600104,
+   "dolly": 0.022733098529279232,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And the clever part?",
+     "s": 122.985,
+     "e": 123.917
+    },
+    {
+     "text": "Different parts of the bridge work together,",
+     "s": 124.208,
+     "e": 126.105
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 34,
+   "scene": "p2Teamwork",
+   "t0": 126.105,
+   "t1": 128.612,
+   "dur": 2.507,
+   "frames": 60,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 14.16486303973943,
+   "driftY": 4.1213092799298465,
+   "dolly": 0.06344335744390264,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "instead of trying to carry everything alone.",
+     "s": 126.867,
+     "e": 128.612
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 35,
+   "scene": "p2Teamwork",
+   "t0": 128.612,
+   "t1": 132.021,
+   "dur": 3.409,
+   "frames": 82,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 1.2,
+    "rot": 0
+   },
+   "driftX": 11.384515917859972,
+   "driftY": 3.3727542855776846,
+   "dolly": 0.0597805460379459,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "It's teamwork.",
+     "s": 129.527,
+     "e": 130.563
+    },
+    {
+     "text": "Except instead of passing a football,",
+     "s": 130.563,
+     "e": 132.021
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 36,
+   "scene": "p2Teamwork",
+   "t0": 132.021,
+   "t1": 135.93,
+   "dur": 3.909,
+   "frames": 94,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 1.2,
+    "rot": 0
+   },
+   "driftX": 24.120241957250983,
+   "driftY": 6.8016036038752645,
+   "dolly": 0.04413469762541354,
+   "transition": "dissolve",
+   "captions": [
+    {
+     "text": "they're passing around several thousand tons of responsibility.",
+     "s": 133.247,
+     "e": 135.93
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 37,
+   "scene": "p3Compression",
+   "t0": 135.93,
+   "t1": 138.693,
+   "dur": 2.763,
+   "frames": 66,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 11.483542172703892,
+   "driftY": 3.3994152003433555,
+   "dolly": 0.06195483890362084,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Now we get to one of the coolest parts of bridge engineering.",
+     "s": 135.93,
+     "e": 138.693
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 38,
+   "scene": "p3Compression",
+   "t0": 138.693,
+   "t1": 142.895,
+   "dur": 4.202,
+   "frames": 101,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 15.914102960843593,
+   "driftY": 4.59225848945789,
+   "dolly": 0.037186063760891556,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Two forces called tension, and compression.",
+     "s": 140.325,
+     "e": 142.895
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 39,
+   "scene": "p3Compression",
+   "t0": 142.895,
+   "t1": 146.197,
+   "dur": 3.302,
+   "frames": 79,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 20.694120557047427,
+   "driftY": 5.879186303820461,
+   "dolly": 0.029281076828483493,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Let's start with compression.",
+     "s": 142.895,
+     "e": 144.599
+    },
+    {
+     "text": "Compression happens when something gets squeezed or pushed together.",
+     "s": 144.599,
+     "e": 146.197
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 40,
+   "scene": "p3Compression",
+   "t0": 146.197,
+   "t1": 148.345,
+   "dur": 2.148,
+   "frames": 52,
+   "framing": 2,
+   "cam": {
+    "x": -90,
+    "y": 0,
+    "zoom": 1.1,
+    "rot": 0
+   },
+   "driftX": 30.73121301177889,
+   "driftY": 8.581480426248163,
+   "dolly": 0.057964163185097284,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 41,
+   "scene": "p3Compression",
+   "t0": 148.345,
+   "t1": 152.218,
+   "dur": 3.873,
+   "frames": 93,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 20.627411319408566,
+   "driftY": 5.861226124456152,
+   "dolly": 0.06765468421392143,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine squeezing a spring between your hands.",
+     "s": 148.345,
+     "e": 151.048
+    },
+    {
+     "text": "That's compression.",
+     "s": 151.048,
+     "e": 152.218
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 42,
+   "scene": "p3Compression",
+   "t0": 152.218,
+   "t1": 156.549,
+   "dur": 4.331,
+   "frames": 104,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 28.061773490626365,
+   "driftY": 7.862785170553252,
+   "dolly": 0.05697108437772841,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Now imagine two people trying to crush a giant metal can from opposite directions.",
+     "s": 152.218,
+     "e": 156.549
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 43,
+   "scene": "p3Compression",
+   "t0": 156.549,
+   "t1": 159.067,
+   "dur": 2.518,
+   "frames": 60,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 12.117079734802246,
+   "driftY": 3.5699830055236816,
+   "dolly": 0.06983848769916222,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "That's also compression.",
+     "s": 157.456,
+     "e": 159.067
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 44,
+   "scene": "p3Compression",
+   "t0": 159.067,
+   "t1": 162.444,
+   "dur": 3.377,
+   "frames": 81,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 34.11252163304016,
+   "driftY": 9.491832747356966,
+   "dolly": 0.06102507348870859,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Bridge columns and many other structural components are designed to handle",
+     "s": 159.067,
+     "e": 161.424
+    },
+    {
+     "text": "compressive forces.",
+     "s": 161.424,
+     "e": 162.444
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 45,
+   "scene": "p3Compression",
+   "t0": 162.444,
+   "t1": 164.448,
+   "dur": 2.004,
+   "frames": 48,
+   "framing": 2,
+   "cam": {
+    "x": -90,
+    "y": 0,
+    "zoom": 1.1,
+    "rot": 0
+   },
+   "driftX": 14.720843494404107,
+   "driftY": 4.27099632541649,
+   "dolly": 0.054543651354033496,
+   "transition": "dissolve",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 46,
+   "scene": "p3Tension",
+   "t0": 164.448,
+   "t1": 166.891,
+   "dur": 2.443,
+   "frames": 59,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 15.555939179845154,
+   "driftY": 4.49582977918908,
+   "dolly": 0.05859300425974652,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "But what about tension?",
+     "s": 164.448,
+     "e": 165.438
+    },
+    {
+     "text": "Tension is the opposite.",
+     "s": 165.438,
+     "e": 166.891
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 47,
+   "scene": "p3Tension",
+   "t0": 166.891,
+   "t1": 170.837,
+   "dur": 3.946,
+   "frames": 95,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 23.2310058507137,
+   "driftY": 6.562193882884458,
+   "dolly": 0.046246734906453646,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "It's a pulling force that tries to stretch something apart.",
+     "s": 166.891,
+     "e": 170.837
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 48,
+   "scene": "p3Tension",
+   "t0": 170.837,
+   "t1": 173.29,
+   "dur": 2.453,
+   "frames": 59,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 20.275150140281767,
+   "driftY": 5.766386576229706,
+   "dolly": 0.06435154900420458,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine pulling on a rubber band.",
+     "s": 170.837,
+     "e": 172.818
+    },
+    {
+     "text": "That's tension.",
+     "s": 172.818,
+     "e": 173.29
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 49,
+   "scene": "p3ConcreteSteel",
+   "t0": 173.29,
+   "t1": 176.27,
+   "dur": 2.98,
+   "frames": 72,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 23.547022953629494,
+   "driftY": 6.647275410592556,
+   "dolly": 0.04445503865601495,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Different bridge designs use these forces in different ways.",
+     "s": 173.29,
+     "e": 176.27
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 50,
+   "scene": "p3ConcreteSteel",
+   "t0": 176.27,
+   "t1": 181.572,
+   "dur": 5.302,
+   "frames": 127,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 34.41371111664921,
+   "driftY": 9.572922223713249,
+   "dolly": 0.03182942531304434,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And engineers carefully choose materials and shapes to handle them.",
+     "s": 177.494,
+     "e": 181.289
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 51,
+   "scene": "p3ConcreteSteel",
+   "t0": 181.572,
+   "t1": 187.257,
+   "dur": 5.685,
+   "frames": 136,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.75665144994855,
+   "driftY": 9.126790774986148,
+   "dolly": 0.055149491019546984,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "For example, concrete is generally very good at resisting compression,",
+     "s": 181.572,
+     "e": 184.415
+    },
+    {
+     "text": "but much weaker in tension.",
+     "s": 184.415,
+     "e": 187.257
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 52,
+   "scene": "p3ConcreteSteel",
+   "t0": 187.257,
+   "t1": 191.819,
+   "dur": 4.562,
+   "frames": 109,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 12.071955395396799,
+   "driftY": 3.5578341449145228,
+   "dolly": 0.06987951796501875,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "That's why reinforced concrete contains steel bars.",
+     "s": 187.257,
+     "e": 190.285
+    },
+    {
+     "text": "The concrete handles much of the compression,",
+     "s": 190.285,
+     "e": 191.819
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 53,
+   "scene": "p3ConcreteSteel",
+   "t0": 191.819,
+   "t1": 196.327,
+   "dur": 4.508,
+   "frames": 108,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 25.321945664472878,
+   "driftY": 7.1251392173580825,
+   "dolly": 0.06710783269256354,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "while the steel reinforcement helps resist tension.",
+     "s": 193.306,
+     "e": 196.327
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 54,
+   "scene": "p3ConcreteSteel",
+   "t0": 196.327,
+   "t1": 202.47,
+   "dur": 6.143,
+   "frames": 147,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 26.256389250513166,
+   "driftY": 7.376720182830468,
+   "dolly": 0.04339361907215789,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Together, they make a much stronger structural material.",
+     "s": 196.327,
+     "e": 199.336
+    },
+    {
+     "text": "It's basically a superhero partnership.",
+     "s": 199.336,
+     "e": 201.361
+    },
+    {
+     "text": "Concrete brings the muscles.",
+     "s": 201.361,
+     "e": 202.47
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 55,
+   "scene": "p3ConcreteSteel",
+   "t0": 202.47,
+   "t1": 206.118,
+   "dur": 3.648,
+   "frames": 88,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 34.82057682191953,
+   "driftY": 9.682462990516797,
+   "dolly": 0.045080158852506436,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Steel brings the stretching skills.",
+     "s": 203.303,
+     "e": 205.634
+    },
+    {
+     "text": "And together, they stop your bridge from having a very bad day.",
+     "s": 205.634,
+     "e": 206.118
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 56,
+   "scene": "p3ConcreteSteel",
+   "t0": 206.118,
+   "t1": 209.23,
+   "dur": 3.112,
+   "frames": 75,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 31.050450252834707,
+   "driftY": 8.667428914224729,
+   "dolly": 0.04489726417697966,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 57,
+   "scene": "p4Triangles",
+   "t0": 209.23,
+   "t1": 213.693,
+   "dur": 4.463,
+   "frames": 107,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 16.757771786302328,
+   "driftY": 4.819400096312165,
+   "dolly": 0.06797843672567978,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Have you ever noticed that some bridges are filled with triangles?",
+     "s": 209.23,
+     "e": 213.693
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 58,
+   "scene": "p4Geom",
+   "t0": 213.693,
+   "t1": 217.774,
+   "dur": 4.081,
+   "frames": 98,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 17.13189180707559,
+   "driftY": 4.920124717289582,
+   "dolly": 0.06942718840902672,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "No, engineers aren't secretly obsessed with geometry.",
+     "s": 213.693,
+     "e": 216.475
+    },
+    {
+     "text": "Well, maybe a little.",
+     "s": 216.475,
+     "e": 217.774
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 59,
+   "scene": "p4Triangles",
+   "t0": 217.774,
+   "t1": 219.923,
+   "dur": 2.149,
+   "frames": 52,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 33.52296530967578,
+   "driftY": 9.33310604491271,
+   "dolly": 0.028581245387904346,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "But there's a very good reason.",
+     "s": 217.774,
+     "e": 219.923
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 60,
+   "scene": "p4Triangles",
+   "t0": 219.923,
+   "t1": 223.042,
+   "dur": 3.119,
+   "frames": 75,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 24.09307382069528,
+   "driftY": 6.794289105571806,
+   "dolly": 0.037499155213590714,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Triangles are incredibly useful in structural engineering.",
+     "s": 219.923,
+     "e": 223.042
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 61,
+   "scene": "p4Geom",
+   "t0": 223.042,
+   "t1": 229.511,
+   "dur": 6.469,
+   "frames": 155,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 12.597178517840803,
+   "driftY": 3.6992403701879084,
+   "dolly": 0.0612080166162923,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Unlike a simple four-sided frame,",
+     "s": 223.042,
+     "e": 225.894
+    },
+    {
+     "text": "a triangle made from connected structural members can maintain its shape",
+     "s": 225.894,
+     "e": 228.746
+    },
+    {
+     "text": "under loads, without changing its geometry,",
+     "s": 228.746,
+     "e": 229.511
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 62,
+   "scene": "p4Geom",
+   "t0": 229.511,
+   "t1": 234.449,
+   "dur": 4.938,
+   "frames": 119,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 26.728365311399102,
+   "driftY": 7.503790660761297,
+   "dolly": 0.06889509482309222,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "assuming the joints and members are appropriately designed.",
+     "s": 231.597,
+     "e": 234.449
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 63,
+   "scene": "p4Triangles",
+   "t0": 234.449,
+   "t1": 237.405,
+   "dur": 2.956,
+   "frames": 71,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 25.927578688133508,
+   "driftY": 7.288194262189791,
+   "dolly": 0.05503773512784392,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "This makes triangles especially useful in truss bridges.",
+     "s": 234.449,
+     "e": 237.405
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 64,
+   "scene": "p4Triangles",
+   "t0": 237.405,
+   "t1": 243.16,
+   "dur": 5.755,
+   "frames": 138,
+   "framing": 2,
+   "cam": {
+    "x": 100,
+    "y": 20,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 24.017992234788835,
+   "driftY": 6.774074832443148,
+   "dolly": 0.04830823956755921,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "A truss is a framework made from connected members arranged into",
+     "s": 237.815,
+     "e": 240.227
+    },
+    {
+     "text": "triangular patterns.",
+     "s": 240.227,
+     "e": 242.638
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 65,
+   "scene": "p4Triangles",
+   "t0": 243.16,
+   "t1": 248.147,
+   "dur": 4.987,
+   "frames": 120,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 16.834556400310248,
+   "driftY": 4.840072877006605,
+   "dolly": 0.051860962137579916,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "When a vehicle moves across the bridge,",
+     "s": 243.16,
+     "e": 245.654
+    },
+    {
+     "text": "these members carry forces through the framework.",
+     "s": 245.654,
+     "e": 248.147
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 66,
+   "scene": "p4Triangles",
+   "t0": 248.147,
+   "t1": 251.08,
+   "dur": 2.933,
+   "frames": 70,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 35.062944553326815,
+   "driftY": 9.747715841280296,
+   "dolly": 0.04973648357437924,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Some members experience tension.",
+     "s": 248.147,
+     "e": 249.464
+    },
+    {
+     "text": "Others experience compression.",
+     "s": 249.797,
+     "e": 251.08
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 67,
+   "scene": "p4Triangles",
+   "t0": 251.08,
+   "t1": 254.631,
+   "dur": 3.551,
+   "frames": 85,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 24.676004179753363,
+   "driftY": 6.951231894548982,
+   "dolly": 0.026533711508382112,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And together, they help transfer the load through the structure.",
+     "s": 251.08,
+     "e": 254.631
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 68,
+   "scene": "p4Triangles",
+   "t0": 254.631,
+   "t1": 258.03,
+   "dur": 3.399,
+   "frames": 82,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 33.54782179556787,
+   "driftY": 9.339798175729811,
+   "dolly": 0.038528412631712854,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Think of it like building a giant metal spiderweb.",
+     "s": 254.631,
+     "e": 258.03
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 69,
+   "scene": "p4Triangles",
+   "t0": 258.03,
+   "t1": 261.392,
+   "dur": 3.362,
+   "frames": 81,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 25.797535189893097,
+   "driftY": 7.2531825511250645,
+   "dolly": 0.0667297504306771,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Except this spiderweb is specifically designed to carry trucks.",
+     "s": 258.395,
+     "e": 261.392
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 70,
+   "scene": "p4Triangles",
+   "t0": 261.392,
+   "t1": 266.05,
+   "dur": 4.658,
+   "frames": 112,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 34.64192352304235,
+   "driftY": 9.63436402543448,
+   "dolly": 0.0569947168044746,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And hopefully, it doesn't have a spider the size of a bus living in it.",
+     "s": 261.392,
+     "e": 266.05
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 71,
+   "scene": "p5Beam",
+   "t0": 266.05,
+   "t1": 268.632,
+   "dur": 2.582,
+   "frames": 62,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 17.17712521413341,
+   "driftY": 4.932302942266688,
+   "dolly": 0.04519371523521841,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Now here's something interesting.",
+     "s": 266.05,
+     "e": 268.632
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 72,
+   "scene": "p5Beam",
+   "t0": 268.632,
+   "t1": 271.132,
+   "dur": 2.5,
+   "frames": 60,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 25.932196341454983,
+   "driftY": 7.289437476545572,
+   "dolly": 0.02538762320065871,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Not every bridge uses the same design.",
+     "s": 268.632,
+     "e": 271.132
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 73,
+   "scene": "p5Beam",
+   "t0": 271.132,
+   "t1": 275.951,
+   "dur": 4.819,
+   "frames": 116,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 15.096114618703723,
+   "driftY": 4.372030858881772,
+   "dolly": 0.033244164967909454,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Engineers choose different bridge types depending on the distance,",
+     "s": 271.132,
+     "e": 274.703
+    },
+    {
+     "text": "terrain, materials, construction methods, and expected loads.",
+     "s": 274.703,
+     "e": 275.951
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 74,
+   "scene": "p5Beam",
+   "t0": 275.951,
+   "t1": 279.901,
+   "dur": 3.95,
+   "frames": 95,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 28.75968677410856,
+   "driftY": 8.050684900721535,
+   "dolly": 0.04862944173393771,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Let's look at a few.",
+     "s": 278.273,
+     "e": 279.901
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 75,
+   "scene": "p5Beam",
+   "t0": 279.901,
+   "t1": 283.829,
+   "dur": 3.928,
+   "frames": 94,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 23.19625068688765,
+   "driftY": 6.552836723392829,
+   "dolly": 0.043001743585336955,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "First: beam bridges.",
+     "s": 279.901,
+     "e": 280.98
+    },
+    {
+     "text": "These are among the simplest bridge designs.",
+     "s": 281.327,
+     "e": 283.829
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 76,
+   "scene": "p5Beam",
+   "t0": 283.829,
+   "t1": 287.757,
+   "dur": 3.928,
+   "frames": 94,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 22.541178634855896,
+   "driftY": 6.376471170922741,
+   "dolly": 0.055867551341652874,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They use horizontal beams supported at their ends,",
+     "s": 283.829,
+     "e": 286.89
+    },
+    {
+     "text": "sometimes with additional supports along the way.",
+     "s": 286.89,
+     "e": 287.757
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 77,
+   "scene": "p5Beam",
+   "t0": 287.757,
+   "t1": 293.531,
+   "dur": 5.774,
+   "frames": 139,
+   "framing": 2,
+   "cam": {
+    "x": 90,
+    "y": -10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 13.206060355529189,
+   "driftY": 3.863170095719397,
+   "dolly": 0.03105219350429252,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "When vehicles travel across, the beams experience bending.",
+     "s": 289.951,
+     "e": 293.531
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 78,
+   "scene": "p5Beam",
+   "t0": 293.531,
+   "t1": 298.326,
+   "dur": 4.795,
+   "frames": 115,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 14.66825112933293,
+   "driftY": 4.256836842512712,
+   "dolly": 0.0663412208831869,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The top and bottom portions of a bending beam experience different forces.",
+     "s": 293.531,
+     "e": 298.066
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 79,
+   "scene": "p5Beam",
+   "t0": 298.326,
+   "t1": 301.87,
+   "dur": 3.544,
+   "frames": 85,
+   "framing": 1,
+   "cam": {
+    "x": -100,
+    "y": 10,
+    "zoom": 1.15,
+    "rot": 0
+   },
+   "driftX": 30.281094012781978,
+   "driftY": 8.46029454190284,
+   "dolly": 0.05932349809911103,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 80,
+   "scene": "p5Beam",
+   "t0": 301.87,
+   "t1": 307.011,
+   "dur": 5.141,
+   "frames": 123,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 14.155737363733351,
+   "driftY": 4.118852367158979,
+   "dolly": 0.060380457427818335,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "the upper region is compressed, while the lower region is stretched.",
+     "s": 302.539,
+     "e": 307.011
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 81,
+   "scene": "p5Beam",
+   "t0": 307.011,
+   "t1": 310.83,
+   "dur": 3.819,
+   "frames": 92,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 14.91744128242135,
+   "driftY": 4.3239264991134405,
+   "dolly": 0.04587964852573351,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "So,",
+     "s": 307.011,
+     "e": 308.921
+    },
+    {
+     "text": "even a simple-looking bridge is doing some serious internal gymnastics.",
+     "s": 308.921,
+     "e": 310.83
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 82,
+   "scene": "p5Arch",
+   "t0": 310.83,
+   "t1": 312.373,
+   "dur": 1.543,
+   "frames": 37,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 15.938380420207977,
+   "driftY": 4.598794728517532,
+   "dolly": 0.040994621433783324,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Next: arch bridges.",
+     "s": 310.83,
+     "e": 312.373
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 83,
+   "scene": "p5Arch",
+   "t0": 312.373,
+   "t1": 316.874,
+   "dur": 4.501,
+   "frames": 108,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 15.648347987793386,
+   "driftY": 4.520709073636681,
+   "dolly": 0.04827090899227188,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "These bridges use a curved arch to transfer loads mainly through compression.",
+     "s": 312.373,
+     "e": 316.874
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 84,
+   "scene": "p5Arch",
+   "t0": 316.874,
+   "t1": 322.1,
+   "dur": 5.226,
+   "frames": 125,
+   "framing": 2,
+   "cam": {
+    "x": -110,
+    "y": -10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 26.650919299572706,
+   "driftY": 7.482939811423421,
+   "dolly": 0.05604061214718968,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The forces travel along the arch toward the supports at either end.",
+     "s": 317.305,
+     "e": 321.647
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 85,
+   "scene": "p5Arch",
+   "t0": 322.1,
+   "t1": 323.252,
+   "dur": 1.152,
+   "frames": 28,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 20.07371333707124,
+   "driftY": 5.712153590749949,
+   "dolly": 0.03143390401266515,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "But here's the catch.",
+     "s": 322.1,
+     "e": 323.252
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 86,
+   "scene": "p5Arch",
+   "t0": 323.252,
+   "t1": 327.891,
+   "dur": 4.639,
+   "frames": 111,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 24.31019322294742,
+   "driftY": 6.852744329255074,
+   "dolly": 0.042970741416793315,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "An arch also pushes outward at its ends.",
+     "s": 323.252,
+     "e": 325.968
+    },
+    {
+     "text": "So the foundations, or supporting structures,",
+     "s": 325.968,
+     "e": 327.891
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 87,
+   "scene": "p5Arch",
+   "t0": 327.891,
+   "t1": 330.838,
+   "dur": 2.947,
+   "frames": 71,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 24.304317638278008,
+   "driftY": 6.851162441074848,
+   "dolly": 0.06456148160388693,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "must resist those horizontal forces.",
+     "s": 328.217,
+     "e": 330.466
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 88,
+   "scene": "p5Arch",
+   "t0": 330.838,
+   "t1": 336.783,
+   "dur": 5.945,
+   "frames": 143,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 22.655889571178705,
+   "driftY": 6.407354884548113,
+   "dolly": 0.04660727808251977,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "It's like leaning against a wall.",
+     "s": 330.838,
+     "e": 333.17
+    },
+    {
+     "text": "You push on the wall, and the wall pushes back.",
+     "s": 333.17,
+     "e": 336.783
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 89,
+   "scene": "p5Arch",
+   "t0": 336.783,
+   "t1": 339.816,
+   "dur": 3.033,
+   "frames": 73,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 15.553932140115649,
+   "driftY": 4.4952894223388284,
+   "dolly": 0.06987028860487045,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Except this wall is holding an entire bridge.",
+     "s": 336.783,
+     "e": 339.432
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 90,
+   "scene": "p5Suspension",
+   "t0": 339.816,
+   "t1": 341.177,
+   "dur": 1.361,
+   "frames": 33,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 10.187247184570879,
+   "driftY": 3.0504127035383135,
+   "dolly": 0.040840648561716084,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Then: suspension bridges.",
+     "s": 339.816,
+     "e": 340.841
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 91,
+   "scene": "p5Suspension",
+   "t0": 341.177,
+   "t1": 345.53,
+   "dur": 4.353,
+   "frames": 104,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 22.714585329871625,
+   "driftY": 6.423157588811591,
+   "dolly": 0.05721855417825282,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "These are the giants you often see crossing huge rivers and valleys.",
+     "s": 341.177,
+     "e": 345.53
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 92,
+   "scene": "p5Suspension",
+   "t0": 345.53,
+   "t1": 349.217,
+   "dur": 3.687,
+   "frames": 88,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 12.162567701656371,
+   "driftY": 3.5822297658305615,
+   "dolly": 0.042549935127608476,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They use enormous main cables suspended between towers.",
+     "s": 345.53,
+     "e": 349.217
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 93,
+   "scene": "p5Suspension",
+   "t0": 349.217,
+   "t1": 352.132,
+   "dur": 2.915,
+   "frames": 70,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 24.69029039563611,
+   "driftY": 6.955078183440492,
+   "dolly": 0.02181982237845659,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The roadway hangs from smaller vertical cables called suspenders.",
+     "s": 349.217,
+     "e": 352.132
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 94,
+   "scene": "p5Suspension",
+   "t0": 352.132,
+   "t1": 356.544,
+   "dur": 4.412,
+   "frames": 106,
+   "framing": 1,
+   "cam": {
+    "x": -80,
+    "y": -40,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 34.29698903625831,
+   "driftY": 9.541497048223391,
+   "dolly": 0.06724714762996882,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The load travels from the deck, through the suspenders,",
+     "s": 352.928,
+     "e": 356.544
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 95,
+   "scene": "p5Suspension",
+   "t0": 356.544,
+   "t1": 360.488,
+   "dur": 3.944,
+   "frames": 95,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 20.82465499592945,
+   "driftY": 5.914330191211775,
+   "dolly": 0.02100356178591028,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "to the main cables, then toward the towers and cable anchorages.",
+     "s": 356.708,
+     "e": 360.488
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 96,
+   "scene": "p5Suspension",
+   "t0": 360.488,
+   "t1": 363.349,
+   "dur": 2.861,
+   "frames": 69,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 30.715461619663984,
+   "driftY": 8.577239666832611,
+   "dolly": 0.02553762526251376,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The cables carry tension, while the towers mainly carry compression.",
+     "s": 360.488,
+     "e": 363.349
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 97,
+   "scene": "p5Suspension",
+   "t0": 363.349,
+   "t1": 368.81,
+   "dur": 5.461,
+   "frames": 131,
+   "framing": 2,
+   "cam": {
+    "x": 60,
+    "y": 20,
+    "zoom": 1.1,
+    "rot": 0
+   },
+   "driftX": 22.799961377866566,
+   "driftY": 6.446143447887152,
+   "dolly": 0.05011188972741366,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Basically, it's an enormous hanging system holding an enormous road.",
+     "s": 364.663,
+     "e": 368.81
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 98,
+   "scene": "p5Suspension",
+   "t0": 368.81,
+   "t1": 370.756,
+   "dur": 1.946,
+   "frames": 47,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -10,
+    "zoom": 0.9,
+    "rot": 0
+   },
+   "driftX": 32.69060250837356,
+   "driftY": 9.109008367639035,
+   "dolly": 0.05712809816934168,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And somehow, it all works.",
+     "s": 368.81,
+     "e": 370.756
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 99,
+   "scene": "p5CableStayed",
+   "t0": 370.756,
+   "t1": 372.181,
+   "dur": 1.425,
+   "frames": 34,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 19.189794243779033,
+   "driftY": 5.474175373325124,
+   "dolly": 0.02654358813771978,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Finally: cable-stayed bridges.",
+     "s": 370.756,
+     "e": 372.181
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 100,
+   "scene": "p5CableStayed",
+   "t0": 372.181,
+   "t1": 376.784,
+   "dur": 4.603,
+   "frames": 110,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 19.988768432289362,
+   "driftY": 5.68928380869329,
+   "dolly": 0.053844710746780045,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "These bridges have cables running directly from towers to the roadway.",
+     "s": 372.181,
+     "e": 376.483
+    },
+    {
+     "text": "The cables support the deck,",
+     "s": 376.483,
+     "e": 376.784
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 101,
+   "scene": "p5CableStayed",
+   "t0": 376.784,
+   "t1": 382.461,
+   "dur": 5.677,
+   "frames": 136,
+   "framing": 2,
+   "cam": {
+    "x": 70,
+    "y": 10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 11.289927421603352,
+   "driftY": 3.347288151970133,
+   "dolly": 0.02248512022662908,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "while the towers help transfer the forces down into the foundations.",
+     "s": 379.472,
+     "e": 382.461
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 102,
+   "scene": "p5CableStayed",
+   "t0": 382.461,
+   "t1": 388.54,
+   "dur": 6.079,
+   "frames": 146,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 11.509268033783883,
+   "driftY": 3.4063413937110454,
+   "dolly": 0.059376094203908006,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They can look a little like giant musical instruments.",
+     "s": 382.461,
+     "e": 385.891
+    },
+    {
+     "text": "Except nobody should attempt to play one.",
+     "s": 386.332,
+     "e": 388.54
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 103,
+   "scene": "p6Truck",
+   "t0": 388.54,
+   "t1": 394.902,
+   "dur": 6.362,
+   "frames": 153,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 30.0447155283764,
+   "driftY": 8.396654180716723,
+   "dolly": 0.0476073110057041,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Okay, time for a serious test.",
+     "s": 388.54,
+     "e": 390.663
+    },
+    {
+     "text": "Imagine a giant truck loaded with cargo driving across the bridge.",
+     "s": 391.05,
+     "e": 394.902
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 104,
+   "scene": "p6Truck",
+   "t0": 394.902,
+   "t1": 401.577,
+   "dur": 6.675,
+   "frames": 160,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 28.535435357131064,
+   "driftY": 7.990309519227594,
+   "dolly": 0.027203629973810168,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The bridge doesn't just experience the truck's weight.",
+     "s": 394.902,
+     "e": 398.323
+    },
+    {
+     "text": "It must also handle the effects of movement.",
+     "s": 398.629,
+     "e": 401.218
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 105,
+   "scene": "p6Truck",
+   "t0": 401.577,
+   "t1": 406.239,
+   "dur": 4.662,
+   "frames": 112,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 26.338677891530097,
+   "driftY": 7.398874816950411,
+   "dolly": 0.03558573768706992,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "When vehicles travel across a bridge, they create changing, or dynamic, loads.",
+     "s": 401.577,
+     "e": 405.948
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 106,
+   "scene": "p6Truck",
+   "t0": 406.239,
+   "t1": 411.761,
+   "dur": 5.522,
+   "frames": 133,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 27.2644600761123,
+   "driftY": 7.648123866645619,
+   "dolly": 0.02737478907685727,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "For example, bumps, uneven surfaces, braking,",
+     "s": 406.239,
+     "e": 409
+    },
+    {
+     "text": "and vehicle movement can create additional forces.",
+     "s": 409,
+     "e": 411.761
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 107,
+   "scene": "p6Uneven",
+   "t0": 411.761,
+   "t1": 417.043,
+   "dur": 5.282,
+   "frames": 127,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 13.775019461289048,
+   "driftY": 4.0163513934239745,
+   "dolly": 0.024533593240194024,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And here's another problem.",
+     "s": 411.761,
+     "e": 413.253
+    },
+    {
+     "text": "Thousands of cars don't always distribute themselves evenly.",
+     "s": 413.253,
+     "e": 417.043
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 108,
+   "scene": "p6Uneven",
+   "t0": 417.043,
+   "t1": 421.018,
+   "dur": 3.975,
+   "frames": 95,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 34.80323565239087,
+   "driftY": 9.677794214105234,
+   "dolly": 0.023648233599960804,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine every single car gathering in one section of a bridge.",
+     "s": 417.043,
+     "e": 421.018
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 109,
+   "scene": "p6Uneven",
+   "t0": 421.018,
+   "t1": 427.614,
+   "dur": 6.596,
+   "frames": 158,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 25.979788042139262,
+   "driftY": 7.302250626729801,
+   "dolly": 0.06367576674558223,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "That creates a very different loading situation from traffic spread across",
+     "s": 421.018,
+     "e": 423.947
+    },
+    {
+     "text": "the entire structure.",
+     "s": 423.947,
+     "e": 426.876
+    },
+    {
+     "text": "So engineers calculate different loading scenarios.",
+     "s": 426.876,
+     "e": 427.614
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 110,
+   "scene": "p6Uneven",
+   "t0": 427.614,
+   "t1": 430.914,
+   "dur": 3.3,
+   "frames": 79,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 26.47321346728131,
+   "driftY": 7.435095933498815,
+   "dolly": 0.03433074265951291,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They consider vehicle weights, traffic patterns,",
+     "s": 429.797,
+     "e": 430.914
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 111,
+   "scene": "p6Uneven",
+   "t0": 430.914,
+   "t1": 435.243,
+   "dur": 4.329,
+   "frames": 104,
+   "framing": 1,
+   "cam": {
+    "x": -80,
+    "y": 0,
+    "zoom": 1.2,
+    "rot": 0
+   },
+   "driftX": 25.53597297426313,
+   "driftY": 7.182761954609305,
+   "dolly": 0.052365250447764994,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "possible combinations of vehicles, and other forces.",
+     "s": 432.52,
+     "e": 435.243
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 112,
+   "scene": "p6SelfWeight",
+   "t0": 435.243,
+   "t1": 438.897,
+   "dur": 3.654,
+   "frames": 88,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 23.917188020423055,
+   "driftY": 6.7469352362677455,
+   "dolly": 0.03693185229087249,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They also account for the bridge's own weight.",
+     "s": 435.243,
+     "e": 438.66
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 113,
+   "scene": "p6SelfWeight",
+   "t0": 438.897,
+   "t1": 443.349,
+   "dur": 4.452,
+   "frames": 107,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 28.156905599869788,
+   "driftY": 7.888397661503404,
+   "dolly": 0.05079771270276979,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The bridge has to carry itself, before it even starts carrying you.",
+     "s": 438.897,
+     "e": 443.349
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 114,
+   "scene": "p6SelfWeight",
+   "t0": 443.349,
+   "t1": 449.354,
+   "dur": 6.005,
+   "frames": 144,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 18.119656992610544,
+   "driftY": 5.186061498010531,
+   "dolly": 0.027058940071146936,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "This is one reason engineers don't simply build a bridge that can support",
+     "s": 443.349,
+     "e": 446.352
+    },
+    {
+     "text": "the exact expected weight.",
+     "s": 446.352,
+     "e": 449.354
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 115,
+   "scene": "p6SelfWeight",
+   "t0": 449.354,
+   "t1": 454.498,
+   "dur": 5.144,
+   "frames": 123,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.06391338631511,
+   "driftY": 8.940284373238683,
+   "dolly": 0.061752639901824294,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They design it with appropriate safety margins,",
+     "s": 449.354,
+     "e": 451.782
+    },
+    {
+     "text": "and account for uncertainties.",
+     "s": 451.782,
+     "e": 454.209
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 116,
+   "scene": "p6SelfWeight",
+   "t0": 454.498,
+   "t1": 460.18,
+   "dur": 5.682,
+   "frames": 136,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": 20,
+    "zoom": 1.18,
+    "rot": 0
+   },
+   "driftX": 13.549416009802371,
+   "driftY": 3.9556120026391,
+   "dolly": 0.06283802328864113,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "than to discover that your calculations were a little too optimistic.",
+     "s": 457.145,
+     "e": 460.082
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 117,
+   "scene": "p7Wind",
+   "t0": 460.18,
+   "t1": 465.837,
+   "dur": 5.657,
+   "frames": 136,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 21.617225483991206,
+   "driftY": 6.127714553382248,
+   "dolly": 0.024053459956776352,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "You might think that holding cars is the bridge's only problem.",
+     "s": 460.18,
+     "e": 464.764
+    },
+    {
+     "text": "Absolutely not.",
+     "s": 465.218,
+     "e": 465.837
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 118,
+   "scene": "p7Wind",
+   "t0": 465.837,
+   "t1": 468.674,
+   "dur": 2.837,
+   "frames": 68,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 34.11069928854704,
+   "driftY": 9.49134211614728,
+   "dolly": 0.03355127235874534,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Bridges have to deal with nature too.",
+     "s": 465.837,
+     "e": 468.246
+    },
+    {
+     "text": "And nature is not particularly interested in following engineering instructions.",
+     "s": 468.246,
+     "e": 468.674
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 119,
+   "scene": "p7Wind",
+   "t0": 468.674,
+   "t1": 472.785,
+   "dur": 4.111,
+   "frames": 99,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 34.78108801180497,
+   "driftY": 9.671831387793645,
+   "dolly": 0.06357458832673729,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 120,
+   "scene": "p7Wind",
+   "t0": 472.785,
+   "t1": 474.305,
+   "dur": 1.52,
+   "frames": 36,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 18.60311403265223,
+   "driftY": 5.316223008790985,
+   "dolly": 0.020019862968474626,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Let's start with wind.",
+     "s": 472.785,
+     "e": 474.305
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 121,
+   "scene": "p7Wind",
+   "t0": 474.305,
+   "t1": 476.893,
+   "dur": 2.588,
+   "frames": 62,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 29.57286853622645,
+   "driftY": 8.269618452060968,
+   "dolly": 0.06690758156357333,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Strong winds can push against a bridge, and cause it to move.",
+     "s": 474.305,
+     "e": 476.893
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 122,
+   "scene": "p7Wind",
+   "t0": 476.893,
+   "t1": 481.641,
+   "dur": 4.748,
+   "frames": 114,
+   "framing": 2,
+   "cam": {
+    "x": 110,
+    "y": 10,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 24.594328713603318,
+   "driftY": 6.929242345970124,
+   "dolly": 0.046593864720780406,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Long bridges are especially sensitive to wind effects.",
+     "s": 478.391,
+     "e": 481.641
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 123,
+   "scene": "p7Wind",
+   "t0": 481.641,
+   "t1": 485.177,
+   "dur": 3.536,
+   "frames": 85,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.95,
+    "rot": 0
+   },
+   "driftX": 33.10001250403002,
+   "driftY": 9.21923413570039,
+   "dolly": 0.031224297946318987,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Engineers carefully design their shape, stiffness, and structural systems,",
+     "s": 481.641,
+     "e": 485.177
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 124,
+   "scene": "p7Wind",
+   "t0": 485.177,
+   "t1": 489.488,
+   "dur": 4.311,
+   "frames": 103,
+   "framing": 1,
+   "cam": {
+    "x": -120,
+    "y": -20,
+    "zoom": 1.12,
+    "rot": 0
+   },
+   "driftX": 25.491616721265018,
+   "driftY": 7.170819886494428,
+   "dolly": 0.023586755914147946,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "to control these movements and avoid dangerous instability.",
+     "s": 485.565,
+     "e": 489.488
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 125,
+   "scene": "p7Heat",
+   "t0": 489.488,
+   "t1": 490.693,
+   "dur": 1.205,
+   "frames": 29,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 26.997893140185624,
+   "driftY": 7.576355845434591,
+   "dolly": 0.06014660638058558,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Next comes temperature.",
+     "s": 489.488,
+     "e": 490.315
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 126,
+   "scene": "p7Heat",
+   "t0": 490.693,
+   "t1": 493.639,
+   "dur": 2.946,
+   "frames": 71,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 28.66326432256028,
+   "driftY": 8.024725009920076,
+   "dolly": 0.05077263890299946,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Metal expands when heated, and contracts when cooled.",
+     "s": 490.693,
+     "e": 493.639
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 127,
+   "scene": "p7Heat",
+   "t0": 493.639,
+   "t1": 498.526,
+   "dur": 4.887,
+   "frames": 117,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 25.840154841542244,
+   "driftY": 7.264657072722912,
+   "dolly": 0.054446382732130594,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "So a long bridge can actually change length as temperatures change.",
+     "s": 493.639,
+     "e": 498.019
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 128,
+   "scene": "p7Heat",
+   "t0": 498.526,
+   "t1": 504.918,
+   "dur": 6.392,
+   "frames": 153,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 35.999014117289335,
+   "driftY": 9.999734570039436,
+   "dolly": 0.06970351766096429,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Imagine waking up every morning and growing a little longer.",
+     "s": 498.526,
+     "e": 502.057
+    },
+    {
+     "text": "That would be inconvenient for your wardrobe.",
+     "s": 502.057,
+     "e": 504.918
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 129,
+   "scene": "p7Heat",
+   "t0": 504.918,
+   "t1": 510.232,
+   "dur": 5.314,
+   "frames": 128,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 11.34153678547591,
+   "driftY": 3.3611829807050526,
+   "dolly": 0.02554236356401816,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "But for a bridge,",
+     "s": 504.918,
+     "e": 507.575
+    },
+    {
+     "text": "it could create serious problems if movement wasn't allowed for.",
+     "s": 507.575,
+     "e": 510.232
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 130,
+   "scene": "p7Heat",
+   "t0": 510.232,
+   "t1": 514.822,
+   "dur": 4.59,
+   "frames": 110,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 31.078077796846628,
+   "driftY": 8.674867099151015,
+   "dolly": 0.05033874245593324,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "That's why bridges often use expansion joints and specially designed bearings.",
+     "s": 510.232,
+     "e": 514.822
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 131,
+   "scene": "p7Heat",
+   "t0": 514.822,
+   "t1": 520.928,
+   "dur": 6.106,
+   "frames": 147,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": -40,
+    "zoom": 1.45,
+    "rot": 0
+   },
+   "driftX": 28.529192960821092,
+   "driftY": 7.988628874067217,
+   "dolly": 0.05875109576620162,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "These components allow controlled movement, rotation, and displacement,",
+     "s": 514.822,
+     "e": 517.875
+    },
+    {
+     "text": "while keeping the bridge properly supported.",
+     "s": 517.875,
+     "e": 520.928
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 132,
+   "scene": "p7Quake",
+   "t0": 520.928,
+   "t1": 523.128,
+   "dur": 2.2,
+   "frames": 53,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 28.715167364571244,
+   "driftY": 8.038698905846104,
+   "dolly": 0.029134993865154682,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And then there's earthquakes.",
+     "s": 520.928,
+     "e": 522.772
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 133,
+   "scene": "p7Quake",
+   "t0": 523.128,
+   "t1": 526.023,
+   "dur": 2.895,
+   "frames": 69,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 25.919643942266703,
+   "driftY": 7.28605798445642,
+   "dolly": 0.05573649520985782,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "During an earthquake, the ground can move suddenly.",
+     "s": 523.128,
+     "e": 526.023
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 134,
+   "scene": "p7Quake",
+   "t0": 526.023,
+   "t1": 530.694,
+   "dur": 4.671,
+   "frames": 112,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 17.47288482123986,
+   "driftY": 5.011930528795347,
+   "dolly": 0.02603500542929396,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Bridges need to be designed for the seismic conditions they may experience.",
+     "s": 526.023,
+     "e": 530.35
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 135,
+   "scene": "p7Quake",
+   "t0": 530.694,
+   "t1": 534.035,
+   "dur": 3.341,
+   "frames": 80,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 30.579989697784185,
+   "driftY": 8.540766457095742,
+   "dolly": 0.045347155251074585,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Depending on the design, engineers use special bearings,",
+     "s": 530.694,
+     "e": 533.357
+    },
+    {
+     "text": "flexible connections, reinforcement,",
+     "s": 533.357,
+     "e": 534.035
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 136,
+   "scene": "p7Quake",
+   "t0": 534.035,
+   "t1": 537.592,
+   "dur": 3.557,
+   "frames": 85,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 18.052902807015926,
+   "driftY": 5.168089217273518,
+   "dolly": 0.02788116971962154,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "and other measures to manage those forces.",
+     "s": 536.019,
+     "e": 537.592
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 137,
+   "scene": "p7Quake",
+   "t0": 537.592,
+   "t1": 541.329,
+   "dur": 3.737,
+   "frames": 90,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.18,
+    "rot": 0
+   },
+   "driftX": 32.62038937630132,
+   "driftY": 9.090104832081124,
+   "dolly": 0.05492338394280523,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Basically, bridges have to prepare for cars, wind, heat, earthquakes,",
+     "s": 538.682,
+     "e": 541.329
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 138,
+   "scene": "p7Quake",
+   "t0": 541.329,
+   "t1": 544.781,
+   "dur": 3.452,
+   "frames": 83,
+   "framing": 1,
+   "cam": {
+    "x": 0,
+    "y": 10,
+    "zoom": 1.18,
+    "rot": 0
+   },
+   "driftX": 16.406625074334443,
+   "driftY": 4.724860596936196,
+   "dolly": 0.021172077760566028,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "and the occasional truck driver who thinks the speed limit is merely a suggestion.",
+     "s": 543.076,
+     "e": 544.781
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 139,
+   "scene": "p7Quake",
+   "t0": 544.781,
+   "t1": 547.47,
+   "dur": 2.689,
+   "frames": 65,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 10.60983570292592,
+   "driftY": 3.1641865354031324,
+   "dolly": 0.05204292530426756,
+   "transition": "cut",
+   "captions": [],
+   "talking": true
+  },
+  {
+   "i": 140,
+   "scene": "p8Fatigue",
+   "t0": 547.47,
+   "t1": 553.398,
+   "dur": 5.928,
+   "frames": 142,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 14.684769820887595,
+   "driftY": 4.26128418254666,
+   "dolly": 0.06107448719441891,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Here's another important question.",
+     "s": 547.47,
+     "e": 549.977
+    },
+    {
+     "text": "A bridge might be strong enough when it's new.",
+     "s": 549.977,
+     "e": 553.398
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 141,
+   "scene": "p8Inspect",
+   "t0": 553.398,
+   "t1": 558.522,
+   "dur": 5.124,
+   "frames": 123,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 30.608343600761145,
+   "driftY": 8.548400200204924,
+   "dolly": 0.025135544808581472,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "But what happens after years of cars, trucks, rain, sunlight, and pollution?",
+     "s": 553.398,
+     "e": 558.522
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 142,
+   "scene": "p8Fatigue",
+   "t0": 558.522,
+   "t1": 560.798,
+   "dur": 2.276,
+   "frames": 55,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 16.014589246362448,
+   "driftY": 4.619312489405274,
+   "dolly": 0.03543753329897299,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Does it eventually become tired?",
+     "s": 558.522,
+     "e": 560.798
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 143,
+   "scene": "p8Inspect",
+   "t0": 560.798,
+   "t1": 565.988,
+   "dur": 5.19,
+   "frames": 125,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 26.620495120994747,
+   "driftY": 7.474748686421663,
+   "dolly": 0.05459678039653226,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Well, bridges do age.",
+     "s": 560.798,
+     "e": 562.552
+    },
+    {
+     "text": "And that's why maintenance is extremely important.",
+     "s": 562.552,
+     "e": 565.988
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 144,
+   "scene": "p8Inspect",
+   "t0": 565.988,
+   "t1": 569.072,
+   "dur": 3.084,
+   "frames": 74,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 10.241144408471882,
+   "driftY": 3.0649234945885837,
+   "dolly": 0.023971840254962445,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Engineers and inspection teams look for problems such as cracks,",
+     "s": 565.988,
+     "e": 569.072
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 145,
+   "scene": "p8Inspect",
+   "t0": 569.072,
+   "t1": 575.51,
+   "dur": 6.438,
+   "frames": 155,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 29.569927553646266,
+   "driftY": 8.26882664905861,
+   "dolly": 0.03153120575472713,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "corrosion, damaged connections, worn bearings,",
+     "s": 569.162,
+     "e": 572.336
+    },
+    {
+     "text": "and water-related damage around foundations.",
+     "s": 572.336,
+     "e": 575.51
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 146,
+   "scene": "p8Fatigue",
+   "t0": 575.51,
+   "t1": 579.802,
+   "dur": 4.292,
+   "frames": 103,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 30.400372884236276,
+   "driftY": 8.492408084217459,
+   "dolly": 0.06415170053252951,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "One particularly important issue is fatigue.",
+     "s": 575.51,
+     "e": 578.37
+    },
+    {
+     "text": "When vehicles repeatedly cross a bridge,",
+     "s": 578.37,
+     "e": 579.802
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 147,
+   "scene": "p8Fatigue",
+   "t0": 579.802,
+   "t1": 583.561,
+   "dur": 3.759,
+   "frames": 90,
+   "framing": 1,
+   "cam": {
+    "x": -60,
+    "y": 0,
+    "zoom": 1.3,
+    "rot": 0
+   },
+   "driftX": 32.150763569865376,
+   "driftY": 8.963667114963755,
+   "dolly": 0.026461072620004418,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "its components experience changing stresses.",
+     "s": 580.966,
+     "e": 583.561
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 148,
+   "scene": "p8Fatigue",
+   "t0": 583.561,
+   "t1": 588.734,
+   "dur": 5.173,
+   "frames": 124,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 13.562708116136491,
+   "driftY": 3.9591906466521323,
+   "dolly": 0.061564594872761516,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Over many cycles,",
+     "s": 583.561,
+     "e": 586.148
+    },
+    {
+     "text": "certain materials and details can develop fatigue cracks.",
+     "s": 586.148,
+     "e": 588.734
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 149,
+   "scene": "p8Fatigue",
+   "t0": 588.734,
+   "t1": 594.627,
+   "dur": 5.893,
+   "frames": 141,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 24.56867423048243,
+   "driftY": 6.922335369745269,
+   "dolly": 0.06885485663544387,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Even a small crack can become a serious concern,",
+     "s": 588.734,
+     "e": 591.68
+    },
+    {
+     "text": "if it's not detected and addressed.",
+     "s": 591.68,
+     "e": 594.627
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 150,
+   "scene": "p8Scour",
+   "t0": 594.627,
+   "t1": 597.378,
+   "dur": 2.751,
+   "frames": 66,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 12.692690792959183,
+   "driftY": 3.724955213489011,
+   "dolly": 0.05612857951084152,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "There's also something called scour.",
+     "s": 594.627,
+     "e": 597.378
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 151,
+   "scene": "p8Scour",
+   "t0": 597.378,
+   "t1": 602.682,
+   "dur": 5.304,
+   "frames": 127,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 31.044848986901343,
+   "driftY": 8.665920881088823,
+   "dolly": 0.030946445621084423,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "This happens when flowing water removes soil or sediment around bridge foundations.",
+     "s": 597.378,
+     "e": 602.682
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 152,
+   "scene": "p8Scour",
+   "t0": 602.682,
+   "t1": 607.567,
+   "dur": 4.885,
+   "frames": 117,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 18.1393602816388,
+   "driftY": 5.191366229671985,
+   "dolly": 0.03906210756860674,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And if enough supporting material disappears,",
+     "s": 602.682,
+     "e": 605.125
+    },
+    {
+     "text": "the foundation can become unstable.",
+     "s": 605.125,
+     "e": 607.567
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 153,
+   "scene": "p8Inspect",
+   "t0": 607.567,
+   "t1": 612.695,
+   "dur": 5.128,
+   "frames": 123,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 11.404869774822146,
+   "driftY": 3.378234170144424,
+   "dolly": 0.05110283636488021,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "So bridges need regular inspections, repairs,",
+     "s": 607.567,
+     "e": 610.131
+    },
+    {
+     "text": "and sometimes strengthening work.",
+     "s": 610.131,
+     "e": 612.695
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 154,
+   "scene": "p8Inspect",
+   "t0": 612.695,
+   "t1": 617.63,
+   "dur": 4.935,
+   "frames": 118,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 21.9142533862032,
+   "driftY": 6.2076836039777845,
+   "dolly": 0.06370734620606527,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "In other words, bridges don't just need muscles.",
+     "s": 612.695,
+     "e": 615.991
+    },
+    {
+     "text": "They need regular checkups too.",
+     "s": 615.991,
+     "e": 617.63
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 155,
+   "scene": "p9Recap",
+   "t0": 617.63,
+   "t1": 624.968,
+   "dur": 7.338,
+   "frames": 176,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 12.756879385560751,
+   "driftY": 3.7422367576509714,
+   "dolly": 0.05932092764880509,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "So, how does a bridge avoid collapsing under thousands of cars?",
+     "s": 617.63,
+     "e": 622.318
+    },
+    {
+     "text": "It's not because of one magical material.",
+     "s": 622.318,
+     "e": 624.968
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 156,
+   "scene": "p9Recap",
+   "t0": 624.968,
+   "t1": 628.469,
+   "dur": 3.501,
+   "frames": 84,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 15.785793364048004,
+   "driftY": 4.557713598012924,
+   "dolly": 0.06321319536538796,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "It's because of a combination of clever engineering decisions.",
+     "s": 624.968,
+     "e": 628.469
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 157,
+   "scene": "p9Recap",
+   "t0": 628.469,
+   "t1": 631.617,
+   "dur": 3.148,
+   "frames": 76,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 32.47811070550233,
+   "driftY": 9.051799036096781,
+   "dolly": 0.044084549420513215,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "The shape distributes forces.",
+     "s": 628.469,
+     "e": 630.311
+    },
+    {
+     "text": "Beams and trusses transfer loads.",
+     "s": 630.311,
+     "e": 631.617
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 158,
+   "scene": "p9Recap",
+   "t0": 631.617,
+   "t1": 635.055,
+   "dur": 3.438,
+   "frames": 83,
+   "framing": 2,
+   "cam": {
+    "x": -70,
+    "y": 0,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 33.068562894593924,
+   "driftY": 9.210766933159903,
+   "dolly": 0.02466698269592598,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Tension and compression help structural members do their jobs.",
+     "s": 632.288,
+     "e": 635.055
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 159,
+   "scene": "p9Recap",
+   "t0": 635.055,
+   "t1": 638.487,
+   "dur": 3.432,
+   "frames": 82,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 34.19451207993552,
+   "driftY": 9.513907098444179,
+   "dolly": 0.029595132095273584,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Foundations transfer forces safely into the ground.",
+     "s": 636.229,
+     "e": 638.487
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 160,
+   "scene": "p9Recap",
+   "t0": 638.487,
+   "t1": 644.945,
+   "dur": 6.458,
+   "frames": 155,
+   "framing": 2,
+   "cam": {
+    "x": -70,
+    "y": 0,
+    "zoom": 1.05,
+    "rot": 0
+   },
+   "driftX": 23.342987964861095,
+   "driftY": 6.592342913616449,
+   "dolly": 0.06399772088509054,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Special connections allow movement.",
+     "s": 639.261,
+     "e": 640.841
+    },
+    {
+     "text": "And regular inspections help keep everything working properly.",
+     "s": 641.264,
+     "e": 644.47
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 161,
+   "scene": "p9Recap",
+   "t0": 644.945,
+   "t1": 651.975,
+   "dur": 7.03,
+   "frames": 169,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 19.57957419892773,
+   "driftY": 5.579116130480543,
+   "dolly": 0.060631397592369476,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Every single component has a purpose.",
+     "s": 644.945,
+     "e": 646.711
+    },
+    {
+     "text": "And all of them work together, to keep that road exactly where it belongs.",
+     "s": 646.711,
+     "e": 651.975
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 162,
+   "scene": "p9Recap",
+   "t0": 651.975,
+   "t1": 654.264,
+   "dur": 2.289,
+   "frames": 55,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 30.92103207902983,
+   "driftY": 8.6325855597388,
+   "dolly": 0.06819437932455913,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Above the river.",
+     "s": 651.975,
+     "e": 653.11
+    },
+    {
+     "text": "Not inside it.",
+     "s": 653.11,
+     "e": 654.264
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 163,
+   "scene": "endCard",
+   "t0": 654.264,
+   "t1": 658.979,
+   "dur": 4.715,
+   "frames": 113,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 14.6284149880521,
+   "driftY": 4.2461117275524884,
+   "dolly": 0.05350705119082705,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "So the next time you're driving across a bridge, remember.",
+     "s": 654.264,
+     "e": 658.105
+    },
+    {
+     "text": "You're not just driving over a road.",
+     "s": 658.105,
+     "e": 658.979
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 164,
+   "scene": "endCard",
+   "t0": 658.979,
+   "t1": 662.192,
+   "dur": 3.213,
+   "frames": 77,
+   "framing": 1,
+   "cam": {
+    "x": -40,
+    "y": -14,
+    "zoom": 1.08,
+    "rot": 0
+   },
+   "driftX": 20.292330368887633,
+   "driftY": 5.771012022392824,
+   "dolly": 0.059023595477920035,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "You're travelling across a carefully engineered structure,",
+     "s": 660.672,
+     "e": 662.192
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 165,
+   "scene": "endCard",
+   "t0": 662.192,
+   "t1": 665.916,
+   "dur": 3.724,
+   "frames": 89,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 10.9013364110142,
+   "driftY": 3.2426674952730536,
+   "dolly": 0.0210730383801274,
+   "transition": "dissolve",
+   "captions": [
+    {
+     "text": "that's constantly handling weight, forces, movement,",
+     "s": 663.544,
+     "e": 665.916
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 166,
+   "scene": "endCard",
+   "t0": 665.916,
+   "t1": 672.127,
+   "dur": 6.211,
+   "frames": 149,
+   "framing": 1,
+   "cam": {
+    "x": -40,
+    "y": -14,
+    "zoom": 1.08,
+    "rot": 0
+   },
+   "driftX": 10.793349283281714,
+   "driftY": 3.2135940378066152,
+   "dolly": 0.05303567278198898,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "and the occasional ridiculously heavy truck.",
+     "s": 666.416,
+     "e": 669.288
+    },
+    {
+     "text": "All without asking you to hold it up.",
+     "s": 669.288,
+     "e": 671.758
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 167,
+   "scene": "endCard",
+   "t0": 672.127,
+   "t1": 674.986,
+   "dur": 2.859,
+   "frames": 69,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 13.083838503807783,
+   "driftY": 3.830264212563634,
+   "dolly": 0.06931406363612042,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "Honestly, bridges deserve a little more appreciation.",
+     "s": 672.127,
+     "e": 674.986
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 168,
+   "scene": "endCard",
+   "t0": 674.986,
+   "t1": 680.489,
+   "dur": 5.503,
+   "frames": 132,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 11.020895533729345,
+   "driftY": 3.274856489850208,
+   "dolly": 0.05048218456096948,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "They're basically the superheroes of transportation.",
+     "s": 674.986,
+     "e": 677.586
+    },
+    {
+     "text": "No cape.",
+     "s": 677.996,
+     "e": 678.558
+    },
+    {
+     "text": "No dramatic entrance.",
+     "s": 678.558,
+     "e": 679.676
+    },
+    {
+     "text": "Just a lot of steel, concrete, mathematics, and engineering.",
+     "s": 679.676,
+     "e": 680.489
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 169,
+   "scene": "endCard",
+   "t0": 680.489,
+   "t1": 686.14,
+   "dur": 5.651,
+   "frames": 136,
+   "framing": 2,
+   "cam": {
+    "x": 30,
+    "y": 6,
+    "zoom": 1.02,
+    "rot": 0
+   },
+   "driftX": 23.30852188449353,
+   "driftY": 6.58306358428672,
+   "dolly": 0.028847275853622706,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "And that's how the world stays connected.",
+     "s": 682.982,
+     "e": 686.14
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 170,
+   "scene": "endCard",
+   "t0": 686.14,
+   "t1": 693.173,
+   "dur": 7.033,
+   "frames": 169,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 31.919377498794347,
+   "driftY": 8.901370865060017,
+   "dolly": 0.05537785490043462,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "You've been watching Mr. Syn,",
+     "s": 686.14,
+     "e": 688.484
+    },
+    {
+     "text": "where we make complicated science and engineering simple, interesting,",
+     "s": 688.484,
+     "e": 690.829
+    },
+    {
+     "text": "and a little ridiculous.",
+     "s": 690.829,
+     "e": 693.173
+    }
+   ],
+   "talking": true
+  },
+  {
+   "i": 171,
+   "scene": "endCard",
+   "t0": 693.173,
+   "t1": 694.89,
+   "dur": 1.717,
+   "frames": 41,
+   "framing": 0,
+   "cam": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1,
+    "rot": 0
+   },
+   "driftX": 25.91242157155648,
+   "driftY": 7.284113500034437,
+   "dolly": 0.03670351759530604,
+   "transition": "cut",
+   "captions": [
+    {
+     "text": "See you in the next one.",
+     "s": 693.173,
+     "e": 694.89
+    }
+   ],
+   "talking": true
+  }
+ ]
+}

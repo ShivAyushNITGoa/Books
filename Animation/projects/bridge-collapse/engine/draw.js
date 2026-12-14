@@ -1,0 +1,138 @@
+// Drawing primitives. Everything is a pure function of (ctx, geometry, params)
+// so any frame can be rendered in isolation, in any order, by any worker.
+import {C, W, H} from './palette.js';
+export {W, H};
+export const W_ = ()=>W, H_ = ()=>H;
+import {clamp, smooth, mix, project, PARALLAX} from './camera.js';
+
+let CTX=null, CAM=null, OX=0, OY=0;
+export function bind(ctx, cam, w=W, h=H){CTX=ctx;CAM=cam;OX=w/2;OY=h/2;}
+export const ctx = ()=>CTX;
+
+/** project a world point through the active camera at a given depth */
+// World Y is measured from the TOP of the frame (canvas convention), so a scene
+// can say "deck at y=430" and mean it. cam.y is a small offset from centre.
+export function p(wx, wy, depth=0){
+  const k = 1 + depth*PARALLAX;
+  const PH = OY*2;                      // OY is bound to h/2
+  return [OX + (wx-CAM.x)*CAM.zoom*k,
+          OY + (wy - (PH/2 + (CAM.y||0)))*CAM.zoom*k];
+}
+export const sc = (v, depth=0)=> v*CAM.zoom*(1+depth*PARALLAX);
+
+export function poly(pts, fill, stroke=null, lw=1.5, depth=0){
+  const P = pts.map(([x,y])=>p(x,y,depth));
+  CTX.beginPath(); P.forEach(([x,y],i)=>i?CTX.lineTo(x,y):CTX.moveTo(x,y)); CTX.closePath();
+  if(fill){CTX.fillStyle=fill;CTX.fill()}
+  if(stroke){CTX.strokeStyle=stroke;CTX.lineWidth=sc(lw,depth);CTX.lineJoin='round';CTX.stroke()}
+  return P;
+}
+export function line(pts, stroke=C.ink, lw=2, depth=0, dash=null){
+  const P = pts.map(([x,y])=>p(x,y,depth));
+  CTX.beginPath(); P.forEach(([x,y],i)=>i?CTX.lineTo(x,y):CTX.moveTo(x,y));
+  CTX.strokeStyle=stroke; CTX.lineWidth=sc(lw,depth); CTX.lineCap='round'; CTX.lineJoin='round';
+  if(dash) CTX.setLineDash(dash.map(d=>sc(d,depth)));
+  CTX.stroke(); if(dash) CTX.setLineDash([]);
+  return P;
+}
+export function circle(wx,wy,r,fill,stroke=null,lw=1.5,depth=0){
+  const [x,y]=p(wx,wy,depth), R=sc(r,depth);
+  CTX.beginPath(); CTX.arc(x,y,Math.max(0.5,R),0,Math.PI*2);
+  if(fill){CTX.fillStyle=fill;CTX.fill()}
+  if(stroke){CTX.strokeStyle=stroke;CTX.lineWidth=sc(lw,depth);CTX.stroke()}
+}
+export function roundRect(wx,wy,w,h,r,fill,stroke=null,lw=1.5,depth=0){
+  const [x,y]=p(wx,wy,depth), Wd=sc(w,depth), Hd=sc(h,depth), R=sc(r,depth);
+  CTX.beginPath(); CTX.roundRect(x-Wd/2,y-Hd/2,Wd,Hd,Math.max(0,R));
+  if(fill){CTX.fillStyle=fill;CTX.fill()}
+  if(stroke){CTX.strokeStyle=stroke;CTX.lineWidth=sc(lw,depth);CTX.stroke()}
+}
+/** An extruded box: the workhorse for every 2.5D part. */
+export function box(wx,wy,w,h,fill,{top=null,side=null,sideW=0,sideH=0,stroke=null,lw=1.5,depth=0,sideDir=1}={}){
+  if(sideW||sideH){
+    const sx = wx + sideDir*(w/2);
+    const sTop = top||shade(fill,0.18), sSide = side||shade(fill,-0.16);
+    // side face (a parallelogram going back-right)
+    poly([[sx,wy-h/2],[sx+sideW,wy-h/2-sideH],[sx+sideW,wy+h/2-sideH],[sx,wy+h/2]], sSide, stroke, lw, depth);
+    // top face
+    poly([[wx-w/2,wy-h/2],[wx-w/2+sideW,wy-h/2-sideH],[sx+sideW,wy-h/2-sideH],[sx,wy-h/2]], sTop, stroke, lw, depth);
+  }
+  return roundRect(wx,wy,w,h,Math.min(2,Math.min(w,h)*0.08),fill,stroke,lw,depth);
+}
+/** lighten (a>0) or darken (a<0) a hex colour */
+export function shade(hex,a){
+  const n = hex.replace('#',''); const v = parseInt(n.length===3?n.split('').map(c=>c+c).join(''):n,16);
+  const r = clamp(((v>>16)&255) + 255*a, 0, 255);
+  const g = clamp(((v>>8)&255) + 255*a, 0, 255);
+  const b = clamp((v&255) + 255*a, 0, 255);
+  return `rgb(${r|0},${g|0},${b|0})`;
+}
+export function withAlpha(hex,a){
+  const n = hex.replace('#',''); const v = parseInt(n.length===3?n.split('').map(c=>c+c).join(''):n,16);
+  return `rgba(${(v>>16)&255},${(v>>8)&255},${v&255},${a})`;
+}
+export function text(str,wx,wy,{size=18,color=C.ink,weight='bold',align='center',depth=0,maxWidth=null,font='FilmBold',baseline='middle'}={}){
+  const [x,y]=p(wx,wy,depth);
+  CTX.save();
+  CTX.font = `${weight} ${sc(size,depth)}px ${font}`;
+  CTX.fillStyle = color; CTX.textAlign = align; CTX.textBaseline = baseline;
+  if(maxWidth) CTX.fillText(str,x,y,sc(maxWidth,depth)); else CTX.fillText(str,x,y);
+  CTX.restore();
+}
+export function textScreen(str,x,y,{size=18,color=C.ink,weight='bold',align='center',maxWidth=null,font='FilmBold'}={}){
+  CTX.save();
+  CTX.font = `${weight} ${size}px ${font}`;
+  CTX.fillStyle = color; CTX.textAlign = align; CTX.textBaseline = 'middle';
+  if(maxWidth) CTX.fillText(str,x,y,maxWidth); else CTX.fillText(str,x,y);
+  CTX.restore();
+}
+export function measure(str,size,font='FilmBold',weight='bold'){
+  CTX.save(); CTX.font=`${weight} ${size}px ${font}`;
+  const w=CTX.measureText(str).width; CTX.restore(); return w;
+}
+/** soft contact shadow on the ground plane */
+export function groundShadow(wx,wy,rx,ry,alpha=0.18,depth=0){
+  const [x,y]=p(wx,wy,depth), RX=sc(rx,depth), RY=sc(ry,depth);
+  const g=CTX.createRadialGradient(x,y,0,x,y,Math.max(RX,RY));
+  g.addColorStop(0,`rgba(26,36,50,${alpha})`); g.addColorStop(1,'rgba(26,36,50,0)');
+  CTX.save(); CTX.translate(x,y); CTX.scale(1,RY/Math.max(RX,RY));
+  CTX.beginPath(); CTX.arc(0,0,RX,0,Math.PI*2); CTX.fillStyle=g; CTX.fill(); CTX.restore();
+}
+export function skyGradient(top,bot){
+  const g=CTX.createLinearGradient(0,-H*0.2,0,H*1.05);
+  g.addColorStop(0,top); g.addColorStop(1,bot); CTX.fillStyle=g; CTX.fillRect(0,0,W*2,H*2);
+}
+export function fillScreen(color){CTX.fillStyle=color;CTX.fillRect(0,0,W*2,H*2);}
+/** jagged natural hill silhouette */
+export function hills(baseY,amp,seed,color,depth=0,step=60){
+  const pts=[[-1400,baseY+900]];
+  for(let x=-1400;x<=1400;x+=step){
+    const n=Math.sin(x*0.0021+seed)*0.55+Math.sin(x*0.0057+seed*2.3)*0.3+Math.sin(x*0.013+seed*4.1)*0.15;
+    pts.push([x, baseY - n*amp]);
+  }
+  pts.push([1400,baseY+900]);
+  return poly(pts,color,null,0,depth);
+}
+export function arrow(wx,wy,dx,dy,color,lw=3,depth=0,head=1){
+  line([[wx,wy],[wx+dx,wy+dy]],color,lw,depth);
+  const len=Math.hypot(dx,dy)||1, ux=dx/len, uy=dy/len, hh=10*head;
+  const bx=wx+dx, by=wy+dy;
+  const l=[bx-ux*hh-uy*hh*0.5, by-uy*hh+ux*hh*0.5];
+  const r=[bx-ux*hh+uy*hh*0.5, by-uy*hh-ux*hh*0.5];
+  poly([[bx,by],l,r],color,null,0,depth);
+}
+export function label(str,wx,wy,color,depth=0,size=15){
+  const [x,y]=p(wx,wy,depth);
+  CTX.save(); CTX.font=`bold ${sc(size,depth)}px FilmBold`;
+  const w=CTX.measureText(str).width, pad=sc(7,depth), hh=sc(size*0.82,depth);
+  CTX.fillStyle='rgba(16,22,32,0.78)';
+  CTX.beginPath(); CTX.roundRect(x-w/2-pad,y-hh-pad*0.5,w+pad*2,hh*2+pad,sc(4,depth)); CTX.fill();
+  CTX.fillStyle=color; CTX.textAlign='center'; CTX.textBaseline='middle';
+  CTX.fillText(str,x,y); CTX.restore();
+}
+export function leader(fromW, toW, color=C.inkSoft, depth=0){
+  line([fromW,toW],color,1.5,depth,[6,5]);
+  circle(toW[0],toW[1],3,color,null,0,depth);
+}
+
+export const WIDTH = W, HEIGHT = H;
