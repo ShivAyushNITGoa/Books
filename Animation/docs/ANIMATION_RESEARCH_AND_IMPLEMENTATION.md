@@ -8,6 +8,14 @@ Scope honesty: sources are cited inline. Claims about the repo are measured from
 checkout. Render-time figures are **estimates with stated assumptions**, not measurements —
 this sandbox has no browser binary, so nothing here was rendered.
 
+> **Pass 2 supersedes several of the judgements below.** `DEEP_ANALYSIS_PASS_2.md` measured
+> every shipped timeline from its own modules and found: shot-length CV of 0.023 (beringia)
+> and 0.092 (aral) against 0.706 (carrington); zero deliberate holds in any film; aral's
+> "unique per-scene direction" false as built with 57 of 176 corridors unreachable; cuts
+> landing mid-phrase 67 % of the time; and no cel/outline pass anywhere behind ACES PBR.
+> Where the two documents disagree, pass 2 wins. Run `node tools/analyze-pacing.mjs
+> projects/<name>` to reproduce.
+
 ---
 
 ## 1. The engagement problem, in numbers
@@ -68,7 +76,7 @@ that at consistent quality:
 | Chapters | 8–10 → 55–75 s each | One idea, one question, one payoff |
 | Beats (narration segments) | 60–90 → 6–10 s each | One sentence-group, one visual *idea* |
 | Shots | 180–250 → **ASL 2.5–3.5 s** | Within the short-film median; readable |
-| Shot-length CV | **> 0.35** | Deliberate contrast; not a metronome |
+| Shot-length CV | **> 0.35** | Deliberate contrast; not a metronome. Measured: carrington 0.706 passes, beringia 0.023 and aral 0.092 do not |
 | Longest shot | 6–9 s, at most 2 per chapter | Reserved for reveals/turning points |
 | Shortest shot | 0.9–1.2 s, in bursts of 2–3 | Only at energy peaks |
 | Pattern interrupt | every 60–90 s; **full reset at each chapter** | Music/EQ shift + new palette or place |
@@ -452,7 +460,8 @@ decision each is 40–60 hours; rendering is hours.
 | --- | --- | --- |
 | Movement substitutes for direction | black-box rejected; beringia jitter | Per-shot `purpose` + `settle` fraction gates |
 | Multi-location is faked with dioramas | black-box-rebuilt rejected | Geography first: separate worlds, shared terrain model |
-| Uniform 2-second rhythm reads as machinery | beringia 1.61 s ASL, 319 shots | CV > 0.35 gate; authored holds |
+| Uniform 2-second rhythm reads as machinery | beringia 1.61 s ASL, **CV 0.023**, 51/319 shots exactly 40 frames | CV > 0.35 gate; authored per-shot durations |
+| A film that never rests | carrington 1.1 % still frames, 0 static shots, `settledBounds: []` | Holds as a first-class shot property; populate settledBounds |
 | Procedural variation masquerades as variety | `visit*1.71` offsets | Ban index-derived camera offsets in delivered films |
 | "Rendered" claims stronger than evidence | docs repeatedly correct this | Acceptance sheet + `render-time.json` + sampled-review section naming exact frames |
 | Iterating a rejected design | character-style-test | Mark rejected; new test from the analysis, not from the old code |
