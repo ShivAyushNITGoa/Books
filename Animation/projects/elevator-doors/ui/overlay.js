@@ -170,6 +170,22 @@ function effects(c, t, fx) {
     c.restore();
   }
   if (fx.certified > 0) stamp(c, 'NOT CERTIFIED', 360, 330, fx.certified, t - B.certified + .1, RED, 70, .1);
+  // "It's not magic… it's engineering!": sparkly MAGIC? gets struck out, ENGINEERING! stamps in
+  const mg = win(t, B.magic - .15, 191.25, .2, .25);
+  if (mg > 0) {
+    c.save(); c.globalAlpha = mg; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '84px Caption'; c.lineWidth = 13; c.strokeStyle = INK; c.strokeText('MAGIC?', 360, 300); c.fillStyle = '#c38cff'; c.fillText('MAGIC?', 360, 300);
+    for (let i = 0; i < 9; i++) {           // twinkling stars around the word
+      const a = i * 2.4, r = 150 + (i % 3) * 22, x = 360 + Math.cos(a) * r * 1.25, y = 300 + Math.sin(a) * r * .45, tw = .5 + .5 * Math.sin(t * 7 + i * 1.7), s = 7 + 9 * tw;
+      c.fillStyle = `rgba(255,236,150,${.4 + .6 * tw})`; c.beginPath();
+      for (let k = 0; k < 8; k++) { const q = k * Math.PI / 4, rr = k % 2 ? s * .35 : s; c.lineTo(x + Math.cos(q) * rr, y + Math.sin(q) * rr); }
+      c.closePath(); c.fill();
+    }
+    const strike = smooth((t - (B.engineering - .45)) / .3);
+    if (strike > 0) { const w = c.measureText('MAGIC?').width + 30; c.strokeStyle = RED; c.lineWidth = 11; c.beginPath(); c.moveTo(360 - w / 2, 316); c.lineTo(360 - w / 2 + w * strike, 288); c.stroke(); }
+    c.restore();
+    if (t > B.engineering - .05) stamp(c, 'ENGINEERING!', 360, 410, mg, t - B.engineering + .05, '#2b6cb0', 70, -.08);
+  }
 }
 
 export function drawOverlay(c, width, state, narration, cc) {

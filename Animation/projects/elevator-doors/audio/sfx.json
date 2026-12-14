@@ -3,7 +3,7 @@
  "method": "Procedural (numpy, seed 28), picture-locked to tools/sfx-cues.mjs; levels re speech RMS, peak cap -6 dB re speech peak, beds ducked under speech.",
  "speechRms": 0.18043,
  "mixScale": 1.0,
- "effectsUnderSpeechDb": -33.6,
+ "effectsUnderSpeechDb": -33.3,
  "minimumMarginUnderVoiceDb": 17.5,
  "voiceoverSha256": "d8a5993539357e1f89d72c50d2757d0d1862ef3e1e07cf33543629ea6923959a",
  "beds": [
@@ -30,6 +30,14 @@
   {
    "bed": "twelve shopping bags rustling",
    "levelReSpeechDb": -31
+  },
+  {
+   "bed": "distant lobby murmur (people far across the lobby)",
+   "levelReSpeechDb": -46
+  },
+  {
+   "bed": "lobby wall clock ticking (wide shots where the clock is in view)",
+   "levelReSpeechDb": -44
   }
  ],
  "events": [
@@ -699,11 +707,11 @@
   },
   {
    "kind": "test dummy pops into the doorway",
-   "time": 181.0,
+   "time": 180.72,
    "duration": 0.2,
    "targetReSpeechDb": -29,
    "levelReSpeechDb": -29.0,
-   "marginUnderVoiceDb": null
+   "marginUnderVoiceDb": 18.8
   },
   {
    "kind": "beams catch the dummy",
@@ -768,6 +776,142 @@
    "targetReSpeechDb": -32,
    "levelReSpeechDb": -32.0,
    "marginUnderVoiceDb": 35.3
+  },
+  {
+   "kind": "camera transfer whooshes (sized by eye travel)",
+   "count": 22,
+   "first": 2.6,
+   "last": 191.2,
+   "targetReSpeechDb": -36,
+   "marginUnderVoiceDb": 31.9
+  },
+  {
+   "kind": "callout labels draw on (UI ticks)",
+   "count": 13,
+   "first": 36.308,
+   "last": 176.4,
+   "targetReSpeechDb": -35,
+   "marginUnderVoiceDb": 22.5
+  },
+  {
+   "kind": "speech bubbles pop up",
+   "count": 3,
+   "first": 61.538,
+   "last": 192.3,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 23.6
+  },
+  {
+   "kind": "cartoon elevator eyes blink",
+   "count": 11,
+   "first": 10.95,
+   "last": 184.55,
+   "targetReSpeechDb": -37,
+   "marginUnderVoiceDb": 24.9
+  },
+  {
+   "kind": "jacket rustle on every hero gesture",
+   "count": 18,
+   "first": 3.4,
+   "last": 159.51,
+   "targetReSpeechDb": -37,
+   "marginUnderVoiceDb": 31.8
+  },
+  {
+   "kind": "background walker footsteps (far side of the lobby)",
+   "count": 93,
+   "first": 0.1,
+   "last": 180.662,
+   "targetReSpeechDb": -45,
+   "marginUnderVoiceDb": 25.3
+  },
+  {
+   "kind": "sensor pings while a body breaks the beams (ripple rings)",
+   "count": 13,
+   "first": 49.05,
+   "last": 184.593,
+   "targetReSpeechDb": -38,
+   "marginUnderVoiceDb": 25.2
+  },
+  {
+   "kind": "header display flips to a red \"!\"",
+   "time": 52.378,
+   "duration": 0.28,
+   "targetReSpeechDb": -34,
+   "levelReSpeechDb": -34.0,
+   "marginUnderVoiceDb": 18.3
+  },
+  {
+   "kind": "doors squeeze the hero (\"world's worst hug\")",
+   "time": 27.45,
+   "duration": 0.3,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 28.5
+  },
+  {
+   "kind": "tiny guard slides back into his hatch",
+   "time": 18.78,
+   "duration": 0.34,
+   "targetReSpeechDb": -34,
+   "levelReSpeechDb": -34.0,
+   "marginUnderVoiceDb": 36.5
+  },
+  {
+   "kind": "test dummy shrinks away",
+   "time": 187.75,
+   "duration": 0.28,
+   "targetReSpeechDb": -33,
+   "levelReSpeechDb": -33.0,
+   "marginUnderVoiceDb": 27.8
+  },
+  {
+   "kind": "telescopic suitcase handle clicks down",
+   "time": 79.3,
+   "duration": 0.07,
+   "targetReSpeechDb": -35,
+   "levelReSpeechDb": -35.0,
+   "marginUnderVoiceDb": 35.3
+  },
+  {
+   "kind": "traffic cone pops into the doorway",
+   "time": 143.023,
+   "duration": 0.15,
+   "targetReSpeechDb": -34,
+   "levelReSpeechDb": -34.0,
+   "marginUnderVoiceDb": 31.8
+  },
+  {
+   "kind": "cone zips away",
+   "time": 149.6,
+   "duration": 0.25,
+   "targetReSpeechDb": -36,
+   "levelReSpeechDb": -36.0,
+   "marginUnderVoiceDb": 23.8
+  },
+  {
+   "kind": "red strike through MAGIC?",
+   "time": 190.449,
+   "duration": 0.25,
+   "targetReSpeechDb": -32,
+   "levelReSpeechDb": -32.0,
+   "marginUnderVoiceDb": 24.4
+  },
+  {
+   "kind": "ENGINEERING! stamp",
+   "time": 190.869,
+   "duration": 0.35,
+   "targetReSpeechDb": -26,
+   "levelReSpeechDb": -26.0,
+   "marginUnderVoiceDb": 29.9
+  },
+  {
+   "kind": "distant elevator arrival dings (other shafts)",
+   "count": 5,
+   "first": 31.5,
+   "last": 166.2,
+   "targetReSpeechDb": -43,
+   "marginUnderVoiceDb": 42.3
   }
  ]
 }

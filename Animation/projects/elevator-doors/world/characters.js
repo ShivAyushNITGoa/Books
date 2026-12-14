@@ -156,7 +156,7 @@ export function character(parent,spec={}){
    const open=blinkOpen(t,phase);
    for(const eye of eyes)eye.scale.y=.12+.88*open;
    chest.scale.y=.31*(1+.012*Math.sin(t*1.8+phase));
-   const p=opt.pose??pose,w=walk?t*7.2:0;
+   const angles=(p,o,t,walk)=>{const w=walk?t*7.2:0;
    const swing=walk?Math.sin(w)*.5:0,idle=Math.sin(t*1.9+phase)*.06;
    let aL=walk?swing:idle,aR=walk?-swing:-idle;
    if(p==='up'){aL=-2.55+Math.sin(t*2+phase)*.05;aR=-2.55-Math.sin(t*2+phase)*.05;}
@@ -176,18 +176,27 @@ export function character(parent,spec={}){
    let zL=.12,zR=-.12;if(p==='fold'){zL=-.75;zR=.75;}if(p==='present'){zL=.55;zR=-.55;}
    if(p==='wave')zR=-.35+Math.sin(t*11)*.32;if(p==='flex'){zL=1.1;zR=-1.1;}if(p==='pat'){zL=.32+Math.sin(t*9)*.08;zR=-.32-Math.sin(t*9+1)*.08;}
    if(p==='reach2'){zL=.22;zR=-.22;}if(p==='hero')zR=-.15;
-   if(opt.arms){[aL,aR,zL,zR]=[opt.arms[0]??aL,opt.arms[1]??aR,opt.arms[2]??zL,opt.arms[3]??zR];}
+   if(o.arms){[aL,aR,zL,zR]=[o.arms[0]??aL,o.arms[1]??aR,o.arms[2]??zL,o.arms[3]??zR];}
+   return[aL,aR,zL,zR];};
+   const p=opt.pose??pose,w=walk?t*7.2:0,w0=t*7.2;
+   let[aL,aR,zL,zR]=angles(p,opt,t,walk);
+   // pose blending (stateless low-pass): weighted mix of the poses of the last ~0.3 s, each evaluated at the
+   // current time — a held pose is exact, waves keep their speed, and any pose change eases instead of snapping
+   const bs=opt.blendSamples;let fw=walk?1:0,fc=opt.cape?1:0;
+   if(bs&&bs.length>1){let W=0;aL=aR=zL=zR=0;fw=0;fc=0;for(const{o,w:k}of bs){const q=angles(o.pose??pose,o,t,!!o.walk);aL+=q[0]*k;aR+=q[1]*k;zL+=q[2]*k;zR+=q[3]*k;fw+=(o.walk?1:0)*k;fc+=(o.cape?1:0)*k;W+=k;}aL/=W;aR/=W;zL/=W;zR/=W;fw/=W;fc/=W;}
    arms[0].rotation.x=aL;arms[1].rotation.x=aR;arms[0].rotation.z=zL;arms[1].rotation.z=zR;
    mouthOpen.visible=!!opt.mouth||(opt.laugh>0&&Math.sin(t*14)>-.3);
    if(walk){legs[0].rotation.x=Math.sin(w)*.52;legs[1].rotation.x=Math.sin(w+Math.PI)*.52;
     knees[0].rotation.x=Math.max(0,-Math.sin(w))*.85;knees[1].rotation.x=Math.max(0,Math.sin(w))*.85;
     body.position.y=Math.abs(Math.cos(w))*.045;}
    else{for(const knee of knees)knee.rotation.x=0;for(const leg of legs)leg.rotation.x=0;body.position.y=0;body.rotation.z=Math.sin(t*.9+phase)*.016;}
+   if(!walk&&fw>0){const k=fw*fw*(3-2*fw);legs[0].rotation.x=Math.sin(w0)*.52*k;legs[1].rotation.x=Math.sin(w0+Math.PI)*.52*k;knees[0].rotation.x=Math.max(0,-Math.sin(w0))*.85*k;knees[1].rotation.x=Math.max(0,Math.sin(w0))*.85*k;}
+   else if(walk&&fw<1){const k=fw*fw*(3-2*fw);for(const l of legs)l.rotation.x*=k;for(const n of knees)n.rotation.x*=k;body.position.y*=k;}
    const laugh=opt.laugh??0;if(laugh>0){body.position.y+=Math.abs(Math.sin(t*13))*.035*laugh;body.rotation.x=-.12*laugh;}else body.rotation.x=opt.lean??0;
    head.rotation.y=(opt.look??0)+Math.sin(t*.6+phase)*.05;head.rotation.x=(opt.nod??0)-(laugh>0?.25*laugh:0);
    if(opt.kick){legs[1].rotation.x=-opt.kick*1.1;knees[1].rotation.x=opt.kick*.2;}
    if(opt.squeeze)body.scale.x=(kid?.72*height:height)*(1-opt.squeeze*.12),body.scale.z=(kid?.72*height:height)*(1+opt.squeeze*.08);
-   if(extras.cape){extras.cape.visible=!!opt.cape;if(opt.cape)extras.cape.children[0].rotation.x=.35+Math.sin(t*7)*.12+opt.cape*.5;}
+   if(extras.cape){extras.cape.visible=!!opt.cape;if(opt.cape)extras.cape.children[0].rotation.x=.35+Math.sin(t*7)*.12+opt.cape*.5;extras.cape.visible=fc>.01;extras.cape.scale.setScalar(Math.max(.001,fc*fc*(3-2*fc)));}
    if(extras.keys)extras.keys.visible=!!opt.keys;
    if(extras.megaphone)extras.megaphone.visible=opt.megaphone!==false;
    if(extras.umbrella)extras.umbrella.visible=opt.umbrella!==false;

@@ -8,6 +8,9 @@ import {T, mat, mesh, box, ball, rod} from './world/kit.js';
 import {ELEV, DOOR, HEADER} from './world/layout.js';
 import {buildLobby} from './world/lobby.js';
 import {buildElevator} from './world/elevator.js';
+import {buildDressing} from './world/dressing.js';
+import {blinkAt} from './story/blinks.js';
+import {CALLOUTS} from './story/callouts.js';
 import {person, handWorld, PEOPLE} from './world/people.js';
 import * as TX from './world/textures.js';
 import {TIMES as B} from './story/beats.js';
@@ -55,7 +58,7 @@ export const HERO = [
   [190.3, -2.6, 2.9], [192.1, .2, 2.3, 1.15], [197, .2, 2.3, 1.15],
 ];
 export const HERO_HIDDEN = [[64.2, 124.0], [129.22, 129.34], [161.7, 190.3], [196.95, 999]];
-function heroScript(t) {
+export function heroScript(t) {
   const p = walkPath(HERO, t), s = {dx: p.x, dz: p.z, yaw: p.yaw, walk: p.moving};
   if (HERO_HIDDEN.some(([a, b]) => t >= a && t < b)) return {...s, hidden: true};
   if (inR(t, 3.4, 5.95)) s.pose = 'reach';
@@ -115,13 +118,14 @@ function coneProp(parent) {
 
 export function buildWorld(scene) {
   const lobby = buildLobby(scene);
+  const dressing = buildDressing(scene);
   const E = Object.fromEntries(Object.values(ELEV).map(e => [e.id, buildElevator(scene, e)]));
   const props = new T.Group(); props.name = 'props'; scene.add(props);
   PEOPLE.length = 0;
 
   // ── cast
   const hero = person(scene, 'hero', 'hero', 0, 0, 0, heroScript, {walks: true});
-  const guard = person(scene, 'guard', 'guard', 0, 0, 0, t => ({dx: .47, dy: HEADER.y0 + .035, dz: .075, hidden: !inR(t, 13.0, 18.95),
+  const guard = person(scene, 'guard', 'guard', 0, 0, 0, t => ({dx: .47, dy: HEADER.y0 + .035, dz: .075, hidden: !inR(t, 13.0, 19.2),
     arms: inR(t, B.excuse - .25, 18.6) ? [undefined, -1.3] : undefined, mouth: inR(t, B.excuse, 18.4) && Math.sin(t * 16) > -.4, look: Math.sin(t * 1.3) * .3}));
   const ghost = person(scene, 'ghost', 'ghost', 5.0, .5, 0, t => ({pose: 'fold', hidden: !inR(t, B.ghostGuard - .6, 93.9), nod: -.05}));
   const ghostM = new T.MeshBasicMaterial({color: 0xff4436, transparent: true, opacity: .5, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false});
@@ -182,8 +186,8 @@ export function buildWorld(scene) {
   box(board, mat(0x9aa2a8, .3, .8), [0, 1.66, .05], [.2, .05, .03]);
   const checks = [0, 1, 2, 3].map(i => box(board, new T.MeshBasicMaterial({color: 0x3c9a5a}), [-.23, 1.25 + .8 * (.5 - (130 + i * 92) / 512), .05], [.05, .05, .006]));
   const logoMat = new T.MeshBasicMaterial({map: TX.channelLogo(), transparent: true, opacity: 0, toneMapped: false});
-  const logo = mesh(E.A.group, new T.PlaneGeometry(1.25, 1.25), logoMat, [0, 1.42, -.36 - DOOR.carDepth + .03]);
-  const logoGlow = mesh(E.A.group, new T.PlaneGeometry(1.7, 1.7), new T.MeshBasicMaterial({color: 0xfff1c8, transparent: true, opacity: 0, toneMapped: false}), [0, 1.42, -.36 - DOOR.carDepth + .02]);
+  const logo = mesh(E.A.group, new T.PlaneGeometry(1.25, 1.25), logoMat, [0, 1.42, -.36 - DOOR.carDepth + .095]);
+  const logoGlow = mesh(E.A.group, new T.PlaneGeometry(1.7, 1.7), new T.MeshBasicMaterial({color: 0xfff1c8, transparent: true, opacity: 0, toneMapped: false}), [0, 1.42, -.36 - DOOR.carDepth + .065]);
 
   // ── helpers
   const v3 = new T.Vector3();
@@ -197,7 +201,8 @@ export function buildWorld(scene) {
     stats: {elevators: 4, people: PEOPLE.length, props: props.children.length, bags: bags.length, beams: Object.values(E).reduce((s, x) => s + x.beams.length, 0), continuousWorld: true, worldSets: 1},
     update(state, camera) {
       const t = state.t;
-      lobby.update(t);
+      lobby.update(t); dressing.update(t);
+      const px = !camera ? 0 : 2 * Math.tan(camera.fov * PI / 360) / (globalThis.document?.querySelector('#film')?.height || 1280), cam = camera?.position;
       for (const p of PEOPLE) p.update(t, camera);
       // guard: pops out of the hatch; megaphone held forward to the mouth
       const gp = pop(t, B.guardPop, .4) * (1 - ramp(B.well + .05, B.well + .4, t));
@@ -205,6 +210,8 @@ export function buildWorld(scene) {
       hatchDoor.rotation.y = -ramp(B.guardPop - .3, B.guardPop, t) * (1 - ramp(B.well + .3, B.well + .6, t)) * 1.9;
       ledge.scale.z = Math.max(.01, ramp(B.guardPop - .25, B.guardPop, t) * (1 - ramp(B.well + .35, B.well + .6, t)));
       const mg = guard.standRig.extras.megaphone; if (mg) mg.rotation.x = inR(t, B.excuse - .25, 18.6) ? 1.3 : 0;
+      // test dummy pops into A's doorway and shrinks away again (never blinks out on screen)
+      dummy.standRig.root.scale.setScalar(Math.max(.001, pop(t, 180.7, .35) * (1 - ramp(187.75, 188.15, t))));
       ghostM.opacity = .55 * win(t, B.ghostGuard, 93.4, .6, .4) * (.85 + .15 * Math.sin(t * 9));
 
       // umbrella in grandpa's raised hand (shaft between C's 0.70 m and 1.35 m beams)
@@ -222,7 +229,8 @@ export function buildWorld(scene) {
       if (suitcase.visible) {
         suitcase.position.set(sp.x, 0, sp.z); suitcase.rotation.y = sp.yaw;
         const top = new T.Vector3(sp.x, .66, sp.z), hand = handWorld(traveler, 0, .02), d = hand.clone().sub(top);
-        if (traveler.standRig.root.visible && !(t < 79.2)) hand.copy(top).add(new T.Vector3(0, .35, 0));
+        // once she parks it, the handle settles upright (blended, no snap)
+        if (traveler.standRig.root.visible) hand.lerp(top.clone().add(new T.Vector3(0, .35, 0)), smooth(clamp((t - 78.95) / .45)));
         const dv = hand.clone().sub(top); suitHandle.position.copy(top).addScaledVector(dv, .5); suitHandle.scale.set(.01, dv.length(), .01);
         suitHandle.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dv.normalize());
       }
@@ -270,30 +278,31 @@ export function buildWorld(scene) {
         : inR(t, B.wait - .2, 56.4) ? {show: pop(t, B.wait - .2) * (1 - ramp(56.0, 56.4, t)), mode: 'wide', ly: -.9}
         : inR(t, B.friends - .1, 196.7) ? {show: pop(t, B.friends - .1) * (1 - ramp(196.3, 196.7, t)), mode: 'heart', lx: .3}
         : inR(t, 181.6, 185.6) ? {show: pop(t, 181.6) * (1 - ramp(185.2, 185.6, t)), mode: 'wide', ly: -.9} : {show: 0};
-      const rA = E.A.update(t, {
+      const blinkInto = (id, ey) => (ey && ey.show ? {...ey, blink: blinkAt(id, t)} : ey);
+      const rA = E.A.update(t, { cam, px,
         beams: Math.max(win(t, B.infrared, 63.6, .4, .3), win(t, 167.4, 171.4, .4, .3), win(t, 181.2, 187.8, .3, .3)),
         sweep: inR(t, B.infrared - .4, B.infrared + 1.6) ? (t - B.infrared + .4) / 1.6 : null,
         edgeGlow: Math.max(win(t, B.clever, 26.6, .3, .4), win(t, B.doorSensor, 35.4, .2, .3) * (.6 + .4 * Math.sin(t * 8))),
         obstacles: obsA, cover: Math.max(win(t, B.controllerA - .2, 175.6, .5, .4), win(t, B.walls, 12.6, .3, .3) * .8),
-        eyes: eyesA, controller: inR(t, B.interrupt, B.stopReopen) ? 'SENSE' : inR(t, B.stopReopen, B.reopen) ? 'STOP' : inR(t, B.reopen, B.reopen + .9) ? 'REOPEN' : inR(t, 171.6, 175.6) ? (Math.floor(t * 1.2) % 2 ? 'SENSE' : 'OK') : 'OK',
+        eyes: blinkInto('A', eyesA), controller: inR(t, B.interrupt, B.stopReopen) ? 'SENSE' : inR(t, B.stopReopen, B.reopen) ? 'STOP' : inR(t, B.reopen, B.reopen + .9) ? 'REOPEN' : inR(t, 171.6, 175.6) ? (Math.floor(t * 1.2) % 2 ? 'SENSE' : 'OK') : 'OK',
         display: inR(t, B.wait - .2, 56.2) ? '!' : 'L', displayColor: inR(t, B.wait - .2, 56.2) ? '#ff5a4a' : '#ffb347',
       });
-      const rB = E.B.update(t, {
+      const rB = E.B.update(t, { cam, px,
         beams: Math.max(win(t, B.multiple, 93.6, .5, .3) * (1 - .55 * win(t, B.ghostGuard, 93.6, .5, .3)), win(t, 176.0, 180.6, .3, .3)), sheet: Math.max(win(t, B.curtain, 93.6, .5, .3), win(t, 176.0, 180.6, .3, .3)),
         sweep: inR(t, B.multiple - .5, B.multiple + 2.0) ? (t - B.multiple + .5) / 2.5 : null,
         edgeGlow: win(t, B.curtain, 72.8, .3, .3), obstacles: obsB,
-        eyes: inR(t, B.bagsDet - .7, 85.6) ? {show: pop(t, B.bagsDet - .7) * (1 - ramp(85.2, 85.6, t)), mode: 'wide', ly: -.8, lx: Math.sin(t * 3) * .5} : {show: 0},
+        eyes: blinkInto('B', inR(t, B.bagsDet - .7, 85.6) ? {show: pop(t, B.bagsDet - .7) * (1 - ramp(85.2, 85.6, t)), mode: 'wide', ly: -.8, lx: Math.sin(t * 3) * .5} : {show: 0}),
         display: inR(t, 75, 86) ? '!' : 'L', displayColor: inR(t, 75, 86) ? '#ffd24a' : '#ffb347',
       });
-      const rC = E.C.update(t, {
+      const rC = E.C.update(t, { cam, px,
         beams: win(t, 94.4, 103.0, .4, .4), obstacles: obsC,
         cover: Math.max(win(t, B.monitors - .2, 118.8, .7, .5)), ctrlPulse: inR(t, B.controller, B.reopenC) ? .5 + .5 * Math.sin(t * 12) : 0,
         controller: inR(t, B.closeC, B.resistance) ? 'SENSE' : inR(t, B.resistance, B.controller) ? 'STOP' : inR(t, B.controller, B.reopenC + .8) ? 'REOPEN' : 'OK',
       });
       const needle = t < B.closeD + 1.6 ? PI / 2 : t < 139.4 ? PI / 2 - ramp(B.closeD + 1.6, 139.0, t) * PI / 2 : PI / 2 * ramp(139.4, B.older - 1.25, t);
-      const rD = E.D.update(t, {
+      const rD = E.D.update(t, { cam, px,
         squeeze: ramp(B.edges + .05, B.edges + .25, t) * (1 - ramp(B.edges + .7, B.edges + 1.0, t)),
-        eyes: inR(t, B.careLess - .2, 140.1) ? {show: pop(t, B.careLess - .2) * (1 - ramp(139.7, 140.1, t)), mode: 'bored', lx: -.4, ly: -.3} : {show: 0},
+        eyes: blinkInto('D', inR(t, B.careLess - .2, 140.1) ? {show: pop(t, B.careLess - .2) * (1 - ramp(139.7, 140.1, t)), mode: 'bored', lx: -.4, ly: -.3} : {show: 0}),
         needle, panelPress: inR(t, B.buttonPress - .1, B.buttonPress + 1.3),
       });
 
@@ -308,17 +317,7 @@ export function buildWorld(scene) {
       bubble('...my keys?', B.keysEnd - .6, 128.5, [8.8, 1.8, 2.1]);
       bubble('Hey guys!', 192.3, 194.4, [.2, 1.8, 2.3]);
       const callout = (text, a, b, at, side = 1) => { const k = win(t, a, b, .2, .25); if (k > .01) ui.callouts.push({text, k, at: proj(...at), side}); };
-      callout('DOOR SENSOR', B.doorSensor, 35.3, [-.62, 1.5, -.06], 1);
-      callout('INFRARED BEAMS', B.infrared + .8, 39.6, [-.2, .7, -.11], 1);
-      callout('LIGHT CURTAIN', B.curtain, 72.7, [ELEV.B.x - .2, 1.6, -.11], 1);
-      callout('DOOR OPERATOR', B.monitors + .6, 107.6, [ELEV.C.x + .78, 2.78, -.3], -1);
-      callout('RESISTANCE!', B.resistance, 111.9, [ELEV.C.x, 1.05, -.11], 1);
-      callout('CONTROLLER', B.controller, 115.2, [ELEV.C.x - .48, 2.86, -.25], 1);
-      callout('MECHANICAL SAFETY EDGE', B.edges + .1, 148.6, [ELEV.D.x - .13, 1.0, -.08], 1);
-      callout('DOOR-OPEN BUTTON', B.button, 160.6, [ELEV.D.x + .97, 1.08, -.91], -1);
-      callout('SAFETY SENSORS', 167.6, 171.3, [-.2, .9, -.11], 1);
-      callout('DOOR CONTROLLER', 171.9, 175.5, [-.48, 2.86, -.25], 1);
-      callout('LIGHT CURTAIN', 176.4, 180.4, [ELEV.B.x - .2, 1.6, -.11], 1);
+      for (const [text, a, b, at, side] of CALLOUTS) callout(text, a, b, at, side);
       ui.fx = {freeze: win(t, B.freeze, B.boom - .02, .06, .05), boom: t >= B.boom && t < B.boom + .9 ? (t - B.boom) / .9 : -1,
         bagCount: inR(t, 82.3, 86.2) ? Math.min(12, Math.floor((t - 82.3) / .14) + 1) : 0, scan: inR(t, 82.3, 84.3) ? (t - 82.3) / 2 : -1,
         detected: [[B.personDet, 'DETECTED!'], [B.suitcaseDet, 'DETECTED!'], [B.bagsDet, 'PLEASE... DETECTED!']].map(([a, s]) => ({s, k: win(t, a - .05, a + 1.0, .08, .25), u: (t - a)})).filter(d => d.k > .01),

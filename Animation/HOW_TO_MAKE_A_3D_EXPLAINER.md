@@ -507,6 +507,11 @@ every-frame perceptual review, or manual listening (lesson 15).
 | Tools | ffmpeg not on PATH → set `FFMPEG_PATH`; system Python lacks PIL → use `.venv` |
 | Patching | Silent no-op string replacements → assert the match count when patching |
 | Scope | Rendering without permission → the render gate exists for a reason |
+| Motion | Named rig poses snap in one frame (arms, walk↔stand swap, cape) → stateless low-pass: blend the script states of the last 0.4 s (`people.js` `blendSamples`) |
+| Motion | Walk legs face their own heading from frame 1 → ease yaw out of the previous leg over 0.4 s |
+| Visibility | `hidden` windows that end while the object is on screen (guard, dummy) → shrink/slide out first; find them with `tools/pop-scan.mjs` (elevator-doors) |
+| Rendering | Sub-pixel beams/wires crawl → clamp the radius to ≥ ~1.3 px at the camera distance |
+| Flicker scan | The detector fires on pans and on intended effects → filter `turnDeg < .3`, then inspect frame triplets |
 
 ---
 

@@ -74,6 +74,7 @@ Object.assign(PRESETS, {
 });
 
 export const PEOPLE = [];
+const BLEND = .4, NB = 10;   // seconds to ease between poses, samples
 
 /** Place a person. script(t) → {pose, look, nod, laugh, lean, arms, mouth, dx, dz, yaw, walk}. */
 export function person(parent, id, preset, x, z, yaw = 0, script = () => ({}), {y = 0, walks = false, spec: extra = {}} = {}) {
@@ -83,8 +84,15 @@ export function person(parent, id, preset, x, z, yaw = 0, script = () => ({}), {
   const entry = {id, preset, x, y, z, yaw, script, walkRig, standRig};
   for (const r of [walkRig, standRig].filter(Boolean)) { r.root.position.set(x, y, z); r.root.rotation.y = yaw; r.root.name = 'person:' + id; }
   if (walkRig) walkRig.root.visible = false;
+  const poseKey = o => (o.hidden ? 'H' : '') + (o.walk ? 'W' : '') + (o.pose || '') + (o.cape ? 'C' : '') + (o.arms ? 'A' : '');
   entry.update = (t, camera) => {
-    const s = script(t) || {};
+    const s = {...(script(t) || {})};
+    // stateless pose blending: hand the rig the script states of the last BLEND seconds (triangle weights)
+    if (!s.hidden) {
+      const samples = [{o: s, w: NB}];
+      for (let k = 1; k < NB; k++) { const o = script(t - k * BLEND / NB) || {}; if (!o.hidden) samples.push({o, w: NB - k}); }
+      s.blendSamples = samples;
+    }
     const near = !camera || camera.position.distanceToSquared(new T.Vector3(x, y + 1, z)) < 240 * 240;
     const rig = s.walk && walkRig ? walkRig : standRig, other = rig === walkRig ? standRig : walkRig;
     if (other) other.root.visible = false; rig.root.visible = near && s.hidden !== true;

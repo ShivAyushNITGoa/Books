@@ -8,7 +8,10 @@ import {writeFileSync} from 'node:fs';
 import {TIMES as B} from '../story/beats.js';
 import {DURATION} from '../story/words.js';
 import {doorOpen} from '../story/doors.js';
-import {HERO, HERO_HIDDEN, TRAVELER, SHOPPER, BALL} from '../world.js';
+import {HERO, HERO_HIDDEN, TRAVELER, SHOPPER, BALL, heroScript} from '../world.js';
+import {BLINKS} from '../story/blinks.js';
+import {CALLOUTS} from '../story/callouts.js';
+import {SHOTS} from '../story/shots.js';
 
 const R = 100, n = Math.ceil(DURATION * R) + 1, doors = {};
 for (const id of 'ABCD') {
@@ -35,6 +38,28 @@ const cues = {...B, duration: DURATION, doors, rate: R,
   ballPass: BALL.t0 + (BALL.t1 - BALL.t0) * ((BALL.a[1] + .11) / (BALL.a[1] - BALL.b[1])),
   bagTicks: Array.from({length: 12}, (_, k) => 82.3 + k * .14), checks: [0, 1, 2, 3].map(i => B.layer + .4 + i * .45),
   patTimes: Array.from({length: 14}, (_, k) => 124.95 + k * (Math.PI / 9) * 1.0).filter(x => x < B.keysEnd - .15)};
+// detail-pass cues
+cues.blinks = Object.values(BLINKS).flat().sort((a, b) => a - b);
+cues.callouts = CALLOUTS.map(c => +c[1].toFixed(3));
+// camera transfers: from the last key of one shot to the first key of the next, with eye travel (m)
+cues.transfers = [];
+for (let i = 0; i + 1 < SHOTS.length; i++) {
+  const a = SHOTS[i].keys.at(-1), b = SHOTS[i + 1].keys[0];
+  const d = Math.hypot(...a[1].map((v, k) => v - b[1][k]));
+  cues.transfers.push({t0: +a[0].toFixed(3), t1: +b[0].toFixed(3), dist: +d.toFixed(2), to: SHOTS[i + 1].id});
+}
+// background walker (crosses the lobby at z = 5.4 during the hook and the recap)
+cues.walkerSteps = [];
+for (const [a, b] of [[0, 28.5], [163, 181]]) for (let s = a + .1; s < b - .05; s += Math.PI / 7.2 * 1.15) cues.walkerSteps.push(+s.toFixed(3));
+// hero gesture changes (cloth "fwip"): pose / cape changes while visible and standing
+cues.heroPoses = [];
+let prev = null;
+for (let i = 0; i < n; i++) {
+  const t = i / R, s = heroScript(t), key = s.hidden ? null : (s.pose || '') + (s.cape ? 'C' : '');
+  if (prev !== null && key !== null && key !== prev && !s.walk) cues.heroPoses.push({t: +t.toFixed(2), pose: s.pose || 'idle'});
+  if (key !== null) prev = key;
+}
 writeFileSync(new URL('../audio/sfx-cues.json', import.meta.url), JSON.stringify(cues) + '\n');
 for (const id of 'ABCD') console.log(id, 'closes', doors[id].closes.map(x => x.toFixed(2)).join(' '), '| stops', doors[id].stops.map(x => x.toFixed(2)).join(' '), '| reopens', doors[id].reopens.map(x => x.toFixed(2)).join(' '));
+console.log('blinks', cues.blinks.length, 'callouts', cues.callouts.length, 'transfers', cues.transfers.length, 'walker', cues.walkerSteps.length, 'heroPoses', cues.heroPoses.map(p => p.t + p.pose).join(' '));
 console.log('steps', Object.entries(cues.steps).map(([k, v]) => k + ':' + v.length).join(' '), 'ballPass', cues.ballPass.toFixed(2));

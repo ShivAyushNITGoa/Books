@@ -73,7 +73,7 @@ export function buildElevator(scene, e) {
   const cw = DOOR.carW, cd = DOOR.carDepth, ch = DOOR.carH, z0 = -.36, z1 = z0 - cd;
   const carWallM = vintage ? new T.MeshStandardMaterial({map: TX.walnut(), roughness: .6, metalness: 0})
     : new T.MeshStandardMaterial({map: TX.brushed(), roughness: .35, metalness: .55, color: 0xe8ecef});
-  box(car, vintage ? mat(0x6a2a24, .9, 0) : mat(0x3a3f44, .7, .1), [0, -.015, (z0 + z1) / 2], [cw, .04, cd]);           // floor (top at .005)
+  box(car, new T.MeshStandardMaterial({map: TX.carFloor(vintage), roughness: vintage ? .9 : .7, metalness: vintage ? 0 : .1}), [0, -.015, (z0 + z1) / 2], [cw, .04, cd]);   // floor (top at .005)
   mesh(car, new T.BoxGeometry(cw, ch, .05), carWallM, [0, ch / 2, z1 - .025]);                                          // back
   for (const s of [-1, 1]) mesh(car, new T.BoxGeometry(.05, ch, cd), carWallM, [s * (cw / 2 + .025), ch / 2, (z0 + z1) / 2]);
   box(car, mat(0xe9e6df, .8, 0), [0, ch + .03, (z0 + z1) / 2], [cw + .1, .06, cd + .1]);                               // ceiling
@@ -86,6 +86,26 @@ export function buildElevator(scene, e) {
   const panel = faceBox(car, [.26, .64, .03], [0, 1.15, 0], mat(0x8a9298, .4, .6),
     new T.MeshStandardMaterial({map: panelTex || TX.carPanel(false), roughness: .45, metalness: .2}));
   panel.position.set(cw / 2 - .015, 1.15, z0 - .55); panel.rotation.y = -Math.PI / 2;
+  // car detail: kick plates, side handrails, corner trims, ceiling light frame, CCTV dome, capacity plate, mirror (modern)
+  const kickM = vintage ? mat(0x8a6a2e, .4, .7) : mat(0x6d757b, .35, .75);
+  box(car, kickM, [0, .075, z1 + .02], [cw - .02, .15, .04]);
+  for (const s of [-1, 1]) {
+    box(car, kickM, [s * (cw / 2 - .02), .075, (z0 + z1) / 2], [.04, .15, cd - .04]);
+    rod(car, vintage ? mat(0xd9b664, .3, .8) : mat(0xc9ced2, .25, .9), [s * (cw / 2 - .09), .92, z0 - .45], [s * (cw / 2 - .09), .92, z1 + .2], .02);
+    for (const z of [z0 - .45, z1 + .2]) rod(car, mat(0x8a8f94, .3, .8), [s * (cw / 2 - .09), .92, z], [s * (cw / 2 - .005), .92, z], .013);
+    box(car, trimM, [s * (cw / 2 - .015), ch / 2, z1 + .015], [.03, ch, .03]);
+  }
+  for (const [x, z, w, d] of [[0, (z0 + z1) / 2 + cd * .3 + .02, cw * .62 + .08, .04], [0, (z0 + z1) / 2 - cd * .3 - .02, cw * .62 + .08, .04]]) box(car, trimM, [x, ch - .045, z], [w, .03, d]);
+  for (const s of [-1, 1]) box(car, trimM, [s * (cw * .31 + .02), ch - .045, (z0 + z1) / 2], [.04, .03, cd * .6 + .08]);
+  ball(car, mat(0x15181b, .2, .3), [-cw / 2 + .16, ch - .02, z1 + .16], [.06, .05, .06]);
+  box(car, mat(0xe9e6df, .6, 0), [-cw / 2 + .16, ch + .0, z1 + .16], [.1, .02, .1]);
+  const plate = faceBox(car, [.22, .11, .03], [0, 0, 0], trimM, new T.MeshStandardMaterial({map: TX.capacityPlate(vintage), roughness: .4, metalness: .3}));
+  plate.position.set(cw / 2 - .015, 1.62, z0 - .55); plate.rotation.y = -Math.PI / 2;
+  if (!vintage) {
+    const mirror = box(car, new T.MeshStandardMaterial({map: TX.mirrorSheen(), color: 0xdfe6ea, roughness: .12, metalness: 1, envMap: scene.environment || null, envMapIntensity: 1.1}), [0, 1.62, z1 + .015], [cw * .66, .95, .03]);
+    mirror.name = 'mirror';
+    box(car, trimM, [0, 1.62 + .49, z1 + .02], [cw * .66 + .04, .03, .04]); box(car, trimM, [0, 1.62 - .49, z1 + .02], [cw * .66 + .04, .03, .04]);
+  }
   if (vintage) { // brass ceiling lamp + fold-down seat
     ball(car, new T.MeshStandardMaterial({color: 0xfff0c8, emissive: 0xffc870, emissiveIntensity: 1.1}), [0, ch - .2, (z0 + z1) / 2], [.12, .1, .12]);
     box(car, mat(0x7a4a2a, .7, 0), [-cw / 2 + .2, .5, z1 + .5], [.32, .05, .5]);
@@ -127,10 +147,13 @@ export function buildElevator(scene, e) {
   const sheetM = new T.MeshBasicMaterial({color: 0xff4030, toneMapped: false, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide});
   const beams = [];
   const beamGroup = new T.Group(); group.add(beamGroup);
+  const ringGeo = new T.RingGeometry(.78, 1, 24).rotateY(Math.PI / 2);   // faces along the beam (x)
   const addBeam = (yL, yR) => {
     const core = mesh(beamGroup, unitCyl, coreM), glow = mesh(beamGroup, unitCyl, glowM), hit = mesh(beamGroup, glowSphere, hitM);
-    core.renderOrder = 5; glow.renderOrder = 6; hit.renderOrder = 7;
-    beams.push({yL, yR, core, glow, hit});
+    const ringM = new T.MeshBasicMaterial({color: 0xffc860, toneMapped: false, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide});
+    const ring = mesh(beamGroup, ringGeo, ringM); ring.visible = false;
+    core.renderOrder = 5; glow.renderOrder = 6; hit.renderOrder = 7; ring.renderOrder = 7;
+    beams.push({yL, yR, core, glow, hit, ring, ringM, since: null});
   };
   for (const y of heights) addBeam(y, y);
   if (e.curtain) for (let i = 0; i + 6 < heights.length; i += 4) { addBeam(heights[i], heights[i + 6]); addBeam(heights[i + 6], heights[i]); }
@@ -190,7 +213,7 @@ export function buildElevator(scene, e) {
     return {g, iris, heart: hm, lid, brow, s};
   });
   face.visible = false;
-  batch(statics);
+  batch(statics); batch(car);
 
   return {
     e, group, leaves, beams, cover, coverM, display, needle, ops, face, eyes, rubber, edgeLamp, stripM, ledM, sheet, sheetM, panel,
@@ -201,10 +224,11 @@ export function buildElevator(scene, e) {
       const o = doorOpen(e.id, t), half = W / 2 * o;
       for (const L of leaves) L.g.position.set(L.s * (half + LEAF / 2 + .006), 0, LZ);
       // beams
-      const on = ctx.beams || 0;
+      const on = ctx.beams || 0, cam = ctx.cam || null, px = ctx.px || 0;
       beamGroup.visible = on > .01;
       const xL = -half + .02, xR = half - .02, span = xR - xL;
       let broken = 0;
+      if (!beamGroup.visible) for (const b of beams) b.ring.visible = false;
       if (beamGroup.visible) {
         coreM.opacity = on * (e.curtain ? .7 : 1); glowM.opacity = (e.curtain ? .12 : .28) * on;
         beams.forEach((b, i) => {
@@ -219,10 +243,16 @@ export function buildElevator(scene, e) {
           }
           const len = Math.max(.001, end - xL), yEnd = b.yL + (b.yR - b.yL) * (len / Math.max(.001, span));
           const ang = Math.atan2(yEnd - b.yL, len), L = Math.hypot(len, yEnd - b.yL);
-          for (const [m, r] of [[b.core, .0055], [b.glow, .02]]) {
+          // anti-aliasing: never thinner than ~1.3 px on screen (sub-pixel beams crawl and flicker as the camera moves)
+          const dist = cam ? Math.hypot(cam.x - (group.position.x + xL + len / 2), cam.y - (b.yL + yEnd) / 2, cam.z - LZ) : 0;
+          const minR = dist * px * .65;
+          for (const [m, r] of [[b.core, Math.max(.0055, minR)], [b.glow, Math.max(.02, minR * 3)]]) {
             m.visible = span > .03 && zip > 0; m.position.set(xL + len / 2, (b.yL + yEnd) / 2, LZ + .0); m.rotation.set(0, 0, ang); m.scale.set(L, r, r);
           }
           b.hit.visible = hit && b.core.visible; if (hit) { broken++; b.hit.position.set(end, yEnd, LZ); b.hit.scale.setScalar(.035 + .008 * Math.sin(t * 9 + i)); }
+          // ripple ring where the body breaks the beam (pure function of t: phase-offset per beam, small and soft)
+          b.ring.visible = hit && b.core.visible;
+          if (b.ring.visible) { const u = (t * 1.4 + i * .23) % 1; b.ring.position.set(end, yEnd, LZ); b.ring.scale.setScalar(.035 + .06 * u); b.ringM.opacity = .55 * on * (1 - u) * Math.min(1, u * 8); }
         });
       }
       sheet.visible = (ctx.sheet || 0) > .01 && span > .05; sheetM.opacity = .12 * (ctx.sheet || 0); sheet.scale.x = span; sheet.position.x = (xL + xR) / 2;
@@ -253,7 +283,7 @@ export function buildElevator(scene, e) {
           E.iris.position.set((ey.lx || 0) * .035, (ey.ly || 0) * .03, 0);
           E.iris.visible = mode !== 'heart'; E.heart.visible = mode === 'heart';
           if (mode === 'heart') E.heart.scale.setScalar(1.2 + .15 * Math.sin(t * 12));
-          const wide = mode === 'wide' ? 1.25 : 1; E.g.scale.set(wide, wide, 1);
+          const wide = mode === 'wide' ? 1.25 : 1, shut = mode === 'heart' ? 0 : (ey.blink || 0); E.g.scale.set(wide, wide * (1 - .92 * shut), 1);
           // lid: rotation.x = 0 covers the upper half; open lids roll back out of sight
           const lidCover = mode === 'bored' ? .55 : mode === 'squint' ? .7 : mode === 'angry' ? .3 : 0;
           E.lid.visible = lidCover > 0; E.lid.rotation.x = -Math.PI / 2 * (1 - lidCover) - .05;

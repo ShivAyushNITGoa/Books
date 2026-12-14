@@ -165,3 +165,65 @@ export const plansBoard = () => canvasTex('plans', 384, 512, (g, w, h) => {
     g.strokeStyle = '#3c9a5a'; g.lineWidth = 7; g.beginPath(); g.moveTo(26, 130 + i * 92); g.lineTo(38, 144 + i * 92); g.lineTo(58, 112 + i * 92); g.stroke();
   });
 });
+
+// ───────── set-dressing textures (detail pass)
+/** Car capacity plate: engraved rating + inspection tick. */
+export const capacityPlate = (vintage = false) => canvasTex('capacity' + vintage, 256, 128, (g, w, h) => {
+  g.fillStyle = vintage ? '#c9a24e' : '#c6ccd2'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = vintage ? '#7a5a22' : '#6d757b'; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = vintage ? '#2a1c10' : '#1f2a33'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `30px ${FONT}`; g.fillText('CAPACITY', w / 2, 34); g.font = `38px ${FONT}`; g.fillText(vintage ? '6 PERSONS' : '8 PERSONS', w / 2, 74);
+  g.font = `20px ${FONT}`; g.fillText(vintage ? '450 KG · EST. 1928' : '630 KG · INSPECTED', w / 2, 106);
+});
+/** Car floor: rubber studded tiles (modern) or patterned carpet (vintage). Coarse pattern: no moiré. */
+export const carFloor = (vintage = false) => canvasTex('carfloor' + vintage, 256, 256, (g, w, h) => {
+  if (vintage) {
+    g.fillStyle = '#6a2a24'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a24e'; g.lineWidth = 6; g.strokeRect(12, 12, w - 24, h - 24);
+    g.lineWidth = 3; for (const r of [40, 70]) { g.beginPath(); g.arc(w / 2, h / 2, r, 0, Math.PI * 2); g.stroke(); }
+    return;
+  }
+  g.fillStyle = '#3d4247'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#2c3034'; g.lineWidth = 4; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  g.fillStyle = '#4a5056'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.beginPath(); g.arc(32 + i * 64, 32 + j * 64, 11, 0, Math.PI * 2); g.fill(); }
+});
+/** "In case of fire, use stairs" placard with flame + stairs pictograms. */
+export const firePlacard = () => canvasTex('fireplacard', 192, 256, (g, w, h) => {
+  g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c8261a'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+  // flame
+  g.fillStyle = '#c8261a'; g.beginPath(); g.moveTo(58, 120); g.bezierCurveTo(30, 100, 50, 70, 62, 50); g.bezierCurveTo(66, 74, 84, 78, 82, 100); g.bezierCurveTo(80, 116, 70, 122, 58, 120); g.fill();
+  // stairs + figure
+  g.fillStyle = '#1f6a3a'; for (let k = 0; k < 4; k++) g.fillRect(104 + k * 16, 120 - k * 16, 16, 16 + k * 16);
+  g.beginPath(); g.arc(150, 52, 9, 0, Math.PI * 2); g.fill(); g.fillRect(145, 62, 10, 22);
+  g.fillStyle = '#1b1f2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `24px ${FONT}`;
+  ['IN CASE OF FIRE', 'DO NOT USE', 'ELEVATOR', 'USE STAIRS'].forEach((s, i) => g.fillText(s, w / 2, 152 + i * 25));
+});
+/** Braille floor-designation plate on the jamb. */
+export const braillePlate = (vintage = false) => canvasTex('braille' + vintage, 64, 96, (g, w, h) => {
+  g.fillStyle = vintage ? '#c9a24e' : '#2b3036'; g.fillRect(0, 0, w, h);
+  g.fillStyle = vintage ? '#2a1c10' : '#f4efe2'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `40px ${FONT}`; g.fillText('L', w / 2, 32);
+  for (const [x, y] of [[24, 66], [24, 78], [24, 90], [40, 66]]) { g.beginPath(); g.arc(x, y - 4, 4, 0, Math.PI * 2); g.fill(); }
+});
+/** Framed elevator inspection certificate. */
+export const certificate = (id) => canvasTex('cert' + id, 192, 256, (g, w, h) => {
+  g.fillStyle = '#fbf6e8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a24e'; g.lineWidth = 6; g.strokeRect(12, 12, w - 24, h - 24);
+  g.fillStyle = '#2b3a55'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `22px ${FONT}`; g.fillText('CERTIFICATE', w / 2, 44); g.fillText('OF INSPECTION', w / 2, 68);
+  g.font = `16px ${FONT}`; g.fillText('ELEVATOR ' + id, w / 2, 100); g.fillText('DOOR SAFETY: PASS', w / 2, 124);
+  g.strokeStyle = '#3c9a5a'; g.lineWidth = 9; g.beginPath(); g.moveTo(70, 172); g.lineTo(90, 194); g.lineTo(126, 150); g.stroke();
+  g.fillStyle = '#c8261a'; g.beginPath(); g.arc(150, 210, 18, 0, Math.PI * 2); g.fill();
+});
+/** Building directory board. */
+export const directory = () => canvasTex('directory', 384, 512, (g, w, h) => {
+  g.fillStyle = '#1f2a33'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a24e'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+  g.fillStyle = '#ffd25a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `40px ${FONT}`; g.fillText('DIRECTORY', w / 2, 52);
+  g.textAlign = 'left'; g.font = `27px ${FONT}`;
+  [['6', 'OBSERVATORY'], ['5', 'ROBOTICS LAB'], ['4', 'SENSOR WORKS'], ['3', 'MR. SYN STUDIO'], ['2', 'CURIOSITY CLUB'], ['1', 'CAFÉ'], ['L', 'LOBBY']].forEach(([n, s], i) => {
+    const y = 118 + i * 54; g.fillStyle = '#ffd25a'; g.fillText(n, 34, y); g.fillStyle = '#f4efe2'; g.fillText(s, 84, y);
+  });
+});
+/** Car mirror: cool glass with two soft diagonal sheen streaks (reads as a mirror in cartoon language). */
+export const mirrorSheen = () => canvasTex('mirrorsheen', 256, 256, (g, w, h) => {
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#b9c6cf'); bg.addColorStop(1, '#8d9ba6'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,255,255,.55)';
+  for (const [x, wd] of [[60, 46], [130, 16]]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + wd, 0); g.lineTo(x + wd - 90, h); g.lineTo(x - 90, h); g.closePath(); g.fill(); }
+});

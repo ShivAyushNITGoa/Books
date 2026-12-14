@@ -143,3 +143,25 @@ test('player fits short preview panes: frame + controls inside the viewport, vis
   assert.match(film, /querySelector\('#status'\)\.hidden = true/);
   assert.match(readFileSync(file('world/textures.js'), 'utf8'), /Promise\.race\(\[Promise\.all\(pending\), new Promise\(r => setTimeout\(r, 15000\)\)\]\)/);
 });
+
+test('detail pass: explainer callouts, blinks inside the eye windows, pose blending, extra sound design', async () => {
+  const {CALLOUTS} = await import('../story/callouts.js');
+  const {BLINKS, BLINK_LEN} = await import('../story/blinks.js');
+  const texts = CALLOUTS.map(c => c[0]);
+  for (const k of ['EMITTERS', 'RECEIVERS', '30 INFRARED BEAMS', 'DOOR SENSOR', 'MECHANICAL SAFETY EDGE']) assert.ok(texts.includes(k), k);
+  for (const [text, a, b] of CALLOUTS) assert.ok(b - a >= 1.8, `${text} stays up long enough to read`);
+  // blinks only while that face is up (A: eyes / wait / dummy, B: bags, D: not today)
+  const faces = {A: [[TIMES.eyes, 12.6], [TIMES.wait, 56.0], [181.8, 185.2]], B: [[TIMES.bagsDet - .4, 85.2]], D: [[TIMES.careLess, 139.7]]};
+  for (const [id, list] of Object.entries(BLINKS)) for (const b of list) assert.ok(faces[id].some(([x, y]) => b > x && b + BLINK_LEN < y), `${id} blink at ${b}`);
+  // stateless pose blending is wired through the cast
+  const people = readFileSync(file('world/people.js'), 'utf8'), rig = readFileSync(file('world/characters.js'), 'utf8');
+  assert.match(people, /blendSamples/); assert.match(rig, /opt\.blendSamples/);
+  // sound design covers the new picture details and keeps every sound >= 16 dB under the voice
+  const sfx = JSON.parse(readFileSync(file('audio/sfx.json'), 'utf8'));
+  const kinds = sfx.events.map(e => e.kind).join('|');
+  for (const k of ['callout labels draw on', 'cartoon elevator eyes blink', 'camera transfer whooshes', 'sensor pings', 'ENGINEERING! stamp', 'test dummy shrinks away', 'tiny guard slides back'])
+    assert.ok(kinds.includes(k), k);
+  assert.ok(sfx.beds.some(b => /murmur/.test(b.bed)) && sfx.beds.some(b => /clock/.test(b.bed)));
+  assert.ok(sfx.events.reduce((s, e) => s + (e.count || 1), 0) >= 350, 'placed sounds');
+  assert.ok(sfx.minimumMarginUnderVoiceDb >= 16, 'margin ' + sfx.minimumMarginUnderVoiceDb);
+});

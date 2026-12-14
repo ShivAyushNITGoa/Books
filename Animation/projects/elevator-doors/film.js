@@ -4,6 +4,7 @@ import {stateAt, DURATION, FPS, SHOTS} from './direction/choreography.js';
 import {setCamera, auditCamera, project, FOV} from './direction/camera.js';
 import {drawOverlay} from './ui/overlay.js';
 import {ready as texturesReady} from './world/textures.js';
+import {applyEnvironment} from './world/env.js';
 import {clamp} from './direction/math.js';
 
 // The voice plays at its ORIGINAL speed and IS the clock: narration time == video time.
@@ -62,6 +63,7 @@ async function init() {
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    applyEnvironment(renderer, scene);
     world = buildWorld(scene);
     await texturesReady();
     window.__dbg = {scene, camera, renderer, world, stateAt};

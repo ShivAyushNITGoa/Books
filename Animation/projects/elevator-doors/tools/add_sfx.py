@@ -21,6 +21,13 @@ belong to something on screen or to a gag the narration sets up:
     magic sparkle vs engineering ratchet, phone taps, logo whoosh + brand chime;
   * footsteps for every walking character, soft air whooshes on the fastest
     camera transfers.
+  * detail pass: distant lobby murmur bed, wall-clock ticks in the wide shots,
+    whooshes on every big camera transfer (sized by eye travel), UI ticks as
+    each engineering callout draws on, speech-bubble pops, eye blinks, jacket
+    rustles on hero gestures, background-walker steps, sensor pings in time
+    with the beam-break ripple rings, display alarm, hug squeeze, guard slide,
+    dummy shrink, suitcase-handle click, cone pop/zip, MAGIC strike +
+    ENGINEERING stamp, distant arrival dings from other shafts.
 Every time comes from tools/sfx-cues.mjs (the same functions the picture uses).
 
 Volume: each event is levelled to a target re the measured speech RMS (loudest
@@ -348,7 +355,7 @@ place(whoosh(1.0, 250, 3000), C['payoff'] - .1, -30, 'pull back to the whole ban
 place(thump(.3, 110) * .7, C['because'] - .02, -27, 'THE SECRET: SAFETY SENSORS! lands')
 place(shimmer(1.0, 2500, 9000), C['because'] + .15, -32, 'headline shine')
 group([C['controllerA'] + .3 + i * .15 for i in range(4)], lambda i: beep(1700 + 250 * (i % 2), .05), -32, 'door controller blips')
-place(pop(450, .2), 181.0, -29, 'test dummy pops into the doorway')
+place(pop(450, .2), 180.72, -29, 'test dummy pops into the doorway')
 place(beep(2400, .07, 3, .06), 182.5, -29, 'beams catch the dummy')
 place(shimmer(1.4, 4000, 11000), C['magic'] - .1, -30, '"not magic" sparkle')
 place(ratchet(7, .05), C['engineering'] - .05, -28, '"engineering!" ratchet clank')
@@ -357,6 +364,59 @@ group([C['friends'] + .9 + i * .21 for i in range(8)], lambda i: click(1.5, 2600
 place(whoosh(1.2, 300, 4500), C['stay'] - .5, -28, 'logo glides in')
 place(chime((1047, 1319, 1568, 2093), 2.2, .06), C['syn'] - .3, -21, 'Mr. Syn brand chime')
 place(shimmer(1.1, 3000, 11000), C['stay'] + .2, -32, '"STAY CURIOUS" sparkles in')
+
+
+# ---- detail pass: more sound design ----------------------------------------------------
+def slide(f0=1600, f1=500, length=.35):
+    k = K(length); f = f0 * (f1 / f0) ** (k / length)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * k / length) ** .5 * (1 + .15 * np.sin(2 * np.pi * 7 * k))
+def fwip(length=.18):
+    k = K(length); return noise(length, 1200, 7000, .4) * np.sin(np.pi * k / length) ** 2 * (1 - .5 * k / length)
+def uitick():
+    return mix(click(1.4, 2400) * .6, .4 * plip(1800))
+def ping(f=2400, length=.07):
+    k = K(length); return np.sin(2 * np.pi * f * k) * np.exp(-k / .018) * np.minimum(1, k / .002)
+def far(x, lo=300, hi=2500):
+    return band(x, lo, hi) * np.sqrt(np.mean(x ** 2))
+# beds: distant lobby murmur (several soft "voices" of band noise with syllabic wobble) + lobby clock in wide shots
+mur = np.zeros(N); rm = np.random.default_rng(81)
+for v in range(5):
+    syl = np.clip(np.sin(2 * np.pi * (3.2 + rm.random() * 2.4) * t + rm.random() * 6) + np.sin(2 * np.pi * (.21 + rm.random() * .3) * t + rm.random() * 6), 0, None)
+    mur += band(noise(D + 1, 250, 1800)[:N] * syl, 220, 2000) * (.6 + .4 * rm.random())
+mur /= np.sqrt(np.mean(mur ** 2)) + 1e-12
+add_bed(mur, np.ones(N), -46, 'distant lobby murmur (people far across the lobby)')
+ticks = np.zeros(N)
+for s0 in np.arange(0, D, 1.0):
+    c = tock(1900) * .7; i0 = int(s0 * SR); ticks[i0:i0 + len(c)] += c[:max(0, N - i0)]
+add_bed(ticks, np.clip(win(0, 3.3) + win(161.6, 167.0), 0, 1), -44, 'lobby wall clock ticking (wide shots where the clock is in view)')
+# camera transfers: soft air whooshes sized by eye travel (skipped where a designed whoosh already sits)
+designed = [C['hand'] - .15, 63.9, 128.7, 155.6, 161.2, C['payoff'] - .1, C['butWait'] - .2, C['waved'] + .1, 151.25, C['stay'] - .5]
+tr = [x for x in cues['transfers'] if x['dist'] >= 1.7 and min(abs(x['t0'] - d) for d in designed) > .8]
+tms = []
+for x in tr:
+    L = max(.5, x['t1'] - x['t0'] + .25)
+    m = place(whoosh(L, 300, 3200 + 400 * min(4, x['dist'])), x['t0'] - .05, -38 + min(4, x['dist'] / 2), 'camera transfer', log=False)
+    if m is not None: tms.append(m)
+if tr: events.append(dict(kind='camera transfer whooshes (sized by eye travel)', count=len(tr), first=tr[0]['t0'], last=tr[-1]['t0'], targetReSpeechDb=-36, marginUnderVoiceDb=min(tms) if tms else None))
+# UI: every engineering callout draws on with a soft tick (DOOR SENSOR already has one)
+group([c for c in cues['callouts'] if abs(c - C['doorSensor']) > .05], lambda i: uitick(), -35, 'callout labels draw on (UI ticks)')
+group([C['takeThat'] - .1, C['keysEnd'] - .6, 192.3], lambda i: pop(760 + 90 * i, .14), -33, 'speech bubbles pop up')
+group(cues['blinks'], lambda i: plip(1300 + 60 * (i % 3)) * .8, -37, 'cartoon elevator eyes blink')
+group([p['t'] for p in cues['heroPoses']], lambda i: fwip(), -37, 'jacket rustle on every hero gesture')
+group(cues['walkerSteps'], lambda i: far(step(.7), 150, 2000), -45, 'background walker footsteps (far side of the lobby)')
+# beam-break "sensor pings" in time with the ripple rings where the beams hit
+pings = [x for a, b in [(49.05, 52.3), (76.3, 79.0), (182.45, 185.2)] for x in np.arange(a, b, 1 / 1.4)]
+group(pings, lambda i: ping(2300 + 150 * (i % 2)), -38, 'sensor pings while a body breaks the beams (ripple rings)')
+place(beep(1100, .06, 2, .08), C['wait'] - .2, -34, 'header display flips to a red "!"')
+place(mix(squish(.3) * .8, .3 * squeal(.2)), 27.45, -32, 'doors squeeze the hero ("world\'s worst hug")')
+place(slide(1700, 520, .34), 18.78, -34, 'tiny guard slides back into his hatch')
+place(mix(slide(500, 1500, .28) * .7, .4 * pop(900, .1)), 187.75, -33, 'test dummy shrinks away')
+place(click(.8, 800), 79.3, -35, 'telescopic suitcase handle clicks down')
+place(pop(600, .15), C['edges'] - 1.4, -34, 'traffic cone pops into the doorway')
+place(slide(900, 1800, .25) * .7, 149.6, -36, 'cone zips away')
+place(whoosh(.25, 1500, 8000), C['engineering'] - .45, -32, 'red strike through MAGIC?')
+place(thump(.35, 115), C['engineering'] - .03, -26, 'ENGINEERING! stamp')
+group([31.5, 66.2, 97.5, 117.2, 166.2], lambda i: far(ding(1175 - 60 * (i % 2), 1.2), 400, 2600), -43, 'distant elevator arrival dings (other shafts)')
 
 bus = bed + fx; mix = voice + bus
 scale = min(1.0, db(-1) / np.abs(mix).max()); mix *= scale; bus *= scale
