@@ -29,14 +29,46 @@ function telemetry(state) {
   };
 }
 
+/* ── chapter color script: the LOOK follows the narration (pure function of t) ──
+   ch1 question = cool mystery · ch2 nozzle = neutral steel focus ·
+   ch3 flow = cyan energy · ch4 click = amber tension · ch5 answer = bright warmth.
+   Boundaries are the narration.json chapter ends; crossfade ±0.7 s. */
+const CHAPTER_GRADE = [
+  {t: 0.00,  tint: [70, 95, 150],   a: 0.16, sat: 1.05, con: 1.03},
+  {t: 7.51,  tint: [140, 160, 180], a: 0.05, sat: 1.14, con: 1.05},
+  {t: 26.86, tint: [50, 175, 205],  a: 0.16, sat: 1.24, con: 1.06},
+  {t: 45.07, tint: [255, 155, 60],  a: 0.15, sat: 1.18, con: 1.09},
+  {t: 66.61, tint: [255, 238, 200], a: 0.13, sat: 1.22, con: 1.04},
+];
+function gradeAt(t) {
+  const G = CHAPTER_GRADE;
+  for (let i = 1; i < G.length; i++) {
+    const B = G[i].t;
+    if (t > B - 0.7 && t < B + 0.7) {
+      const u = clamp((t - (B - 0.7)) / 1.4, 0, 1);
+      const e = u * u * (3 - 2 * u);
+      const a = G[i - 1], b = G[i];
+      const mix = (x, y) => x + (y - x) * e;
+      return {
+        tint: [0, 1, 2].map(k => Math.round(mix(a.tint[k], b.tint[k]))),
+        a: mix(a.a, b.a), sat: mix(a.sat, b.sat), con: mix(a.con, b.con),
+      };
+    }
+  }
+  let i = 0;
+  while (i < G.length - 1 && t >= G[i + 1].t) i++;
+  return G[i];
+}
+
 function render(t) {
   time = clamp(t, 0, DURATION);
   const state = stateAt(time);
   setCamera(camera, state);
   world.update(state, camera);
   renderer.render(scene, camera);
-  // filmic grade on the 3D pass: saturation + contrast lift
-  ctx.filter = 'saturate(1.14) contrast(1.05)';
+  // filmic grade on the 3D pass — chapter-driven saturation + contrast
+  const gr = gradeAt(time);
+  ctx.filter = `saturate(${gr.sat.toFixed(3)}) contrast(${gr.con.toFixed(3)})`;
   ctx.drawImage(renderer.domElement, 0, 0, WIDTH, HEIGHT);
   ctx.filter = 'none';
   // grade: gentle vignette + warm overlay lift (cheap, two fills)
@@ -49,6 +81,10 @@ function render(t) {
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.globalCompositeOperation = 'overlay';
   ctx.fillStyle = 'rgba(255,172,84,0.06)';
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  // chapter tint — each narration chapter has its own identity
+  ctx.globalCompositeOperation = 'soft-light';
+  ctx.fillStyle = `rgba(${gr.tint[0]},${gr.tint[1]},${gr.tint[2]},${gr.a.toFixed(3)})`;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.globalCompositeOperation = 'source-over';
   drawOverlay(ctx, WIDTH, state, camera, narration, cc);

@@ -390,3 +390,35 @@ production **10/10** (VO sha unchanged) · browser **PASS** (0 issues, 0 errors,
 skyB 0.34→0.875, edge 15.1→16.3, **zero** blown/black flags · QA `output/v2/`
 28 beats — worst black 0.0163, worst blown 0.0174, captions on every frame ·
 visual probes: FOAM-OK, WAVE-OK, puff proven by ASCII diff.
+
+## Pass 9 — chapter color script + narration labels (user: "still older version, open correct version or rebuild whole visuals differently according to narration")
+
+Serving was audited first: tools/server.mjs already sends
+`Cache-Control: no-store, no-cache, must-revalidate, max-age=0` + ETag/304, so
+the 'older version' was a client-side stale page — preview restarted fresh on
+**port 3482** with .m4a/.flac MIME added. The LOOK itself was then rebuilt so
+each narration chapter is visibly its own thing:
+
+- **Chapter color script (film.js, pure function of t)** — boundaries = the
+  narration.json chapter ends, crossfade ±0.7 s, applied as a `soft-light`
+  tint + chapter-driven saturate/contrast on the 3D pass:
+  ch1 question = cool mystery (blue, sat1.05, dimmest) ·
+  ch2 nozzle = neutral steel focus (sat1.14) ·
+  ch3 flow = **cyan energy** (sat1.24, tint 50/175/205) ·
+  ch4 click = amber tension (sat1.18, contrast1.09) ·
+  ch5 answer = bright warmth (sat1.22, tint 255/238/200).
+- **Chapter energy in the world (exhibit.js)** — flow segments surge cyan
+  (emissive +1.7) through ch3; the tank fuel glows amber (+0.55) through ch4.
+- **Narration labels (overlay.js)** — every part the VO NAMES is now tagged
+  exactly when the words say it: LOW PRESSURE REGION (34.9), AIR IS DRAWN IN
+  (36.7–41.5), FUEL COVERS THE HOLE (47.2–50.8), DIAPHRAGM (54.6), SPRING
+  (58.7), VALVE SNAPS SHUT (62.1), NOTHING ELECTRONIC (68.7) — on top of the
+  existing outlet/hole/venturi/filler leaders. The mechanism chapter (54–64),
+  previously label-free, now reads like an exploded diagram.
+- **Measured (framescan7, 87 frames):** per-chapter saturation now differs
+  visibly — ch2 0.269 → **ch3 0.390** → ch5 0.310; sky warmth shifts per
+  chapter; **zero** blown/black flags; QA `output/v3/` 28 beats — worst black
+  0.0156, worst blown 0.0174, captions everywhere.
+- **Gates:** production **10/10** · browser **PASS** (0 issues) · framing
+  audit **30/30** · preview https://3482-sandbox.e2b.app/ (no-store headers
+  verified with curl -I).

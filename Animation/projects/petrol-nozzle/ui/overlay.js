@@ -130,6 +130,21 @@ export function drawOverlay(c, width, state, camera, narration, cc) {
   if (state.endLeader) {
     leader(c, camera, POINTS.filler, 'THE SENSING OPENING', 'fuel reaches it — the pump clicks off');
   }
+  // every part the NARRATION names gets a label exactly when the words say it
+  if (state.t >= 34.9 && state.t < 36.7)
+    leader(c, camera, POINTS.venturi, 'LOW PRESSURE REGION', 'this is what draws the air');
+  if (state.t >= 36.7 && state.t < 41.5)
+    leader(c, camera, [11.0, 6.0, 6.2], 'AIR IS DRAWN IN', 'through the sensing passage');
+  if (state.t >= 47.2 && state.t < 50.8)
+    leader(c, camera, POINTS.hole, 'FUEL COVERS THE HOLE', 'airflow gets blocked');
+  if (state.t >= 54.6 && state.t < 57.6)
+    leader(c, camera, POINTS.diaphragm, 'DIAPHRAGM', 'the pressure change moves it');
+  if (state.t >= 58.7 && state.t < 61.6)
+    leader(c, camera, POINTS.spring, 'SPRING', 'releases the trigger');
+  if (state.t >= 62.1 && state.t < 64.1)
+    leader(c, camera, POINTS.valve, 'VALVE SNAPS SHUT', 'fuel stops flowing');
+  if (state.t >= 68.7 && state.t < 71.2)
+    leader(c, camera, POINTS.nozzleSide, 'NOTHING ELECTRONIC', 'just a hole, air and pressure');
 
   if (cc) captions(c, state.t, narration.captions);
 

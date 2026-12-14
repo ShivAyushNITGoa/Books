@@ -809,6 +809,16 @@ export function buildExhibit(scene) {
       seg.position.x = 14.4 - u * 14.4;
       seg.visible = state.flow;
     }
+    // chapter energy (pure functions of t): cyan surge through 'the flow'
+    // (ch3), amber glow on the fuel through 'the click' (ch4)
+    const chWin = (a, b) =>
+      Math.max(0, Math.min(1, (t - a) / 0.8)) * Math.max(0, Math.min(1, (b - t) / 0.8));
+    if (items.flow.length && items.flow[0].material) {
+      items.flow[0].material.emissiveIntensity = 2.0 + 1.7 * chWin(26.86, 45.07);
+    }
+    if (items.fuel && items.fuel.material) {
+      items.fuel.material.emissiveIntensity = 0.45 + 0.55 * chWin(45.07, 66.61);
+    }
     // air pulse racing through the sensing passage
     if (items.senseCore) {
       items.senseCore.material.emissiveIntensity = state.airDraw
