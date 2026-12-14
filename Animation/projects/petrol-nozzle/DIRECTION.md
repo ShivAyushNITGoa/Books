@@ -530,3 +530,35 @@ pixel scans, QA sheet).
   · **qa11** 44 frames **zero flags**, flash spike verified (203.5 vs 97.9 /
   152.0) · person presence probes: skin pixels t5 115→387, t6 151→765,
   t7 159→826.
+
+## Pass 12 — "tank should be of car"
+
+Scope: the giant cutaway must read as THE CAR's fuel tank, not a station
+storage vessel. Re-skin + re-fixture inside the frozen footprint (x4.5–9.5,
+z3.5–8.5, south open, fuel rise to the hole): rounded corner posts +
+horizontal stamping ribs, two mounting STRAPS, an angled filler pipe with
+rubber boot, clamps and a tethered cap (replacing the industrial lid+chain),
+an in-tank sender/feed module with feed+return fittings on top, a
+"55 L FUEL TANK · EMMERALD" plate, and emerald identity accents tying it to
+the hero car. Baffles, pickup, float-on-rail, sediment, welds stay (they are
+real car-tank internals). Acceptance = unchanged gates.
+
+### Pass 12 — BUILD RESULTS
+
+- The cutaway now reads as **the car's 55 L fuel tank**: rounded corner
+  posts + horizontal stamping ribs on the outer skin, two mounting straps
+  over the top and down the back with floor feet and cut-edge nubs, an
+  **angled filler pipe** (flange → alu pipe → corrugated rubber boot →
+  clamp rings → open mouth) with the **cap dangling on its tether** and
+  swinging gently — replacing the industrial lid + chain. Scale marks are
+  now 55/40/25/10 L; the south lip carries a **"55 L FUEL TANK · EMMERALD
+  FASTBACK"** identity plate; the in-tank pickup now feeds a **sender module
+  through the top skin** (emerald cap, brass feed/return fittings) whose
+  two rubber lines arc west toward the vehicle. Baffles, float-on-rail,
+  sediment, welds and liners stay — they are real car-tank internals.
+- **Gates:** production **10/10** · framing **30/30** · browser **PASS**
+  (0 issues, 0 console errors, meshes 444 → 466, maxAngle 0.73°, maxStep
+  1.50) · **framescan11** 87 frames **zero flags** · **qa12** 34 frames
+  **zero flags**, flash spike verified · change probes vs pass-11: t14
+  Δ54.9 (filler reimagined), crane frames t47–50 Δ5.6–8.9 (straps, plate,
+  module in view).

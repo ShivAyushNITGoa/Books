@@ -467,31 +467,55 @@ function buildTank(items) {
   g.add(at(box(0.4, 0.14, 5.4, M.graphite), 9.38, 5.06, 6.0));
   g.add(at(box(5.4, 0.24, 5.4, M.graphite), 7.0, 0.98, 6.0));
 
-  // filler neck (north half) + lip
-  const neck = arcBand(1.0, 0.85, Math.PI / 2, Math.PI * 1.5, 2.3, wallM, 'y');
-  neck.position.set(7.0, 5.0, 6.0);
-  g.add(neck);
-  g.add(at(box(0.06, 2.3, 0.06, CUT), 8.0, 6.15, 6.0));
-  g.add(at(box(0.06, 2.3, 0.06, CUT), 6.0, 6.15, 6.0));
-  const lip = new T.Mesh(new T.TorusGeometry(0.925, 0.07, 8, 30, Math.PI), wallM);
-  lip.rotation.x = Math.PI / 2;
-  lip.position.set(7.0, 7.3, 6.0);
-  g.add(lip);
-  // lid + chain
-  const lid = cyl(0.95, 0.95, 0.14, M.graphite, 22);
-  lid.position.set(7.0, 7.62, 4.85);
-  lid.rotation.x = 0.5;
-  g.add(lid);
-  for (let i = 0; i < 6; i++) {
-    const link = new T.Mesh(new T.TorusGeometry(0.07, 0.02, 6, 14), M.steelDark ?? M.steel);
-    link.position.set(7.38, 7.3 - i * 0.09, 5.12 + i * 0.025);
-    link.rotation.y = i * 0.7;
-    g.add(link);
+  // angled FILLER PIPE — car-tank language: flange, alu pipe, rubber boot,
+  // clamp rings, open mouth, and the cap dangling on its tether
+  const filler = new T.Group();
+  filler.position.set(6.95, 4.88, 6.5);
+  filler.rotation.set(-0.54, 0, -0.12);
+  const enterRing = new T.Mesh(new T.TorusGeometry(0.7, 0.1, 10, 26), wallM);
+  enterRing.rotation.x = Math.PI / 2;
+  filler.add(enterRing);
+  const fpipe = cyl(0.52, 0.55, 0.8, M.alu, 22);
+  fpipe.position.y = 0.42;
+  filler.add(fpipe);
+  for (let i = 0; i < 5; i++) {                       // corrugated rubber boot
+    const fold = new T.Mesh(new T.TorusGeometry(0.54, 0.055, 8, 24), M.rubber);
+    fold.rotation.x = Math.PI / 2;
+    fold.position.y = 0.86 + i * 0.12;
+    filler.add(fold);
   }
+  for (const cy of [0.78, 1.44]) {                    // clamp rings
+    const clamp = new T.Mesh(new T.TorusGeometry(0.56, 0.045, 8, 24), M.steel);
+    clamp.rotation.x = Math.PI / 2;
+    clamp.position.y = cy;
+    filler.add(clamp);
+  }
+  const mouth = new T.Mesh(new T.TorusGeometry(0.55, 0.06, 8, 26), M.steel);
+  mouth.rotation.x = Math.PI / 2;
+  mouth.position.y = 1.52;
+  filler.add(mouth);
+  const boreDark = cyl(0.47, 0.47, 0.1, mat(0x0a0c0f, 0.9), 20);
+  boreDark.position.y = 1.47;
+  filler.add(boreDark);
+  // cap on a tether, hanging off the mouth (swings gently)
+  const capSwing = new T.Group();
+  capSwing.position.set(0.5, 1.5, 0.1);
+  capSwing.add(tube([[0, 0, 0], [0.2, -0.28, 0.14], [0.32, -0.5, 0.24]], 0.02, M.rubber, 12, 6));
+  const capDisc = cyl(0.4, 0.4, 0.13, M.graphite, 18);
+  capDisc.position.set(0.34, -0.56, 0.26);
+  capDisc.rotation.z = 0.5;
+  capSwing.add(capDisc);
+  const capTop = cyl(0.3, 0.3, 0.03, M.emerald, 16);
+  capTop.position.set(0.34, -0.49, 0.26);
+  capTop.rotation.z = 0.5;
+  capSwing.add(capTop);
+  filler.add(capSwing);
+  g.add(filler);
+  items.neckCap = capSwing;
 
   // litre scale on the inner north wall + gauge strip
   const scale = new T.Mesh(new T.PlaneGeometry(3.4, 3.4), fresh({
-    map: canvasTex('fuel-scale-v2', 384, 384, (c, w, h) => {
+    map: canvasTex('fuel-scale-car', 384, 384, (c, w, h) => {
       c.clearRect(0, 0, w, h);
       c.fillStyle = 'rgba(20,26,32,0.85)';
       c.fillRect(0, 0, w, h);
@@ -500,7 +524,7 @@ function buildTank(items) {
       c.fillStyle = '#f0a11d';
       c.font = '700 40px system-ui, sans-serif';
       c.textAlign = 'right';
-      for (const [txt, fy] of [['200L', 0.12], ['150L', 0.35], ['100L', 0.58], ['50L', 0.81]]) {
+      for (const [txt, fy] of [['55L', 0.12], ['40L', 0.35], ['25L', 0.58], ['10L', 0.81]]) {
         c.fillText(txt, w * 0.58, h * fy + 12);
         c.beginPath(); c.moveTo(w * 0.62, h * fy); c.lineTo(w * 0.76, h * fy); c.stroke();
       }
@@ -508,6 +532,39 @@ function buildTank(items) {
   }));
   scale.position.set(7.0, 3.0, 3.79);
   g.add(scale);
+
+  // car-tank skin: rounded corner posts + horizontal stamping ribs
+  for (const [cx, cz] of [[4.5, 3.5], [9.5, 3.5], [4.5, 8.5], [9.5, 8.5]]) {
+    const post = cyl(0.26, 0.26, 4.1, wallM, 14);
+    post.position.set(cx, 2.95, cz);
+    g.add(post);
+  }
+  for (const ry of [2.3, 3.6]) {
+    g.add(at(box(4.5, 0.16, 0.07, M.graphite), 7.0, ry, 3.46));      // north
+    g.add(at(box(0.07, 0.16, 4.5, M.graphite), 4.46, ry, 6.0));      // west
+    g.add(at(box(0.07, 0.16, 4.5, M.graphite), 9.54, ry, 6.0));      // east
+  }
+  // two mounting straps over the top and down the back (car-tank hardware)
+  for (const sx of [5.7, 8.3]) {
+    g.add(at(box(0.16, 0.06, 4.96, M.steel), sx, 5.06, 6.0));        // over the top
+    g.add(at(box(0.16, 4.1, 0.06, M.steel), sx, 2.95, 3.47));        // down the north
+    g.add(at(box(0.16, 0.5, 0.06, M.steel), sx, 4.75, 8.52));        // cut-edge nubs
+    g.add(at(box(0.16, 0.5, 0.06, M.steel), sx, 1.3, 8.52));
+    g.add(at(box(0.26, 0.16, 0.3, M.graphite), sx, 1.0, 3.32));      // floor feet
+    g.add(at(box(0.26, 0.12, 0.22, M.graphite), sx, 5.0, 3.4));
+  }
+  // identity plate on the south lip of the opening
+  const tankPlate = sign(1.9, 0.55, (c, w, h) => {
+    c.fillStyle = '#141a20'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#2e8b62'; c.fillRect(0, 0, 14, h);
+    c.fillStyle = '#ece7db'; c.font = '900 44px system-ui, sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText('55 L  FUEL TANK', 30, h * 0.4);
+    c.fillStyle = '#57d98f'; c.font = '700 24px system-ui, sans-serif';
+    c.fillText('EMERALD FASTBACK', 30, h * 0.78);
+  });
+  tankPlate.position.set(7.0, 4.88, 8.54);
+  g.add(tankPlate);
 
   // fuel body: h=4.6 so the surface PHYSICALLY reaches the hole (y5.35)
   const fuelM = fresh({
@@ -572,23 +629,13 @@ function buildTank(items) {
       g.add(rim);
     }
   }
-  // inner ribs on the north wall + rivet rows
+  // inner ribs on the north wall
   for (const ry of [2.0, 3.0, 4.0]) g.add(at(box(4.6, 0.1, 0.06, M.graphite), 7.0, ry, 3.84));
-  for (let rx = 5.2; rx <= 8.9; rx += 0.46) {
-    const rivet = ball(0.03, M.steel, 8);
-    rivet.position.set(rx, 4.62, 3.83);
-    g.add(rivet);
-  }
-  for (let ry = 1.5; ry <= 4.4; ry += 0.42) {
-    const rivet = ball(0.03, M.steel, 8);
-    rivet.position.set(9.22, ry, 7.9);
-    g.add(rivet);
-  }
   // sediment layer at the bottom of the fuel
   g.add(at(box(4.3, 0.3, 4.3, mat(0x6b4a12, 0.95, 0.05)), 7.0, 1.16, 6.0));
   // pickup pipe with strainer + wall outlet boss
-  const pick = cyl(0.085, 0.085, 3.4, M.alu, 12);
-  pick.position.set(8.7, 2.85, 6.7);
+  const pick = cyl(0.085, 0.085, 4.0, M.alu, 12);
+  pick.position.set(8.7, 3.15, 6.7);
   g.add(pick);
   g.add(at(cyl(0.13, 0.11, 0.28, M.graphite, 12), 8.7, 1.3, 6.7));
   const pickRun = cyl(0.085, 0.085, 0.95, M.alu, 12);
@@ -604,6 +651,34 @@ function buildTank(items) {
   bossNut.rotation.z = Math.PI / 2;
   bossNut.position.set(9.78, 4.5, 6.7);
   g.add(bossNut);
+  // in-tank sender/feed module through the top skin + feed & return lines
+  // arcing west toward the car (the tank belongs to the vehicle)
+  const modFlange = cyl(0.46, 0.46, 0.1, M.steel, 22);
+  modFlange.position.set(8.7, 5.05, 6.7);
+  g.add(modFlange);
+  const modCan = cyl(0.36, 0.36, 0.5, M.alu, 20);
+  modCan.position.set(8.7, 5.35, 6.7);
+  g.add(modCan);
+  const modCap = cyl(0.39, 0.39, 0.07, M.emerald, 20);
+  modCap.position.set(8.7, 5.63, 6.7);
+  g.add(modCap);
+  g.add(at(box(0.24, 0.16, 0.18, M.graphite), 8.7, 5.74, 7.02));     // connector
+  for (const fx of [8.45, 8.95]) {
+    const fit = cyl(0.09, 0.09, 0.3, M.brass, 10);
+    fit.position.set(fx, 5.8, 6.5);
+    g.add(fit);
+    g.add(at(cyl(0.13, 0.13, 0.08, M.steel, 6), fx, 5.97, 6.5));
+  }
+  const feedPts = [[8.45, 6.0, 6.5], [8.0, 5.8, 5.8], [7.6, 5.4, 5.1], [7.3, 4.95, 4.6]];
+  g.add(tube(feedPts, 0.085, M.rubber, 30, 8));
+  const retPts = [[8.95, 6.0, 6.5], [8.55, 5.85, 5.6], [8.1, 5.45, 4.9], [7.8, 4.95, 4.4]];
+  g.add(tube(retPts, 0.07, M.rubber, 30, 8));
+  for (const [ex, ez] of [[7.3, 4.6], [7.8, 4.4]]) {
+    const nut = cyl(0.12, 0.12, 0.14, M.brass, 6);
+    nut.position.set(ex, 4.9, ez);
+    nut.rotation.x = 0.7;
+    g.add(nut);
+  }
   // float on a guide rail: ball rides the fuel surface
   const rail = cyl(0.025, 0.025, 4.3, M.steel, 8);
   rail.position.set(9.25, 3.35, 7.45);
@@ -803,6 +878,8 @@ export function buildExhibit(scene) {
     if (items.flow.length && items.flow[0].material) {
       items.flow[0].material.emissiveIntensity = 2.0 + 1.7 * chWin(26.86, 45.07);
     }
+    // the tethered filler cap swings gently on the pipe
+    if (items.neckCap) items.neckCap.rotation.z = Math.sin(t * 1.25) * 0.05;
     // supply beads: fuel runs tank → post → nozzle while the pump is on
     if (items.deckBead && items.buttBead) {
       const on = state.flow && t > 5.6;
@@ -1035,7 +1112,7 @@ export function buildExhibit(scene) {
 
   return {
     group,
-    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1', staging: 'gantry', tank: 'cutaway-baffled', rear: 'hose-barb'},
+    stats: {cutaways: 2, mechanismParts: ['diaphragm', 'spring', 'latch', 'trigger', 'valve'], scale: '30:1', staging: 'gantry', tank: 'car-tank-55l', rear: 'hose-barb'},
     update,
   };
 }
