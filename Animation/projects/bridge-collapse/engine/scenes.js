@@ -987,8 +987,12 @@ export const p3ConcreteSteel = {
     // end-on rebar, so the cage reads as three-dimensional
     circle(L+22, topY+44, 7.5, '#b8553f', withAlpha(C.ink,0.55), 1.3, 0.215);
     circle(L+22, botY-26, 7.5, '#b8553f', withAlpha(C.ink,0.55), 1.3, 0.215);
-    line([[L+22, topY+44],[L+96, topY+40]], withAlpha(C.ink,0.4), 1.4, 0.214);
-    label('REBAR', L+150, topY+34, '#fff', 0.3, 12);
+    line([[L+22, botY-26],[L+120, botY-52]], withAlpha(C.ink,0.45), 1.4, 0.214);
+    label('REBAR · 16 mm BARS', L+236, botY-58, '#fff', 0.3, 12);
+    // cover and bar spacing, so the section reads as a drawing
+    line([[R-64, botY+4],[R-64, botY+30]], withAlpha(C.ink,0.35), 1.4, 0.214);
+    line([[R-80, botY+30],[R-48, botY+30]], withAlpha(C.ink,0.35), 1.4, 0.214);
+    D.text('40 mm COVER', R-64, botY+44, {size:10.5, color:withAlpha(C.ink,0.6), depth:0.214});
 
     // ---- the load: a block bearing down on the top fibre
     const load = easeOut(clamp((shot.p-0.06)/0.26));
@@ -1004,6 +1008,17 @@ export const p3ConcreteSteel = {
       }
     }
 
+    // a hairline crack at midspan where the soffit is working hardest
+    {
+      const cu = clamp((shot.p-0.55)/0.35);
+      if (cu>0){
+        ctx.save(); ctx.globalAlpha = cu;
+        line([[0, botY-6],[4, botY+16],[0, botY+34]], withAlpha(C.tension,0.85), 2.6, 0.3);
+        line([[0, botY+18],[-9, botY+30]], withAlpha(C.tension,0.7), 1.8, 0.3);
+        line([[2, botY+24],[11, botY+38]], withAlpha(C.tension,0.7), 1.8, 0.3);
+        ctx.restore();
+      }
+    }
     // ---- force arrows
     const u2 = clamp((shot.p-0.10)/0.30);
     if (u2>0){
@@ -1232,7 +1247,9 @@ export const p5Beam = {
       line([[cx0+cw*0.5, botY-2],[cx0+cw*0.5, dy+76]], withAlpha(C.ink,0.5), 1.6, 0.29);
       label('COMPRESSED', cx0+cw*0.35, dy-56, '#fff', 0.25, 13);
       label('STRETCHED',  cx0+cw*0.5,  dy+92, '#fff', 0.25, 13);
-      label('STEEL BARS', cx0+cw+52, dy+20, '#fff', 0.28, 12);
+      // the bars live inside the cutaway: tag them with a dark chip so they stay legible
+      label('STEEL BARS', cx0+cw*0.30, botY-34, '#fff', 0.345, 11);
+      line([[cx0+cw*0.30, botY-26],[cx0+cw*0.30, botY-6]], withAlpha('#ffffff',0.85), 1.6, 0.34);
       ctx.restore();
     }
   }
@@ -1602,21 +1619,31 @@ export const p6Uneven = {
   framings:[{x:0,y:0,zoom:1.0},{x:-80,y:0,zoom:1.2}],
   draw(ctx,t,shot){
     BD.paperPlate({tint:'#f8a72b'});
-    const dy=330,L=-540,R=540;
-    // plan view of the deck
+    D.textScreen('THE SAME LOAD, ONE PLACE', D.WIDTH/2, 76, {size:18, color:withAlpha(C.ink,0.62), align:'center'});
+    const dy=372,L=-540,R=540;
+    // plan view of the deck, with a shoulder and a painted edge line
+    poly([[L-16,dy-118],[R+16,dy-118],[R+16,dy+118],[L-16,dy+118]], withAlpha('#c8bda6',0.75), null, 0, 0.09);
     poly([[L,dy-100],[R,dy-100],[R,dy+100],[L,dy+100]], C.asphalt, withAlpha(C.ink,0.35),1.6,0.1);
-    for(let x=L;x<R;x+=96) line([[x,dy],[x+42,dy]], C.roadLine, 2.2, 0.1, [14,12]);
-    // kerbs
+    // lane dashes drawn as segments: setLineDash is unreliable in this canvas build
+    for(let x=L;x<R;x+=96) line([[x,dy],[x+42,dy]], C.roadLine, 2.2, 0.1);
+    // kerbs, edge lines and drain grates
     line([[L,dy-100],[R,dy-100]], C.concrete, 5, 0.1);
     line([[L,dy+100],[R,dy+100]], C.concrete, 5, 0.1);
+    line([[L,dy-88],[R,dy-88]], withAlpha('#ffffff',0.55), 2, 0.105);
+    line([[L,dy+88],[R,dy+88]], withAlpha('#ffffff',0.55), 2, 0.105);
+    for (let i=0;i<7;i++)
+      roundRect(L+60+i*160, dy+108, 34, 10, 3, withAlpha(C.ink,0.25), null, 0, 0.11);
+    line([[L-16,dy+118],[R+16,dy+118]], withAlpha(C.ink,0.3), 3, 0.108);
     const showB = clamp((shot.p-0.34)/0.30);
     // A: evenly spread
-    ctx.save(); ctx.globalAlpha=1-showB*0.45;
+    ctx.save(); ctx.globalAlpha=1-showB*0.62;
     for(let i=0;i<9;i++){
       const x=L+90+i*(R-L-180)/8;
       roundRect(x, dy-46, 52, 30, 6, '#e6ebf0', C.ink, 1.3, 0.2);
+      roundRect(x+6, dy-42, 16, 9, 3, withAlpha('#8fb4cf',0.9), null, 0, 0.21);
+      roundRect(x+30, dy-42, 16, 9, 3, withAlpha('#8fb4cf',0.9), null, 0, 0.21);
     }
-    label('SPREAD EVENLY — FINE', 0, dy-150, '#fff', 0.2, 14);
+    label('SPREAD EVENLY · FINE', 0, dy-150, '#fff', 0.2, 14);
     ctx.restore();
     // B: all bunched in one place
     if (showB>0){
@@ -1625,15 +1652,23 @@ export const p6Uneven = {
         const x=-150+(i%4)*56+Math.sin(i*2.3+t)*2.5;
         const y=dy-58+Math.floor(i/4)*32;
         roundRect(x, y, 52, 30, 6, '#ffd9a8', C.tension, 1.8, 0.25);
+        roundRect(x+6, y+4, 16, 9, 3, withAlpha('#c98f10',0.8), null, 0, 0.255);
+        roundRect(x+30, y+4, 16, 9, 3, withAlpha('#c98f10',0.8), null, 0, 0.255);
       }
-      ctx.strokeStyle=C.tension; ctx.lineWidth=4; ctx.setLineDash([12,8]);
-      ctx.beginPath();
-      ctx.moveTo(...D.p(-215,dy-96,0.24)); ctx.lineTo(...D.p(215,dy-96,0.24));
-      ctx.lineTo(...D.p(215,dy+84,0.24)); ctx.lineTo(...D.p(-215,dy+84,0.24)); ctx.closePath();
-      ctx.stroke(); ctx.setLineDash([]);
+      // dashed box, drawn as segments
+      for (let k=0;k<26;k++){
+        const u=k/26;
+        line([[-215+u*430, dy-96],[-215+u*430+9, dy-96]], C.tension, 4, 0.24);
+        line([[-215+u*430, dy+84],[-215+u*430+9, dy+84]], C.tension, 4, 0.24);
+      }
+      for (let k=0;k<11;k++){
+        const v=k/11*180;
+        line([[-215, dy-96+v],[-215, dy-96+v+9]], C.tension, 4, 0.24);
+        line([[ 215, dy-96+v],[ 215, dy-96+v+9]], C.tension, 4, 0.24);
+      }
       arrow(0, dy+124, 0, 56, C.tension, 6, 0.25);
       ctx.restore();
-      label('ALL THE WEIGHT IN ONE PLACE', 0, dy+150, '#fff', 0.25, 15);
+      label('ALL THE WEIGHT IN ONE PLACE', 0, dy+196, '#fff', 0.25, 15);
     }
   }
 }

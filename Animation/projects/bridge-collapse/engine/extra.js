@@ -1234,9 +1234,15 @@ export const p9Superheroes = {
     box(0, dy, 1120, 26, C.concreteMid,
       {top:'#5f656e', side:C.concreteDark, sideW:26, sideH:14, stroke:withAlpha(C.ink,0.4), lw:1.6, depth:0.1});
     for (const x of [-380,-140,140,380]) box(x, dy+40, 28, 96, C.concreteMid, {depth:0.1});
-    // mask
-    roundRect(-40, dy-94, 200, 62, 28, '#22304d', 'rgba(20,26,40,0.7)', 3.4, 0.2);
-    for (const ex of [-10, 86]) circle(-40+ex, dy-64, 15, '#fff', null, 0, 0.21);
+    // mask: a domino, with brows and a flat mouth so it does not read as a car
+    const mcx = -274;
+    roundRect(mcx, dy-88, 156, 54, 25, '#22304d', 'rgba(20,26,40,0.7)', 3.2, 0.2);
+    for (const ex of [-40, 40]){
+      circle(mcx+78+ex, dy-62, 13, '#fff', null, 0, 0.21);
+      circle(mcx+78+ex, dy-62, 5.5, '#101826', null, 0, 0.212);
+      line([[mcx+78+ex-15, dy-76],[mcx+78+ex+13, dy-82]], '#101826', 4, 0.211);
+    }
+    line([[mcx+50, dy-46],[mcx+106, dy-46]], '#101826', 3.4, 0.213);
     // NO CAPE: an empty coat hook on a stand
     const hx=470, hy=430;
     line([[hx, hy],[hx, hy+110]], '#8d949e', 6, 0.2);
@@ -1255,11 +1261,23 @@ export const p9Superheroes = {
     // hanger hook
     P.beginPath(); P.arc(px, py-8, 12, Math.PI*0.15, Math.PI*0.85, true); P.stroke();
     P.restore();
-    label('NO CAPE', hx, hy+300, '#fff', 0.24, 15);
+    label('NO CAPE', hx, hy+168, '#fff', 0.24, 14);
+    // a city skyline along the horizon, so the sky is not a flat gradient
+    for (let i=0;i<16;i++){
+      const bx=-620+i*80, bh=40+((i*53)%70);
+      poly([[bx,392],[bx,392-bh],[bx+42,392-bh],[bx+42,392]], withAlpha('#2c3654',0.55), null, 0, -0.4);
+      if (i%3===0)
+        poly([[bx+8,392-bh+10],[bx+8,392-bh+22],[bx+16,392-bh+22],[bx+16,392-bh+10]],
+             withAlpha('#ffd79a',0.5), null, 0, -0.39);
+    }
+    for (let i=0;i<3;i++){
+      const bx = -300+i*260 + Math.sin(t*0.3+i)*20, by = 150+i*20;
+      line([[bx-9,by],[bx,by-5],[bx+9,by]], withAlpha('#f6e7cf',0.4), 2, -0.35);
+    }
     // a tiny brass band marching across the deck, for "no dramatic entrance"
     // a tiny marching band, drawn at a legible size
-    for (let i=0;i<6;i++){
-      const x = -520 + i*70 + ((t*14)%(760));
+    for (let i=0;i<4;i++){
+      const x = -520 + ((i*44 + t*18) % 132);
       const bob = Math.abs(Math.sin(t*6+i*0.8))*5;
       line([[x-6,dy-14-bob],[x-10,dy+2-bob]], C.ink, 4, 0.32);
       line([[x+6,dy-14-bob],[x+10,dy+2-bob]], C.ink, 4, 0.32);
@@ -1268,6 +1286,10 @@ export const p9Superheroes = {
       // instrument
       line([[x+12,dy-48-bob],[x+34,dy-64-bob]], C.ink, 4, 0.32);
       circle(x+38, dy-68-bob, 7, C.amberLight, null, 0, 0.32);
+      // music stand with a sheet on it
+      line([[x-16,dy-30-bob],[x-24,dy+10-bob]], C.ink, 3, 0.31);
+      poly([[x-40,dy-46-bob],[x-8,dy-46-bob],[x-12,dy-32-bob],[x-44,dy-32-bob]],
+           withAlpha('#f7f2e6',0.95), null, 0, 0.315);
     }
     label('NO DRAMATIC ENTRANCE', -180, dy+150, '#fff', 0.2, 13);
     text('JUST STEEL, CONCRETE, MATHS', 0, 150, {size:28, color:'#ffe9c9', depth:0.1});
