@@ -15,6 +15,7 @@ export function initOverlay(filmCanvas, opts = {}) {
   parent.appendChild(cv);
   const ctx = cv.getContext('2d');
   let captionsOn = opts.params?.get('cc') !== '0';
+  let captionKeyErrors = 0;
 
   let narration = null;
   fetch('./narration.json').then(r => r.json()).then(j => { narration = j; }).catch(() => {});
@@ -27,23 +28,39 @@ export function initOverlay(filmCanvas, opts = {}) {
   window.addEventListener('resize', resize);
   resize();
 
+  /** Resolve a cue's words to drawable strings. narration.json keys words as `w`. */
+  function resolveCue(cue, t) {
+    const items = [];
+    for (const w of cue.words) {
+      const text = typeof w.w === 'string' ? w.w : typeof w.text === 'string' ? w.text : '';
+      if (!text) {
+        captionKeyErrors++;
+        if (captionKeyErrors === 1) {
+          console.error(`caption word missing text (keys: ${Object.keys(w).join(',')})`);
+        }
+      }
+      items.push({text, start: w.start, end: w.end});
+    }
+    const activeIdx = items.findIndex(w => t >= w.start && t < w.end);
+    return {items, activeIdx};
+  }
+
   function drawCaptions(t) {
     if (!captionsOn || !narration) return;
     const cue = narration.captions.find(c => t >= c.start && t < c.end);
     if (!cue) return;
+    const {items, activeIdx} = resolveCue(cue, t);
     const W = cv.width, H = cv.height;
     const fs = Math.round(H * 0.046);
     ctx.font = `900 ${fs}px "Trebuchet MS", sans-serif`;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     const y = H * 0.855;
-    const words = cue.words;
     const gap = fs * 0.28;
-    const widths = words.map(w => ctx.measureText(w.text).width);
-    const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+    const widths = items.map(w => ctx.measureText(w.text).width);
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
     let sx = W / 2 - total / 2;
-    const activeIdx = words.findIndex(w => t >= w.start && t < w.end);
-    for (let i = 0; i < words.length; i++) {
-      const w = words[i];
+    for (let i = 0; i < items.length; i++) {
+      const w = items[i];
       const isActive = i === activeIdx;
       const isSpoken = activeIdx >= 0 ? i < activeIdx : t >= w.end;
       ctx.save();
@@ -61,6 +78,15 @@ export function initOverlay(filmCanvas, opts = {}) {
       ctx.restore();
       sx += widths[i] + gap;
     }
+  }
+
+  /** Test hook: what drawCaptions would paint at time t. */
+  function debugCaption(t) {
+    if (!narration) return {ready: false};
+    const cue = narration.captions.find(c => t >= c.start && t < c.end);
+    if (!cue) return {ready: true, cue: null, items: [], activeIdx: -1};
+    const {items, activeIdx} = resolveCue(cue, t);
+    return {ready: true, cue: {start: cue.start, end: cue.end, text: cue.text}, items, activeIdx};
   }
 
   function drawPop(t, state) {
@@ -112,5 +138,6 @@ export function initOverlay(filmCanvas, opts = {}) {
     drawRail(state.t);
   }
 
-  return {draw, canvas: cv, toggleCaptions: () => { captionsOn = !captionsOn; return captionsOn; }};
+  return {draw, canvas: cv, debugCaption,
+    toggleCaptions: () => { captionsOn = !captionsOn; return captionsOn; }};
 }

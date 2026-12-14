@@ -30,7 +30,9 @@ test('captions: inside VO, non-overlapping, short, word-aligned', () => {
     assert.ok(c.end - c.start >= 0.34, `too short: ${c.text}`);
     assert.ok(c.words.length <= 5, `too many words: ${c.text}`);
     for (const w of c.words) {
-      assert.ok(w.start >= c.start - 1e-6 && w.end <= c.end + 1e-6, `word outside cue: ${w.w}`);
+      const text = typeof w.w === 'string' ? w.w : typeof w.text === 'string' ? w.text : '';
+      assert.ok(text.length > 0 && text !== 'undefined', `word text unresolved in cue "${c.text}"`);
+      assert.ok(w.start >= c.start - 1e-6 && w.end <= c.end + 1e-6, `word outside cue: ${text}`);
     }
     prevEnd = c.end;
   }

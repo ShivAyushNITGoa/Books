@@ -45,9 +45,31 @@ try {
     }, t);
     out.probes.push({t, ...r});
   }
+  // caption canary: every cue word must resolve to real text (not 'undefined')
+  await page.waitForFunction(() => window.__overlay && window.__overlay.debugCaption(1).ready, null, {timeout: 8000});
+  out.captions = [];
+  const capTimes = [0.5, 2.0, 5.0, 9.5, 12.0, 24.0, 33.0, 44.0, 58.0, 67.0, 73.0, 88.0, 97.0, 103.5, 111.0];
+  for (const t of capTimes) {
+    const c = await page.evaluate(tt => window.__overlay.debugCaption(tt), t);
+    out.captions.push({t, ...c});
+  }
+  const capIssues = [];
+  for (const c of out.captions) {
+    if (!c.ready) { capIssues.push(`narration not ready @${c.t}`); continue; }
+    if (!c.cue) continue; // gap between cues is fine
+    if (c.items.length < 3 || c.items.length > 4) capIssues.push(`word count ${c.items.length} @${c.t}`);
+    for (const it of c.items) {
+      if (!it.text || it.text === 'undefined' || it.text.includes('undefined')) {
+        capIssues.push(`bad word "${it.text}" @${c.t}`);
+      }
+    }
+    if (c.activeIdx < 0 || c.activeIdx >= c.items.length) capIssues.push(`no active word @${c.t}`);
+  }
+  out.captionIssues = capIssues;
+
   const maxMeshes = Math.max(...out.probes.map(p => p.meshes));
   out.maxMeshes = maxMeshes;
-  out.ok = errors.length === 0 && out.audit.ok && maxMeshes >= 6 &&
+  out.ok = errors.length === 0 && out.audit.ok && maxMeshes >= 6 && capIssues.length === 0 &&
     out.probes.every(p => p.brightFraction > 0.05 && p.blownFraction < 0.05);
 } catch (e) {
   out.errors.push(String(e));
