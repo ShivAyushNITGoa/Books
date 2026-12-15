@@ -1,0 +1,37 @@
+What if we built a robotic arm… one tiny piece at a time?
+
+We start with this. A simple metal base. Right now, it's about as useful as a fancy paperweight!
+
+But add a rotating joint, and suddenly it can turn left and right. That's our shoulder joint!
+
+Now we attach a strong metal frame. Add a motor here, another joint there… and look! We've got an elbow. Our little machine can now bend!
+
+But an arm that can only bend is basically a very confused metal noodle.
+
+So we add a forearm section, connecting the elbow to the wrist. Inside, motors and gears help control each movement, while bearings help the joints rotate smoothly.
+
+Next comes the wrist. A smaller joint lets the end rotate and tilt, giving the arm much more flexibility. Suddenly, it can approach an object from different angles.
+
+But what good is an arm if it can't grab anything?
+
+Time for the gripper! We add two moving fingers, powered by a small motor. They open… they close… and they can finally pick things up.
+
+Now we connect the motors to a controller. Add sensors to track joint positions, wires to carry power and signals, and software that coordinates every movement. The controller is basically the brain telling each joint when to move.
+
+A power supply keeps the whole system running. And we add protective covers around the moving parts, leaving the important joints free to move.
+
+Piece by piece, our tiny tabletop model has grown into a much more capable machine.
+
+But let's give it one final test.
+
+The fingers open. The wrist turns. The elbow bends. The shoulder rotates.
+
+And it reaches out… grabs a metal object… and lifts it!
+
+Now pull the camera back.
+
+Here it is: our finished robotic arm, inspired by the mechanical suits of science fiction, but built around real robotics principles.
+
+From one simple base to a moving, gripping machine. That's how a robotic arm comes together.
+
+This is AnimationJsx!

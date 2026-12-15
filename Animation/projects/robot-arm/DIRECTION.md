@@ -1,0 +1,118 @@
+# robot-arm — DIRECTION.md
+
+**Pass 1 (build).** Short vertical film: a robotic arm assembled piece by piece,
+3D, playful/funny/fast-paced, ending on the title **BUILT FROM SCRATCH.** and the
+spoken sign-off "This is AnimationJsx!".
+
+## User constraints (carried verbatim)
+
+- **"dont render until i say"** → `render-policy.json` = `preview-only / forbidden`.
+  No mp4 exists; production test enforces it.
+- **Same voice** = **voice-16** (the war-bonds/petrol voice), generated fresh for
+  this script, then sped **1.1×** (`atempo=1.1`) — the delivery IS the sped take.
+- **Circular channel logo** = `assets/logo-circle.png` (copied from war-bonds
+  assets, circle-masked in `world/art.js:logoTexture`, used on the outro plane
+  and the end card).
+- **Hard directing rule:** the camera must never show the whole finished arm
+  before the final pull-back — close-ups/crops/silhouettes only. Proven by
+  `auditCamera()` (5 arm probes: base, shoulder, elbow, wrist, tip): 0 failures
+  across 0 ≤ t < 94.86 (sampled every 0.2 s), 5/5 inside the frame from the
+  reveal (96.45 s) onward. Enforced in both production and browser tests.
+- Sound stays **subordinate to narration** (bed ×0.40, events ×0.38, duck 0.30,
+  VO ×1.0 — war-bonds pass-6 levels).
+
+## VO pipeline
+
+1. `script.txt` — the user's narration verbatim.
+2. `generate_speech(voice_id='voice-16')` in two chunks → `delivery/vo-part{1,2}.wav`
+   (63.02 s + 59.03 s = 122.05 s natural).
+3. ffmpeg `concat` + `atempo=1.1` → `delivery/voiceover.wav`
+   **110.961 s**, sha256 `78619b3d…`, 44.1 kHz mono.
+4. `tools/align.py` — energy VAD (60 segments) → words mapped into concatenated
+   speech time by char-midpoint (331/331 midpoints inside speech) → cues
+   strictly 2–3 words (123 cues: 38×2 + 85×3), butt-joined (no on-screen holes),
+   min duration 0.343 s → `narration.json`. Word sequence matches `script.txt`
+   exactly (tested).
+5. Film: VO 110.961 + TAIL 3.6 = **DURATION 114.56 s / 3437 frames @30 fps**.
+
+## Structure — 31 scenes (avg 3.7 s, fast cuts)
+
+| # | t0 | scene | beat |
+|---|-----|-------|------|
+| 1 | 0.00 | hook | floating bolt over empty table, "one tiny piece at a time?" |
+| 2 | 3.08 | base | base drops in |
+| 3 | 4.46 | paperweight | papers land on base — "fancy paperweight!" gag |
+| 4 | 9.24 | joint | turntable demo (left/right) |
+| 5 | 13.17 | shoulder | SHOULDER tag pops |
+| 6 | 14.86 | frame | upper-arm beam slides on |
+| 7 | 17.06 | motors | motor here, motor there |
+| 8 | 19.69 | elbow | elbow bends — BOING! overbend |
+| 9 | 24.28 | noodle | "confused metal noodle" wobble gag |
+| 10 | 27.91 | forearm | forearm section attaches |
+| 11 | 31.78 | gears | gear close-up (wipe in) |
+| 12 | 37.60 | wrist | wrist joint (wipe in) |
+| 13 | 38.95 | wristDemo | rotate + tilt demo |
+| 14 | 43.83 | angles | approaches a drifting ball from all angles |
+| 15 | 47.02 | grabFail | NO GRIP?! — ball floats away |
+| 16 | 50.05 | gripper | fingers + micro-motor build (wipe in) |
+| 17 | 54.97 | pinch | open/close, picks up the cube — SNAP! |
+| 18 | 58.53 | controller | brain box lands on the table |
+| 19 | 61.05 | wires | 4 wires snake in, signal pulses travel |
+| 20 | 67.50 | brain | lid opens, cartoon brain pops — "BRAIN BOX" |
+| 21 | 71.37 | power | battery + LED blink — POWER UP! |
+| 22 | 74.01 | covers | 3 armor panels snap on (Iron-Man-era feel) |
+| 23 | 79.64 | grown | wide-but-cropped "much more capable machine" |
+| 24 | 84.12 | test | darkness + spotlight — FINAL TEST |
+| 25 | 86.37 | cuts | 4 hard sub-cuts: fingers / wrist / elbow / shoulder |
+| 26 | 91.16 | reach | reach down, grab the bolt (clang), lift |
+| 27 | 94.86 | pull | **camera pull-back** (constraint lifts) |
+| 28 | 96.45 | reveal | full arm framed 5/5 probes + "BUILT FROM SCRATCH." pop |
+| 29 | 104.13 | recap | hero orbit (wipe in) |
+| 30 | 109.70 | logo | circular channel logo plane (AnimationJsx!) |
+| 31 | 110.96 | end | end card: title + logo + wordmark (3.6 s tail) |
+
+Wipes (3-slab gold/red/navy swipe, 0.36 s) only at real silences:
+`31.78, 37.6, 50.05, 104.13, 110.96`. Everything else is a hard cut (fast style).
+
+## Camera (3D perspective, fov 40, portrait 1440×2560)
+
+`direction/choreography.js` — one key per scene + smoothstep lerp; scene 25 =
+4 static sub-cuts; scene 27 = ease-out pull-back; roll ±2° for playfulness.
+Arm rest pose: base (0,0,0) → shoulder yaw → pitch → elbow at (0,2.7,0) →
+forearm → wrist (1.48,2.10) → gripper tip ≈ (2.3,1.8). The audit probes are
+deliberately wider than the meshes (tip x=2.9) so framing the probes guarantees
+framing the meshes.
+
+## Sound (`tools/build_sfx.py`, numpy)
+
+- 65 cues: part clanks at every reveal, servo whirs (turntable/wrist/cuts/reach),
+  boing + noodle wobble, gear ticks, pinch clicks, wire beeps, brain chime +
+  heartbeat, power-up servo, 14.9 s riser under the final test, quick-cut
+  whooshes ×4, grab clang, pull-back whoosh, reveal thump, title shimmer, logo
+  chime, end-card shimmer.
+- Bed: intro drone → playful pentatonic pluck arp @112 BPM (build/brainy) →
+  crescendo strings + riser (tension) → heroic arp + kick (reveal) → outro chord.
+- Ducking from the VAD segments (0.12 s smooth): bed ×0.40 ×(0.30 under speech),
+  events ×0.38 ×(0.30), VO ×1.0 → `loudnorm I=-14:TP=-3` → `delivery/mix.m4a`
+  (measured mean −15.2 dB / max −2.7 dB, 115.16 s).
+- In-browser playback: `<audio>` = mix.m4a (VO wav fallback), transport
+  play/pause/restart/CC; `setT` pauses + scrubs, `releaseT` returns to the
+  audio clock (war-bonds pattern).
+
+## Gates (pass-1 status)
+
+- `node --test tests/production.test.mjs` → **6/6** (timing, stateAt sweep,
+  camera audit both directions, narration contract incl. exact script match,
+  pops, render-policy preview-only + no mp4s).
+- `CHROMIUM_PATH=… LD_LIBRARY_PATH=… node tests/browser.mjs` → **ok:true,
+  errors:[]** (full 1 s sweep, visibility contract ×8, audit 0 fails / 5-5
+  reveals, luminance ×19, captions ×15, pop/wipe/end-card probes, 77 meshes,
+  37 textures).
+- `node tools/scan.mjs` → **68 frames**; `verify_scan.py` → **68/68 ok**
+  (brightness, caption ink, wipe flatness, reveal arm colors, final-test
+  dimming, end-card gold, boundary change).
+
+## Next
+
+User reviews the preview; on explicit approval, write a 2K render tool
+(war-bonds `render2k.mjs` recipe) and flip `render-policy.json`.

@@ -1,0 +1,355 @@
+{
+ "bed": {
+  "gain": 0.4,
+  "duck": 0.3
+ },
+ "events": {
+  "gain": 0.38,
+  "duck": 0.3
+ },
+ "vo": {
+  "gain": 1.0
+ },
+ "cues": [
+  {
+   "t": 3.15,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 9.6,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 15.1,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 17.3,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 18.1,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 19.95,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 28.15,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 31.95,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 33.6,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 37.8,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 50.35,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 51.05,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 51.75,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 58.85,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 61.3,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 71.6,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 74.3,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 75.6,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 77.0,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 79.64,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 5.0,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 9.7,
+   "name": "servo",
+   "kind": "motor",
+   "dur": 2.2
+  },
+  {
+   "t": 21.4,
+   "name": "boing",
+   "kind": "cartoon"
+  },
+  {
+   "t": 24.35,
+   "name": "noodle",
+   "kind": "cartoon",
+   "dur": 3.3
+  },
+  {
+   "t": 32.0,
+   "name": "gear-ticks",
+   "kind": "mech",
+   "dur": 5.2
+  },
+  {
+   "t": 39.0,
+   "name": "servo",
+   "kind": "motor",
+   "dur": 1.6
+  },
+  {
+   "t": 42.0,
+   "name": "servo",
+   "kind": "motor",
+   "dur": 1.4
+  },
+  {
+   "t": 47.6,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 48.0,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 49.9,
+   "name": "whoosh",
+   "kind": "motion",
+   "dur": 0.5
+  },
+  {
+   "t": 55.2,
+   "name": "click",
+   "kind": "ui"
+  },
+  {
+   "t": 55.9,
+   "name": "click",
+   "kind": "ui"
+  },
+  {
+   "t": 56.6,
+   "name": "click",
+   "kind": "ui"
+  },
+  {
+   "t": 57.35,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 59.0,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 61.6,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 62.15,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 62.7,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 63.25,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 63.8,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 64.35,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 67.75,
+   "name": "chime",
+   "kind": "ui"
+  },
+  {
+   "t": 68.6,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 69.1,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 69.6,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 70.1,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 70.6,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 71.1,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 72.1,
+   "name": "servo",
+   "kind": "motor",
+   "dur": 0.9
+  },
+  {
+   "t": 72.7,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 79.7,
+   "name": "riser",
+   "kind": "tension",
+   "dur": 14.9
+  },
+  {
+   "t": 84.4,
+   "name": "beep",
+   "kind": "ui"
+  },
+  {
+   "t": 86.37,
+   "name": "whoosh",
+   "kind": "motion",
+   "dur": 0.34
+  },
+  {
+   "t": 87.57,
+   "name": "whoosh",
+   "kind": "motion",
+   "dur": 0.34
+  },
+  {
+   "t": 88.77,
+   "name": "whoosh",
+   "kind": "motion",
+   "dur": 0.34
+  },
+  {
+   "t": 89.97,
+   "name": "whoosh",
+   "kind": "motion",
+   "dur": 0.34
+  },
+  {
+   "t": 91.3,
+   "name": "servo",
+   "kind": "motor",
+   "dur": 1.5
+  },
+  {
+   "t": 92.95,
+   "name": "clank",
+   "kind": "metal"
+  },
+  {
+   "t": 92.95,
+   "name": "grab-clang",
+   "kind": "metal"
+  },
+  {
+   "t": 93.4,
+   "name": "servo",
+   "kind": "motor",
+   "dur": 1.3
+  },
+  {
+   "t": 94.86,
+   "name": "whoosh",
+   "kind": "motion",
+   "dur": 0.7
+  },
+  {
+   "t": 96.45,
+   "name": "thump",
+   "kind": "impact"
+  },
+  {
+   "t": 97.9,
+   "name": "shimmer",
+   "kind": "ui"
+  },
+  {
+   "t": 109.9,
+   "name": "chime",
+   "kind": "ui"
+  },
+  {
+   "t": 111.3,
+   "name": "shimmer",
+   "kind": "ui"
+  }
+ ]
+}

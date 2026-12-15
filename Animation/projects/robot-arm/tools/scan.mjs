@@ -1,0 +1,53 @@
+/** Frame scan for robot-arm: screenshots across the delivery for PIL QA. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { serve } from '../../../tools/server.mjs';
+
+const OUT = path.resolve('projects/robot-arm/output/scan');
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+const { server, close } = await serve({ port: 0 });
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader'],
+});
+const page = await browser.newPage({ viewport: { width: 1440, height: 2560 } });
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+
+await page.goto(`${base}/projects/robot-arm/index.html`, { waitUntil: 'load', timeout: 30000 });
+await page.waitForFunction('window.__filmReady === true', null, { timeout: 30000 });
+
+// sample: every scene mid-point + wipe/pop/reveal/end-card key moments
+const sceneStarts = await page.evaluate(async () => {
+  const m = await import('./direction/timing.js');
+  return m.SCENE_STARTS;
+});
+const DUR = await page.evaluate(() => window.filmDuration);
+const times = new Set();
+for (const s of sceneStarts) {
+  const mid = Math.min(DUR - 0.3, s + 1.4);
+  times.add(+mid.toFixed(2));
+  if (s > 0) times.add(+(s + 0.18).toFixed(2)); // just after boundary (wipe/cut)
+}
+for (const t of [57.5, 68.9 + 0.35, 72.6 + 0.35, 93.2, 97.9 + 0.35, 112.5, 114.2]) {
+  if (t < DUR) times.add(+t.toFixed(2));
+}
+const list = [...times].sort((a, b) => a - b);
+
+let i = 0;
+for (const t of list) {
+  await page.evaluate((tt) => window.setT(tt), t);
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const name = `f-${String(i).padStart(2, '0')}-t${t.toFixed(2).replace('.', '_')}.png`;
+  await page.locator('#film').screenshot({ path: path.join(OUT, name) });
+  i++;
+}
+
+await browser.close();
+await close();
+console.log(JSON.stringify({ frames: i, out: OUT, errors }, null, 1));

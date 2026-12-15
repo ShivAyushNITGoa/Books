@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>robot-arm — Built From Scratch</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070d; overflow: hidden; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #film {
+    position: relative; width: 1440px; height: 2560px;
+    transform-origin: center center;
+    background: #0a1120;
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  }
+  #film canvas { position: absolute; inset: 0; width: 1440px; height: 2560px; display: block; }
+  #hud {
+    position: fixed; left: 10px; top: 8px; z-index: 10;
+    color: #7fe0a5; font: 13px ui-monospace, monospace;
+    background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius: 6px;
+    pointer-events: none;
+  }
+  #transport {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    z-index: 10; display: flex; gap: 8px; align-items: center;
+    background: rgba(8,12,22,0.85); border: 1px solid rgba(242,177,56,0.5);
+    padding: 8px 12px; border-radius: 12px;
+    font: 13px system-ui, sans-serif; color: #fdf1d8;
+  }
+  #transport button {
+    background: #f2b138; color: #101a2e; border: 0; border-radius: 8px;
+    font-weight: 800; padding: 6px 12px; cursor: pointer; font-size: 13px;
+  }
+  #transport button:hover { filter: brightness(1.08); }
+  #clock { opacity: 0.8; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="film">
+      <canvas id="glc" width="1440" height="2560"></canvas>
+      <canvas id="ov" width="1440" height="2560"></canvas>
+    </div>
+  </div>
+  <div id="hud">booting…</div>
+  <audio id="vo" preload="auto">
+    <source src="./delivery/mix.m4a" type="audio/mp4" />
+    <source src="./delivery/voiceover.wav" type="audio/wav" />
+  </audio>
+  <div id="transport">
+    <button id="play">▶ play</button>
+    <button id="restart">⟲ restart</button>
+    <button id="cc">CC</button>
+    <span id="clock">0:00 / 1:54</span>
+  </div>
+  <script type="module">
+    import { boot } from './film.js';
+    boot()
+      .then(() => {
+        document.getElementById('hud').textContent = 'ready';
+        const vo = document.getElementById('vo');
+        const play = document.getElementById('play');
+        const restart = document.getElementById('restart');
+        const cc = document.getElementById('cc');
+        const clock = document.getElementById('clock');
+        const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        play.addEventListener('click', () => {
+          if (vo.paused) { window.releaseT?.(); vo.play(); play.textContent = '❚❚ pause'; }
+          else { vo.pause(); play.textContent = '▶ play'; }
+        });
+        restart.addEventListener('click', () => {
+          window.releaseT?.(); vo.currentTime = 0; vo.play(); play.textContent = '❚❚ pause';
+        });
+        cc.addEventListener('click', () => {
+          const on = window.__overlay?.toggleCaptions?.();
+          cc.style.opacity = on ? '1' : '0.45';
+        });
+        setInterval(() => {
+          clock.textContent = `${fmt(vo.currentTime || 0)} / ${fmt(vo.duration || 114.56)}`;
+        }, 250);
+      })
+      .catch((e) => {
+        window.__filmError = String(e && e.stack || e);
+        document.getElementById('hud').textContent = 'ERR ' + e;
+        console.error(e);
+      });
+  </script>
+</body>
+</html>

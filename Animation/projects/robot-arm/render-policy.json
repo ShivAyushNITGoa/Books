@@ -1,0 +1,8 @@
+{
+  "mode": "preview-only",
+  "render": "forbidden",
+  "reason": "user said: 'dont render until i say' — preview and browser QA only until explicit approval",
+  "delivery": "voiceover.wav @1.1x (voice-16), mixed in-browser",
+  "durationSeconds": 114.56,
+  "fps": 30
+}

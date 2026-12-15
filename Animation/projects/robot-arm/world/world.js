@@ -1,0 +1,677 @@
+// robot-arm — the 3D world: progressive arm build (reveals never show the
+// whole arm — camera stays close until the pull-back), props, lights, gags.
+
+import * as THREE from '../../../engine/vendor/three.module.js';
+import {
+  PAL, textTexture, gridTexture, backdropTexture, metalTexture,
+  shadowTexture, gearTexture, logoTexture,
+} from './art.js';
+
+const D2R = Math.PI / 180;
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const easeOutBack = (x) => {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const easeInOut = (x) => x * x * (3 - 2 * x);
+const win = (t, a, b) => clamp01((t - a) / (b - a));
+
+// reveal times (seconds)
+const R = {
+  base: 3.15, papers: 4.9, shoulder: 9.6, frame: 15.1,
+  motorA: 17.3, motorB: 18.1, elbow: 19.95,
+  forearm: 28.15, gears: 31.95, bearing: 33.6,
+  wrist: 37.8, ball: 47.1, fingerL: 50.35, fingerR: 51.05, gripMotor: 51.75,
+  cube: 54.5, controller: 58.85, wires: 61.3, sensors: 62.3,
+  brain: 67.7, battery: 71.6,
+  covers: [74.3, 75.6, 77.0],
+  reachBolt: 79.64, tagS: 13.4, tagE: 21.0, tagW: 39.5, tagG: 52.5,
+  logo: 109.85,
+};
+
+export async function createWorld() {
+  const root = new THREE.Group();
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#0a1120');
+  scene.fog = new THREE.Fog('#0a1120', 16, 34);
+  scene.add(root);
+
+  // ---------- textures / materials ----------
+  const texGrid = gridTexture();
+  const texBack = backdropTexture();
+  const texMetal = metalTexture();
+  const texMetalGold = metalTexture('#d9a13c', '#9a6f22');
+  const texMetalRed = metalTexture('#c25034', '#8a3520');
+  const texShadow = shadowTexture();
+  const texGear = gearTexture();
+  const logoTex = await logoTexture('assets/logo-circle.png');
+
+  const matSteel = new THREE.MeshPhongMaterial({ color: '#aab6cb', map: texMetal, shininess: 55, specular: '#e8eef8' });
+  const matDark = new THREE.MeshPhongMaterial({ color: PAL.gunmetal, shininess: 35, specular: '#93a3c0' });
+  const matGold = new THREE.MeshPhongMaterial({ color: '#e8b44a', map: texMetalGold, shininess: 65, specular: '#fff3d0' });
+  const matRed = new THREE.MeshPhongMaterial({ color: '#d1583a', map: texMetalRed, shininess: 55, specular: '#ffd9cc' });
+  const matRubber = new THREE.MeshPhongMaterial({ color: '#22262f', shininess: 8 });
+  const matCream = new THREE.MeshPhongMaterial({ color: PAL.cream, shininess: 25 });
+
+  // ---------- static set ----------
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(40, 40),
+    new THREE.MeshPhongMaterial({ map: texGrid, shininess: 4 }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.9;
+  root.add(floor);
+
+  const backdrop = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 18),
+    new THREE.MeshBasicMaterial({ map: texBack, fog: false }),
+  );
+  backdrop.position.set(1.5, 4.5, -7.5);
+  root.add(backdrop);
+
+  // table (top at y=0)
+  const table = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 2.8), matDark);
+  top.position.set(1.5, -0.07, 0);
+  table.add(top);
+  for (const lx of [-1.1, 4.1]) {
+    for (const lz of [-1.15, 1.15]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.76, 10), matDark);
+      leg.position.set(lx, -0.52, lz);
+      table.add(leg);
+    }
+  }
+  root.add(table);
+
+  function contactShadow(x, z, s) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(s, s),
+      new THREE.MeshBasicMaterial({ map: texShadow, transparent: true, depthWrite: false }),
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, 0.005, z);
+    m.renderOrder = 1;
+    root.add(m);
+    return m;
+  }
+  contactShadow(0, 0, 2.6);
+  contactShadow(2.75, 0, 1.4); // controller zone
+  contactShadow(3.62, 0, 1.2); // battery zone
+  contactShadow(2.95, 0, 0.8); // reach bolt
+
+  // ---------- lights ----------
+  const hemi = new THREE.HemisphereLight('#46597f', '#141a26', 0.62);
+  scene.add(hemi);
+  const key = new THREE.DirectionalLight('#ffe8c4', 1.18);
+  key.position.set(5, 8, 6);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight('#7fa8ff', 0.38);
+  fill.position.set(-5, 3, -2);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight('#f2b138', 0.55);
+  rim.position.set(-2, 6, -7);
+  scene.add(rim);
+  const spot = new THREE.SpotLight('#fff6e0', 0, 30, 0.42, 0.45, 1.2);
+  spot.position.set(1.2, 9, 2.5);
+  spot.target.position.set(0.8, 1, 0);
+  scene.add(spot, spot.target);
+
+  // ---------- helpers ----------
+  const pops = []; // {obj, rt, base:Vector3, drop}
+  function reveal(obj, rt, { drop = 0, baseScale = 1 } = {}) {
+    obj.visible = false;
+    pops.push({ obj, rt, baseScale, drop });
+    root.add(obj);
+    return obj;
+  }
+  function mesh(geo, mat, x = 0, y = 0, z = 0) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    return m;
+  }
+
+  // ---------- ARM hierarchy ----------
+  // base (static pedestal)
+  const baseG = new THREE.Group();
+  const baseCyl = mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.5, 28), matSteel, 0, 0.25, 0);
+  const baseRing = mesh(new THREE.TorusGeometry(0.98, 0.07, 10, 40), matGold, 0, 0.52, 0);
+  baseRing.rotation.x = Math.PI / 2;
+  const basePlate = mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.1, 28), matDark, 0, 0.05, 0);
+  baseG.add(baseCyl, baseRing, basePlate);
+  reveal(baseG, R.base, { drop: 2.6 });
+
+  // yaw (shoulder turntable)
+  const yawG = new THREE.Group();
+  yawG.position.set(0, 0.57, 0);
+  root.add(yawG);
+  const shoulderDisc = mesh(new THREE.CylinderGeometry(0.66, 0.72, 0.3, 24), matGold, 0, 0, 0);
+  reveal(shoulderDisc, R.shoulder, { drop: 1.4 });
+  yawG.add(shoulderDisc);
+
+  // shoulder pitch -> upper arm -> elbow -> forearm -> wrist -> gripper
+  const pitchG = new THREE.Group();
+  pitchG.position.set(0, 0.16, 0);
+  yawG.add(pitchG);
+
+  const upperG = new THREE.Group();
+  pitchG.add(upperG);
+  const upperBeam = mesh(new THREE.BoxGeometry(0.42, 1.9, 0.56), matSteel, 0, 1.0, 0);
+  const upperRail = mesh(new THREE.BoxGeometry(0.1, 1.7, 0.62), matRed, 0.26, 1.0, 0);
+  const frameG = new THREE.Group();
+  frameG.add(upperBeam, upperRail);
+  reveal(frameG, R.frame, { drop: 1.8 });
+  upperG.add(frameG);
+
+  const motorA = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.5, 16), matDark, 0, 0.35, 0);
+  motorA.rotation.z = Math.PI / 2;
+  reveal(motorA, R.motorA, { drop: 0.8 });
+  upperG.add(motorA);
+  const motorB = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.46, 16), matDark, 0, 1.75, 0);
+  motorB.rotation.z = Math.PI / 2;
+  reveal(motorB, R.motorB, { drop: 0.8 });
+  upperG.add(motorB);
+
+  const elbowG = new THREE.Group();
+  elbowG.position.set(0, 1.97, 0);
+  upperG.add(elbowG);
+  const elbowDisc = mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.44, 20), matGold, 0, 0, 0);
+  elbowDisc.rotation.x = Math.PI / 2;
+  reveal(elbowDisc, R.elbow, { drop: 0.9 });
+  elbowG.add(elbowDisc);
+  const elbowCapL = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 14), matRed, 0, 0, 0.27);
+  elbowCapL.rotation.x = Math.PI / 2;
+  reveal(elbowCapL, R.elbow, { drop: 0.9 });
+  elbowG.add(elbowCapL);
+
+  const foreG = new THREE.Group();
+  elbowG.add(foreG);
+  const foreBeam = mesh(new THREE.BoxGeometry(1.5, 0.36, 0.44), matSteel, 0.78, 0, 0);
+  const foreRail = mesh(new THREE.BoxGeometry(1.3, 0.1, 0.5), matGold, 0.72, -0.2, 0);
+  const foreG2 = new THREE.Group();
+  foreG2.add(foreBeam, foreRail);
+  reveal(foreG2, R.forearm, { drop: 1.2 });
+  foreG.add(foreG2);
+
+  // gears + bearing on the forearm (close-up scene)
+  const gearGrp = new THREE.Group();
+  const gear1 = mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 24), new THREE.MeshPhongMaterial({ map: texGear, shininess: 40 }), 0.5, 0.24, 0);
+  gear1.rotation.x = Math.PI / 2;
+  const gear2 = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.08, 24), new THREE.MeshPhongMaterial({ map: texGear, shininess: 40 }), 0.86, 0.24, 0);
+  gear2.rotation.x = Math.PI / 2;
+  gearGrp.add(gear1, gear2);
+  reveal(gearGrp, R.gears, { drop: 0.5 });
+  foreG.add(gearGrp);
+
+  const bearing = mesh(new THREE.TorusGeometry(0.3, 0.06, 10, 32), matCream, 1.42, 0, 0);
+  bearing.rotation.y = Math.PI / 2;
+  reveal(bearing, R.bearing, { drop: 0.4 });
+  foreG.add(bearing);
+
+  // wrist
+  const wristG = new THREE.Group();
+  wristG.position.set(1.6, 0, 0);
+  foreG.add(wristG);
+  const wristDisc = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.34, 18), matRed, 0, 0, 0);
+  wristDisc.rotation.z = Math.PI / 2;
+  reveal(wristDisc, R.wrist, { drop: 0.6 });
+  wristG.add(wristDisc);
+  const wristPlate = mesh(new THREE.BoxGeometry(0.14, 0.4, 0.4), matSteel, 0.2, 0, 0);
+  reveal(wristPlate, R.wrist, { drop: 0.6 });
+  wristG.add(wristPlate);
+
+  // gripper (palm + 2 fingers + micro motor)
+  const gripG = new THREE.Group();
+  gripG.position.set(0.3, 0, 0);
+  wristG.add(gripG);
+  const palm = mesh(new THREE.BoxGeometry(0.24, 0.5, 0.44), matDark, 0.1, 0, 0);
+  reveal(palm, R.fingerL, { drop: 0.4 });
+  gripG.add(palm);
+  const gMotor = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.3, 12), matGold, 0.1, 0, 0);
+  gMotor.rotation.x = Math.PI / 2;
+  reveal(gMotor, R.gripMotor, { drop: 0.3 });
+  gripG.add(gMotor);
+
+  function finger(sign) {
+    const fg = new THREE.Group();
+    fg.position.set(0.24, sign * 0.2, 0);
+    const f1 = mesh(new THREE.BoxGeometry(0.5, 0.1, 0.16), matSteel, 0.25, 0, 0);
+    const pad = mesh(new THREE.BoxGeometry(0.2, 0.12, 0.18), matRubber, 0.45, -sign * 0.04, 0);
+    fg.add(f1, pad);
+    gripG.add(fg);
+    return fg;
+  }
+  const fingerL = finger(1);   // opens by rotating +z
+  const fingerR = finger(-1);  // opens by rotating -z
+  reveal(fingerL, R.fingerL, { drop: 0.35 });
+  reveal(fingerR, R.fingerR, { drop: 0.35 });
+
+  // ---------- props ----------
+  // papers (paperweight gag)
+  const papers = new THREE.Group();
+  for (let i = 0; i < 4; i++) {
+    const p = mesh(new THREE.BoxGeometry(0.7, 0.03, 0.52), matCream, (i % 2) * 0.06, 0.55 + i * 0.035, (i % 2) * -0.05);
+    p.rotation.y = (i - 1.5) * 0.16;
+    papers.add(p);
+  }
+  reveal(papers, R.papers, { drop: 2.2 });
+
+  // floating ball (grab-fail gag)
+  const ball = mesh(new THREE.SphereGeometry(0.17, 20, 16), matRed, 2.45, 1.9, 0.15);
+  reveal(ball, R.ball, { drop: 0.5 });
+
+  // demo cube (gripper picks things up)
+  const cube = mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), matGold, 2.62, 1.78, 0);
+  cube.rotation.y = 0.5;
+  reveal(cube, R.cube, { drop: 0.8 });
+
+  // reach bolt (final test object)
+  const reachBolt = new THREE.Group();
+  const boltBody = mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.5, 6), matSteel, 0, 0.25, 0);
+  const boltHead = mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.1, 6), matGold, 0, 0.55, 0);
+  reachBolt.add(boltBody, boltHead);
+  reachBolt.position.set(2.95, 0, 0);
+  reveal(reachBolt, R.reachBolt, { drop: 0.6 });
+
+  // controller box
+  const ctrl = new THREE.Group();
+  const ctrlBody = mesh(new THREE.BoxGeometry(0.9, 0.62, 0.7), matDark, 0, 0.31, 0);
+  const ctrlFace = mesh(new THREE.BoxGeometry(0.86, 0.5, 0.05), matSteel, 0, 0.33, 0.36);
+  const led1 = mesh(new THREE.BoxGeometry(0.1, 0.08, 0.04), new THREE.MeshBasicMaterial({ color: '#4dff88' }), -0.25, 0.45, 0.39);
+  const led2 = mesh(new THREE.BoxGeometry(0.1, 0.08, 0.04), new THREE.MeshBasicMaterial({ color: PAL.gold }), -0.1, 0.45, 0.39);
+  const ctrlLid = new THREE.Group();
+  ctrlLid.position.set(0, 0.62, -0.35);
+  const lid = mesh(new THREE.BoxGeometry(0.9, 0.06, 0.7), matGold, 0, 0, 0.35);
+  ctrlLid.add(lid);
+  ctrl.add(ctrlBody, ctrlFace, led1, led2, ctrlLid);
+  ctrl.position.set(2.75, 0, 0.15);
+  reveal(ctrl, R.controller, { drop: 1.1 });
+
+  // brain (gag inside controller)
+  const brain = new THREE.Group();
+  const brainMat = new THREE.MeshPhongMaterial({ color: '#e88ba8', shininess: 20 });
+  brain.add(mesh(new THREE.SphereGeometry(0.24, 18, 14), brainMat, 0, 0, 0));
+  brain.add(mesh(new THREE.SphereGeometry(0.15, 14, 10), brainMat, 0.16, 0.1, 0.05));
+  brain.add(mesh(new THREE.SphereGeometry(0.14, 14, 10), brainMat, -0.15, 0.12, -0.03));
+  brain.add(mesh(new THREE.SphereGeometry(0.13, 14, 10), brainMat, 0.02, -0.14, 0.1));
+  brain.position.set(2.75, 0.95, 0.15);
+  reveal(brain, R.brain, { drop: 0.4 });
+
+  // battery
+  const batt = new THREE.Group();
+  const battBody = mesh(new THREE.BoxGeometry(0.72, 0.5, 0.46), matRed, 0, 0.25, 0);
+  const battTop = mesh(new THREE.BoxGeometry(0.6, 0.07, 0.36), matDark, 0, 0.52, 0);
+  const battLed = mesh(new THREE.BoxGeometry(0.34, 0.05, 0.05), new THREE.MeshBasicMaterial({ color: '#4dff88' }), 0, 0.38, 0.24);
+  batt.add(battBody, battTop, battLed);
+  batt.position.set(3.7, 0, -0.1);
+  reveal(batt, R.battery, { drop: 1.0 });
+
+  // wires: joints -> controller
+  const wireGrp = new THREE.Group();
+  const wireCurves = [];
+  const wireMats = [
+    new THREE.MeshPhongMaterial({ color: '#e4572e', shininess: 30 }),
+    new THREE.MeshPhongMaterial({ color: '#f2b138', shininess: 30 }),
+    new THREE.MeshPhongMaterial({ color: '#7fa8ff', shininess: 30 }),
+    new THREE.MeshPhongMaterial({ color: '#4dff88', shininess: 30 }),
+  ];
+  const wireStarts = [
+    [0.3, 1.4, 0.34], [0.5, 2.75, 0.3], [1.7, 2.2, 0.25], [0.4, 0.7, 0.5],
+  ];
+  const wireEnd = [2.75, 0.55, 0.45];
+  wireStarts.forEach((s, i) => {
+    const mid = [(s[0] + wireEnd[0]) / 2 + 0.2, s[1] * 0.55 + 0.4, s[2] + 0.5 + i * 0.12];
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(...s), new THREE.Vector3(...mid), new THREE.Vector3(...wireEnd),
+    ]);
+    wireCurves.push(curve);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.035, 8), wireMats[i]);
+    tube.visible = false;
+    wireGrp.add(tube);
+    pops.push({ obj: tube, rt: R.wires + i * 0.35, baseScale: 1, drop: 0 });
+  });
+  root.add(wireGrp);
+  // signal pulses
+  const pulses = [];
+  for (let i = 0; i < 8; i++) {
+    const p = mesh(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? PAL.gold : '#4dff88' }));
+    p.visible = false;
+    wireGrp.add(p);
+    pulses.push(p);
+  }
+
+  // sensor dots on joints
+  const sensors = [];
+  for (const [x, y, z] of [[0.5, 1.0, 0.32], [0.4, 2.75, 0.24], [1.62, 2.1, 0.22]]) {
+    const s = mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#4dff88' }), x, y, z);
+    reveal(s, R.sensors, { drop: 0.2 });
+    sensors.push(s);
+  }
+
+  // protective covers (armor panels)
+  const coverSpecs = [
+    { geo: new THREE.BoxGeometry(0.12, 1.5, 0.6), mat: matGold, pos: [-0.3, 1.0, 0], parent: upperG, rt: R.covers[0] },
+    { geo: new THREE.BoxGeometry(1.1, 0.1, 0.52), mat: matRed, pos: [0.7, 0.24, 0], parent: foreG, rt: R.covers[1] },
+    { geo: new THREE.CylinderGeometry(1.08, 1.14, 0.24, 28, 1, true), mat: matGold, pos: [0, 0.16, 0], parent: root, rt: R.covers[2] },
+  ];
+  for (const cs of coverSpecs) {
+    const m = mesh(cs.geo, cs.mat, ...cs.pos);
+    if (cs.parent === root) reveal(m, cs.rt, { drop: 0.5 });
+    else {
+      reveal(m, cs.rt, { drop: 0.5 });
+      cs.parent.add(m);
+      // remove from root double-add
+      root.remove(m);
+    }
+  }
+
+  // 3D labels (persistent build-up tags)
+  function tag(text, pos, rt, worldW = 0.82) {
+    const { tex, worldW: w, worldH: h } = textTexture(text, { worldW });
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }),
+    );
+    m.position.set(...pos);
+    m.renderOrder = 5;
+    reveal(m, rt, { drop: 0.4 });
+    return m;
+  }
+  const tags = [
+    tag('SHOULDER', [0, 1.5, 0.4], R.tagS),
+    tag('ELBOW', [0.3, 3.05, 0.4], R.tagE),
+    tag('WRIST', [1.3, 3.1, 0.4], R.tagW),
+    tag('GRIPPER', [2.2, 2.75, 0.4], R.tagG),
+  ];
+
+  // outro logo plane
+  const logoPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.6, 2.6),
+    new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, depthWrite: false }),
+  );
+  logoPlane.position.set(0, 2.5, 0.2);
+  logoPlane.renderOrder = 6;
+  reveal(logoPlane, R.logo, { drop: 0.5 });
+
+  // ---------- animation state ----------
+  const st = {
+    yaw: 0, pitch: 0, elbow: -22 * D2R, wristRoll: 0, wristPitch: 0,
+    fingerOpen: 0.28, // 0 closed .. 1 open
+    noodle: 0, lid: 0, brainPulse: 0, ledBlink: 0,
+    boltHeld: false, ballDrift: 0, cubeState: 'air', cubeY: 1.78,
+  };
+
+  function update(t) {
+    // ---- reveal pops ----
+    for (const p of pops) {
+      const on = t >= p.rt;
+      p.obj.visible = on;
+      if (!on) continue;
+      const u = clamp01((t - p.rt) / 0.5);
+      const s = p.baseScale * easeOutBack(u);
+      p.obj.scale.setScalar(Math.max(0.001, s));
+      if (p.drop) {
+        const du = easeOutCubic(clamp01((t - p.rt) / 0.45));
+        p.obj.position.y = (p.baseY ?? p.obj.userData.baseY ?? (p.obj.userData.baseY = p.obj.position.y)) + p.drop * (1 - du);
+      }
+    }
+
+    // ---- joint choreography by scene windows ----
+    // scene3 (9.24-13.17): turntable left/right
+    if (t >= 9.6 && t < 14.86) {
+      const u = win(t, 9.6, 14.6);
+      st.yaw = (45 * Math.sin(u * Math.PI * 2.2)) * D2R;
+    } else if (t >= 14.86 && t < 84.12) {
+      st.yaw *= 0.9; // settle
+      if (t >= 14.86) st.yaw = 0;
+    }
+    // scene7-8 (19.69-27.91): elbow bend + noodle
+    if (t >= 19.95 && t < 24.28) {
+      const u = win(t, 19.95, 24.2);
+      st.elbow = (-22 - 58 * Math.sin(u * Math.PI)) * D2R;
+    } else if (t >= 24.28 && t < 27.91) {
+      const u = win(t, 24.28, 27.91);
+      st.noodle = Math.sin(u * Math.PI);
+      st.elbow = (-22 - 26 * Math.sin(u * Math.PI * 3) * Math.sin(u * Math.PI)) * D2R;
+      st.pitch = 9 * Math.sin(u * Math.PI * 2.4) * D2R;
+    } else if (t >= 27.91) {
+      st.noodle = 0;
+      st.pitch *= 0.9;
+      st.elbow = -22 * D2R;
+    }
+    // scene12-13 (38.95-47.02): wrist rotate + tilt
+    if (t >= 38.95 && t < 47.02) {
+      const u = win(t, 38.95, 47.0);
+      st.wristRoll = (90 * Math.sin(u * Math.PI * 2.5)) * D2R;
+      st.wristPitch = (24 * Math.sin(u * Math.PI * 4)) * D2R;
+    } else if (t >= 47.02 && t < 50.05) {
+      st.wristRoll *= 0.92; st.wristPitch *= 0.92;
+    }
+    // scene14 (47.02-50.05): ball drifts up out of reach
+    if (t >= 47.3) {
+      st.ballDrift = t < 50.05 ? win(t, 47.3, 50.0) : 1;
+    }
+    // scene16 (54.97-58.53): pinch + pick up cube
+    if (t >= 54.97 && t < 58.53) {
+      const u = win(t, 54.97, 58.5);
+      st.fingerOpen = u < 0.35 ? 0.9 * Math.abs(Math.sin(u * Math.PI * 2.6))
+        : u < 0.6 ? 0.9
+        : Math.max(0.06, 0.9 - (u - 0.6) * 2.6);
+      st.cubeState = u >= 0.62 && u < 0.93 ? 'held' : u >= 0.93 ? 'fall' : 'air';
+    } else if (t >= 58.53 && t < 61.05) {
+      st.fingerOpen = 0.5;
+      st.cubeState = t < 59.4 ? 'fall' : 'rest';
+    } else if (t >= 61.05) {
+      st.cubeState = 'rest';
+      if (t < 84.12) st.fingerOpen = 0.5;
+    }
+    // scene19 (67.5-71.37): lid opens, brain pops
+    st.lid = t >= 67.7 && t < 71.37 ? easeInOut(win(t, 67.7, 68.4)) * (t > 71.0 ? 0.3 : 1)
+      : t >= 71.37 && t < 72.2 ? 1 - easeInOut(win(t, 71.37, 72.2)) : 0;
+    st.brainPulse = t >= 67.7 && t < 71.37 ? 1 + 0.08 * Math.sin(t * 9) : 1;
+    // scene20+: battery LED blink
+    st.ledBlink = t >= 72.0 ? (Math.sin(t * 7) > 0 ? 1 : 0.25) : 1;
+    led2.material.color.setHex(st.ledBlink > 0.6 ? 0xf2b138 : 0x664411);
+    batt.children[2].material.color.setHex(t >= 72 && Math.sin(t * 6) > -0.2 ? 0x4dff88 : 0x14532d);
+
+    // scene24 dark lead-in: neutral pose; scene25 (86.37+): quick-cut demos
+    if (t >= 84.12 && t < 86.37) {
+      st.fingerOpen = 0.5; st.wristRoll = 0; st.wristPitch = 0;
+      st.elbow = -22 * D2R; st.yaw = 0; st.pitch = 0;
+    }
+    if (t >= 86.37 && t < 91.16) {
+      const u = win(t, 86.37, 91.16);
+      st.fingerOpen = 0.5; st.wristRoll = 0; st.wristPitch = 0;
+      st.elbow = -22 * D2R; st.yaw = 0; st.pitch = 0;
+      if (u < 0.25) { // fingers open
+        const q = win(t, 86.37, 87.57);
+        st.fingerOpen = 0.15 + 0.85 * Math.sin(q * Math.PI);
+      } else if (u < 0.5) { // wrist turns
+        const q = win(t, 87.57, 88.77);
+        st.wristRoll = (140 * Math.sin(q * Math.PI)) * D2R;
+      } else if (u < 0.75) { // elbow bends
+        const q = win(t, 88.77, 89.97);
+        st.elbow = (-22 - 60 * Math.sin(q * Math.PI)) * D2R;
+      } else { // shoulder rotates
+        const q = win(t, 89.97, 91.16);
+        st.yaw = (70 * Math.sin(q * Math.PI)) * D2R;
+      }
+    }
+    // scene26 (91.16-94.86): reach, grab, lift
+    if (t >= 91.16 && t < 94.86) {
+      const u = win(t, 91.16, 94.86);
+      const down = easeInOut(clamp01(u / 0.5));
+      const lift = easeInOut(clamp01((u - 0.6) / 0.4));
+      st.yaw = (-6 * down + 6 * lift) * D2R;
+      st.pitch = (-42 * down + 26 * lift) * D2R;
+      st.elbow = (-22 + 15 * down - 6 * lift) * D2R;
+      st.wristPitch = (16 * down - 12 * lift) * D2R;
+      st.wristRoll = 0;
+      st.fingerOpen = u < 0.5 ? 0.75 : u < 0.58 ? 0.75 - (u - 0.5) * 12 : 0.05;
+      st.boltHeld = u >= 0.56;
+    } else if (t >= 94.86) {
+      // hold lifted pose through reveal/recap
+      const u = clamp01((t - 94.86) / 1.2);
+      st.yaw = 0; st.wristRoll = 0; st.wristPitch = 0;
+      st.pitch = (-16) * D2R * u;
+      st.elbow = (-22 - 8) * D2R * u;
+      st.fingerOpen = 0.05;
+      st.boltHeld = true;
+    }
+
+    // ---- apply joints ----
+    yawG.rotation.y = st.yaw;
+    pitchG.rotation.z = st.pitch;
+    elbowG.rotation.z = st.elbow;
+    // noodle wobble (extra squish on upper arm)
+    if (st.noodle > 0) {
+      const w = st.noodle;
+      upperG.rotation.z = 7 * w * Math.sin(t * 14) * D2R;
+      foreG.rotation.z = 9 * w * Math.sin(t * 11 + 1) * D2R;
+      upperG.scale.y = 1 - 0.06 * w * Math.sin(t * 16);
+    } else {
+      upperG.rotation.z = 0;
+      foreG.rotation.z = 0;
+      upperG.scale.y = 1;
+    }
+    // elbow rotation: elbowG rotates relative to upper arm; rest pose = st.elbow
+    // (set above — but rest for wrist world tilt comes from elbow only)
+    wristG.rotation.z = st.wristPitch;
+    wristG.rotation.x = st.wristRoll;
+    fingerL.rotation.z = -st.fingerOpen * 0.5;
+    fingerR.rotation.z = st.fingerOpen * 0.5;
+
+    // gears spin (alive after reveal)
+    if (t >= R.gears) {
+      const spin = t < 37.6 ? 6 : 1.6;
+      gear1.rotation.y = t * spin;
+      gear2.rotation.y = -t * spin * 1.5;
+    }
+
+    // ball drift
+    ball.position.y = 1.9 + st.ballDrift * 1.3;
+    ball.position.x = 2.45 + st.ballDrift * 0.5;
+    ball.rotation.z = st.ballDrift * 2;
+
+    // cube: air (above) / held (at gripper) / rest (on table)
+    if (st.cubeState === 'air') {
+      cube.position.set(2.62, 1.78 + 0.04 * Math.sin(t * 2.2), 0);
+    } else if (st.cubeState === 'held') {
+      const wp = new THREE.Vector3(0.62, 0, 0);
+      gripG.localToWorld(wp);
+      cube.position.copy(wp);
+      cube.rotation.y = t * 1.5;
+    } else if (st.cubeState === 'fall') {
+      const u = win(t, 58.3, 59.1);
+      const start = cube.position.clone();
+      cube.position.y = Math.max(0.16, start.y - 6 * u * u);
+      if (u >= 1) cube.position.y = 0.16;
+    } else {
+      cube.position.y = 0.16;
+    }
+
+    // reach bolt: held -> parented to gripper
+    if (st.boltHeld && reachBolt.parent === root) {
+      reachBolt.attach ? reachBolt.attach(gripG) : gripG.add(reachBolt);
+      reachBolt.position.set(0.62, -0.1, 0);
+    }
+
+    // lid + brain
+    ctrlLid.rotation.x = -st.lid * 1.9;
+    brain.visible = t >= R.brain && t < 72.4;
+    brain.scale.setScalar(Math.max(0.001, easeOutBack(clamp01((t - R.brain) / 0.5))) * st.brainPulse);
+    if (brain.visible) {
+      const u = clamp01((t - R.brain) / 0.5);
+      brain.position.y = 0.95 + (1 - easeOutBack(u)) * 0.4;
+    }
+
+    // sensors blink
+    sensors.forEach((s, i) => {
+      if (s.visible) s.material.color.setHex(Math.sin(t * 8 + i * 2) > 0 ? 0x4dff88 : 0x0f5132);
+    });
+
+    // wire pulses travel after wires exist
+    pulses.forEach((p, i) => {
+      const on = t >= R.wires + 1.2;
+      p.visible = on;
+      if (!on) return;
+      const ci = i % wireCurves.length;
+      const speed = t < 71.37 ? 0.35 : 0.2;
+      const u = (t * speed + i * 0.13) % 1;
+      p.position.copy(wireCurves[ci].getPoint(u));
+      const dim = t >= 79.64 && t < 94.86 ? 0.6 : 1;
+      p.scale.setScalar(dim * (0.8 + 0.4 * Math.sin(t * 10 + i)));
+    });
+
+    // lights: darkness + spotlight for the final test, restore at reveal
+    if (t >= 79.64 && t < 96.45) {
+      const dim = t < 84.12 ? win(t, 79.64, 84.12) : t < 94.86 ? 1 : 1 - win(t, 94.86, 96.45);
+      hemi.intensity = 0.62 - 0.46 * dim;
+      key.intensity = 1.18 - 0.95 * dim;
+      fill.intensity = 0.38 - 0.26 * dim;
+      rim.intensity = 0.55 - 0.4 * dim;
+      spot.intensity = 2.4 * dim;
+    } else {
+      hemi.intensity = 0.62; key.intensity = 1.18;
+      fill.intensity = 0.38; rim.intensity = 0.55; spot.intensity = 0;
+    }
+
+    // tags face the camera (yaw only)
+    for (const tg of tags) {
+      if (!tg.visible) continue;
+      tg.rotation.y = Math.atan2(cameraRef.x - tg.position.x, cameraRef.z - tg.position.z);
+    }
+    // logo faces front (camera front at outro)
+    logoPlane.rotation.y = 0;
+  }
+
+  // camera position ref for billboards (set by film each frame)
+  const cameraRef = new THREE.Vector3(2, 3, 4);
+
+  function setCameraRef(v) { cameraRef.copy(v); }
+
+  function stats() {
+    let meshes = 0, tris = 0;
+    root.traverse((o) => {
+      if (o.isMesh) {
+        meshes++;
+        const g = o.geometry;
+        if (g && g.index) tris += g.index.count / 3;
+        else if (g && g.attributes.position) tris += g.attributes.position.count / 3;
+      }
+    });
+    return { meshes, triangles: Math.round(tris), revealParts: pops.length };
+  }
+
+  function vis() {
+    const out = {};
+    root.traverse((o) => {
+      if (o.isMesh && o.name) out[o.name] = o.visible;
+    });
+    // named summary
+    out._base = baseG.visible;
+    out._shoulder = shoulderDisc.visible;
+    out._frame = frameG.visible;
+    out._elbow = elbowDisc.visible;
+    out._forearm = foreG2.visible;
+    out._wrist = wristDisc.visible;
+    out._gripper = fingerL.visible && fingerR.visible;
+    out._controller = ctrl.visible;
+    out._battery = batt.visible;
+    out._logo = logoPlane.visible;
+    out._brain = brain.visible;
+    out._boltHeld = st.boltHeld;
+    return out;
+  }
+
+  return {
+    root,
+    scene,
+    update,
+    setCameraRef,
+    stats,
+    vis,
+    state: st,
+    _internals: { yawG, pitchG, elbowG, wristG, gripG, tags, logoPlane, ctrl, batt, reachBolt },
+  };
+}
