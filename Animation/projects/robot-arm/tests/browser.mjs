@@ -47,6 +47,9 @@ try {
     out.vis.push({ t: c.t, sample: { ...c.expect } });
   }
 
+  // fingers must be ON the gripper (regression: reveal() used to strand them)
+  out.fingers = await page.evaluate(() => { window.setT(57); return window.__fingerWorld(); });
+
   // camera audit through the window
   out.auditFails = await page.evaluate(() => {
     const fails = [];
@@ -138,6 +141,7 @@ try {
     && out.popProbe.snap === 'SNAP!'
     && out.wipeProbe !== null
     && out.endCard.end === true
+    && out.fingers.every((f) => f.x > 1.2 && f.x < 3.4)
     && out.meshCount >= 40
     && out.texCount >= 8;
 } catch (e) {

@@ -125,6 +125,27 @@ export async function boot() {
     });
     return out;
   };
+  window.__fingerWorld = () => {
+    world.root.updateMatrixWorld(true);
+    const v = new THREE.Vector3();
+    const g = world._internals.gripG;
+    return ['fingerL', 'fingerR'].map((k) => {
+      const f = world._internals[k];
+      f.getWorldPosition(v);
+      const chain = [];
+      for (let o = f; o; o = o.parent) {
+        chain.push(o === world.root ? 'root'
+          : o === g ? 'gripG'
+          : o === world._internals.wristG ? 'wristG'
+          : o === world._internals.elbowG ? 'elbowG'
+          : o === world._internals.pitchG ? 'pitchG'
+          : o.type);
+      }
+      return { x: +v.x.toFixed(2), y: +v.y.toFixed(2), z: +v.z.toFixed(2),
+        local: [+f.position.x.toFixed(2), +f.position.y.toFixed(2), +f.position.z.toFixed(2)],
+        chain };
+    });
+  };
   window.__overlay = overlay;
   window.__filmReady = true;
   window.__filmError = null;

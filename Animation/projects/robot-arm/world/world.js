@@ -118,6 +118,49 @@ export async function createWorld() {
   pool.renderOrder = 1;
   root.add(pool);
 
+  // gold safety line on the floor around the work zone
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xf2b138 });
+  function floorLine(w, d, x, z) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.015, d), lineMat);
+    m.position.set(x, -0.892, z);
+    root.add(m);
+  }
+  floorLine(7.8, 0.1, 1.6, 2.4);
+  floorLine(7.8, 0.1, 1.6, -2.4);
+  floorLine(0.1, 4.9, -2.3, 0);
+  floorLine(0.1, 4.9, 5.5, 0);
+
+  // bench props: wrench, screwdriver, bolt pile, spare gear
+  const wrench = new THREE.Group();
+  wrench.add(mesh(new THREE.BoxGeometry(0.52, 0.05, 0.11), matSteel, 0, 0.03, 0));
+  const wHead = mesh(new THREE.TorusGeometry(0.1, 0.038, 8, 20), matSteel, 0.3, 0.03, 0);
+  wHead.rotation.x = Math.PI / 2;
+  wrench.add(wHead);
+  wrench.position.set(0.55, 0, 1.0);
+  wrench.rotation.y = 0.55;
+  root.add(wrench);
+
+  const screw = new THREE.Group();
+  const sHandle = mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.24, 12), matRed, 0, 0, 0);
+  sHandle.rotation.z = Math.PI / 2;
+  const sShaft = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.28, 8), matSteel, 0.25, 0, 0);
+  sShaft.rotation.z = Math.PI / 2;
+  screw.add(sHandle, sShaft);
+  screw.position.set(-0.65, 0.055, 0.85);
+  screw.rotation.y = -0.5;
+  root.add(screw);
+
+  const bolts = new THREE.Group();
+  bolts.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 6), matSteel, 0, 0.05, 0));
+  bolts.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 6), matGold, 0.19, 0.05, 0.1));
+  bolts.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 6), matSteel, 0.1, 0.05, -0.14));
+  bolts.position.set(2.1, 0, 0.85);
+  root.add(bolts);
+
+  const spareGear = mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 24),
+    new THREE.MeshPhongMaterial({ map: texGear, shininess: 40 }), -0.3, 0.03, -0.9);
+  root.add(spareGear);
+
   // ---------- lights ----------
   const hemi = new THREE.HemisphereLight('#46597f', '#141a26', 0.55);
   scene.add(hemi);
@@ -303,18 +346,38 @@ export async function createWorld() {
   }
   const fingerL = finger(1);   // opens by rotating +z
   const fingerR = finger(-1);  // opens by rotating -z
+  // reveal() re-parents to root — put the fingers back on the gripper after
   reveal(fingerL, R.fingerL, { drop: 0.35 });
   reveal(fingerR, R.fingerR, { drop: 0.35 });
+  gripG.add(fingerL);
+  gripG.add(fingerR);
+
+  // joint status LEDs (blink once their part exists; children ride reveal)
+  const leds = [];
+  function addLed(parent, pos, phase) {
+    const m = mesh(new THREE.SphereGeometry(0.05, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0x4dff88 }), ...pos);
+    parent.add(m);
+    leds.push({ m, phase });
+  }
+  addLed(shoulderDisc, [0.55, 0.18, 0.45], 0);
+  addLed(elbowDisc, [0.34, 0.34, 0.1], 1.1);
+  addLed(wristDisc, [0.2, 0.24, 0.24], 2.2);
+  addLed(palm, [0.13, 0.28, 0.14], 3.3);
 
   // ---------- props ----------
-  // papers (paperweight gag)
+  // papers UNDER the base — the base sits on them (classic paperweight),
+  // edge sticking out past the base plate
   const papers = new THREE.Group();
   for (let i = 0; i < 4; i++) {
-    const p = mesh(new THREE.BoxGeometry(0.7, 0.03, 0.52), matCream, (i % 2) * 0.06, 0.55 + i * 0.035, (i % 2) * -0.05);
-    p.rotation.y = (i - 1.5) * 0.16;
+    const p = mesh(new THREE.BoxGeometry(0.7, 0.022, 0.52), matCream,
+      (i % 2) * 0.05 - 0.02, 0.015 + i * 0.024, (i % 2) * -0.04);
+    p.rotation.y = (i - 1.5) * 0.14;
     papers.add(p);
   }
-  reveal(papers, R.papers, { drop: 2.2 });
+  papers.position.set(1.45, 0, 0.1);
+  papers.rotation.y = -0.18;
+  reveal(papers, R.papers, { drop: 0 });
 
   // floating ball (grab-fail gag)
   const ball = mesh(new THREE.SphereGeometry(0.17, 20, 16), matRed, 2.45, 1.9, 0.15);
@@ -437,11 +500,13 @@ export async function createWorld() {
     reveal(m, rt, { drop: 0.4 });
     return m;
   }
+  // left-column legend: clear of the arm silhouette (arm lives at x >= -0.5
+  // above the base), stacked with >= 0.65 vertical gaps so cards never overlap
   const tags = [
-    tag('SHOULDER', [0, 1.5, 0.4], R.tagS),
-    tag('ELBOW', [0.3, 3.05, 0.4], R.tagE),
-    tag('WRIST', [1.3, 3.1, 0.4], R.tagW),
-    tag('GRIPPER', [2.2, 2.75, 0.4], R.tagG),
+    tag('SHOULDER', [-1.5, 0.95, 0.35], R.tagS),
+    tag('GRIPPER', [-1.5, 1.6, 0.35], R.tagG),
+    tag('WRIST', [-1.5, 2.25, 0.35], R.tagW),
+    tag('ELBOW', [-1.5, 3.05, 0.35], R.tagE),
   ];
 
   // outro logo plane
@@ -452,6 +517,55 @@ export async function createWorld() {
   logoPlane.position.set(0, 2.5, 0.2);
   logoPlane.renderOrder = 6;
   reveal(logoPlane, R.logo, { drop: 0.5 });
+
+  // blueprint ghosts: each major part previews as a spinning gold wireframe
+  // for 0.55s before it snaps into place ("deeper design" per build step)
+  const ghosts = [];
+  const GHOST_PARTS = [
+    [baseG, R.base], [shoulderDisc, R.shoulder], [frameG, R.frame],
+    [elbowDisc, R.elbow], [foreG2, R.forearm], [wristDisc, R.wrist],
+    [fingerL, R.fingerL], [fingerR, R.fingerR],
+    [ctrl, R.controller], [batt, R.battery],
+  ];
+  for (const [obj, rt] of GHOST_PARTS) {
+    const g = obj.clone(true);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xf2b138, wireframe: true, transparent: true,
+      opacity: 0.3, depthWrite: false,
+    });
+    g.traverse((o) => { if (o.isMesh) o.material = mat; });
+    g.visible = false;
+    g.renderOrder = 4;
+    (obj.parent || root).add(g);
+    ghosts.push({ g, mat, rt, baseRotY: g.rotation.y });
+  }
+
+  // weld sparks at key attach moments
+  const SPARKS = [
+    { t0: 15.1, o: [0.15, 1.95, 0.32] },
+    { t0: 19.95, o: [0.2, 2.7, 0.32] },
+    { t0: 50.35, o: [1.95, 2.0, 0.3] },
+    { t0: 74.3, o: [0.0, 1.6, 0.4] },
+  ];
+  const SP_N = 30;
+  const spDir = [], spSpd = [];
+  for (let i = 0; i < SP_N; i++) {
+    const d = [(Math.random() - 0.5) * 2, Math.random() * 1.2 + 0.15, (Math.random() - 0.5) * 2];
+    const l = Math.hypot(...d) || 1;
+    spDir.push(d.map((v) => v / l));
+    spSpd.push(1.4 + Math.random() * 1.8);
+  }
+  const spPos = new Float32Array(SP_N * 3);
+  const spGeo = new THREE.BufferGeometry();
+  spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+  const spMat = new THREE.PointsMaterial({
+    color: 0xffd27a, size: 0.06, transparent: true, opacity: 1,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const sparks = new THREE.Points(spGeo, spMat);
+  sparks.visible = false;
+  sparks.renderOrder = 3;
+  root.add(sparks);
 
   // ---------- animation state ----------
   const st = {
@@ -476,15 +590,56 @@ export async function createWorld() {
       }
     }
 
+    // blueprint ghost previews (brighten as the real part approaches)
+    for (const gh of ghosts) {
+      const inWin = t >= gh.rt - 0.55 && t < gh.rt;
+      gh.g.visible = inWin;
+      if (inWin) {
+        const u = (t - (gh.rt - 0.55)) / 0.55;
+        gh.mat.opacity = 0.16 + 0.4 * u;
+        gh.g.rotation.y = gh.baseRotY + (t - (gh.rt - 0.55)) * 1.1;
+      }
+    }
+
+    // joint LED blink
+    for (const { m, phase } of leds) {
+      m.material.color.setHex(Math.sin(t * 4 + phase) > -0.2 ? 0x4dff88 : 0x0f5132);
+    }
+
+    // weld sparks
+    {
+      let active = null, age = 0;
+      for (const s of SPARKS) {
+        if (t >= s.t0 && t < s.t0 + 0.55) { active = s; age = t - s.t0; break; }
+      }
+      sparks.visible = !!active;
+      if (active) {
+        const arr = spGeo.attributes.position.array;
+        for (let i = 0; i < SP_N; i++) {
+          arr[i * 3] = active.o[0] + spDir[i][0] * spSpd[i] * age;
+          arr[i * 3 + 1] = active.o[1] + spDir[i][1] * spSpd[i] * age - 3.2 * age * age;
+          arr[i * 3 + 2] = active.o[2] + spDir[i][2] * spSpd[i] * age;
+        }
+        spGeo.attributes.position.needsUpdate = true;
+        spMat.opacity = 1 - age / 0.55;
+      }
+    }
+
     // prop lifecycle fixes:
-    // papers blast off when the turntable arrives (they used to intersect it)
-    if (papers.visible && t >= 9.24) {
-      const u = win(t, 9.24, 9.9);
-      papers.position.x = 2.4 * u;
-      papers.position.y = 1.8 * u * u;
-      papers.rotation.z = -u * 3.2;
-      papers.rotation.x = u * 2.1;
-      if (u >= 1) papers.visible = false;
+    // papers slide in under the base, then get yanked out when the joint starts
+    if (papers.visible) {
+      if (t < R.papers + 0.5) {
+        const u = easeOutCubic(win(t, R.papers, R.papers + 0.5));
+        papers.position.x = 2.9 - 1.45 * u;   // 2.9 -> 1.45
+        papers.rotation.y = -0.18 - 0.5 * (1 - u);
+      } else if (t >= 9.24) {
+        const u = win(t, 9.24, 9.9);
+        papers.position.x = 1.45 + 3.0 * u;   // yanked out sideways
+        papers.position.y = 0.5 * u * u;
+        papers.rotation.z = -u * 2.6;
+        papers.rotation.x = u * 1.4;
+        if (u >= 1) papers.visible = false;
+      }
     }
     // the ball floats out of frame after the grab-fail and stays gone
     if (t >= 50.6) ball.visible = false;
@@ -602,6 +757,8 @@ export async function createWorld() {
       st.elbow = (-22 - 8) * D2R * u;
       st.fingerOpen = 0.05;
       st.boltHeld = true;
+    } else {
+      st.boltHeld = false; // before the grab (also on backwards setT jumps)
     }
 
     // ---- apply joints ----
@@ -655,10 +812,16 @@ export async function createWorld() {
       cube.position.y = 0.16;
     }
 
-    // reach bolt: held -> parented to gripper
+    // reach bolt: held -> rides the gripper. attach() the BOLT onto the
+    // hand (the old code did reachBolt.attach(gripG), which re-parented the
+    // whole gripper onto the bolt and detached the hand from the arm).
     if (st.boltHeld && reachBolt.parent === root) {
-      reachBolt.attach ? reachBolt.attach(gripG) : gripG.add(reachBolt);
+      gripG.attach ? gripG.attach(reachBolt) : gripG.add(reachBolt);
       reachBolt.position.set(0.62, -0.1, 0);
+    } else if (!st.boltHeld && reachBolt.parent !== root) {
+      root.add(reachBolt); // backwards setT jump: re-home to the table
+      reachBolt.position.set(2.95, 0, 0);
+      reachBolt.rotation.set(0, 0, 0);
     }
 
     // lid + brain
@@ -757,6 +920,6 @@ export async function createWorld() {
     stats,
     vis,
     state: st,
-    _internals: { yawG, pitchG, elbowG, wristG, gripG, tags, logoPlane, ctrl, batt, reachBolt },
+    _internals: { yawG, pitchG, elbowG, wristG, gripG, tags, logoPlane, ctrl, batt, reachBolt, fingerL, fingerR },
   };
 }

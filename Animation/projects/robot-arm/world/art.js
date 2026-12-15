@@ -276,6 +276,25 @@ export function metalTexture(base = '#8f9bb3', dark = '#5d6a80') {
   }
   ctx.fillStyle = dark;
   ctx.fillRect(0, H - 26, W, 26);
+  // panel seams + stencil markings (industrial detail)
+  ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(5, 5, W - 10, H - 10);
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.5); ctx.lineTo(W, H * 0.5);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillRect(W * 0.08, H * 0.66, W * 0.34, H * 0.14);
+  ctx.fillStyle = 'rgba(245,248,255,0.7)';
+  ctx.font = 'bold 30px monospace';
+  ctx.fillText('AX-07', W * 0.11, H * 0.76);
+  ctx.font = 'bold 20px monospace';
+  ctx.fillText('ISO-4', W * 0.58, H * 0.3);
+  // rivet dots along the top seam
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  for (let x = 24; x < W - 16; x += 56) {
+    ctx.beginPath(); ctx.arc(x, H * 0.5, 4, 0, Math.PI * 2); ctx.fill();
+  }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;

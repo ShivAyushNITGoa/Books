@@ -16,27 +16,31 @@ const AIR = 1.06;      // global safety dolly-out
 export const PROBES = [
   { p: [0, 0.5, 0], from: 0 },            // drop zone (empty stage)
   { p: [0, 0.05, 0], from: 0 },           // table contact spot
+  { p: [0.9, 0.12, 1.1], from: 0 },       // wrench zone (front-right)
+  { p: [-1.0, 0.12, 0.95], from: 0 },     // screwdriver zone (front-left)
+  { p: [2.35, 0.12, 0.95], from: 0 },     // bolt pile
+  { p: [-0.35, 0.1, -0.95], from: 0 },    // spare gear (behind)
   { p: [-1.18, 0.3, 0], from: 3.08 },     // base left
   { p: [1.18, 0.3, 0], from: 3.08 },      // base right
-  { p: [0, 0.75, 0], from: 4.46, to: 9.9 }, // papers resting
+  { p: [1.75, 0.12, 0.1], from: 4.46, to: 9.9 }, // papers under the base
   { p: [0, 1.0, 0], from: 9.24 },         // shoulder disc top
-  { p: [-0.45, 1.5, 0.4], from: 13.17 },  // SHOULDER tag L
-  { p: [0.45, 1.5, 0.4], from: 13.17 },   // SHOULDER tag R
+  { p: [-1.95, 0.95, 0.35], from: 13.17 }, // SHOULDER card L (left column)
+  { p: [-1.05, 0.95, 0.35], from: 13.17 }, // SHOULDER card R
   { p: [0, 2.63, 0], from: 14.86 },       // beam top
   { p: [-0.5, 1.6, 0], from: 14.86 },     // beam side
   { p: [-0.45, 2.7, 0], from: 19.69 },    // elbow L
   { p: [0.45, 2.7, 0], from: 19.69 },     // elbow R
-  { p: [-0.15, 3.05, 0.4], from: 19.69 }, // ELBOW tag L
-  { p: [0.75, 3.05, 0.4], from: 19.69 },  // ELBOW tag R
+  { p: [-1.95, 3.05, 0.35], from: 19.69 }, // ELBOW card L
+  { p: [-1.05, 3.05, 0.35], from: 19.69 }, // ELBOW card R
   { p: [2.0, 2.5, 0], from: 24.28 },      // noodle wobble reach
   { p: [1.75, 2.15, 0], from: 27.91 },    // forearm end
   { p: [2.55, 1.4, 0], from: 37.6 },      // gripper swing low
   { p: [2.55, 2.3, 0], from: 37.6 },      // gripper swing high
-  { p: [0.85, 3.1, 0.4], from: 37.6 },    // WRIST tag L
-  { p: [1.75, 3.1, 0.4], from: 37.6 },    // WRIST tag R
+  { p: [-1.95, 2.25, 0.35], from: 37.6 }, // WRIST card L
+  { p: [-1.05, 2.25, 0.35], from: 37.6 }, // WRIST card R
   { p: [3.1, 3.35, 0.15], from: 47.02, to: 50.6 }, // ball drifting away
-  { p: [1.75, 2.75, 0.4], from: 50.05 },  // GRIPPER tag L
-  { p: [2.65, 2.75, 0.4], from: 50.05 },  // GRIPPER tag R
+  { p: [-1.95, 1.6, 0.35], from: 50.05 }, // GRIPPER card L
+  { p: [-1.05, 1.6, 0.35], from: 50.05 }, // GRIPPER card R
   { p: [2.6, 1.45, 0], from: 50.05 },     // gripper low
   { p: [2.6, 2.3, 0], from: 50.05 },      // gripper high
   { p: [2.62, 1.95, 0], from: 54.97 },    // cube in the air
