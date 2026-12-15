@@ -104,8 +104,8 @@ export async function createWorld() {
     return m;
   }
   contactShadow(0, 0, 2.6);
-  contactShadow(2.75, 0, 1.4); // controller zone
-  contactShadow(3.62, 0, 1.2); // battery zone
+  contactShadow(2.6, 0, 1.4); // controller zone
+  contactShadow(3.27, 0, 1.2); // battery zone
   contactShadow(2.95, 0, 0.8); // reach bolt
 
   // warm light pool on the floor
@@ -344,7 +344,7 @@ export async function createWorld() {
   const lid = mesh(new THREE.BoxGeometry(0.9, 0.06, 0.7), matGold, 0, 0, 0.35);
   ctrlLid.add(lid);
   ctrl.add(ctrlBody, ctrlFace, led1, led2, ctrlLid);
-  ctrl.position.set(2.75, 0, 0.15);
+  ctrl.position.set(2.6, 0, 0.15);
   reveal(ctrl, R.controller, { drop: 1.1 });
 
   // brain (gag inside controller)
@@ -354,7 +354,7 @@ export async function createWorld() {
   brain.add(mesh(new THREE.SphereGeometry(0.15, 14, 10), brainMat, 0.16, 0.1, 0.05));
   brain.add(mesh(new THREE.SphereGeometry(0.14, 14, 10), brainMat, -0.15, 0.12, -0.03));
   brain.add(mesh(new THREE.SphereGeometry(0.13, 14, 10), brainMat, 0.02, -0.14, 0.1));
-  brain.position.set(2.75, 0.95, 0.15);
+  brain.position.set(2.6, 0.95, 0.15);
   reveal(brain, R.brain, { drop: 0.4 });
 
   // battery
@@ -363,7 +363,7 @@ export async function createWorld() {
   const battTop = mesh(new THREE.BoxGeometry(0.6, 0.07, 0.36), matDark, 0, 0.52, 0);
   const battLed = mesh(new THREE.BoxGeometry(0.34, 0.05, 0.05), new THREE.MeshBasicMaterial({ color: '#4dff88' }), 0, 0.38, 0.24);
   batt.add(battBody, battTop, battLed);
-  batt.position.set(3.7, 0, -0.1);
+  batt.position.set(3.35, 0, -0.1);
   reveal(batt, R.battery, { drop: 1.0 });
 
   // wires: joints -> controller
@@ -378,7 +378,7 @@ export async function createWorld() {
   const wireStarts = [
     [0.3, 1.4, 0.34], [0.5, 2.75, 0.3], [1.7, 2.2, 0.25], [0.4, 0.7, 0.5],
   ];
-  const wireEnd = [2.75, 0.55, 0.45];
+  const wireEnd = [2.6, 0.55, 0.45];
   wireStarts.forEach((s, i) => {
     const mid = [(s[0] + wireEnd[0]) / 2 + 0.2, s[1] * 0.55 + 0.4, s[2] + 0.5 + i * 0.12];
     const curve = new THREE.CatmullRomCurve3([

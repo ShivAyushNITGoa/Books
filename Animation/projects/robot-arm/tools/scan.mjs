@@ -15,7 +15,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader'],
 });
-const page = await browser.newPage({ viewport: { width: 1440, height: 2560 } });
+const page = await browser.newPage({ viewport: { width: 1440, height: 2640 } }); // room for the player bar; film stays 1:1
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 

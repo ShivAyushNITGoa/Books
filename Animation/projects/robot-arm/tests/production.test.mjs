@@ -15,7 +15,7 @@ const choreo = await import(path.join(root, 'direction/choreography.js'));
 const shots = await import(path.join(root, 'direction/shots.js'));
 
 const { DURATION, FRAMES, FPS, VO_SECONDS, TAIL, SCENE_STARTS, SCENE_NAMES, WIPES, CHAPTERS, REVEAL_T } = timing;
-const { stateAt, auditCamera, CAM, ARM_PROBES, KEY: _K } = choreo;
+const { stateAt, auditCamera, CAM, PROBES } = choreo;
 
 test('timing contract: frames, VO + tail, scenes, wipes', () => {
   assert.equal(FPS, 30);
@@ -66,18 +66,13 @@ test('stateAt: stable, in-range, scene/chapter monotonic over a sweep', () => {
   }
 });
 
-test('camera never shows the whole arm before the pull-back, then shows it', () => {
-  // hard user direction: close-ups/crops only until REVEAL_T
-  for (let t = 0; t < REVEAL_T; t += 0.2) {
+test('camera frames ALL content — nothing cropped at any time', () => {
+  // user direction (pass 3): keep the camera far enough that nothing is cut off
+  for (let t = 0; t < DURATION; t += 0.2) {
     const a = auditCamera(t);
-    assert.ok(a.ok, `whole arm leaked at t=${t.toFixed(2)} scene=${a.scene} (${a.inside}/${a.probes})`);
+    assert.ok(a.ok, `crop at t=${t.toFixed(2)} scene=${a.scene} inside=${a.inside}/${a.probes} missing=${a.missing}`);
   }
-  // after the reveal the full arm must be framed
-  for (const t of [96.6, 99, 102, 104.5, 107, 109.5]) {
-    const a = auditCamera(t);
-    assert.equal(a.inside, a.probes, `reveal must frame every probe at ${t} (${a.inside}/${a.probes})`);
-  }
-  assert.equal(ARM_PROBES.length, 5, 'five arm probes');
+  assert.ok(PROBES.length >= 30, `content probes cover the build (${PROBES.length})`);
   assert.ok(Math.abs(CAM.aspect - 1440 / 2560) < 1e-9, 'portrait aspect');
 });
 

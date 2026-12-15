@@ -70,10 +70,11 @@ export async function boot() {
   scene = world.scene;
   overlay = createOverlay({ w: W, h: H, narration });
 
-  // fit-to-viewport
+  // fit the film into the stage (video area above the player bar)
   function fit() {
+    const stage = document.getElementById('stage');
     const film = document.getElementById('film');
-    const scale = Math.min(window.innerWidth / W, window.innerHeight / H);
+    const scale = Math.min(stage.clientWidth / W, stage.clientHeight / H);
     film.style.transform = `scale(${scale})`;
   }
   window.addEventListener('resize', fit);

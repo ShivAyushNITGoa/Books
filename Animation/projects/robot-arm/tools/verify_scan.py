@@ -72,7 +72,8 @@ for key in reveal_keys + [min(frames, key=lambda k: abs(k - 104.5))]:
     mid = frames[key]['im'].crop((200, 600, 1240, 1900)).resize((160, 200))
     steel = sum(1 for r, g, b in mid.getdata() if 90 < r < 210 and 100 < g < 220 and b > r and b > 120)
     gold = sum(1 for r, g, b in mid.getdata() if r > 170 and 110 < g < 210 and b < 130)
-    if steel + gold < 400:
+    # cameras are wide by design (no-crop rule) -> arm is smaller in frame
+    if steel + gold < 250:
         problems.append(f'reveal t={key}: arm colors weak steel+gold={steel+gold}')
 
 # 4) final-test dimming: frames inside84.5-91 darker than75-82 average

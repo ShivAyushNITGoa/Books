@@ -48,11 +48,11 @@ try {
   }
 
   // camera audit through the window
-  out.auditPre = await page.evaluate(() => {
-    let fails = [];
-    for (let t = 0; t < 94.86; t += 0.3) {
+  out.auditFails = await page.evaluate(() => {
+    const fails = [];
+    for (let t = 0; t < window.filmDuration; t += 0.3) {
       const a = window.auditCamera(t);
-      if (!a.ok) fails.push(+t.toFixed(2));
+      if (!a.ok) fails.push({ t: +t.toFixed(2), scene: a.scene, inside: a.inside, probes: a.probes });
     }
     return fails;
   });
@@ -129,7 +129,7 @@ try {
 
   const maxMeshes = Math.max(...out.probes.map((p) => p.meshes));
   out.ok = errors.length === 0
-    && out.auditPre.length === 0
+    && out.auditFails.length === 0
     && out.auditReveal.every((a) => a.inside === a.probes)
     && capIssues.length === 0
     && out.vis.length === visChecks.length
