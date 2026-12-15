@@ -1,0 +1,16 @@
+{
+  "film": "vending-machine",
+  "mode": "preview-only",
+  "note": "User: \"dont render until i say\". Live preview only. Set mode to \"authorized-full-2k\" only after the user explicitly asks for the render, and back to \"preview-only\" after delivery.",
+  "target": {
+    "width": 1440,
+    "height": 2560,
+    "fps": 24,
+    "speed": 1.1,
+    "frames": 2390,
+    "clean": "output/vending-machine/vending-machine-clean-2k.mp4",
+    "final": "output/vending-machine/vending-machine-2k.mp4",
+    "audio": "projects/vending-machine/delivery/mix.flac"
+  },
+  "delivered": []
+}

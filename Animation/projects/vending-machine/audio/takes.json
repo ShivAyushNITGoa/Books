@@ -1,0 +1,38 @@
+[
+ {
+  "index": 1,
+  "chapter": "hook",
+  "file": "01.flac",
+  "text": "You put in a few coins, press one button... and a snack drops out of a locked metal box! But how does it know which snack you picked, how much you paid, and whether the snack actually fell? Let's open this vending machine and follow the journey!"
+ },
+ {
+  "index": 2,
+  "chapter": "payment",
+  "file": "02.flac",
+  "text": "First, your payment enters the machine. Coins pass through a validator that checks their physical properties. Bills are scanned by a bill validator, while a card reader requests payment approval. The machine's controller receives the payment signal and keeps track of your credit."
+ },
+ {
+  "index": 3,
+  "chapter": "select",
+  "file": "03.flac",
+  "text": "Now you choose a snack. The controller checks its price and whether that selection is available. Then it sends power to one tiny motor behind the correct shelf."
+ },
+ {
+  "index": 4,
+  "chapter": "spiral",
+  "file": "04.flac",
+  "text": "And here's the clever part! Each snack sits between the turns of a metal spiral. The motor rotates that spiral, nudging the products forward. The front snack reaches the edge, loses its support... and drops! It slides down a delivery chute toward the pickup compartment."
+ },
+ {
+  "index": 5,
+  "chapter": "sensor",
+  "file": "05.flac",
+  "text": "But the machine still has one more job: making sure the snack actually arrived. An infrared sensor can send a beam across the drop path. When the falling snack interrupts that beam, the controller registers a successful delivery. If the product doesn't get detected, some machines can try again or restore your credit. The exact response depends on the machine's design."
+ },
+ {
+  "index": 6,
+  "chapter": "payoff",
+  "file": "06.flac",
+  "text": "The controller also tracks stock and coordinates the motors. And in refrigerated models, a compressor and cooling system keep drinks or other products cold. So behind that glass is a little team of validators, computers, motors, spirals and sensors... all working together to deliver one snack. This is Animation J S X!"
+ }
+]

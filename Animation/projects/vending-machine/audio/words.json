@@ -1,0 +1,1415 @@
+{
+ "method": "PocketSphinx forced alignment (en-us acoustic model, CMU dictionary), 10 ms frames",
+ "takes": [
+  {
+   "file": "01.flac",
+   "words": [
+    {
+     "text": "You",
+     "start": 0.15,
+     "end": 0.32
+    },
+    {
+     "text": "put",
+     "start": 0.32,
+     "end": 0.58
+    },
+    {
+     "text": "in",
+     "start": 0.58,
+     "end": 0.74
+    },
+    {
+     "text": "a",
+     "start": 0.74,
+     "end": 0.77
+    },
+    {
+     "text": "few",
+     "start": 0.77,
+     "end": 1.03
+    },
+    {
+     "text": "coins,",
+     "start": 1.03,
+     "end": 1.67
+    },
+    {
+     "text": "press",
+     "start": 1.83,
+     "end": 2.11
+    },
+    {
+     "text": "one",
+     "start": 2.11,
+     "end": 2.34
+    },
+    {
+     "text": "button...",
+     "start": 2.34,
+     "end": 2.8
+    },
+    {
+     "text": "and",
+     "start": 3.59,
+     "end": 3.73
+    },
+    {
+     "text": "a",
+     "start": 3.73,
+     "end": 3.77
+    },
+    {
+     "text": "snack",
+     "start": 3.77,
+     "end": 4.25
+    },
+    {
+     "text": "drops",
+     "start": 4.25,
+     "end": 4.61
+    },
+    {
+     "text": "out",
+     "start": 4.61,
+     "end": 4.83
+    },
+    {
+     "text": "of",
+     "start": 4.83,
+     "end": 4.9
+    },
+    {
+     "text": "a",
+     "start": 4.9,
+     "end": 4.95
+    },
+    {
+     "text": "locked",
+     "start": 4.95,
+     "end": 5.29
+    },
+    {
+     "text": "metal",
+     "start": 5.29,
+     "end": 5.54
+    },
+    {
+     "text": "box!",
+     "start": 5.54,
+     "end": 6.08
+    },
+    {
+     "text": "But",
+     "start": 6.83,
+     "end": 6.96
+    },
+    {
+     "text": "how",
+     "start": 6.96,
+     "end": 7.2
+    },
+    {
+     "text": "does",
+     "start": 7.2,
+     "end": 7.35
+    },
+    {
+     "text": "it",
+     "start": 7.35,
+     "end": 7.42
+    },
+    {
+     "text": "know",
+     "start": 7.42,
+     "end": 7.66
+    },
+    {
+     "text": "which",
+     "start": 7.66,
+     "end": 7.91
+    },
+    {
+     "text": "snack",
+     "start": 7.91,
+     "end": 8.26
+    },
+    {
+     "text": "you",
+     "start": 8.26,
+     "end": 8.4
+    },
+    {
+     "text": "picked,",
+     "start": 8.4,
+     "end": 8.96
+    },
+    {
+     "text": "how",
+     "start": 9.11,
+     "end": 9.27
+    },
+    {
+     "text": "much",
+     "start": 9.27,
+     "end": 9.49
+    },
+    {
+     "text": "you",
+     "start": 9.49,
+     "end": 9.61
+    },
+    {
+     "text": "paid,",
+     "start": 9.61,
+     "end": 10.13
+    },
+    {
+     "text": "and",
+     "start": 10.42,
+     "end": 10.61
+    },
+    {
+     "text": "whether",
+     "start": 10.61,
+     "end": 10.89
+    },
+    {
+     "text": "the",
+     "start": 10.89,
+     "end": 11.0
+    },
+    {
+     "text": "snack",
+     "start": 11.0,
+     "end": 11.37
+    },
+    {
+     "text": "actually",
+     "start": 11.37,
+     "end": 11.81
+    },
+    {
+     "text": "fell?",
+     "start": 11.81,
+     "end": 12.35
+    },
+    {
+     "text": "Let's",
+     "start": 12.72,
+     "end": 12.97
+    },
+    {
+     "text": "open",
+     "start": 12.97,
+     "end": 13.33
+    },
+    {
+     "text": "this",
+     "start": 13.33,
+     "end": 13.5
+    },
+    {
+     "text": "vending",
+     "start": 13.5,
+     "end": 13.82
+    },
+    {
+     "text": "machine",
+     "start": 13.82,
+     "end": 14.23
+    },
+    {
+     "text": "and",
+     "start": 14.23,
+     "end": 14.49
+    },
+    {
+     "text": "follow",
+     "start": 14.49,
+     "end": 14.82
+    },
+    {
+     "text": "the",
+     "start": 14.82,
+     "end": 14.94
+    },
+    {
+     "text": "journey!",
+     "start": 14.94,
+     "end": 15.42
+    }
+   ]
+  },
+  {
+   "file": "02.flac",
+   "words": [
+    {
+     "text": "First,",
+     "start": 0.0,
+     "end": 0.71
+    },
+    {
+     "text": "your",
+     "start": 0.71,
+     "end": 0.89
+    },
+    {
+     "text": "payment",
+     "start": 0.89,
+     "end": 1.33
+    },
+    {
+     "text": "enters",
+     "start": 1.33,
+     "end": 1.65
+    },
+    {
+     "text": "the",
+     "start": 1.65,
+     "end": 1.73
+    },
+    {
+     "text": "machine.",
+     "start": 1.73,
+     "end": 2.22
+    },
+    {
+     "text": "Coins",
+     "start": 2.61,
+     "end": 3.03
+    },
+    {
+     "text": "pass",
+     "start": 3.03,
+     "end": 3.35
+    },
+    {
+     "text": "through",
+     "start": 3.35,
+     "end": 3.62
+    },
+    {
+     "text": "a",
+     "start": 3.62,
+     "end": 3.66
+    },
+    {
+     "text": "validator",
+     "start": 3.66,
+     "end": 4.21
+    },
+    {
+     "text": "that",
+     "start": 4.21,
+     "end": 4.37
+    },
+    {
+     "text": "checks",
+     "start": 4.37,
+     "end": 4.73
+    },
+    {
+     "text": "their",
+     "start": 4.73,
+     "end": 4.86
+    },
+    {
+     "text": "physical",
+     "start": 4.86,
+     "end": 5.26
+    },
+    {
+     "text": "properties.",
+     "start": 5.26,
+     "end": 5.85
+    },
+    {
+     "text": "Bills",
+     "start": 6.34,
+     "end": 6.69
+    },
+    {
+     "text": "are",
+     "start": 6.69,
+     "end": 6.79
+    },
+    {
+     "text": "scanned",
+     "start": 6.79,
+     "end": 7.22
+    },
+    {
+     "text": "by",
+     "start": 7.22,
+     "end": 7.4
+    },
+    {
+     "text": "a",
+     "start": 7.4,
+     "end": 7.44
+    },
+    {
+     "text": "bill",
+     "start": 7.44,
+     "end": 7.72
+    },
+    {
+     "text": "validator,",
+     "start": 7.72,
+     "end": 8.34
+    },
+    {
+     "text": "while",
+     "start": 8.6,
+     "end": 8.77
+    },
+    {
+     "text": "a",
+     "start": 8.77,
+     "end": 8.82
+    },
+    {
+     "text": "card",
+     "start": 8.82,
+     "end": 9.16
+    },
+    {
+     "text": "reader",
+     "start": 9.16,
+     "end": 9.45
+    },
+    {
+     "text": "requests",
+     "start": 9.45,
+     "end": 10.0
+    },
+    {
+     "text": "payment",
+     "start": 10.0,
+     "end": 10.4
+    },
+    {
+     "text": "approval.",
+     "start": 10.4,
+     "end": 10.87
+    },
+    {
+     "text": "The",
+     "start": 11.2,
+     "end": 11.27
+    },
+    {
+     "text": "machine's",
+     "start": 11.27,
+     "end": 11.7
+    },
+    {
+     "text": "controller",
+     "start": 11.7,
+     "end": 12.29
+    },
+    {
+     "text": "receives",
+     "start": 12.29,
+     "end": 12.77
+    },
+    {
+     "text": "the",
+     "start": 12.77,
+     "end": 12.85
+    },
+    {
+     "text": "payment",
+     "start": 12.85,
+     "end": 13.23
+    },
+    {
+     "text": "signal",
+     "start": 13.23,
+     "end": 13.66
+    },
+    {
+     "text": "and",
+     "start": 13.95,
+     "end": 14.06
+    },
+    {
+     "text": "keeps",
+     "start": 14.06,
+     "end": 14.31
+    },
+    {
+     "text": "track",
+     "start": 14.31,
+     "end": 14.66
+    },
+    {
+     "text": "of",
+     "start": 14.66,
+     "end": 14.74
+    },
+    {
+     "text": "your",
+     "start": 14.74,
+     "end": 14.85
+    },
+    {
+     "text": "credit.",
+     "start": 14.85,
+     "end": 15.32
+    }
+   ]
+  },
+  {
+   "file": "03.flac",
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.09,
+     "end": 0.45
+    },
+    {
+     "text": "you",
+     "start": 0.45,
+     "end": 0.67
+    },
+    {
+     "text": "choose",
+     "start": 0.67,
+     "end": 0.98
+    },
+    {
+     "text": "a",
+     "start": 0.98,
+     "end": 1.02
+    },
+    {
+     "text": "snack.",
+     "start": 1.02,
+     "end": 1.6
+    },
+    {
+     "text": "The",
+     "start": 1.87,
+     "end": 1.96
+    },
+    {
+     "text": "controller",
+     "start": 1.96,
+     "end": 2.57
+    },
+    {
+     "text": "checks",
+     "start": 2.57,
+     "end": 2.89
+    },
+    {
+     "text": "its",
+     "start": 2.89,
+     "end": 3.03
+    },
+    {
+     "text": "price",
+     "start": 3.03,
+     "end": 3.68
+    },
+    {
+     "text": "and",
+     "start": 3.68,
+     "end": 3.9
+    },
+    {
+     "text": "whether",
+     "start": 3.9,
+     "end": 4.17
+    },
+    {
+     "text": "that",
+     "start": 4.17,
+     "end": 4.39
+    },
+    {
+     "text": "selection",
+     "start": 4.39,
+     "end": 5.04
+    },
+    {
+     "text": "is",
+     "start": 5.04,
+     "end": 5.18
+    },
+    {
+     "text": "available.",
+     "start": 5.18,
+     "end": 5.77
+    },
+    {
+     "text": "Then",
+     "start": 6.15,
+     "end": 6.49
+    },
+    {
+     "text": "it",
+     "start": 6.49,
+     "end": 6.65
+    },
+    {
+     "text": "sends",
+     "start": 6.65,
+     "end": 7.01
+    },
+    {
+     "text": "power",
+     "start": 7.01,
+     "end": 7.39
+    },
+    {
+     "text": "to",
+     "start": 7.39,
+     "end": 7.51
+    },
+    {
+     "text": "one",
+     "start": 7.51,
+     "end": 7.85
+    },
+    {
+     "text": "tiny",
+     "start": 7.85,
+     "end": 8.27
+    },
+    {
+     "text": "motor",
+     "start": 8.27,
+     "end": 8.7
+    },
+    {
+     "text": "behind",
+     "start": 8.7,
+     "end": 9.1
+    },
+    {
+     "text": "the",
+     "start": 9.1,
+     "end": 9.17
+    },
+    {
+     "text": "correct",
+     "start": 9.17,
+     "end": 9.56
+    },
+    {
+     "text": "shelf.",
+     "start": 9.56,
+     "end": 10.07
+    }
+   ]
+  },
+  {
+   "file": "04.flac",
+   "words": [
+    {
+     "text": "And",
+     "start": 0.0,
+     "end": 0.27
+    },
+    {
+     "text": "here's",
+     "start": 0.27,
+     "end": 0.48
+    },
+    {
+     "text": "the",
+     "start": 0.48,
+     "end": 0.55
+    },
+    {
+     "text": "clever",
+     "start": 0.55,
+     "end": 0.85
+    },
+    {
+     "text": "part!",
+     "start": 0.85,
+     "end": 1.27
+    },
+    {
+     "text": "Each",
+     "start": 1.57,
+     "end": 1.87
+    },
+    {
+     "text": "snack",
+     "start": 1.87,
+     "end": 2.32
+    },
+    {
+     "text": "sits",
+     "start": 2.32,
+     "end": 2.63
+    },
+    {
+     "text": "between",
+     "start": 2.63,
+     "end": 2.98
+    },
+    {
+     "text": "the",
+     "start": 2.98,
+     "end": 3.06
+    },
+    {
+     "text": "turns",
+     "start": 3.06,
+     "end": 3.59
+    },
+    {
+     "text": "of",
+     "start": 3.59,
+     "end": 3.66
+    },
+    {
+     "text": "a",
+     "start": 3.66,
+     "end": 3.72
+    },
+    {
+     "text": "metal",
+     "start": 3.72,
+     "end": 4.06
+    },
+    {
+     "text": "spiral.",
+     "start": 4.06,
+     "end": 4.68
+    },
+    {
+     "text": "The",
+     "start": 5.05,
+     "end": 5.13
+    },
+    {
+     "text": "motor",
+     "start": 5.13,
+     "end": 5.55
+    },
+    {
+     "text": "rotates",
+     "start": 5.55,
+     "end": 6.12
+    },
+    {
+     "text": "that",
+     "start": 6.12,
+     "end": 6.29
+    },
+    {
+     "text": "spiral,",
+     "start": 6.29,
+     "end": 6.92
+    },
+    {
+     "text": "nudging",
+     "start": 7.2,
+     "end": 7.55
+    },
+    {
+     "text": "the",
+     "start": 7.55,
+     "end": 7.61
+    },
+    {
+     "text": "products",
+     "start": 7.61,
+     "end": 8.06
+    },
+    {
+     "text": "forward.",
+     "start": 8.06,
+     "end": 8.54
+    },
+    {
+     "text": "The",
+     "start": 8.88,
+     "end": 8.96
+    },
+    {
+     "text": "front",
+     "start": 8.96,
+     "end": 9.27
+    },
+    {
+     "text": "snack",
+     "start": 9.27,
+     "end": 9.73
+    },
+    {
+     "text": "reaches",
+     "start": 9.73,
+     "end": 10.17
+    },
+    {
+     "text": "the",
+     "start": 10.17,
+     "end": 10.31
+    },
+    {
+     "text": "edge,",
+     "start": 10.31,
+     "end": 10.78
+    },
+    {
+     "text": "loses",
+     "start": 11.18,
+     "end": 11.6
+    },
+    {
+     "text": "its",
+     "start": 11.6,
+     "end": 11.73
+    },
+    {
+     "text": "support...",
+     "start": 11.73,
+     "end": 12.39
+    },
+    {
+     "text": "and",
+     "start": 13.09,
+     "end": 13.32
+    },
+    {
+     "text": "drops!",
+     "start": 13.32,
+     "end": 13.95
+    },
+    {
+     "text": "It",
+     "start": 14.26,
+     "end": 14.41
+    },
+    {
+     "text": "slides",
+     "start": 14.41,
+     "end": 14.91
+    },
+    {
+     "text": "down",
+     "start": 14.91,
+     "end": 15.18
+    },
+    {
+     "text": "a",
+     "start": 15.18,
+     "end": 15.23
+    },
+    {
+     "text": "delivery",
+     "start": 15.23,
+     "end": 15.7
+    },
+    {
+     "text": "chute",
+     "start": 15.7,
+     "end": 16.07
+    },
+    {
+     "text": "toward",
+     "start": 16.07,
+     "end": 16.43
+    },
+    {
+     "text": "the",
+     "start": 16.43,
+     "end": 16.51
+    },
+    {
+     "text": "pickup",
+     "start": 16.51,
+     "end": 16.88
+    },
+    {
+     "text": "compartment.",
+     "start": 16.88,
+     "end": 17.7
+    }
+   ]
+  },
+  {
+   "file": "05.flac",
+   "words": [
+    {
+     "text": "But",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "text": "the",
+     "start": 0.3,
+     "end": 0.36
+    },
+    {
+     "text": "machine",
+     "start": 0.36,
+     "end": 0.91
+    },
+    {
+     "text": "still",
+     "start": 0.91,
+     "end": 1.26
+    },
+    {
+     "text": "has",
+     "start": 1.26,
+     "end": 1.54
+    },
+    {
+     "text": "one",
+     "start": 1.54,
+     "end": 1.75
+    },
+    {
+     "text": "more",
+     "start": 1.75,
+     "end": 1.97
+    },
+    {
+     "text": "job:",
+     "start": 1.97,
+     "end": 2.42
+    },
+    {
+     "text": "making",
+     "start": 2.7,
+     "end": 3.07
+    },
+    {
+     "text": "sure",
+     "start": 3.07,
+     "end": 3.42
+    },
+    {
+     "text": "the",
+     "start": 3.42,
+     "end": 3.49
+    },
+    {
+     "text": "snack",
+     "start": 3.49,
+     "end": 3.95
+    },
+    {
+     "text": "actually",
+     "start": 3.95,
+     "end": 4.52
+    },
+    {
+     "text": "arrived.",
+     "start": 4.52,
+     "end": 5.13
+    },
+    {
+     "text": "An",
+     "start": 5.42,
+     "end": 5.57
+    },
+    {
+     "text": "infrared",
+     "start": 5.57,
+     "end": 6.13
+    },
+    {
+     "text": "sensor",
+     "start": 6.13,
+     "end": 6.64
+    },
+    {
+     "text": "can",
+     "start": 6.64,
+     "end": 6.83
+    },
+    {
+     "text": "send",
+     "start": 6.83,
+     "end": 7.16
+    },
+    {
+     "text": "a",
+     "start": 7.16,
+     "end": 7.2
+    },
+    {
+     "text": "beam",
+     "start": 7.2,
+     "end": 7.61
+    },
+    {
+     "text": "across",
+     "start": 7.61,
+     "end": 7.96
+    },
+    {
+     "text": "the",
+     "start": 7.96,
+     "end": 8.05
+    },
+    {
+     "text": "drop",
+     "start": 8.05,
+     "end": 8.31
+    },
+    {
+     "text": "path.",
+     "start": 8.31,
+     "end": 8.79
+    },
+    {
+     "text": "When",
+     "start": 9.09,
+     "end": 9.25
+    },
+    {
+     "text": "the",
+     "start": 9.25,
+     "end": 9.31
+    },
+    {
+     "text": "falling",
+     "start": 9.31,
+     "end": 9.72
+    },
+    {
+     "text": "snack",
+     "start": 9.72,
+     "end": 10.11
+    },
+    {
+     "text": "interrupts",
+     "start": 10.11,
+     "end": 10.63
+    },
+    {
+     "text": "that",
+     "start": 10.63,
+     "end": 10.84
+    },
+    {
+     "text": "beam,",
+     "start": 10.84,
+     "end": 11.15
+    },
+    {
+     "text": "the",
+     "start": 11.56,
+     "end": 11.64
+    },
+    {
+     "text": "controller",
+     "start": 11.64,
+     "end": 12.23
+    },
+    {
+     "text": "registers",
+     "start": 12.23,
+     "end": 12.8
+    },
+    {
+     "text": "a",
+     "start": 12.8,
+     "end": 12.85
+    },
+    {
+     "text": "successful",
+     "start": 12.85,
+     "end": 13.49
+    },
+    {
+     "text": "delivery.",
+     "start": 13.49,
+     "end": 14.03
+    },
+    {
+     "text": "If",
+     "start": 14.25,
+     "end": 14.49
+    },
+    {
+     "text": "the",
+     "start": 14.49,
+     "end": 14.58
+    },
+    {
+     "text": "product",
+     "start": 14.58,
+     "end": 15.08
+    },
+    {
+     "text": "doesn't",
+     "start": 15.08,
+     "end": 15.38
+    },
+    {
+     "text": "get",
+     "start": 15.38,
+     "end": 15.56
+    },
+    {
+     "text": "detected,",
+     "start": 15.56,
+     "end": 16.26
+    },
+    {
+     "text": "some",
+     "start": 16.52,
+     "end": 16.76
+    },
+    {
+     "text": "machines",
+     "start": 16.76,
+     "end": 17.24
+    },
+    {
+     "text": "can",
+     "start": 17.24,
+     "end": 17.41
+    },
+    {
+     "text": "try",
+     "start": 17.41,
+     "end": 17.67
+    },
+    {
+     "text": "again",
+     "start": 17.67,
+     "end": 18.11
+    },
+    {
+     "text": "or",
+     "start": 18.37,
+     "end": 18.66
+    },
+    {
+     "text": "restore",
+     "start": 18.66,
+     "end": 19.08
+    },
+    {
+     "text": "your",
+     "start": 19.08,
+     "end": 19.19
+    },
+    {
+     "text": "credit.",
+     "start": 19.19,
+     "end": 19.64
+    },
+    {
+     "text": "The",
+     "start": 20.1,
+     "end": 20.24
+    },
+    {
+     "text": "exact",
+     "start": 20.24,
+     "end": 20.72
+    },
+    {
+     "text": "response",
+     "start": 20.72,
+     "end": 21.32
+    },
+    {
+     "text": "depends",
+     "start": 21.32,
+     "end": 21.83
+    },
+    {
+     "text": "on",
+     "start": 21.83,
+     "end": 21.92
+    },
+    {
+     "text": "the",
+     "start": 21.92,
+     "end": 21.98
+    },
+    {
+     "text": "machine's",
+     "start": 21.98,
+     "end": 22.44
+    },
+    {
+     "text": "design.",
+     "start": 22.44,
+     "end": 22.97
+    }
+   ]
+  },
+  {
+   "file": "06.flac",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.21
+    },
+    {
+     "text": "controller",
+     "start": 0.21,
+     "end": 0.81
+    },
+    {
+     "text": "also",
+     "start": 0.81,
+     "end": 1.23
+    },
+    {
+     "text": "tracks",
+     "start": 1.23,
+     "end": 1.65
+    },
+    {
+     "text": "stock",
+     "start": 1.65,
+     "end": 2.14
+    },
+    {
+     "text": "and",
+     "start": 2.28,
+     "end": 2.43
+    },
+    {
+     "text": "coordinates",
+     "start": 2.43,
+     "end": 3.05
+    },
+    {
+     "text": "the",
+     "start": 3.05,
+     "end": 3.12
+    },
+    {
+     "text": "motors.",
+     "start": 3.12,
+     "end": 3.66
+    },
+    {
+     "text": "And",
+     "start": 3.98,
+     "end": 4.35
+    },
+    {
+     "text": "in",
+     "start": 4.35,
+     "end": 4.46
+    },
+    {
+     "text": "refrigerated",
+     "start": 4.46,
+     "end": 5.15
+    },
+    {
+     "text": "models,",
+     "start": 5.15,
+     "end": 5.71
+    },
+    {
+     "text": "a",
+     "start": 5.96,
+     "end": 6.02
+    },
+    {
+     "text": "compressor",
+     "start": 6.02,
+     "end": 6.71
+    },
+    {
+     "text": "and",
+     "start": 6.71,
+     "end": 6.87
+    },
+    {
+     "text": "cooling",
+     "start": 6.87,
+     "end": 7.26
+    },
+    {
+     "text": "system",
+     "start": 7.26,
+     "end": 7.78
+    },
+    {
+     "text": "keep",
+     "start": 7.89,
+     "end": 8.17
+    },
+    {
+     "text": "drinks",
+     "start": 8.17,
+     "end": 8.69
+    },
+    {
+     "text": "or",
+     "start": 8.69,
+     "end": 8.92
+    },
+    {
+     "text": "other",
+     "start": 8.92,
+     "end": 9.13
+    },
+    {
+     "text": "products",
+     "start": 9.13,
+     "end": 9.59
+    },
+    {
+     "text": "cold.",
+     "start": 9.59,
+     "end": 10.08
+    },
+    {
+     "text": "So",
+     "start": 10.41,
+     "end": 10.65
+    },
+    {
+     "text": "behind",
+     "start": 10.65,
+     "end": 11.04
+    },
+    {
+     "text": "that",
+     "start": 11.04,
+     "end": 11.18
+    },
+    {
+     "text": "glass",
+     "start": 11.18,
+     "end": 11.72
+    },
+    {
+     "text": "is",
+     "start": 11.72,
+     "end": 11.87
+    },
+    {
+     "text": "a",
+     "start": 11.87,
+     "end": 11.93
+    },
+    {
+     "text": "little",
+     "start": 11.93,
+     "end": 12.18
+    },
+    {
+     "text": "team",
+     "start": 12.18,
+     "end": 12.45
+    },
+    {
+     "text": "of",
+     "start": 12.45,
+     "end": 12.59
+    },
+    {
+     "text": "validators,",
+     "start": 12.59,
+     "end": 13.39
+    },
+    {
+     "text": "computers,",
+     "start": 13.64,
+     "end": 14.3
+    },
+    {
+     "text": "motors,",
+     "start": 14.57,
+     "end": 15.15
+    },
+    {
+     "text": "spirals",
+     "start": 15.44,
+     "end": 16.13
+    },
+    {
+     "text": "and",
+     "start": 16.13,
+     "end": 16.26
+    },
+    {
+     "text": "sensors...",
+     "start": 16.26,
+     "end": 16.87
+    },
+    {
+     "text": "all",
+     "start": 17.19,
+     "end": 17.41
+    },
+    {
+     "text": "working",
+     "start": 17.41,
+     "end": 17.82
+    },
+    {
+     "text": "together",
+     "start": 17.82,
+     "end": 18.28
+    },
+    {
+     "text": "to",
+     "start": 18.28,
+     "end": 18.42
+    },
+    {
+     "text": "deliver",
+     "start": 18.42,
+     "end": 18.76
+    },
+    {
+     "text": "one",
+     "start": 18.76,
+     "end": 19.08
+    },
+    {
+     "text": "snack.",
+     "start": 19.08,
+     "end": 19.61
+    },
+    {
+     "text": "This",
+     "start": 20.16,
+     "end": 20.46
+    },
+    {
+     "text": "is",
+     "start": 20.46,
+     "end": 20.66
+    },
+    {
+     "text": "Animation",
+     "start": 20.66,
+     "end": 21.23
+    },
+    {
+     "text": "J",
+     "start": 21.23,
+     "end": 21.49
+    },
+    {
+     "text": "S",
+     "start": 21.49,
+     "end": 21.74
+    },
+    {
+     "text": "X!",
+     "start": 21.74,
+     "end": 22.23
+    }
+   ]
+  }
+ ]
+}
