@@ -18,7 +18,9 @@ export const GLASS = {x0: -.5, x1: .2, y0: .55, y1: 1.78, z: -.016};
 export const TRAY = {x0: -.49, x1: .19, z0: -.74, z1: -.12, t: .012};
 export const ROWS = {A: 1.56, B: 1.33, C: 1.10, D: .87, E: .64};          // tray top surfaces
 export const LANES = [-.405, -.235, -.065, .105];                          // lane centre x (1..4)
-export const SPIRAL = {r: .056, tube: .0042, z0: -.725, z1: -.13, lift: .062};
+// Coil loops are wide enough to pass AROUND the products (as in real machines): r 76 mm, 2.8 mm clear of
+// the lane dividers; the coil rests on the tray (lift = r + wire radius + 0.8 mm).
+export const SPIRAL = {r: .076, tube: .0042, z0: -.725, z1: -.13, lift: .081};
 export const MOTOR_Z = -.775;
 export const HERO = {row: 'B', lane: 2};          // "B3": the selection the customer buys
 export const STUCK = {row: 'B', lane: 3};         // "B4": the bag that hangs on for dear life

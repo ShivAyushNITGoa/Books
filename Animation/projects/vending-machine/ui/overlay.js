@@ -19,7 +19,7 @@ function captions(c, time, cues) {
   let active = -1;
   for (let i = 0; i < spans.length; i++) if (time >= spans[i][0]) active = i;
   let size = 82;
-  const fit = () => { c.font = `${size}px Caption`; return {space: c.measureText(' ').width, widths: words.map(w => c.measureText(w).width)}; };
+  const fit = () => { c.font = `${size}px Caption`; return {space: Math.max(c.measureText(' ').width, size * .3), widths: words.map(w => c.measureText(w).width)}; };   // Caption's space glyph is narrow: keep a readable word gap
   let {space, widths} = fit();
   const lineWidth = () => widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
   // always fit the frame: long cues ("Congratulations! You've just") used to hit the old 56 px floor and overflow
@@ -151,7 +151,7 @@ function hudCard(c, h, t) {
   } else if (h.kind === 'note') {
     c.globalAlpha = k * .9; c.fillStyle = '#0c1424c0'; c.beginPath(); c.roundRect(110, 980, 500, 44, 12); c.fill(); text(c, h.text, 360, 1003, 21, '#ffb0a8', 'center');
   } else if (h.kind === 'replay') {
-    card(c, 470, 170, 210, 70, k, RED); c.fillStyle = Math.sin(t * 8) > 0 ? RED : '#7a1a14'; c.beginPath(); c.arc(500, 205, 11, 0, Math.PI * 2); c.fill(); text(c, 'REPLAY 0.3×', 520, 206, 26, CREAM);
+    card(c, 400, 170, 280, 70, k, RED); c.fillStyle = Math.sin(t * 8) > 0 ? RED : '#7a1a14'; c.beginPath(); c.arc(430, 205, 11, 0, Math.PI * 2); c.fill(); text(c, 'SLOW-MO REPLAY', 450, 206, 26, CREAM);
   } else if (h.kind === 'options') {
     card(c, 80, 180, 560, 150, k); text(c, 'NO DROP DETECTED…', 360, 214, 28, '#ffb0a8', 'center');
     ['↻ TRY AGAIN', '↩ RESTORE CREDIT'].forEach((s, i) => { const on = i === h.pick, x = 104 + i * 270; c.fillStyle = on ? GOLD : '#24324a'; c.beginPath(); c.roundRect(x, 244, 244, 64, 12); c.fill(); text(c, s, x + 122, 277, 28, on ? INK : '#9fb2c4', 'center'); });

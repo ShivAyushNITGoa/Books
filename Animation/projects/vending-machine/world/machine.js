@@ -20,7 +20,7 @@ const ROWKEYS = ['A', 'B', 'C', 'D', 'E'];
 export const STOCK = {
   A: {pitch: .105, kinds: ['chips2', 'chips', 'chips2', 'candy']},
   B: {pitch: .105, kinds: ['candy', 'chips2', 'chips', 'candy']},
-  C: {pitch: .066, kinds: ['choco', 'choco', 'cookie', 'choco']},
+  C: {pitch: .066, kinds: ['choco', 'choco', 'choco', 'choco']},     // tight pitch: only thin bars fit
   D: {pitch: .088, kinds: ['cookie', 'cookie', 'choco', 'cookie']},
   E: {pitch: .125, kinds: ['water', 'soda', 'water', 'soda']},
 };
@@ -29,6 +29,22 @@ const DIMS = {   // w, h, d  (bottles: radius, height)
   choco: [.13, .085, .024], cookie: [.118, .118, .05], water: [.031, .2], soda: [.031, .2],
 };
 export const productHeight = kind => DIMS[kind][1];
+// Coil start angle per row/product so the wire threads the gaps between products (clear of every pack;
+// residual grazes on soft bags are pressed in as dents — see dentToCoil). Found by sweeping the angle
+// against each product's shape (tools: coil clearance test in tests/production.test.mjs).
+const COIL_PHASE_DEG = {chips: 140, chips2: 140, candy: 330, water: 100, soda: 100, C: {choco: 295}, D: {choco: 20, cookie: 20}};
+export const coilPhase = (row, kind) => (COIL_PHASE_DEG[row]?.[kind] ?? COIL_PHASE_DEG[kind] ?? 0) * Math.PI / 180;
+/** World-space wire centreline samples of a lane's coil at revolution `rev`. */
+export function coilWire(row, lane, rev, n = 1200) {
+  const P = STOCK[row].pitch, Lz = SPIRAL.z1 - SPIRAL.z0, turns = Lz / P, zc = (SPIRAL.z0 + SPIRAL.z1) / 2, rot = coilPhase(row, STOCK[row].kinds[lane]) - TAU * rev, out = [];
+  for (let i = 0; i <= n; i++) { const a = i / n * turns * TAU + rot; out.push([LANES[lane] + SPIRAL.r * Math.cos(a), ROWS[row] + SPIRAL.lift + SPIRAL.r * Math.sin(a), zc - Lz / 2 + i / n * Lz]); }
+  return out;
+}
+export const TEAM_EYES = {
+  validators: [[.325, 1.0, -.07], [.43, 1.075, -.05]],
+  motors: LANES.map(x => [x, ROWS.B + SPIRAL.lift + .068, -.79]),
+  spirals: [[LANES[HERO.lane], ROWS.B + SPIRAL.lift + SPIRAL.r + .006, -.16]],
+};
 
 // ── shared timing helpers (also used by tools/sfx-cues.mjs through world exports) ────────────────────
 /** DC vend motor run: 0 → 1 revolution of the output (coil) between t0 and t1, with a short spin-up and
@@ -111,11 +127,27 @@ export function heroEvents() {
   }
   return ev;
 }
-// sensor-chapter replay: the same fall re-run through the beams, slower
-export const REPLAY = {t0: B.falling - .45, slow: .3};
+// sensor-chapter replay: the same fall re-run through the beams in slow motion that ramps to a crawl
+// while the pack is IN the beam plane: it reaches the beams on "interrupts" and is still blocking them
+// through "…that beam," (the receivers stay dark the whole time), then it drops on to the chute.
+export const REPLAY = {t0: B.falling - .45};
+const REPLAY_U = (() => {
+  const [, h, d] = DIMS.chips, st = heroDropStart('main'), u = q => dropPath(q, st, h, d, HV.main.slide);
+  let uA = 0, uB = 0, uEnd = 0;
+  for (let q = 0; q < 3; q += .0005) { const p = u(q); if (!uA && p.y - h / 2 * .92 < BEAM.y) uA = q; if (!uB && p.y + h / 2 * .92 < BEAM.y) uB = q; if (p.phase === 'rest') { uEnd = q; break; } }
+  const tA = B.interrupts, tB = B.interrupts + 1.04, slow = (uB - uA) / (tB - tA);   // "interrupts that beam,"
+  const K = [[B.falling - .1, 0, .2], [tA, uA, slow], [tB, uB, slow], [tB + 1.4, uEnd, .3]];  // [t, u, du/dt] — monotone Hermite
+  return {uA, uB, uEnd, K};
+})();
+function replayClock(t) {
+  const K = REPLAY_U.K; if (t <= K[0][0]) return 0; if (t >= K.at(-1)[0]) return K.at(-1)[1];
+  let i = 0; while (t > K[i + 1][0]) i++;
+  const [t0, u0, m0] = K[i], [t1, u1, m1] = K[i + 1], L = t1 - t0, x = (t - t0) / L, x2 = x * x, x3 = x2 * x;
+  return (2 * x3 - 3 * x2 + 1) * u0 + (x3 - 2 * x2 + x) * L * m0 + (-2 * x3 + 3 * x2) * u1 + (x3 - x2) * L * m1;
+}
 export function replayBag(t) {
-  const u = (t - REPLAY.t0) * REPLAY.slow, [, h, d] = DIMS.chips;
-  if (u < 0 || u > .62) return null;
+  const u = replayClock(t), [, h, d] = DIMS.chips;
+  if (t < REPLAY.t0) return null;                           // after landing it rests where the live vend rested
   return dropPath(u, heroDropStart('main'), h, d, HV.main.slide);
 }
 // stuck bag B4: the first turn leaves it just past the lip, snagged on the coil end and clinging;
@@ -137,12 +169,29 @@ function ghostMat(color, rough = .45, metal = .35) {   // fresh (animated opacit
   return new T.MeshStandardMaterial({color, roughness: rough, metalness: metal, transparent: true, opacity: 1});
 }
 function puffyBag(w, h, d) {
-  const geo = new T.BoxGeometry(1, 1, 1, 8, 10, 2), p = geo.attributes.position;
+  const geo = new T.BoxGeometry(1, 1, 1, 18, 22, 3), p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     const crimp = Math.abs(y) > .42 ? .12 : 1 - .55 * (2 * Math.abs(x)) ** 3;
     const puff = Math.sqrt(Math.max(0, 1 - (2 * y) ** 6)) * crimp;
     p.setXYZ(i, x * w * (1 - .05 * Math.abs(y)), y * h, z * d * Math.max(.12, puff));
+  }
+  geo.computeVertexNormals(); return geo;
+}
+// Bottle silhouette (radius, y) with a rounded petaloid base — the coil wire runs under the base rim.
+export const BOTTLE_PROFILE = [[0, -.1], [.014, -.1], [.024, -.097], [.029, -.09], [.031, -.08], [.031, .03], [.026, .05], [.018, .068], [.0125, .078], [.0125, .081]];
+export function bottleRadius(y) { const P = BOTTLE_PROFILE; if (y < P[0][1] || y > P.at(-1)[1]) return 0; for (let i = 1; i < P.length; i++) if (y <= P[i][1]) { const f = (y - P[i - 1][1]) / ((P[i][1] - P[i - 1][1]) || 1); return P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f; } return 0; }
+/** Press a soft pack in where its coil loop grazes it: vertices closer than the wire radius (+1.5 mm)
+ *  to the wire centreline are pushed out to that distance. The pack keeps the same phase relative to the
+ *  coil while it rides (both advance one pitch per turn), so a static dent stays exactly on the wire. */
+function dentToCoil(geo, row, lane, h) {
+  const c = [LANES[lane], ROWS[row] + h / 2, slotZ(row, 0, 0)], R0 = SPIRAL.tube + .0015;
+  const W = coilWire(row, lane, 0, 6000).map(q => [q[0] - c[0], q[1] - c[1], q[2] - c[2]]).filter(q => Math.abs(q[2]) < .07);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const v = [p.getX(i), p.getY(i), p.getZ(i)]; let best = null, bd = R0;
+    for (const q of W) { const d = Math.hypot(v[0] - q[0], v[1] - q[1], v[2] - q[2]); if (d < bd) { bd = d; best = q; } }
+    if (best) { const k = R0 / Math.max(bd, 1e-5); p.setXYZ(i, best[0] + (v[0] - best[0]) * k, best[1] + (v[1] - best[1]) * k, best[2] + (v[2] - best[2]) * k); }
   }
   geo.computeVertexNormals(); return geo;
 }
@@ -213,14 +262,14 @@ export const PATHS = {
   bill: [[.43, .998, -.2], [.505, .998, -.2], [.505, 1.46, -.36], [.42, 1.52, -.345]],
   card: [[.38, 1.47, -.056], [.38, 1.47, -.2], [.4, 1.5, -.345]],
   beam: [[.205, .585, -.07], [.29, .585, -.12], [.29, .6, -.4], [.29, 1.45, -.4], [.33, 1.52, -.345]],
-  motor: (row, lane) => [[.31, 1.7, -.345], [.31, 1.81, -.4], [.21, 1.81, -.81], [LANES[lane] + .05, 1.81, -.815], [LANES[lane] + .05, ROWS[row] + .135, -.815], [LANES[lane] + .007, ROWS[row] + .135, -.809]],   // ends on the motor's terminal tab
+  motor: (row, lane) => [[.31, 1.7, -.345], [.31, 1.81, -.4], [.21, 1.81, -.81], [LANES[lane] + .05, 1.81, -.815], [LANES[lane] + .05, ROWS[row] + SPIRAL.lift + .073, -.815], [LANES[lane] + .007, ROWS[row] + SPIRAL.lift + .073, -.809]],   // ends on the motor's terminal tab
 };
 export const ANCHORS = {   // callout / HUD anchors
   board: BOARD, coinCoils: [.3, .955, -.16], coinSlot: [PAY.coin[0], PAY.coin[1], .005], billSlot: [PAY.bill[0], PAY.bill[1], .005],
   billScan: [.43, 1.03, -.12], card: [PAY.card[0], PAY.card[1], .01], keypad: [PAY.keypad[0], PAY.keypad[1], .01], display: [PAY.display[0], PAY.display[1], .01],
   ret: [PAY.ret[0], PAY.ret[1], .01], cashbox: [.37, .3, -.28],
-  motorB3: [LANES[HERO.lane], ROWS.B + .104, MOTOR_Z], gearB3: [LANES[HERO.lane], ROWS.B + .085, -.748],
-  spiralB3: [LANES[HERO.lane] + .045, ROWS.B + .09, -.3], spiralC: [LANES[1] + .05, ROWS.C + .07, -.25],
+  motorB3: [LANES[HERO.lane], ROWS.B + SPIRAL.lift + .042, MOTOR_Z], gearB3: [LANES[HERO.lane], ROWS.B + SPIRAL.lift + .023, -.748],
+  spiralB3: [LANES[HERO.lane] + .066, ROWS.B + SPIRAL.lift + .03, -.3], spiralC: [LANES[1] + .066, ROWS.C + SPIRAL.lift + .03, -.25],
   emitter: [BEAM.x0 + .005, BEAM.y, BEAM.z], receiver: [BEAM.x1 + .02, BEAM.y, BEAM.z], chute: [-.2, .29, -.3], bin: [-.1, .24, -.06],
   compressor: [-.3, .23, -.68], condenser: [-.15, .38, -.87], evaporator: [.02, .36, -.66], fan: [.02, .47, -.66],
   heroShelf: [LANES[HERO.lane], ROWS.B + .09, -.14], stuck: [LANES[STUCK.lane], ROWS.B + .07, -.11], psu: [.38, .5, -.62],
@@ -274,20 +323,20 @@ export function buildMachine(scene) {
   const coils = {}, products = [], motors = {}, priceCodes = [];
   const prodMats = {};
   const prodMat = kind => prodMats[kind] ||= new T.MeshStandardMaterial({map: TX.wrapper(kind), roughness: kind.startsWith('chips') || kind === 'candy' ? .38 : .5, metalness: kind.startsWith('chips') ? .25 : .05});
-  const bagGeo = {}; const geoFor = kind => bagGeo[kind] ||= (() => {
+  const bagGeo = {}; const geoFor = (kind, row, lane) => bagGeo[kind + row] ||= (() => {
     const d = DIMS[kind];
-    if (kind === 'water' || kind === 'soda') return null;
     if (kind === 'choco' || kind === 'cookie') return new T.BoxGeometry(...d);
-    return puffyBag(...d);
+    return dentToCoil(puffyBag(...d), row, lane, d[1]);   // soft packs take the coil's dent
   })();
+  let bottleGeo = null, frostGeo = null;
   function bottle(parent, kind) {
     const gr = new T.Group(); parent.add(gr);
     const clear = new T.MeshStandardMaterial({color: kind === 'soda' ? 0x5a1a12 : 0xd6f1ff, roughness: .08, metalness: 0, transparent: true, opacity: kind === 'soda' ? .92 : .55});
-    mesh(gr, new T.CylinderGeometry(.031, .031, .13, 18), clear, [0, -.035, 0]);
-    mesh(gr, new T.CylinderGeometry(.012, .031, .05, 18), clear, [0, .055, 0]);
+    const prof = BOTTLE_PROFILE.map(([r, y]) => new T.Vector2(r, y));
+    mesh(gr, bottleGeo ||= new T.LatheGeometry(prof, 22), clear);
     mesh(gr, new T.CylinderGeometry(.0135, .0135, .018, 14), mat(kind === 'soda' ? 0xc4202c : 0x2a7fd0, .4, .1), [0, .089, 0]);
     const label = mesh(gr, new T.CylinderGeometry(.0318, .0318, .06, 24, 1, true), new T.MeshStandardMaterial({map: TX.wrapper(kind), roughness: .5}), [0, -.03, 0]);
-    const frost = mesh(gr, new T.CylinderGeometry(.034, .034, .15, 16, 1, true), new T.MeshStandardMaterial({color: 0xeaf6ff, roughness: .9, transparent: true, opacity: 0, depthWrite: false}), [0, -.02, 0]);
+    const frost = mesh(gr, frostGeo ||= new T.LatheGeometry(BOTTLE_PROFILE.slice(2, 7).map(([r, y]) => new T.Vector2(r + .0012, y)), 22), new T.MeshStandardMaterial({color: 0xeaf6ff, roughness: .9, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide}));
     gr.userData.frost = frost.material; return gr;
   }
   // ── vend motor: geared DC motor + cam "home" switch. Two-stage spur train, module 2.5 mm:
@@ -371,7 +420,7 @@ export function buildMachine(scene) {
       // coil
       const cg = new T.Group(); root.add(cg); cg.position.set(LANES[lane], y + SPIRAL.lift, (SPIRAL.z0 + SPIRAL.z1) / 2);
       const coilMesh = mesh(cg, helix(SPIRAL.r, st.pitch, SPIRAL.z1 - SPIRAL.z0, SPIRAL.tube), coilM);
-      coils[row + lane] = {group: cg, mesh: coilMesh, row, lane};
+      coils[row + lane] = {group: cg, mesh: coilMesh, row, lane, phase: coilPhase(row, kind)};
       // coupling hub where the coil's straight tail meets the gearbox output shaft (turns with the coil)
       const hub = mesh(cg, zAxis(new T.CylinderGeometry(.011, .011, .006, 18)), mat(0x59616d, .4, .7), [0, 0, -(SPIRAL.z1 - SPIRAL.z0) / 2 - .013]);
       box(cg, mat(0x59616d, .4, .7), [0, 0, -(SPIRAL.z1 - SPIRAL.z0) / 2 - .009], [.018, .003, .004]);
@@ -381,7 +430,7 @@ export function buildMachine(scene) {
       for (let k = 0; k < n; k++) {
         let o;
         if (kind === 'water' || kind === 'soda') o = bottle(root, kind);
-        else o = mesh(root, geoFor(kind), prodMat(kind));
+        else o = mesh(root, geoFor(kind, row, lane), prodMat(kind));
         o.userData = {...o.userData, row, lane, k, kind};
         products.push(o);
       }
@@ -593,16 +642,39 @@ export function buildMachine(scene) {
   box(root, filterM, [BEAM.x0 + .0005, BEAM.y, BEAM.z], [.002, .016, .078]);
   box(root, filterM, [BEAM.x1 + .0095, BEAM.y, BEAM.z], [.002, .016, .078]);
   polyline(stat, mat(0x8a2a2a, .6, .1), [[EM_X, BEAM.y - .014, BEAM.z + .047], [EM_X, .552, -.02], [-.505, .552, -.79], [-.2, .552, -.812]], .002);   // emitter cable back to the harness
-  const beams = [], emLed = [], rxLed = [];
+  // Teaching beams (real IR is invisible — the on-screen note says so): each beam is a thin hot core
+  // inside a soft halo that fades toward its silhouette edges, launched from a glowing LED hot-spot.
+  // Each beam is cut individually where a product's body crosses it, with a glow spot on the pack.
+  const beams = [], emLed = [], rxLed = [], emGlow = [], hitGlow = [];
+  const haloMat = new T.ShaderMaterial({
+    uniforms: {uColor: {value: new T.Color(0xff1a0a)}, uOpacity: {value: 0}},
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(uColor, uOpacity * f * f); }',
+    transparent: true, depthWrite: false, side: T.DoubleSide});   // normal blend: stays red on the bright interior
+  const coreMat = new T.MeshBasicMaterial({color: 0xff3a22, transparent: true, opacity: 0, depthWrite: false, toneMapped: false});
+  const dotMat = () => new T.SpriteMaterial({map: TX.glowDot(), color: 0xff4a30, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false});
+  const coreGeo = new T.CylinderGeometry(.0013, .0013, 1, 8, 1, true), haloGeo = new T.CylinderGeometry(.0048, .0048, 1, 16, 1, true);
   for (let i = 0; i < BEAM.count; i++) {
     const z = BEAM.z - .033 + i * .011;
-    const b = mesh(root, new T.CylinderGeometry(.0016, .0016, 1, 6), glowMat(0xff2a2a, .85)); b.rotation.z = PI / 2; b.renderOrder = 3; b.userData.z = z; beams.push(b);
-    emLed.push(mesh(root, new T.SphereGeometry(.0032, 10, 8), glowMat(0x441010), [BEAM.x0 - .0005, BEAM.y, z]));
+    const b = new T.Group(); root.add(b); b.rotation.z = PI / 2; b.userData.z = z;
+    const core = mesh(b, coreGeo, coreMat), halo = mesh(b, haloGeo, haloMat); core.renderOrder = halo.renderOrder = 3;
+    beams.push(b);
+    emLed.push(mesh(root, new T.SphereGeometry(.0026, 10, 8), glowMat(0x441010), [BEAM.x0 - .0012, BEAM.y, z]));
     rxLed.push(mesh(root, new T.BoxGeometry(.002, .005, .005), glowMat(0x103010), [BEAM.x1 + .0075, BEAM.y, z]));
     mesh(stat, new T.CylinderGeometry(.0042, .0042, .005, 10, 1, true), mat(0x101215, .6, .2), [BEAM.x0 - .002, BEAM.y, z]).rotation.z = PI / 2;   // collimator
+    const eg = new T.Sprite(dotMat()); eg.position.set(BEAM.x0 + .001, BEAM.y, z); eg.scale.setScalar(.014); eg.renderOrder = 4; root.add(eg); emGlow.push(eg);
+    const hg = new T.Sprite(dotMat()); hg.scale.setScalar(.016); hg.renderOrder = 4; hg.visible = false; root.add(hg); hitGlow.push(hg);
   }
-  const beamGlow = mesh(root, new T.PlaneGeometry(BEAM.x1 - BEAM.x0, .07), new T.MeshBasicMaterial({color: 0xff3020, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false}), [(BEAM.x0 + BEAM.x1) / 2, BEAM.y, BEAM.z]);
-  beamGlow.rotation.x = -PI / 2;
+  /** Where beam (y = BEAM.y, z) first enters a product's body (from the emitter side), or null. */
+  const beamCut = (o, z) => {
+    const kind = o.userData.kind, bottle = kind === 'water' || kind === 'soda', d = DIMS[kind];
+    const [w, h, t] = bottle ? [d[0] * 2, d[1], d[0] * 2] : [d[0] * .97, d[1] * .9, d[2] * .8];   // bag body (crimps/puff edges excluded)
+    const dy = BEAM.y - o.position.y, dz = z - o.position.z, c = Math.cos(-o.rotation.x), s = Math.sin(-o.rotation.x);
+    const ly = dy * c - dz * s, lz = dy * s + dz * c;
+    if (Math.abs(ly) > h / 2 || Math.abs(lz) > t / 2) return null;
+    const half = bottle ? Math.sqrt(Math.max(0, d[0] ** 2 - lz * lz)) : w / 2;
+    return o.position.x - half;
+  };
   // delivery chute: steel ramp with a rubber pad, side guides and stiffeners, sloping DOWN to the flap
   const cl = Math.hypot(CHUTE.zTop - CHUTE.zBot, CHUTE.yTop - CHUTE.yBot), cw = CHUTE.x1 - CHUTE.x0;
   const chuteG = new T.Group(); stat.add(chuteG);
@@ -687,9 +759,9 @@ export function buildMachine(scene) {
   lock.scale.setScalar(.001);
   // "little team" googly eyes
   const team = {
-    validators: [googly(root, [.325, 1.0, -.07], .011, [0, 0, 1]), googly(root, [.43, 1.075, -.05], .011, [0, 1, 1])],
-    motors: LANES.map(x => googly(root, [x, ROWS.B + .13, -.79], .009, [0, 0, -1])),
-    spirals: [googly(root, [LANES[HERO.lane], ROWS.B + .13, -.13], .009, [0, 0, 1])],
+    validators: [googly(root, TEAM_EYES.validators[0], .011, [0, 0, 1]), googly(root, TEAM_EYES.validators[1], .011, [0, 1, 1])],
+    motors: TEAM_EYES.motors.map(p => googly(root, p, .009, [0, 0, -1])),
+    spirals: TEAM_EYES.spirals.map(p => googly(root, p, .009, [0, 0, 1])),
     sensors: [googly(root, [BEAM.x0 + .004, BEAM.y + .03, BEAM.z], .008, [1, 0, 0]), googly(root, [BEAM.x1 + .012, BEAM.y + .03, BEAM.z], .008, [-1, 0, 0])],
   };
   batch(stat);
@@ -745,7 +817,7 @@ export function buildMachine(scene) {
       flapM.opacity = .82 - .62 * xr; flapM.depthWrite = xr < .05;
       binLight.intensity = .9 * xr;
       // coils + snacks
-      for (const c of Object.values(coils)) c.group.rotation.z = -TAU * laneRev(c.row, c.lane, t);
+      for (const c of Object.values(coils)) c.group.rotation.z = c.phase - TAU * laneRev(c.row, c.lane, t);
       for (const o of products) {
         const {row, lane, k, kind} = o.userData, h = DIMS[kind][1];
         let pose = null;
@@ -754,7 +826,6 @@ export function buildMachine(scene) {
           else {
             pose = heroBag('main', t);
             const rp = replayBag(t); if (rp && t > REPLAY.t0) pose = rp;           // the instant replay re-runs the fall
-            else if (t > REPLAY.t0 && t < B.falling + 2.2) pose = {...heroBag('main', B.drop + 8), hidden: true};
             if (t > B.deliver - .05) pose = null;                                   // in the customer's hand
           }
         } else if (row === STUCK.row && lane === STUCK.lane && k === 0) pose = stuckBag(t);
@@ -868,17 +939,19 @@ export function buildMachine(scene) {
       pulse(pulses[5], hotPath, fill < 1 ? fill : -1);
       // IR beams: off → on at "beam"; broken where a bag crosses; glow sheet in the sensor chapter
       const beamOn = Math.max(win(t, B.beam - .15, B.design, .2, .4), win(t, B.sensors - .1, B.together, .1, .3), win(t, B.drop + .2, B.compartment, .1, .2) * .6);
-      let blocker = null;
-      for (const p of products) if (p.visible && (p.userData.row === 'B') && Math.abs(p.position.y - BEAM.y) < .1 && p.position.z > BEAM.z - .07) blocker = p;
-      const bx = blocker ? blocker.position.x - .075 : BEAM.x1;
+      haloMat.uniforms.uOpacity.value = .45 * beamOn; coreMat.opacity = .95 * beamOn;
+      const near = beamOn > .02 ? products.filter(p => p.visible && Math.abs(p.position.y - BEAM.y) < .12 && Math.abs(p.position.z - BEAM.z) < .12) : [];
       beams.forEach((b, i) => {
-        const x1 = Math.max(BEAM.x0 + .002, Math.min(BEAM.x1, bx));
-        b.visible = beamOn > .02; b.material.opacity = .85 * beamOn;
-        b.position.set((BEAM.x0 + x1) / 2, BEAM.y, b.userData.z); b.scale.set(1, Math.max(.001, x1 - BEAM.x0), 1);
-        emLed[i].material.color.setRGB(.25 + .75 * beamOn, .06, .06);
-        const rx = blocker ? 0 : beamOn; rxLed[i].material.color.setRGB(.06, .2 + .8 * rx, .06);
+        const z = b.userData.z; let cut = null;
+        for (const p of near) { const c = beamCut(p, z); if (c !== null && c < BEAM.x1 && (cut === null || c < cut)) cut = c; }
+        const x1 = cut === null ? BEAM.x1 + .006 : Math.max(BEAM.x0 + .002, cut);
+        b.visible = beamOn > .02;
+        b.position.set((BEAM.x0 + x1) / 2, BEAM.y, z); b.scale.set(1, Math.max(.001, x1 - BEAM.x0), 1);
+        emLed[i].material.color.setRGB(.25 + .75 * beamOn, .06 + .3 * beamOn, .06 + .2 * beamOn);
+        emGlow[i].material.opacity = .9 * beamOn;
+        hitGlow[i].visible = beamOn > .02 && cut !== null; hitGlow[i].position.set(x1 - .001, BEAM.y, z); hitGlow[i].material.opacity = beamOn;
+        const rx = cut === null ? beamOn : 0; rxLed[i].material.color.setRGB(.06, .2 + .8 * rx, .06);
       });
-      beamGlow.material.opacity = .12 * beamOn;
       // pickup flap swings in when the customer reaches; the bin bag goes to the hand
       flapG.rotation.x = -.9 * Math.max(win(t, B.fell + .1, B.open - .2, .25, .25), win(t, B.together + .2, B.deliver + .5, .3, .35));
       baffle.rotation.x = flapG.rotation.x / .9 * PI / 2;                     // anti-theft baffle closes the drop gap while the flap is open

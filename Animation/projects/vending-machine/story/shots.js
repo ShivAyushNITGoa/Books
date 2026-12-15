@@ -22,12 +22,12 @@ export const SHOTS = [
   // ───────── 3 · PAYMENT
   W('coinpath', 'Coin validator', 'detail', [[16.4, [.9, 1.1, .45], [.3, .98, -.15]], [19.2, [.64, 1.02, .16], A.coinCoils], [21.3, [.6, 1.0, .12], A.coinCoils]]),
   W('reject', 'Fake coin escorted out', 'detail', [[21.75, [.72, .96, .34], [.34, .88, -.06]], [22.65, [.7, .95, .31], [.34, .88, -.06]]]),
-  W('bill', 'Bill validator scans', 'detail', [[23.05, [.84, 1.13, .26], [.43, 1.03, -.1]], [25.0, [.8, 1.11, .22], [.43, 1.03, -.1]]]),
-  W('card', 'Phone taps the card reader', 'detail', [[25.55, [.66, 1.52, .56], A.card], [27.8, [.62, 1.5, .5], A.card]]),
-  W('controller', 'The controller keeps your credit', 'detail', [[28.5, [.88, 1.73, .15], A.board], [32.3, [.82, 1.71, .08], A.board]]),
+  W('bill', 'Bill validator scans', 'detail', [[23.05, [.84, 1.13, .26], [.43, 1.03, -.1]], [24.9, [.8, 1.11, .22], [.43, 1.03, -.1]]]),
+  W('card', 'Phone taps the card reader', 'detail', [[25.35, [.66, 1.52, .56], A.card], [27.65, [.62, 1.5, .5], A.card]]),
+  W('controller', 'The controller keeps your credit', 'detail', [[28.25, [.88, 1.73, .15], A.board], [32.3, [.82, 1.71, .08], A.board]]),
   // ───────── 4 · SELECT: the tiny office manager
   W('choose', 'Choose B3', 'detail', [[33.0, [.64, 1.31, .46], A.keypad], [34.6, [.6, 1.3, .42], A.keypad]]),
-  W('brain', 'Price + stock check', 'detail', [[35.65, [1.06, 1.79, -.18], A.board], [38.5, [1.0, 1.77, -.22], A.board]]),
+  W('brain', 'Price + stock check', 'detail', [[35.4, [1.06, 1.79, -.18], A.board], [38.5, [1.0, 1.77, -.22], A.board]]),
   W('motor', 'Power to ONE motor (from behind)', 'detail', [[39.5, [1.0, 2.15, -1.3], [.15, 1.5, -.55]], [40.95, [.2, 1.62, -1.2], A.motorB3], [41.8, [.16, 1.6, -1.12], A.motorB3]]),
   // ───────── 5–7 · SPIRALS (swoop over the top → front)
   W('aisle', 'The giant mechanical supermarket', 'wide', [[42.9, [.95, 2.15, -1.25], [-.05, 1.4, -.55], 'via'], [43.75, [1.45, 2.35, -.3], [-.1, 1.35, -.4], 'via'], [44.6, [.6, 2.0, 1.0], [-.15, 1.32, -.35], 'via'], [45.65, [-.78, 1.55, .55], [-.2, 1.3, -.35]], [47.0, [.02, 1.45, .45], [-.1, 1.36, -.3]]]),
@@ -36,19 +36,19 @@ export const SHOTS = [
   W('edge', 'HERO · the front snack reaches the edge', 'hero', [[51.95, [-.42, 1.46, .46], [-.065, 1.38, -.15]], [55.9, [-.32, 1.42, .32], [-.065, 1.37, -.12]]]),
   W('fall', 'It drops! (parachute fails)', 'hero', [[56.3, [-.42, 1.4, .5], [-.065, 1.33, -.07]], [56.95, [-.44, 1.26, .56], [-.065, 1.17, -.07]], [57.45, [-.46, .9, .72], [-.065, .68, -.1]]]),
   // ───────── 8 · CHUTE
-  W('chute', 'Down the delivery chute', 'detail', [[57.95, [-.2, 1.05, .9], [-.12, .32, -.15]], [59.85, [-.95, .56, .66], [-.1, .27, -.12]]]),
-  W('bin', 'Pickup compartment', 'detail', [[60.3, [-.55, .5, .72], A.bin], [61.0, [-.52, .5, .68], A.bin]]),
+  W('chute', 'Down the delivery chute', 'detail', [[57.95, [-.2, 1.05, .9], [-.12, .32, -.15]], [59.65, [-.95, .56, .66], [-.1, .27, -.12]]]),
+  W('bin', 'Pickup compartment', 'detail', [[60.15, [-.55, .5, .72], A.bin], [61.0, [-.52, .5, .68], A.bin]]),
   // ───────── 9 · IR DROP SENSOR
   W('job', 'One more job: did it arrive?', 'wide', [[61.8, [.62, 1.12, 1.9], [0, .8, -.1]], [66.0, [.55, 1.08, 1.75], [0, .8, -.1]]]),
-  W('emitter', 'Infrared emitters', 'detail', [[66.95, [.12, .7, .26], [-.4, .585, -.07]], [67.8, [.1, .69, .23], [-.4, .585, -.07]]]),
-  W('beam', 'The beam across the drop path', 'detail', [[68.9, [-.02, .8, 1.25], [-.18, .585, -.07]], [70.15, [-.05, .79, 1.18], [-.16, .585, -.07]]]),
+  W('emitter', 'Infrared emitters', 'detail', [[66.95, [.12, .7, .26], [-.4, .585, -.07]], [67.55, [.1, .69, .23], [-.4, .585, -.07]]]),
+  W('beam', 'The beam across the drop path', 'detail', [[68.7, [-.13, .84, 1.6], [-.14, .585, -.07]], [70.15, [-.14, .83, 1.52], [-.14, .585, -.07]]]),
   W('replay', 'Replay: the snack breaks the beam', 'hero', [[70.6, [-.26, .8, .76], [-.065, .64, -.07]], [74.6, [-.2, .72, .62], [-.065, .62, -.07]]]),
   // ───────── 10 · STUCK SNACK
   W('stuck', 'Hanging on for dear life', 'detail', [[75.8, [.56, 1.5, .76], [.22, 1.46, -.2]], [79.6, [.52, 1.48, .7], [.2, 1.44, -.2]]]),
   W('options', 'Retry or restore credit', 'wide', [[80.4, [.62, 1.16, 1.62], [0, 1.0, -.2]], [85.4, [.5, 1.12, 1.45], [0, 1.0, -.2]]]),
   // ───────── 11 · STOCK + COOLING
   W('stock', 'Stock + motor coordination', 'wide', [[86.6, [-1.2, 1.42, 1.78], [-.1, 1.15, -.35]], [88.9, [-1.12, 1.4, 1.65], [-.1, 1.15, -.35]]]),
-  W('fridge', 'Refrigerated models: the cooling loop', 'detail', [[90.1, [-1.18, .56, -.32], [-.12, .35, -.65]], [95.0, [-1.02, .6, -.58], [-.12, .36, -.68]]]),
+  W('fridge', 'Refrigerated models: the cooling loop', 'detail', [[89.75, [-1.18, .56, -.32], [-.12, .35, -.65]], [95.0, [-1.02, .6, -.58], [-.12, .36, -.68]]]),
   // ───────── 12–13 · THE TEAM, REASSEMBLE, PICKUP, LOGO
   W('team', 'A little team, all working together', 'wide', [[97.0, [-.95, 1.36, 2.6], [0, 1.0, -.1]], [102.4, [-.8, 1.32, 2.3], [0, 1.0, -.05]]]),
   W('pickup', 'The customer grabs the snack', 'person', [[103.05, [-1.6, .9, 1.4], [-.12, .55, .2]], [104.9, [-1.5, 1.0, 1.5], [-.05, .75, .3]]]),

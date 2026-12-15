@@ -5,7 +5,8 @@ import {buildRoom} from './world/room.js';
 import {buildMachine, win, pop, heroEvents} from './world/machine.js';
 import {person, handWorld, PEOPLE} from './world/people.js';
 import * as TX from './world/textures.js';
-import {TIMES as B, SPIN} from './story/beats.js';
+import {TIMES as B, SPIN, until} from './story/beats.js';
+import {at} from './story/words.js';
 import {CALLOUTS, BUBBLES} from './story/callouts.js';
 import {clamp, smooth, ramp} from './direction/math.js';
 
@@ -82,9 +83,9 @@ export function buildWorld(scene) {
       const stamps = [
         ['REJECTED!', B.reject + .05, B.bills - .05, '#e8412f', 330, -.1],
         ['ACCEPTED ✓', B.scanned + .9, B.card - .1, '#2a9a4a', 300, .06],
-        ['APPROVED ✓', B.approval, B.controller - .1, '#2a9a4a', 300, -.06],
+        ['APPROVED ✓', B.approval, until('approval') + .35, '#2a9a4a', 300, -.06],
         ['DELIVERED!', B.delivery - .05, B.product - .3, '#2a9a4a', 300, -.08],
-        ['RETRY ↻', B.again - .1, B.restore - .1, '#2b6cb0', 300, .06],
+        ['RETRY ↻', at('try', 78) - .1, until('again', 78) + .3, '#2b6cb0', 300, .06],
         ['PARACHUTE FAIL', B.drop + .62, B.slides + .3, '#e8412f', 260, -.05],
       ];
       fx.stamps = stamps.map(([s, a, b, color, y, rot]) => ({s, k: win(t, a, b, .06, .18), u: t - a, color, y, rot})).filter(s => s.k > 0);
@@ -97,18 +98,18 @@ export function buildWorld(scene) {
       const hud = ui.hud;
       const add = (kind, a, b, data = {}) => { const k = win(t, a, b, .15, .2); if (k > 0) hud.push({kind, k, u: t - a, ...data}); };
       add('readout', B.physical - .1, B.reject - .1, {rows: [['DIAMETER', '24.0 mm'], ['THICKNESS', '2.0 mm'], ['METAL', 'Cu-Ni']], step: .28});
-      add('approval', B.card + .5, B.approval + .7, {ok: t > B.approval});
+      add('approval', at('requests') - .1, B.approval + .15, {ok: false});        // the APPROVED stamp takes over on "approval"
       const credit = t < B.credit - .3 ? 0 : Math.min(2, 2 * smooth((t - (B.credit - .3)) / .6));
-      add('credit', B.signal + .2, B.choose - .2, {value: credit});
-      add('price', B.price - .15, B.selection - .2, {code: 'B3', name: 'CRUNCHOS', price: '$1.50', credit: '$2.00'});
-      add('map', B.selection - .15, B.power - .1, {pick: 'B3', ok: t > B.available - .05});
-      add('arrived', B.job - .3, B.infrared - .2, {done: false});
+      add('credit', at('keeps') - .1, until('credit', 30) + .4, {value: credit});
+      add('price', at('checks', 34) - .1, until('price') + .3, {code: 'B3', name: 'CRUNCHOS', price: '$1.50', credit: '$2.00'});
+      add('map', B.selection - .15, until('available') + .35, {pick: 'B3', ok: t > B.available - .05});
+      add('arrived', B.job - .1, until('arrived') + .25, {done: false});
       add('note', B.beam + .3, B.falling - .5, {text: 'REAL INFRARED IS INVISIBLE · GLOW ADDED'});
       add('replay', B.falling - .5, B.registers - .2, {});
-      add('options', B.again - .2, B.design - .1, {pick: t < B.restore - .1 ? 0 : 1});
-      add('design', B.design - .5, B.stock - .7, {});
-      add('stock', B.stock - .7, B.refrigerated - .3, {left: t < B.stock ? 4 : 3});
-      add('fridge', B.refrigerated - .1, B.glass - .2, {});
+      add('options', at('some', 77) - .1, until('credit', 80) + .3, {pick: t < B.restore - .1 ? 0 : 1});
+      add('design', at('exact') - .1, until('design') + .35, {});
+      add('stock', at('tracks') - .1, until('motors', 87) + .3, {left: t < B.stock ? 4 : 3});
+      add('fridge', B.refrigerated - .1, until('models', 89) + .3, {});
       state.ui = ui;
       stats.heroEvents ||= heroEvents();          // memoised: beam / chute / rest times of the explained vend
     },

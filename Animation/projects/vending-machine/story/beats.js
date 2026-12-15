@@ -1,7 +1,12 @@
 // Every visual beat, locked to the forced-aligned word that motivates it (narration seconds).
 // Picture (world.js), overlay (ui/overlay.js), camera (story/shots.js) and sound (tools/sfx-cues.mjs)
 // all read these numbers, so a coin clink, a stamp and its word land on the same frame.
-import {at, CHAPTERS} from './words.js';
+import {at, CHAPTERS, WORDS} from './words.js';
+/** End time of the first spoken `word` at/after `after` — used so 2D cards leave right after their phrase. */
+export function until(word, after = 0) {
+  const w = WORDS.find(x => x[1] >= after && x[0].replace(/[^A-Za-z0-9']/g, '').toLowerCase() === word.toLowerCase());
+  if (!w) throw new Error(`word ${word} after ${after}`); return w[2];
+}
 
 const ch = name => CHAPTERS.find(c => c.name === name);
 export const TIMES = {

@@ -11,8 +11,8 @@
 //   transfers : big camera moves (whoosh size from eye travel)
 import {writeFileSync} from 'node:fs';
 import {TIMES as B, SPIN} from '../story/beats.js';
-import {DURATION} from '../story/words.js';
-import {laneRev, heroBag, heroEvents, replayBag, stuckBag, REPLAY, ANCHORS as A, PATHS, MAIN_END, RETRY_TURN} from '../world/machine.js';
+import {DURATION, at} from '../story/words.js';
+import {laneRev, heroBag, heroEvents, replayBag, stuckBag, REPLAY, ANCHORS as A, PATHS, MAIN_END, RETRY_TURN, TEAM_EYES} from '../world/machine.js';
 import {HERO, STUCK, PAY, BEAM, ROWS, LANES} from '../world/layout.js';
 import {CALLOUTS, BUBBLES} from '../story/callouts.js';
 import {stateAt, TRANSFERS} from '../direction/choreography.js';
@@ -76,7 +76,7 @@ ev('cashBells', B.credit + .9 + .12, A.board);
 // ── 4 · SELECT
 ev('keyClick', B.choose - .1, A.keypad); ev('keyBeep', B.choose - .05, A.keypad);
 ev('keyClick', B.choose + .33, A.keypad); ev('keyBeep', B.choose + .38, A.keypad);
-ev('cardPop', B.price - .15); ev('cardPop', B.selection - .15); ev('checkDing', B.available, A.board);
+ev('cardPop', at('checks', 34) - .1); ev('cardPop', B.selection - .15); ev('checkDing', B.available, A.board);
 ev('powerZap', B.power, A.board); ev('relayClick', B.motor - .12, A.motorB3);
 // ── 5–7 · SPIRALS + HERO DROP
 const ev2 = heroEvents();
@@ -90,26 +90,28 @@ ev('chuteLand', ev2.chute - .03, bagPos(heroBag('main', ev2.chute))); ev('slideS
 ev('binThud', ev2.rest - .03, A.bin);
 ev('homeClick', MAIN_END, A.motorB3);                             // the coil finishes its turn, cam switch clicks home
 // ── 9 · IR SENSOR
-ev('cardPop', B.job - .3); ev('beamOn', B.beam - .15, A.emitter);
+ev('cardPop', B.job - .1); ev('beamOn', B.beam - .15, A.emitter);
 ev('rewind', REPLAY.t0 - .45);
-const repBeam = firstWhere(t => { const q = replayBag(t); return q && q.y < BEAM.y + .02; }, REPLAY.t0, REPLAY.t0 + 4);
+const repBeam = firstWhere(t => { const q = replayBag(t); return q && q.y - .175 / 2 < BEAM.y; }, REPLAY.t0, REPLAY.t0 + 4);   // pack's leading edge reaches the beams
+const repLand = firstWhere(t => { const q = replayBag(t); return q && q.phase === 'slide'; }, REPLAY.t0, REPLAY.t0 + 5);
+ev('binThud', repLand - .03, A.bin);
 ev('beamBreak', repBeam - .02, [LANES[HERO.lane], BEAM.y, BEAM.z]);
 ev('signalBlip', B.interrupts + .25, PATHS.beam[0]); ev('signalBlip', B.interrupts + 1.5, A.board);
 ev('stampThud', B.delivery - .05 - .03, null); ev('successDing', B.delivery + .1, null);
 // ── 10 · STUCK SNACK
 ev('clingCreak', B.product - .05, A.stuck); ev('clingCreak', B.product + 1.2, A.stuck); ev('clingCreak', B.product + 2.3, A.stuck);
 for (let s = B.product + 1.0; s < B.again - .3; s += .36) ev('footTap', s, A.board);
-ev('stampThud', B.again - .1 - .03, null);
+ev('stampThud', at('try', 78) - .1 - .03, null);
 const stuckLand = firstWhere(t => stuckBag(t).phase === 'slide', B.again, B.again + 3);
 ev('dropWhistleShort', B.again + .28, A.stuck); ev('binThud', stuckLand - .03, A.bin);
 ev('homeClick', RETRY_TURN[1], A.stuck);                          // retry completes the turn: cam switch home
-ev('refundClink', B.restore, A.ret); ev('cardPop', B.again - .2);
+ev('refundClink', B.restore, A.ret); ev('cardPop', at('some', 77) - .1); ev('cardPop', at('exact') - .1);
 // ── 11 · STOCK + COOLING
-ev('cardPop', B.stock - .7); ev('counterTick', B.stock, null);
+ev('cardPop', at('tracks') - .1); ev('counterTick', B.stock, null);
 for (let i = 0; i < 20; i++) ev('motorBlip', B.coordinates - .1 + i * .05, [LANES[i % 4], ROWS['ABCDE'[Math.floor(i / 4)]] + .1, -.78]);
 ev('compressorStart', B.compressor - .1, A.compressor); ev('frostSparkle', B.cold - .3, P(-.2, 1.0, -.3));
 // ── 12–13 · TEAM, REASSEMBLE, PICKUP, LOGO
-const teams = {validators: [[.325, 1.0, -.07], [.43, 1.075, -.05]], motors: LANES.map(x => [x, ROWS.B + .13, -.79]), spirals: [[LANES[HERO.lane], ROWS.B + .13, -.13]], sensors: [[BEAM.x0, BEAM.y, BEAM.z], [BEAM.x1, BEAM.y, BEAM.z]]};
+const teams = {...TEAM_EYES, sensors: [[BEAM.x0, BEAM.y, BEAM.z], [BEAM.x1, BEAM.y, BEAM.z]]};
 for (const [k, list] of Object.entries(teams)) list.forEach((p, i) => ev('eyePop', B[k] - .1 + i * .06, p, {i}));
 ev('computerBlips', B.computers, A.board);
 ev('reassemble', B.together - .2, P(0, 1, -.4)); ev('shellClunk', B.together + .55, P(0, 1, -.4));

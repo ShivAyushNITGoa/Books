@@ -3,12 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {stateAt, DURATION, FPS, CHAPTERS, SHOTS, WINDOWS} from '../direction/choreography.js';
-import {auditCamera} from '../direction/camera.js';
+import {auditCamera, FOV} from '../direction/camera.js';
 import {TIMES, SPIN} from '../story/beats.js';
 import {WORDS} from '../story/words.js';
 import {CALLOUTS, BUBBLES} from '../story/callouts.js';
-import {heroBag, heroEvents, laneRev, stuckBag, replayBag, REPLAY, MAIN_END} from '../world/machine.js';
-import {HERO, STUCK, BEAM, GLASS, BIN, CHUTE} from '../world/layout.js';
+import {heroBag, heroEvents, laneRev, stuckBag, replayBag, REPLAY, MAIN_END, STOCK, coilWire, bottleRadius, slotZ} from '../world/machine.js';
+import {HERO, STUCK, BEAM, GLASS, BIN, CHUTE, ROWS, LANES, SPIRAL, TRAY} from '../world/layout.js';
 import {SPEED} from '../speed.js';
 const file = name => new URL('../' + name, import.meta.url);
 const read = name => readFileSync(file(name), 'utf8');
@@ -84,8 +84,11 @@ test('mechanism is acted out on the words: only B3 turns for the vend, the snack
   assert.equal(heroBag('main', TIMES.edge - 1).phase, 'shelf');
   assert.equal(heroBag('main', TIMES.drop + .2).phase, 'fall');
   const ev = heroEvents(); assert.ok(ev.beam > TIMES.drop && ev.rest > ev.chute && ev.rest < TIMES.job);
-  const crossing = [...Array(400).keys()].map(i => REPLAY.t0 + i * .01).find(t => { const q = replayBag(t); return q && q.y < BEAM.y; });
-  assert.ok(Math.abs(crossing - TIMES.interrupts) < .35, `replay breaks the beam on "interrupts" (${crossing})`);
+  // replay: the pack's body reaches the beam plane on "interrupts" and is still in it through "…that beam,"
+  const inBeam = t => { const q = replayBag(t); return q && Math.abs(q.y - BEAM.y) < .175 / 2; };
+  const first = [...Array(600).keys()].map(i => REPLAY.t0 + i * .01).find(inBeam);
+  assert.ok(Math.abs(first - TIMES.interrupts) < .12, `replay reaches the beam on "interrupts" (${first})`);
+  for (let t = TIMES.interrupts + .05; t < TIMES.interrupts + 1; t += .05) assert.ok(inBeam(t), `still blocking the beam at ${t.toFixed(2)}`);
   assert.equal(stuckBag(TIMES.product + 1).phase, 'cling'); assert.equal(stuckBag(TIMES.again + .5).phase, 'fall');
   assert.ok(stuckBag(TIMES.again + 1.5), 'the stuck bag stays visible after the retry (lands in the bin)');
   assert.equal(laneRev(STUCK.row, STUCK.lane, TIMES.product - 2), 0);
@@ -127,4 +130,49 @@ test('the sign-off uses the AnimationJsx badge (circular crop) and no leftovers 
   assert.ok(existsSync(file('assets/animationjsx-logo.png')));
   assert.match(read('world/textures.js'), /animationjsx-logo\.png/);
   for (const f of ['index.html', 'world.js', 'ui/overlay.js', 'story/shots.js', 'story/callouts.js', 'world/machine.js', 'world/room.js']) assert.doesNotMatch(read(f), /elevator|Mr\. Syn|mr-syn/i, f);
+});
+
+test('coil wire never cuts into a product: rigid packs and bottles clear, soft bags only dented (<= 5 mm) — also while riding and tipping', () => {
+  const D = {chips: [.122, .175, .044], candy: [.1, .14, .036], choco: [.13, .085, .024], cookie: [.118, .118, .05], bottle: [.031, .2]}, R = SPIRAL.tube;
+  const c5 = v => Math.max(-.5, Math.min(.5, v));
+  const depth = (kind, [x, y, z]) => {   // >0 = the wire centreline is closer than its radius to (or inside) the product
+    kind = kind.replace('chips2', 'chips').replace(/water|soda/, 'bottle');
+    if (kind === 'bottle') { let dd = -1; const rho = Math.hypot(x, z); for (let k = -20; k <= 20; k++) { const dy = k * R / 20, rb = bottleRadius(y + dy); if (rb > 0) dd = Math.max(dd, rb + Math.sqrt(R * R - dy * dy) - rho); } return dd; }
+    const [w, h, t] = D[kind];
+    if (kind !== 'chips' && kind !== 'candy') return Math.min(w / 2 + R - Math.abs(x), h / 2 + R - Math.abs(y), t / 2 + R - Math.abs(z));
+    const yn = c5(y / h), xw = w * (1 - .05 * Math.abs(yn)), xn = c5(x / xw);
+    if (Math.abs(x) > xw / 2 + R || Math.abs(y) > h / 2 + R) return -1;
+    const puff = Math.sqrt(Math.max(0, 1 - (2 * yn) ** 6)) * (Math.abs(yn) > .42 ? .12 : 1 - .55 * (2 * Math.abs(xn)) ** 3);
+    return t / 2 * Math.max(.12, puff) + R - Math.abs(z);
+  };
+  const worst = (row, lane, kind, pose, rev) => { let w = -1; const c = Math.cos(-pose.rx), s = Math.sin(-pose.rx);
+    for (const [X, Y, Z] of coilWire(row, lane, rev, 900)) { const dy = Y - pose.y, dz = Z - pose.z; if (Math.abs(dz) < .2) w = Math.max(w, depth(kind, [X - pose.x, dy * c - dz * s, dy * s + dz * c])); } return w; };
+  for (const row of Object.keys(STOCK)) STOCK[row].kinds.forEach((kind, lane) => {
+    const h = kind === 'water' || kind === 'soda' ? .2 : D[kind.replace('chips2', 'chips')][1];
+    for (let k = 0; k < 2; k++) {
+      const w = worst(row, lane, kind, {x: LANES[lane], y: ROWS[row] + h / 2, z: slotZ(row, k, 0), rx: 0}, 0);
+      assert.ok(w <= (/chips/.test(kind) ? .005 : 0), `${row}${lane + 1} ${kind}: wire ${(w * 1000).toFixed(1)} mm into the pack`);
+    }
+    assert.ok(SPIRAL.r + SPIRAL.tube < .085 - .002 && SPIRAL.lift - SPIRAL.r - SPIRAL.tube > 0, 'coil fits its lane and sits on the tray');
+  });
+  const ride = (fn, row, lane, kind, t0, t1, lim) => { for (let t = t0; t < t1; t += .02) { const p = fn(t); if (!p || !['shelf', 'tip', 'cling'].includes(p.phase)) continue; const w = worst(row, lane, kind, p, laneRev(row, lane, t)); assert.ok(w <= lim, `${kind} riding at ${t.toFixed(2)}: ${(w * 1000).toFixed(1)} mm`); } };
+  ride(t => heroBag('main', t), 'B', HERO.lane, 'chips', SPIN.main[0] - .2, TIMES.drop + .3, .005);
+  ride(t => heroBag('hook', t), 'B', HERO.lane, 'chips', 3, 5, .005);
+  ride(stuckBag, 'B', STUCK.lane, 'candy', TIMES.product - 1.5, TIMES.again + .5, 0);
+});
+
+test('2D explainer cards: on their word, only as long as the phrase, and pointing at something in frame', () => {
+  const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((q, v, i) => q + v * b[i], 0), nrm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const inFrame = (t, p) => { const st = stateAt(t), f = nrm(sub(st.aim, st.eye)), r = nrm(cross(f, [0, 1, 0])), u = cross(r, f), d = sub(p, st.eye), z = dot(d, f), th = Math.tan(FOV / 2 * Math.PI / 180);
+    return z > .02 && Math.abs(dot(d, r) / z / (th * 9 / 16)) < .9 && Math.abs(dot(d, u) / z / th) < .9; };
+  for (const [text, a, b, anchor] of CALLOUTS) {
+    assert.ok(b - a >= .7 && b - a <= 2.4, `${text}: on screen ${(b - a).toFixed(2)} s`);
+    let n = 0, k = 0; for (let t = a; t <= b; t += .02) { n++; if (inFrame(t, anchor)) k++; }
+    assert.ok(k / n >= .75, `${text}: its part is in frame only ${Math.round(100 * k / n)}% of the time`);
+  }
+  for (let i = 0; i < CALLOUTS.length; i++) for (let j = i + 1; j < CALLOUTS.length; j++) {   // never more than two labels at once
+    const [A0, a0, b0] = CALLOUTS[i], [, a1, b1] = CALLOUTS[j]; const third = CALLOUTS.find((c, m) => m !== i && m !== j && c[1] < Math.min(b0, b1) && c[2] > Math.max(a0, a1));
+    assert.ok(!(a1 < b0 && a0 < b1 && third), `${A0}: three labels overlap`);
+  }
 });

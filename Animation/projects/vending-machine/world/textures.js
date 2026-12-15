@@ -144,3 +144,10 @@ export const eyesTex = () => canvasTex('eyes-hint', 8, 8, g => { g.fillStyle = '
 export const dummyDisc = () => canvasTex('dummydisc', 128, 128, (g, w, h) => {
   for (let q = 0; q < 4; q++) { g.beginPath(); g.moveTo(64, 64); g.arc(64, 64, 62, q * Math.PI / 2, (q + 1) * Math.PI / 2); g.fillStyle = q % 2 ? '#1a1a1a' : '#f5c518'; g.fill(); }
 });
+
+// soft round glow (additive sprites: IR LED hot-spots, beam hit points)
+export const glowDot = () => canvasTex('glowdot', 128, 128, (g, w, h) => {
+  const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.18, 'rgba(255,190,170,.85)'); r.addColorStop(.45, 'rgba(255,60,40,.3)'); r.addColorStop(1, 'rgba(255,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
