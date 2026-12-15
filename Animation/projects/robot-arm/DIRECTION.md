@@ -168,6 +168,33 @@ browser **ok:true / errors:[] / auditFails:[]** (34/34 probes at reveal),
 scan **68 frames / PIL 68/68** (reveal arm-color threshold recalibrated for
 the wider framing: 400→250).
 
+## Pass-4 (watched-notes + deep detail)
+
+**User notes:** gripper fingers missing in shots · name cards must not block
+the robot or overlap · more detail per step / more deeply designed visuals ·
+paperweight gag: papers stay *below* the base.
+
+- **Fingers bug:** `reveal()` re-parented objects to `root`, so `fingerL/R`
+  were stranded inside the base — fixed by re-adding them to `gripG` after
+  reveal. Regression guard: browser probe asserts finger world x > 1.2 at t 57.
+- **Bolt/gripper attach bug:** `reachBolt.attach(gripG)` (since pass-1) put the
+  whole hand under the bolt; fixed to `gripG.attach(reachBolt)`, plus a
+  backwards-`setT` re-home so sweeps can never leak the grab across time.
+- **Name cards:** left-column legend — SHOULDER (y .95) · GRIPPER (1.6) ·
+  WRIST (2.25) · ELBOW (3.05) at x −1.5, z .35; ≥ 0.65 gaps vs 0.29 card
+  height (no overlap), left of the arm silhouette (x ≥ −0.5) so nothing blocks
+  the robot. Probes updated to the new anchors; audit 0 fails over 40 probes.
+- **Paperweight gag:** paper stack sits on the table *under* the base edge
+  (x 1.45, top < 0.1, pokes past plate r 1.18), slides in from x 2.9 at
+  t 4.46 and is yanked out right at t 9.24 — the base lands on the papers.
+- **Depth pass:** blueprint-gold wireframe ghosts preview each major part for
+  0.55 s before it snaps in (10 parts); blinking green joint LEDs (shoulder,
+  elbow, wrist, palm); weld-spark bursts at 15.1 / 19.95 / 50.35 / 74.3; bench
+  props (wrench, screwdriver, bolt pile, spare gear); gold floor safety line;
+  metal texture gains panel seams, rivets, AX-07/ISO-4 stencils.
+- **Gates:** production 6/6 · browser ok (errors [], auditFails [], fingers on
+  gripper, captionIssues []) · scan 68 + PIL 68/68 · meshes 148 / tex 48.
+
 ## Next
 
 User reviews the preview; on explicit approval, write a 2K render tool
