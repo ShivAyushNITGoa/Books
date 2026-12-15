@@ -27,8 +27,8 @@
  "belowSixteen": [],
  "master": {
   "integratedLufs": -16.0,
-  "truePeakDb": -6.3,
-  "lra": 2.6,
+  "truePeakDb": -6.31,
+  "lra": 2.5,
   "sampleRate": 48000,
   "channels": 2
  },
@@ -134,14 +134,14 @@
   {
    "kind": "lockClunk",
    "time": 5.27,
-   "pan": 0,
+   "pan": 0.03,
    "targetReSpeechDb": -21,
    "marginUnderVoiceDb": 23.1
   },
   {
    "kind": "chainRattle",
    "time": 5.38,
-   "pan": 0,
+   "pan": 0.06,
    "targetReSpeechDb": -28,
    "marginUnderVoiceDb": 28.6
   },
@@ -155,14 +155,14 @@
   {
    "kind": "binThud",
    "time": 6.34,
-   "pan": -0.08,
+   "pan": -0.07,
    "targetReSpeechDb": -22,
    "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "binSettle",
    "time": 6.72,
-   "pan": -0.07,
+   "pan": -0.08,
    "targetReSpeechDb": -32,
    "marginUnderVoiceDb": null
   },
@@ -512,7 +512,7 @@
   {
    "kind": "bubblePop",
    "time": 35.106,
-   "pan": 0.57,
+   "pan": 0.19,
    "targetReSpeechDb": -28,
    "marginUnderVoiceDb": 27.0
   },
@@ -533,7 +533,7 @@
   {
    "kind": "shoutPop",
    "time": 39.286,
-   "pan": -0.68,
+   "pan": -0.66,
    "targetReSpeechDb": -27,
    "marginUnderVoiceDb": 26.0
   },
@@ -700,10 +700,10 @@
   },
   {
    "kind": "calloutTick",
-   "time": 68.732,
+   "time": 68.982,
    "pan": 0.6,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.3
+   "marginUnderVoiceDb": 19.7
   },
   {
    "kind": "rewind",
@@ -890,140 +890,140 @@
   {
    "kind": "motorBlip",
    "time": 87.264,
-   "pan": -0.54,
+   "pan": -0.7,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 39.1
   },
   {
    "kind": "motorBlip",
    "time": 87.314,
-   "pan": -0.35,
+   "pan": -0.5,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 35.0
   },
   {
    "kind": "motorBlip",
    "time": 87.364,
-   "pan": -0.18,
+   "pan": -0.29,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 35.3
   },
   {
    "kind": "motorBlip",
    "time": 87.414,
-   "pan": -0.02,
+   "pan": -0.1,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 38.5
   },
   {
    "kind": "motorBlip",
    "time": 87.464,
-   "pan": -0.53,
+   "pan": -0.7,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 38.9
   },
   {
    "kind": "motorBlip",
    "time": 87.514,
-   "pan": -0.35,
+   "pan": -0.57,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 39.0
   },
   {
    "kind": "motorBlip",
    "time": 87.564,
-   "pan": -0.18,
+   "pan": -0.36,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 38.8
   },
   {
    "kind": "motorBlip",
    "time": 87.614,
-   "pan": -0.01,
+   "pan": -0.17,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 37.8
   },
   {
    "kind": "motorBlip",
    "time": 87.664,
-   "pan": -0.53,
+   "pan": -0.7,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 37.5
   },
   {
    "kind": "motorBlip",
    "time": 87.714,
-   "pan": -0.35,
+   "pan": -0.64,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 36.2
   },
   {
    "kind": "motorBlip",
    "time": 87.764,
-   "pan": -0.18,
+   "pan": -0.42,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 32.8
   },
   {
    "kind": "motorBlip",
    "time": 87.814,
-   "pan": -0.01,
+   "pan": -0.26,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 28.9
   },
   {
    "kind": "motorBlip",
    "time": 87.864,
-   "pan": -0.53,
+   "pan": -0.7,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 25.8
   },
   {
    "kind": "motorBlip",
    "time": 87.914,
-   "pan": -0.35,
+   "pan": -0.6,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 25.4
   },
   {
    "kind": "motorBlip",
    "time": 87.964,
-   "pan": -0.18,
+   "pan": -0.43,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 29.1
   },
   {
    "kind": "motorBlip",
    "time": 88.014,
-   "pan": -0.01,
+   "pan": -0.34,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 32.9
   },
   {
    "kind": "motorBlip",
    "time": 88.064,
-   "pan": -0.53,
+   "pan": -0.57,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 35.3
   },
   {
    "kind": "motorBlip",
    "time": 88.114,
-   "pan": -0.35,
+   "pan": -0.43,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 38.7
   },
   {
    "kind": "motorBlip",
    "time": 88.164,
-   "pan": -0.18,
+   "pan": -0.36,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 38.8
   },
   {
    "kind": "motorBlip",
    "time": 88.214,
-   "pan": -0.01,
+   "pan": -0.36,
    "targetReSpeechDb": -35,
    "marginUnderVoiceDb": 35.3
   },
@@ -1037,7 +1037,7 @@
   {
    "kind": "compressorStart",
    "time": 90.854,
-   "pan": -0.22,
+   "pan": -0.23,
    "targetReSpeechDb": -27,
    "marginUnderVoiceDb": 27.6
   },
@@ -1231,19 +1231,13 @@
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 6.1,
+   "time": 5.1,
    "targetReSpeechDb": -28.4,
-   "marginUnderVoiceDb": 24.4
+   "marginUnderVoiceDb": 30.2
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 34.6,
-   "targetReSpeechDb": -27.6,
-   "marginUnderVoiceDb": 30.3
-  },
-  {
-   "kind": "camera transfer whoosh",
-   "time": 38.5,
+   "time": 38.6,
    "targetReSpeechDb": -28.4,
    "marginUnderVoiceDb": 29.1
   },
@@ -1279,9 +1273,9 @@
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 88.9,
-   "targetReSpeechDb": -28.2,
-   "marginUnderVoiceDb": 30.3
+   "time": 88.75,
+   "targetReSpeechDb": -27.9,
+   "marginUnderVoiceDb": 30.0
   },
   {
    "kind": "camera transfer whoosh",

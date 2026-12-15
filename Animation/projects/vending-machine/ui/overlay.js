@@ -65,7 +65,7 @@ function bubble(c, b) {
   c.font = `${shout ? 40 : 36}px Caption`;
   const lines = wrap(c, b.text, 430), lh = shout ? 46 : 42;
   const w = Math.max(...lines.map(l => c.measureText(l).width)) + 56, h = lines.length * lh + 34;
-  let cx = clamp(b.at.x, w / 2 + 24, 720 - w / 2 - 24), cy = clamp(b.at.y - h / 2 - 70, h / 2 + 150, 900);
+  let cx = clamp(b.at.x, w / 2 + 24, 720 - w / 2 - 24), cy = clamp(b.at.y - h / 2 - 70, Math.max(h / 2 + 150, hudBottom + 30 + h / 2), 900);
   c.translate(cx, cy); c.scale(s, s); c.translate(-cx, -cy);
   const x0 = cx - w / 2, y0 = cy - h / 2;
   c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 6; c.lineJoin = 'round';
@@ -92,7 +92,7 @@ function callout(c, k, t) {
   const w = c.measureText(k.text).width + 34, h = 52;
   const side = k.side >= 0 ? 1 : -1;
   let lx = clamp(k.at.x + side * 70, side > 0 ? 30 : w + 30, side > 0 ? 690 - w : 690);
-  let ly = clamp(k.at.y - 120, 300, 960);
+  let ly = clamp(k.at.y - 120, Math.max(300, hudBottom + 14), 960);
   const bx = side > 0 ? lx : lx - w;
   // leader line + dot
   c.strokeStyle = GOLD; c.lineWidth = 4; c.beginPath(); c.moveTo(k.at.x, k.at.y); c.lineTo(side > 0 ? bx + 12 : bx + w - 12, ly + h / 2); c.stroke();
@@ -115,7 +115,9 @@ function stamp(c, text, x, y, k, u, color = RED, size = 74, rot = -.12) {
   c.fillStyle = color; c.fillText(text, 0, 4);
   c.restore();
 }
+let hudBottom = 0;   // lowest edge of the HUD cards drawn this frame — labels and bubbles keep clear of it
 function card(c, x, y, w, h, k, border = '#66e6ff') {
+  hudBottom = Math.max(hudBottom, y + h);
   const s = .8 + .2 * smooth(k * 1.3);
   c.translate(x + w / 2, y + h / 2); c.scale(s, s); c.translate(-x - w / 2, -y - h / 2);
   c.globalAlpha = clamp(k * 1.4);
@@ -163,6 +165,7 @@ function hudCard(c, h, t) {
     const lanes = [['A2', 5], ['B3', h.left], ['C1', 8], ['D4', 6], ['E2', 4]];
     lanes.forEach(([code, n], i) => { const y = 232 + i * 32; text(c, code, 120, y + 12, 24, code === 'B3' ? GOLD : CREAM); c.fillStyle = '#24324a'; c.fillRect(180, y, 380, 22); c.fillStyle = code === 'B3' ? GOLD : '#4fd88a'; c.fillRect(180, y, 380 * n / 8, 22); text(c, String(n), 600, y + 12, 24, CREAM, 'right'); });
   } else if (h.kind === 'fridge') {
+    hudBottom = Math.max(hudBottom, 232);
     c.globalAlpha = k; c.fillStyle = '#0c1424d0'; c.beginPath(); c.roundRect(160, 176, 400, 56, 14); c.fill(); c.strokeStyle = '#9fe8ff'; c.lineWidth = 3; c.stroke(); text(c, '❄ REFRIGERATED MODELS', 360, 205, 28, '#9fe8ff', 'center');
   }
   c.restore();
@@ -200,7 +203,9 @@ export function drawOverlay(c, width, state, narration, cc) {
   c.fillStyle = v; c.fillRect(0, 0, 720, 1280);
   const ui = state.ui || {};
   effects(c, state.t, ui.fx);
-  for (const h of ui.hud || []) hudCard(c, h, state.t);
+  hudBottom = 0;
+  for (const h of ui.hud || []) if (h.kind !== 'note') hudCard(c, h, state.t);
+  for (const h of ui.hud || []) if (h.kind === 'note') hudCard(c, h, state.t);   // the bottom note does not push labels down
   for (const k of ui.callouts || []) callout(c, k, state.t);
   for (const b of ui.bubbles || []) bubble(c, b);
   onScreenText(c, state.t);

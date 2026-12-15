@@ -14,8 +14,8 @@ export const SHOTS = [
   W('coin', 'Coins clink in', 'detail', [[1.45, [.92, 1.18, .44], A.coinSlot], [2.3, [.86, 1.17, .4], A.coinSlot]]),
   W('button', 'One button: B3', 'detail', [[2.75, [.74, 1.33, .36], A.keypad], [2.95, [.71, 1.32, .34], A.keypad]]),
   W('chips', 'The chips behind the glass (over the shoulder)', 'detail', [[3.75, [.18, 1.78, .8], [-.065, 1.41, -.12]], [4.42, [.13, 1.74, .74], [-.065, 1.39, -.12]]]),
-  W('freeze', 'It drops! · FREEZE', 'hero', [[4.86, [.07, 1.6, .64], [-.065, 1.27, -.07]], [6.1, [.05, 1.58, .62], [-.065, 1.26, -.07]]]),
-  W('locked', 'A locked metal box', 'wide', [[6.9, [-1.3, 1.4, 2.4], [-.05, 1.05, 0]], [7.35, [-1.26, 1.38, 2.3], [-.05, 1.05, 0]]]),
+  W('freeze', 'It drops! · FREEZE', 'hero', [[4.86, [.07, 1.6, .64], [-.065, 1.27, -.07]], [5.1, [.06, 1.59, .63], [-.065, 1.265, -.07]]]),
+  W('locked', 'A locked metal box', 'wide', [[5.9, [-1.3, 1.4, 2.4], [-.05, 1.05, 0]], [7.35, [-1.26, 1.38, 2.3], [-.05, 1.05, 0]]]),
   W('questions', 'Which? How much? Did it fall?', 'wide', [[8.1, [-1.25, 1.28, 2.2], [0, 1.0, 0]], [12.9, [-1.05, 1.22, 1.95], [0, .98, 0]]]),
   // ───────── 2 · OPEN IT UP: transparent casing, exploded view (orbit left → right)
   W('open', 'Casing goes transparent · exploded view', 'wide', [[13.55, [-1.3, 1.5, 2.6], [0, .95, -.4]], [14.45, [.6, 1.6, 2.95], [0, .95, -.4]], [15.45, [2.5, 1.62, .55], [0, .95, -.4]]]),
@@ -27,7 +27,7 @@ export const SHOTS = [
   W('controller', 'The controller keeps your credit', 'detail', [[28.25, [.88, 1.73, .15], A.board], [32.3, [.82, 1.71, .08], A.board]]),
   // ───────── 4 · SELECT: the tiny office manager
   W('choose', 'Choose B3', 'detail', [[33.0, [.64, 1.31, .46], A.keypad], [34.6, [.6, 1.3, .42], A.keypad]]),
-  W('brain', 'Price + stock check', 'detail', [[35.4, [1.06, 1.79, -.18], A.board], [38.5, [1.0, 1.77, -.22], A.board]]),
+  W('brain', 'Price + stock check', 'detail', [[35.4, [.62, 1.74, .34], A.board], [37.2, [.6, 1.72, .3], A.board], [38.6, [1.0, 1.77, -.2], A.board]]),
   W('motor', 'Power to ONE motor (from behind)', 'detail', [[39.5, [1.0, 2.15, -1.3], [.15, 1.5, -.55]], [40.95, [.2, 1.62, -1.2], A.motorB3], [41.8, [.16, 1.6, -1.12], A.motorB3]]),
   // ───────── 5–7 · SPIRALS (swoop over the top → front)
   W('aisle', 'The giant mechanical supermarket', 'wide', [[42.9, [.95, 2.15, -1.25], [-.05, 1.4, -.55], 'via'], [43.75, [1.45, 2.35, -.3], [-.1, 1.35, -.4], 'via'], [44.6, [.6, 2.0, 1.0], [-.15, 1.32, -.35], 'via'], [45.65, [-.78, 1.55, .55], [-.2, 1.3, -.35]], [47.0, [.02, 1.45, .45], [-.1, 1.36, -.3]]]),
@@ -42,13 +42,13 @@ export const SHOTS = [
   W('job', 'One more job: did it arrive?', 'wide', [[61.8, [.62, 1.12, 1.9], [0, .8, -.1]], [66.0, [.55, 1.08, 1.75], [0, .8, -.1]]]),
   W('emitter', 'Infrared emitters', 'detail', [[66.95, [.12, .7, .26], [-.4, .585, -.07]], [67.55, [.1, .69, .23], [-.4, .585, -.07]]]),
   W('beam', 'The beam across the drop path', 'detail', [[68.7, [-.13, .84, 1.6], [-.14, .585, -.07]], [70.15, [-.14, .83, 1.52], [-.14, .585, -.07]]]),
-  W('replay', 'Replay: the snack breaks the beam', 'hero', [[70.6, [-.26, .8, .76], [-.065, .64, -.07]], [74.6, [-.2, .72, .62], [-.065, .62, -.07]]]),
+  W('replay', 'Replay: the snack breaks the beam', 'hero', [[70.6, [-.28, 1.05, .82], [-.065, 1.22, -.07]], [71.4, [-.26, .8, .76], [-.065, .64, -.07]], [74.6, [-.2, .72, .62], [-.065, .62, -.07]]]),
   // ───────── 10 · STUCK SNACK
   W('stuck', 'Hanging on for dear life', 'detail', [[75.8, [.56, 1.5, .76], [.22, 1.46, -.2]], [79.6, [.52, 1.48, .7], [.2, 1.44, -.2]]]),
-  W('options', 'Retry or restore credit', 'wide', [[80.4, [.62, 1.16, 1.62], [0, 1.0, -.2]], [85.4, [.5, 1.12, 1.45], [0, 1.0, -.2]]]),
+  W('options', 'Retry or restore credit', 'wide', [[80.4, [.62, 1.16, 1.62], [0, 1.0, -.2]], [84.75, [.5, 1.12, 1.45], [0, 1.0, -.2]]]),
   // ───────── 11 · STOCK + COOLING
-  W('stock', 'Stock + motor coordination', 'wide', [[86.6, [-1.2, 1.42, 1.78], [-.1, 1.15, -.35]], [88.9, [-1.12, 1.4, 1.65], [-.1, 1.15, -.35]]]),
-  W('fridge', 'Refrigerated models: the cooling loop', 'detail', [[89.75, [-1.18, .56, -.32], [-.12, .35, -.65]], [95.0, [-1.02, .6, -.58], [-.12, .36, -.68]]]),
+  W('stock', 'Stock + motor coordination', 'wide', [[85.75, [-1.2, 1.42, 1.78], [-.1, 1.15, -.35]], [86.7, [-1.14, 1.42, 1.66], [-.1, 1.15, -.35]], [88.75, [-1.3, 1.78, -1.55], [-.1, 1.3, -.7]]]),
+  W('fridge', 'Refrigerated models: the cooling loop', 'detail', [[89.85, [-1.18, .56, -.32], [-.12, .35, -.65]], [95.0, [-1.02, .6, -.58], [-.12, .36, -.68]]]),
   // ───────── 12–13 · THE TEAM, REASSEMBLE, PICKUP, LOGO
   W('team', 'A little team, all working together', 'wide', [[97.0, [-.95, 1.36, 2.6], [0, 1.0, -.1]], [102.4, [-.8, 1.32, 2.3], [0, 1.0, -.05]]]),
   W('pickup', 'The customer grabs the snack', 'person', [[103.05, [-1.6, .9, 1.4], [-.12, .55, .2]], [104.9, [-1.5, 1.0, 1.5], [-.05, .75, .3]]]),

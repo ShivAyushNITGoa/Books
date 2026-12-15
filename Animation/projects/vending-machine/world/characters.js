@@ -17,7 +17,7 @@ export function character(parent,spec={}){
  const coatM=mat(outfit.jacket),sleeveM=mat(outfit.sleeve??outfit.jacket),pantsM=mat(outfit.pants),shoeM=mat(outfit.shoes),skinM=mat(skin),hairM=mat(hair.color),darkM=mat(0x263036);
  const root=new T.Group();parent.add(root);const body=new T.Group();root.add(body);body.scale.setScalar(kid?.72*height:height);
  // Legs: hip pivot + knee pivot so walking bends naturally.
- const legs=[],knees=[];
+ const legs=[],knees=[],shoes=[];
  for(const s of[-1,1]){
   const hip=new T.Group();body.add(hip);hip.position.set(s*.095,.8,0);
   rod(hip,pantsM,[0,0,0],[0,-.36,.01],.078);ball(hip,pantsM,[0,-.36,.01],[.078,.078,.078]);
@@ -25,7 +25,7 @@ export function character(parent,spec={}){
   rod(knee,pantsM,[0,0,0],[0,-.31,-.01],.062);
   const shoe=new T.Group();knee.add(shoe);shoe.position.set(0,-.34,-.01);
   box(shoe,shoeM,[0,.02,.05],[.13,.10,.25]);ball(shoe,shoeM,[0,.05,.16],[.065,.065,.09]);box(shoe,darkM,[0,-.05,.05],[.14,.04,.27]);
-  legs.push(hip);knees.push(knee);}
+  legs.push(hip);knees.push(knee);shoes.push(shoe);}
  // Pelvis and layered torso (static shell, batched at the end).
  const torso=new T.Group();body.add(torso);
  box(torso,pantsM,[0,.84,0],[.27,.16,.19]);
@@ -195,6 +195,8 @@ export function character(parent,spec={}){
    const laugh=opt.laugh??0;if(laugh>0){body.position.y+=Math.abs(Math.sin(t*13))*.035*laugh;body.rotation.x=-.12*laugh;}else body.rotation.x=opt.lean??0;
    head.rotation.y=(opt.look??0)+Math.sin(t*.6+phase)*.05;head.rotation.x=(opt.nod??0)-(laugh>0?.25*laugh:0);
    if(opt.kick){legs[1].rotation.x=-opt.kick*1.1;knees[1].rotation.x=opt.kick*.2;}
+   // crouch: thighs forward, knees bend twice as far (shins tilt back, feet stay under the hips and flat), hips drop
+   {const a=opt.crouch||0;for(const sh of shoes)sh.rotation.x=-a;if(a){for(const l of legs)l.rotation.x-=a;for(const n of knees)n.rotation.x+=2*a;body.position.y-=(.36+.34)*(1-Math.cos(a))*body.scale.y;}}
    if(opt.squeeze)body.scale.x=(kid?.72*height:height)*(1-opt.squeeze*.12),body.scale.z=(kid?.72*height:height)*(1+opt.squeeze*.08);
    if(extras.cape){extras.cape.children[0].rotation.x=.35+Math.sin(t*7)*.12+fc*.5;extras.cape.visible=fc>.01;extras.cape.scale.setScalar(Math.max(.001,fc*fc*(3-2*fc)));}
    if(extras.keys)extras.keys.visible=!!opt.keys;

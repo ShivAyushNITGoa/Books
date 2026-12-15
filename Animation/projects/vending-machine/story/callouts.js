@@ -21,7 +21,7 @@ export const CALLOUTS = [
   ['DELIVERY CHUTE', at('delivery', 58) - .1, until('chute') + .35, A.chute, 1],                   // "a delivery chute"
   ['PICKUP COMPARTMENT', at('pickup', 59) - .1, until('compartment') + .3, A.bin, 1],              // "pickup compartment"
   ['IR EMITTERS', B.infrared - .1, until('beam', 68) + .15, A.emitter, 1],                         // "infrared sensor can send a beam"
-  ['IR RECEIVERS', until('beam', 68) - .1, until('path') + .2, A.receiver, -1],                    // "across the drop path"
+  ['IR RECEIVERS', until('beam', 68) + .15, until('path') + .2, A.receiver, -1],                    // "across the drop path"
   ['COMPRESSOR', B.compressor - .1, until('compressor') + .25, A.compressor, 1],                   // "a compressor"
   ['CONDENSER · HEAT OUT', B.cooling - .1, until('system', 92) + .2, A.condenser, -1],            // "and cooling system"
   ['EVAPORATOR + FAN', until('system', 92) + .25, until('cold', 94) + .25, A.fan, 1],              // "keep drinks … cold"
@@ -33,11 +33,12 @@ export const CALLOUTS = [
 ];
 const bagTop = which => t => { const p = which === 'stuck' ? stuckBag(t) : heroBag('main', t); return p ? [p.x, p.y + .1, p.z] : [LANES[HERO.lane], ROWS.B + .2, -.1]; };
 export const BUBBLES = [
-  ['HEY! I\'M LEGIT!', B.reject - .15, B.bills + .2, [.38, .86, .02], false],
+  ['HEY! I\'M LEGIT!', B.reject - .15, B.bills - .02, [.38, .86, .02], false],
   ['B3? CHECKING…', B.price - .3, B.selection - .1, [A.board[0], A.board[1] + .1, A.board[2]], false],
   ['MOTOR B3 — SPIN!', B.power - .1, B.motor + .9, [A.board[0], A.board[1] + .1, A.board[2]], true],
   ['UH-OH…', B.edge + .1, B.loses + .9, bagTop('hero'), false],
-  ['WHEEEE!', B.drop + .02, B.slides - .1, bagTop('hero'), true],
+  ['WHEEEE!', B.drop + .02, B.drop + .5,   // clears before the PARACHUTE FAIL stamp slams in
+    bagTop('hero'), true],
   ['HOLD ON!!', B.product - .1, B.again - .35, bagTop('stuck'), true],
   ['ANY DAY NOW…', B.product + 1.0, B.again - .2, [A.board[0], A.board[1] + .1, A.board[2]], false],
 ];

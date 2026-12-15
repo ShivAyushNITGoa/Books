@@ -641,7 +641,7 @@ export function buildMachine(scene) {
   }
   box(root, filterM, [BEAM.x0 + .0005, BEAM.y, BEAM.z], [.002, .016, .078]);
   box(root, filterM, [BEAM.x1 + .0095, BEAM.y, BEAM.z], [.002, .016, .078]);
-  polyline(stat, mat(0x8a2a2a, .6, .1), [[EM_X, BEAM.y - .014, BEAM.z + .047], [EM_X, .552, -.02], [-.505, .552, -.79], [-.2, .552, -.812]], .002);   // emitter cable back to the harness
+  polyline(stat, mat(0x2b2f36, .7, .1), [[EM_X, BEAM.y - .014, BEAM.z + .047], [EM_X, .552, -.02], [-.505, .552, -.79], [-.2, .552, -.812]], .002);   // emitter cable back to the harness
   // Teaching beams (real IR is invisible — the on-screen note says so): each beam is a thin hot core
   // inside a soft halo that fades toward its silhouette edges, launched from a glowing LED hot-spot.
   // Each beam is cut individually where a product's body crosses it, with a glow spot on the pack.
@@ -653,16 +653,16 @@ export function buildMachine(scene) {
     transparent: true, depthWrite: false, side: T.DoubleSide});   // normal blend: stays red on the bright interior
   const coreMat = new T.MeshBasicMaterial({color: 0xff3a22, transparent: true, opacity: 0, depthWrite: false, toneMapped: false});
   const dotMat = () => new T.SpriteMaterial({map: TX.glowDot(), color: 0xff4a30, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false});
-  const coreGeo = new T.CylinderGeometry(.0013, .0013, 1, 8, 1, true), haloGeo = new T.CylinderGeometry(.0048, .0048, 1, 16, 1, true);
+  const coreGeo = new T.CylinderGeometry(.0011, .0011, 1, 8, 1, true), haloGeo = new T.CylinderGeometry(.0034, .0034, 1, 16, 1, true);
   for (let i = 0; i < BEAM.count; i++) {
-    const z = BEAM.z - .033 + i * .011;
+    const z = BEAM.z - .015 + i * .005;   // a tight light curtain centred on the drop path: a falling pack cuts every beam
     const b = new T.Group(); root.add(b); b.rotation.z = PI / 2; b.userData.z = z;
     const core = mesh(b, coreGeo, coreMat), halo = mesh(b, haloGeo, haloMat); core.renderOrder = halo.renderOrder = 3;
     beams.push(b);
-    emLed.push(mesh(root, new T.SphereGeometry(.0026, 10, 8), glowMat(0x441010), [BEAM.x0 - .0012, BEAM.y, z]));
-    rxLed.push(mesh(root, new T.BoxGeometry(.002, .005, .005), glowMat(0x103010), [BEAM.x1 + .0075, BEAM.y, z]));
-    mesh(stat, new T.CylinderGeometry(.0042, .0042, .005, 10, 1, true), mat(0x101215, .6, .2), [BEAM.x0 - .002, BEAM.y, z]).rotation.z = PI / 2;   // collimator
-    const eg = new T.Sprite(dotMat()); eg.position.set(BEAM.x0 + .001, BEAM.y, z); eg.scale.setScalar(.014); eg.renderOrder = 4; root.add(eg); emGlow.push(eg);
+    emLed.push(mesh(root, new T.SphereGeometry(.0019, 10, 8), glowMat(0x441010), [BEAM.x0 - .0012, BEAM.y, z]));
+    rxLed.push(mesh(root, new T.BoxGeometry(.002, .0036, .0036), glowMat(0x103010), [BEAM.x1 + .0075, BEAM.y, z]));
+    mesh(stat, new T.CylinderGeometry(.0023, .0023, .005, 10, 1, true), mat(0x101215, .6, .2), [BEAM.x0 - .002, BEAM.y, z]).rotation.z = PI / 2;   // collimator
+    const eg = new T.Sprite(dotMat()); eg.position.set(BEAM.x0 + .001, BEAM.y, z); eg.scale.setScalar(.011); eg.renderOrder = 4; root.add(eg); emGlow.push(eg);
     const hg = new T.Sprite(dotMat()); hg.scale.setScalar(.016); hg.renderOrder = 4; hg.visible = false; root.add(hg); hitGlow.push(hg);
   }
   /** Where beam (y = BEAM.y, z) first enters a product's body (from the emitter side), or null. */

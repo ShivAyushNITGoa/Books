@@ -22,7 +22,7 @@ function customerScript(t) {
     return {dx: 1.7 * (1 - u), walk: u < .97, yaw: u < .9 ? -PI / 2 : PI, pose: 'hold'};
   }
   if (t > B.together + .2) {
-    if (t < B.deliver + .2) return {yaw: PI, pose: 'reach', arms: [null, -.62, null, -.05], lean: .42 * win(t, B.together + .4, B.deliver + .1, .3, .2), look: 0, nod: .45};
+    if (t < B.deliver + .2) { const k = win(t, B.together + .4, B.deliver + .1, .3, .25); return {yaw: PI, pose: 'reach', arms: [null, -.62, null, -.05], crouch: 1.05 * k, lean: .14 * k, look: 0, nod: .45 * k}; }   // squats down to the flap
     const turn = smooth((t - (B.deliver + .3)) / .9);                   // turns to the camera with the prize
     return {yaw: PI + (PI - .3) * turn, pose: 'holdup', mouth: true, laugh: win(t, B.deliver + .5, B.brand, .3, .3) * .6};
   }
@@ -30,7 +30,10 @@ function customerScript(t) {
   if (t > B.button - .5 && t < B.button + .4) return {yaw: PI, pose: 'point', look: -.2};
   if (t > B.drops - .6 && t < B.which - .4) return {yaw: PI, pose: 'pat', lean: .12, nod: .25, mouth: t > B.drops};
   if (t > B.which - .4 && t < B.open) return {yaw: PI, pose: 'holdup', look: .35 * Math.sin(t * 2.2), nod: -.1};
-  if (t >= B.open && t < CUSTOMER_HIDDEN[0]) return {yaw: PI, pose: 'up', mouth: true, laugh: .4};
+  if (t >= B.open && t < CUSTOMER_HIDDEN[0]) {   // steps aside (left) so the exploded-view orbit sees the machine, then cheers
+    const u = smooth((t - B.open) / .7);
+    return {dx: -.85 * u, dz: .25 * u, walk: u < .97, yaw: u < .9 ? -PI / 2 : PI, pose: u < .9 ? 'hold' : 'up', mouth: true, laugh: .4 * u};
+  }
   return {yaw: PI, pose: 'hold'};
 }
 function coworkerScript(t) {
@@ -82,10 +85,10 @@ export function buildWorld(scene) {
       fx.flash = Math.max(0, 1 - Math.abs(t - B.drop) / .08) * .0;
       const stamps = [
         ['REJECTED!', B.reject + .05, B.bills - .05, '#e8412f', 330, -.1],
-        ['ACCEPTED ✓', B.scanned + .9, B.card - .1, '#2a9a4a', 300, .06],
+        ['ACCEPTED ✓', B.scanned + .9, until('validator', 24) + .25, '#2a9a4a', 300, .06],
         ['APPROVED ✓', B.approval, until('approval') + .35, '#2a9a4a', 300, -.06],
         ['DELIVERED!', B.delivery - .05, B.product - .3, '#2a9a4a', 300, -.08],
-        ['RETRY ↻', at('try', 78) - .1, until('again', 78) + .3, '#2b6cb0', 300, .06],
+        ['RETRY ↻', at('try', 78) - .1, until('again', 78) + .3, '#2b6cb0', 540, .06],   // below the retry/refund card
         ['PARACHUTE FAIL', B.drop + .62, B.slides + .3, '#e8412f', 260, -.05],
       ];
       fx.stamps = stamps.map(([s, a, b, color, y, rot]) => ({s, k: win(t, a, b, .06, .18), u: t - a, color, y, rot})).filter(s => s.k > 0);
