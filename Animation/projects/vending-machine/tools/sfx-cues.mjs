@@ -12,7 +12,7 @@
 import {writeFileSync} from 'node:fs';
 import {TIMES as B, SPIN} from '../story/beats.js';
 import {DURATION} from '../story/words.js';
-import {laneRev, heroBag, heroEvents, replayBag, stuckBag, REPLAY, ANCHORS as A, PATHS} from '../world/machine.js';
+import {laneRev, heroBag, heroEvents, replayBag, stuckBag, REPLAY, ANCHORS as A, PATHS, MAIN_END, RETRY_TURN} from '../world/machine.js';
 import {HERO, STUCK, PAY, BEAM, ROWS, LANES} from '../world/layout.js';
 import {CALLOUTS, BUBBLES} from '../story/callouts.js';
 import {stateAt, TRANSFERS} from '../direction/choreography.js';
@@ -62,11 +62,12 @@ for (let i = 0; i < 3; i++) ev('readTick', B.physical - .1 + .15 + i * .28, coin
 ev('acceptGate', B.physical + .65, coinAt); ev('cashboxClink', B.physical + .65 + .38, A.cashbox);
 ev('fakeRoll', B.physical + .05, coinAt, {len: .45});
 ev('rejectBuzz', B.reject - .1, coinAt); ev('stampThud', B.reject + .05 - .03, null);
-ev('escortWhoosh', B.reject - .02, A.ret); ev('returnClink', B.reject + .53, A.ret);
+ev('escortWhoosh', B.reject - .02, A.ret); ev('returnClink', B.reject - .02 + .78, A.ret);   // washer lands in the return cup
 ev('legitPop', B.reject - .15, P(.38, .86));                      // "HEY! I'M LEGIT!" bubble
 ev('sadHorn', B.reject + .55 + .15, A.ret);                       // reaction, after the gag
 ev('billFeed', B.bills - .05, A.billScan, {len: 1.4}); ev('scanBeep', B.scanned, A.billScan);
-ev('stackerThunk', B.bills - .05 + 1.95, A.billScan); ev('stampThud', B.scanned + .9 - .03, null);
+ev('stackerThunk', B.bills - .05 + 2.2, A.billScan);   // push plate bottoms out on the stack
+ ev('stampThud', B.scanned + .9 - .03, null);
 ev('phoneSwish', B.card - .5, A.card); ev('phoneTap', B.card, A.card);
 ev('nfcBeep', B.approval, A.card); ev('stampThud', B.approval - .03, null);
 for (const [d, path] of [[-.7, PATHS.coin], [-.55, PATHS.bill], [-.35, PATHS.card]]) ev('signalBlip', B.signal + d, path[0]);
@@ -87,6 +88,7 @@ ev('parachutePuff', B.drop + .12, bagPos(heroBag('main', B.drop + .2)));
 ev('stampThud', B.drop + .62 - .03, null); ev('sadTrombone', B.drop + .62 + .15, null);
 ev('chuteLand', ev2.chute - .03, bagPos(heroBag('main', ev2.chute))); ev('slideScrape', ev2.chute + .02, A.chute, {len: ev2.rest - ev2.chute - .1});
 ev('binThud', ev2.rest - .03, A.bin);
+ev('homeClick', MAIN_END, A.motorB3);                             // the coil finishes its turn, cam switch clicks home
 // ── 9 · IR SENSOR
 ev('cardPop', B.job - .3); ev('beamOn', B.beam - .15, A.emitter);
 ev('rewind', REPLAY.t0 - .45);
@@ -98,8 +100,9 @@ ev('stampThud', B.delivery - .05 - .03, null); ev('successDing', B.delivery + .1
 ev('clingCreak', B.product - .05, A.stuck); ev('clingCreak', B.product + 1.2, A.stuck); ev('clingCreak', B.product + 2.3, A.stuck);
 for (let s = B.product + 1.0; s < B.again - .3; s += .36) ev('footTap', s, A.board);
 ev('stampThud', B.again - .1 - .03, null);
-const stuckGone = firstWhere(t => !stuckBag(t), B.again, B.again + 3);
-ev('dropWhistleShort', B.again + .28, A.stuck); ev('binThud', stuckGone - .03, A.bin);
+const stuckLand = firstWhere(t => stuckBag(t).phase === 'slide', B.again, B.again + 3);
+ev('dropWhistleShort', B.again + .28, A.stuck); ev('binThud', stuckLand - .03, A.bin);
+ev('homeClick', RETRY_TURN[1], A.stuck);                          // retry completes the turn: cam switch home
 ev('refundClink', B.restore, A.ret); ev('cardPop', B.again - .2);
 // ── 11 · STOCK + COOLING
 ev('cardPop', B.stock - .7); ev('counterTick', B.stock, null);

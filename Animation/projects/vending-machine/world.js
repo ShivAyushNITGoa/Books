@@ -110,7 +110,7 @@ export function buildWorld(scene) {
       add('stock', B.stock - .7, B.refrigerated - .3, {left: t < B.stock ? 4 : 3});
       add('fridge', B.refrigerated - .1, B.glass - .2, {});
       state.ui = ui;
-      stats.heroEvents = heroEvents.cache;
+      stats.heroEvents ||= heroEvents();          // memoised: beam / chute / rest times of the explained vend
     },
   };
 }

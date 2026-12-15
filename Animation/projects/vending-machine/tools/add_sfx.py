@@ -264,6 +264,7 @@ REC = {   # name -> (make(event, index), target dB re speech RMS, high-pass fole
     'coinRattle': (lambda e, i: clinks(5, .06), -30, True),
     'keyClick': (lambda e, i: click(1.2, 1800), -26, True), 'keyBeep': (lambda e, i: beep(2400, .07), -28, True),
     'tipCreak': (lambda e, i: creak(.4), -27, True),
+    'homeClick': (lambda e, i: .7 * clack(), -31, True),
     'dropWhistle': (lambda e, i: whistle(1.0 if e.get('slow') else .45), -24, True),
     'dropWhistleShort': (lambda e, i: whistle(.38, 1700, 600), -26, True),
     'freezeHit': (lambda e, i: freeze_hit(), -18, False), 'unfreeze': (lambda e, i: whoosh(.35, 600, 5000), -28, True),

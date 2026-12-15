@@ -28,10 +28,11 @@ export const PAY = {
   display: [.38, 1.665], card: [.38, 1.475], keypad: [.38, 1.235],
   coin: [.305, 1.065], bill: [.43, 1.065], ret: [.38, .80],
 };
-// delivery: the falling bag drops down the gap in front of the trays, lands on the sloped chute and
-// slides back into the pickup bin; the infrared beams cross the drop path just under row E
+// delivery: the falling bag drops down the gap in front of the trays (through the infrared beams just
+// under row E), lands on the padded delivery chute — a ramp that slopes DOWN toward the pickup flap —
+// topples onto its back and slides forward until it rests against the flap
 export const GAP_Z = -.072;
-export const CHUTE = {zTop: -.03, yTop: .52, zBot: -.45, yBot: .26, x0: -.47, x1: .17};
+export const CHUTE = {zTop: -.55, yTop: .38, zBot: -.012, yBot: .16, x0: -.47, x1: .17};
 export const BEAM = {y: .585, z: -.07, x0: -.485, x1: .185, count: 7, dy: .0};
 export const BIN = {x0: -.46, x1: .16, y0: .14, y1: .44};                 // the front flap
 // boxes the camera must never enter (room shell only — the machine is x-rayed when we fly inside)

@@ -7,8 +7,8 @@ import {auditCamera} from '../direction/camera.js';
 import {TIMES, SPIN} from '../story/beats.js';
 import {WORDS} from '../story/words.js';
 import {CALLOUTS, BUBBLES} from '../story/callouts.js';
-import {heroBag, heroEvents, laneRev, stuckBag, replayBag, REPLAY} from '../world/machine.js';
-import {HERO, STUCK, BEAM} from '../world/layout.js';
+import {heroBag, heroEvents, laneRev, stuckBag, replayBag, REPLAY, MAIN_END} from '../world/machine.js';
+import {HERO, STUCK, BEAM, GLASS, BIN, CHUTE} from '../world/layout.js';
 import {SPEED} from '../speed.js';
 const file = name => new URL('../' + name, import.meta.url);
 const read = name => readFileSync(file(name), 'utf8');
@@ -68,13 +68,26 @@ test('shots follow the narration (13-scene plan) and the camera audit passes at 
 
 test('mechanism is acted out on the words: only B3 turns for the vend, the snack breaks the beam, the stuck bag retries', () => {
   assert.equal(laneRev('A', 0, 60), 0);
-  assert.ok(Math.abs(laneRev(HERO.row, HERO.lane, SPIN.main[1] + .1) - 2) < 1e-6, 'B3: one turn in the hook + one explained turn');
+  assert.ok(Math.abs(laneRev(HERO.row, HERO.lane, MAIN_END + .01) - 2) < 1e-6, 'B3: one turn in the hook + one explained turn (ends on the cam-switch home)');
+  assert.ok(laneRev(HERO.row, HERO.lane, TIMES.drop) < 2 && MAIN_END > TIMES.drop, 'the bag drops before the coil completes its turn');
+  // no pose jumps: second difference of position stays tiny (gravity alone is g·dt² ≈ 1 mm), incl. the drop instant
+  const smoothPath = (f, a, b, name) => { for (let t = a; t < b; t += .01) { const [p, q, r] = [f(t), f(t + .01), f(t + .02)];
+    assert.ok(Math.hypot(r.y - 2 * q.y + p.y, r.z - 2 * q.z + p.z) < .003, `${name} jumps at ${t.toFixed(2)}`); } };
+  smoothPath(t => heroBag('main', t), SPIN.main[0], TIMES.drop + .5, 'hero bag');
+  smoothPath(t => heroBag('hook', t), SPIN.hook[0], 4.83, 'hook bag');   // up to the deliberate freeze-frame at 4.86
+  smoothPath(stuckBag, TIMES.product - 2, TIMES.again + .5, 'stuck bag');
+  // tipping bags never reach the glass; vended bags end on the chute, against the pickup flap
+  for (let t = SPIN.main[0]; t < TIMES.drop; t += .02) { const p = heroBag('main', t); assert.ok(p.z + .0875 * Math.sin(p.rx) + .022 * Math.cos(p.rx) < GLASS.z, 'hero bag clears the glass'); }
+  for (const p of [heroBag('main', TIMES.job), stuckBag(TIMES.design)]) { assert.equal(p.phase, 'rest'); assert.ok(p.z > -.13 && p.z < 0 && p.y > BIN.y0 && p.y < BIN.y1, `bag rests at the flap (z ${p.z.toFixed(3)}, y ${p.y.toFixed(3)})`); }
+  assert.ok(CHUTE.yTop > CHUTE.yBot && CHUTE.zBot > CHUTE.zTop, 'the delivery chute slopes down toward the pickup flap');
+  assert.ok(Math.abs(laneRev(STUCK.row, STUCK.lane, TIMES.design) - 1) < 1e-6, 'stuck lane: first try + retry = exactly one turn');
   assert.equal(heroBag('main', TIMES.edge - 1).phase, 'shelf');
   assert.equal(heroBag('main', TIMES.drop + .2).phase, 'fall');
   const ev = heroEvents(); assert.ok(ev.beam > TIMES.drop && ev.rest > ev.chute && ev.rest < TIMES.job);
   const crossing = [...Array(400).keys()].map(i => REPLAY.t0 + i * .01).find(t => { const q = replayBag(t); return q && q.y < BEAM.y; });
   assert.ok(Math.abs(crossing - TIMES.interrupts) < .35, `replay breaks the beam on "interrupts" (${crossing})`);
   assert.equal(stuckBag(TIMES.product + 1).phase, 'cling'); assert.equal(stuckBag(TIMES.again + .5).phase, 'fall');
+  assert.ok(stuckBag(TIMES.again + 1.5), 'the stuck bag stays visible after the retry (lands in the bin)');
   assert.equal(laneRev(STUCK.row, STUCK.lane, TIMES.product - 2), 0);
 });
 
