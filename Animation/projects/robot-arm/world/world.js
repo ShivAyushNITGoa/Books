@@ -4,7 +4,7 @@
 import * as THREE from '../../../engine/vendor/three.module.js';
 import {
   PAL, textTexture, gridTexture, backdropTexture, metalTexture,
-  shadowTexture, gearTexture, logoTexture,
+  shadowTexture, gearTexture, logoTexture, tableTexture, glowTexture,
 } from './art.js';
 
 const D2R = Math.PI / 180;
@@ -45,6 +45,8 @@ export async function createWorld() {
   const texMetalRed = metalTexture('#c25034', '#8a3520');
   const texShadow = shadowTexture();
   const texGear = gearTexture();
+  const texTable = tableTexture();
+  const texGlow = glowTexture();
   const logoTex = await logoTexture('assets/logo-circle.png');
 
   const matSteel = new THREE.MeshPhongMaterial({ color: '#aab6cb', map: texMetal, shininess: 55, specular: '#e8eef8' });
@@ -72,9 +74,15 @@ export async function createWorld() {
 
   // table (top at y=0)
   const table = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 2.8), matDark);
+  const top = new THREE.Mesh(
+    new THREE.BoxGeometry(5.6, 0.14, 2.8),
+    new THREE.MeshPhongMaterial({ map: texTable, shininess: 30, specular: '#8fa3c8' }),
+  );
   top.position.set(1.5, -0.07, 0);
   table.add(top);
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.05, 0.06), matGold);
+  trim.position.set(1.5, -0.015, 1.38);
+  table.add(trim);
   for (const lx of [-1.1, 4.1]) {
     for (const lz of [-1.15, 1.15]) {
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.76, 10), matDark);
@@ -100,8 +108,18 @@ export async function createWorld() {
   contactShadow(3.62, 0, 1.2); // battery zone
   contactShadow(2.95, 0, 0.8); // reach bolt
 
+  // warm light pool on the floor
+  const pool = new THREE.Mesh(
+    new THREE.PlaneGeometry(7, 4.4),
+    new THREE.MeshBasicMaterial({ map: texGlow, transparent: true, depthWrite: false, opacity: 0.85 }),
+  );
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.set(1.6, -0.893, 0);
+  pool.renderOrder = 1;
+  root.add(pool);
+
   // ---------- lights ----------
-  const hemi = new THREE.HemisphereLight('#46597f', '#141a26', 0.62);
+  const hemi = new THREE.HemisphereLight('#46597f', '#141a26', 0.55);
   scene.add(hemi);
   const key = new THREE.DirectionalLight('#ffe8c4', 1.18);
   key.position.set(5, 8, 6);
@@ -116,6 +134,29 @@ export async function createWorld() {
   spot.position.set(1.2, 9, 2.5);
   spot.target.position.set(0.8, 1, 0);
   scene.add(spot, spot.target);
+
+  // floating dust motes (life in the close-ups)
+  const DUST_N = 140;
+  const dustBase = new Float32Array(DUST_N * 3);
+  const dustPhase = new Float32Array(DUST_N);
+  const dustPos = new Float32Array(DUST_N * 3);
+  for (let i = 0; i < DUST_N; i++) {
+    dustBase[i * 3] = -1.6 + Math.random() * 6.2;
+    dustBase[i * 3 + 1] = -0.4 + Math.random() * 5.2;
+    dustBase[i * 3 + 2] = -2.2 + Math.random() * 3.8;
+    dustPhase[i] = Math.random() * Math.PI * 2;
+    dustPos[i * 3] = dustBase[i * 3];
+    dustPos[i * 3 + 1] = dustBase[i * 3 + 1];
+    dustPos[i * 3 + 2] = dustBase[i * 3 + 2];
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    color: '#cfe0ff', size: 0.04, transparent: true, opacity: 0.4,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  dust.renderOrder = 2;
+  root.add(dust);
 
   // ---------- helpers ----------
   const pops = []; // {obj, rt, base:Vector3, drop}
@@ -139,6 +180,13 @@ export async function createWorld() {
   baseRing.rotation.x = Math.PI / 2;
   const basePlate = mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.1, 28), matDark, 0, 0.05, 0);
   baseG.add(baseCyl, baseRing, basePlate);
+  // rivets around the base top
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const riv = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.045, 8), matDark,
+      Math.cos(a) * 0.84, 0.505, Math.sin(a) * 0.84);
+    baseG.add(riv);
+  }
   reveal(baseG, R.base, { drop: 2.6 });
 
   // yaw (shoulder turntable)
@@ -160,6 +208,15 @@ export async function createWorld() {
   const upperRail = mesh(new THREE.BoxGeometry(0.1, 1.7, 0.62), matRed, 0.26, 1.0, 0);
   const frameG = new THREE.Group();
   frameG.add(upperBeam, upperRail);
+  // bolts down the beam front + a glowing accent strip
+  for (const by of [0.35, 0.85, 1.35, 1.7]) {
+    const bolt = mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.05, 6), matDark, 0, by, 0.3);
+    bolt.rotation.x = Math.PI / 2;
+    frameG.add(bolt);
+  }
+  const glowStrip = mesh(new THREE.BoxGeometry(0.05, 1.5, 0.05),
+    new THREE.MeshBasicMaterial({ color: '#ffcf6b' }), 0.3, 1.0, 0.2);
+  frameG.add(glowStrip);
   reveal(frameG, R.frame, { drop: 1.8 });
   upperG.add(frameG);
 
@@ -190,6 +247,9 @@ export async function createWorld() {
   const foreRail = mesh(new THREE.BoxGeometry(1.3, 0.1, 0.5), matGold, 0.72, -0.2, 0);
   const foreG2 = new THREE.Group();
   foreG2.add(foreBeam, foreRail);
+  const foreGlow = mesh(new THREE.BoxGeometry(1.1, 0.04, 0.05),
+    new THREE.MeshBasicMaterial({ color: '#ffcf6b' }), 0.7, 0.2, 0.24);
+  foreG2.add(foreGlow);
   reveal(foreG2, R.forearm, { drop: 1.2 });
   foreG.add(foreG2);
 
@@ -416,6 +476,31 @@ export async function createWorld() {
       }
     }
 
+    // prop lifecycle fixes:
+    // papers blast off when the turntable arrives (they used to intersect it)
+    if (papers.visible && t >= 9.24) {
+      const u = win(t, 9.24, 9.9);
+      papers.position.x = 2.4 * u;
+      papers.position.y = 1.8 * u * u;
+      papers.rotation.z = -u * 3.2;
+      papers.rotation.x = u * 2.1;
+      if (u >= 1) papers.visible = false;
+    }
+    // the ball floats out of frame after the grab-fail and stays gone
+    if (t >= 50.6) ball.visible = false;
+
+    // dust drift
+    {
+      const arr = dustGeo.attributes.position.array;
+      for (let i = 0; i < DUST_N; i++) {
+        const ph = dustPhase[i];
+        arr[i * 3] = dustBase[i * 3] + Math.sin(t * 0.21 + ph * 1.7) * 0.16;
+        arr[i * 3 + 1] = dustBase[i * 3 + 1] + Math.sin(t * 0.33 + ph) * 0.24;
+        arr[i * 3 + 2] = dustBase[i * 3 + 2] + Math.cos(t * 0.17 + ph) * 0.12;
+      }
+      dustGeo.attributes.position.needsUpdate = true;
+    }
+
     // ---- joint choreography by scene windows ----
     // scene3 (9.24-13.17): turntable left/right
     if (t >= 9.6 && t < 14.86) {
@@ -606,13 +691,13 @@ export async function createWorld() {
     // lights: darkness + spotlight for the final test, restore at reveal
     if (t >= 79.64 && t < 96.45) {
       const dim = t < 84.12 ? win(t, 79.64, 84.12) : t < 94.86 ? 1 : 1 - win(t, 94.86, 96.45);
-      hemi.intensity = 0.62 - 0.46 * dim;
+      hemi.intensity = 0.55 - 0.40 * dim;
       key.intensity = 1.18 - 0.95 * dim;
       fill.intensity = 0.38 - 0.26 * dim;
       rim.intensity = 0.55 - 0.4 * dim;
       spot.intensity = 2.4 * dim;
     } else {
-      hemi.intensity = 0.62; key.intensity = 1.18;
+      hemi.intensity = 0.55; key.intensity = 1.18;
       fill.intensity = 0.38; rim.intensity = 0.55; spot.intensity = 0;
     }
 

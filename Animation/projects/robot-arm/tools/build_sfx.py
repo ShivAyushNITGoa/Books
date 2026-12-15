@@ -13,7 +13,7 @@ TAIL = DUR + 0.6
 N = int(TAIL * SR)
 
 BED_GAIN = 0.40
-EV_GAIN = 0.38
+EV_GAIN = 0.20  # reduced per user feedback (was 0.38): SFX sit further under the VO
 DUCK = 0.30
 VO_GAIN = 1.0
 

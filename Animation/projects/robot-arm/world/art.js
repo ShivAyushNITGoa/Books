@@ -60,8 +60,14 @@ export function textTexture(text, opts = {}) {
   ctx.font = `900 ${size}px ${FAM}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 5;
   ctx.fillStyle = fg;
   ctx.fillText(label, W / 2, rail ? H * 0.44 : H / 2);
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
   if (rail) {
     ctx.fillStyle = accent;
     ctx.fillRect(W * 0.08, H * 0.78, W * 0.84, Math.max(6, H * 0.07));
@@ -128,19 +134,78 @@ export function gridTexture() {
   return tex;
 }
 
-/** Backdrop: navy gradient with faint vertical workshop stripes. */
+/** Backdrop: navy gradient, workshop stripes, bokeh, pegboard + tools. */
 export function backdropTexture() {
   const W = 640, H = 1024;
   const c = makeCanvas(W, H);
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#1a2743');
+  g.addColorStop(0, '#1e2c4c');
   g.addColorStop(0.55, '#101a2e');
   g.addColorStop(1, '#0a1120');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = 'rgba(255,255,255,0.03)';
   for (let x = 0; x < W; x += 64) ctx.fillRect(x, 0, 18, H);
+
+  // soft bokeh lights (depth)
+  let seed = 42;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = 0; i < 46; i++) {
+    const x = rnd() * W, y = rnd() * H * 0.85, r = 5 + rnd() * 22;
+    const warm = rnd() > 0.45;
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+    const col = warm ? '242,177,56' : '140,180,255';
+    rg.addColorStop(0, `rgba(${col},${0.05 + rnd() * 0.08})`);
+    rg.addColorStop(1, `rgba(${col},0)`);
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // pegboard with hanging tools (left wall) + shelf (right)
+  const px = 40, py = 150, pw = 250, ph = 330;
+  ctx.fillStyle = '#0d1526';
+  ctx.strokeStyle = '#2b3a58';
+  ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  for (let y = py + 22; y < py + ph - 14; y += 26) {
+    for (let x = px + 22; x < px + pw - 14; x += 26) {
+      ctx.beginPath(); ctx.arc(x, y, 3.4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // hanging tools silhouettes
+  ctx.strokeStyle = '#05080f';
+  ctx.fillStyle = '#05080f';
+  ctx.lineWidth = 10;
+  // wrench
+  ctx.beginPath(); ctx.moveTo(px + 60, py + 40); ctx.lineTo(px + 60, py + 170); ctx.stroke();
+  ctx.beginPath(); ctx.arc(px + 60, py + 34, 16, 0.6, Math.PI * 2 - 0.6); ctx.lineWidth = 9; ctx.stroke();
+  // screwdriver
+  ctx.fillRect(px + 120, py + 44, 12, 96);
+  ctx.beginPath(); ctx.roundRect(px + 114, py + 140, 24, 56, 8); ctx.fill();
+  // pliers (two angled bars)
+  ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(px + 186, py + 44); ctx.lineTo(px + 172, py + 150); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px + 186, py + 44); ctx.lineTo(px + 202, py + 150); ctx.stroke();
+  // hammer
+  ctx.beginPath(); ctx.moveTo(px + 226, py + 50); ctx.lineTo(px + 226, py + 160); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(px + 204, py + 34, 46, 26, 6); ctx.fill();
+
+  // shelf with boxes
+  const sx = 400, sy = 470, sw = 210;
+  ctx.fillStyle = '#243352';
+  ctx.fillRect(sx, sy, sw, 14);
+  ctx.fillStyle = '#1a2743';
+  ctx.fillRect(sx + 18, sy - 64, 64, 64);
+  ctx.fillStyle = '#223355';
+  ctx.fillRect(sx + 96, sy - 44, 48, 44);
+  ctx.fillStyle = '#18233d';
+  ctx.fillRect(sx + 156, sy - 78, 42, 78);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(sx + 20, sy + 14, 10, 34);
+  ctx.fillRect(sx + sw - 30, sy + 14, 10, 34);
+
   // soft gold glow bottom-center (stage feel)
   const rg = ctx.createRadialGradient(W / 2, H * 0.8, 40, W / 2, H * 0.8, W * 0.7);
   rg.addColorStop(0, 'rgba(242,177,56,0.10)');
@@ -150,6 +215,51 @@ export function backdropTexture() {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+/** Workbench top: dark brushed slate with a warm front edge. */
+export function tableTexture() {
+  const W = 512, H = 256;
+  const c = makeCanvas(W, H);
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#2a3346');
+  g.addColorStop(0.5, '#222a3b');
+  g.addColorStop(1, '#1b2231');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  // brushed streaks
+  for (let i = 0; i < 220; i++) {
+    ctx.fillStyle = i % 3 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.06)';
+    const y = Math.random() * H;
+    ctx.fillRect(0, y, W, 1);
+  }
+  // subtle panel seams
+  ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(14, 14, W - 28, H - 28);
+  // gold pinstripe near the front edge
+  ctx.fillStyle = 'rgba(242,177,56,0.85)';
+  ctx.fillRect(0, H - 22, W, 5);
+  ctx.fillStyle = 'rgba(242,177,56,0.25)';
+  ctx.fillRect(0, H - 14, W, 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/** Soft warm light pool for the floor. */
+export function glowTexture() {
+  const S = 512;
+  const c = makeCanvas(S, S);
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(S / 2, S / 2, 10, S / 2, S / 2, S / 2);
+  g.addColorStop(0, 'rgba(242,177,56,0.30)');
+  g.addColorStop(0.5, 'rgba(242,177,56,0.10)');
+  g.addColorStop(1, 'rgba(242,177,56,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, S, S);
+  return new THREE.CanvasTexture(c);
 }
 
 /** Brushed-metal panel map. */

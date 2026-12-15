@@ -39,12 +39,28 @@ for (const t of [57.5, 68.9 + 0.35, 72.6 + 0.35, 93.2, 97.9 + 0.35, 112.5, 114.2
 }
 const list = [...times].sort((a, b) => a - b);
 
+// pause the render loop: setT renders synchronously, captures stay deterministic
+await page.evaluate(() => { window.__pauseLoop = true; });
+
+// hide fixed UI so frames contain only the film
+await page.evaluate(() => {
+  for (const id of ['player', 'hud']) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  }
+  for (const el of document.querySelectorAll('.hint')) el.style.display = 'none';
+});
+const box = await page.locator('#film').boundingBox();
+
 let i = 0;
 for (const t of list) {
   await page.evaluate((tt) => window.setT(tt), t);
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const name = `f-${String(i).padStart(2, '0')}-t${t.toFixed(2).replace('.', '_')}.png`;
-  await page.locator('#film').screenshot({ path: path.join(OUT, name) });
+  await page.screenshot({
+    path: path.join(OUT, name),
+    clip: { x: box.x, y: box.y, width: box.width, height: box.height },
+  });
   i++;
 }
 

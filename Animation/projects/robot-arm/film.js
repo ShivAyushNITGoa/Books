@@ -25,8 +25,10 @@ function applyCamera(cam) {
 
 function clockT() {
   if (manualT !== null) return manualT;
-  if (audio && !audio.paused && audio.readyState >= 1) return audio.currentTime;
-  if (audio && audio.ended) return DURATION;
+  if (audio && audio.readyState >= 1) {
+    if (audio.ended) return DURATION;
+    return audio.currentTime; // playing OR paused: hold the transport position
+  }
   return 0;
 }
 
@@ -46,7 +48,8 @@ function render(t) {
 }
 
 function loop() {
-  render(Math.min(Math.max(0, clockT()), DURATION));
+  // __pauseLoop lets tools capture frames without the render loop competing
+  if (!window.__pauseLoop) render(Math.min(Math.max(0, clockT()), DURATION));
   raf = requestAnimationFrame(loop);
 }
 
@@ -57,6 +60,8 @@ export async function boot() {
   renderer.setSize(W, H, false);
   renderer.setPixelRatio(1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
 
   camera = new THREE.PerspectiveCamera(CAM.fovY, CAM.aspect, 0.05, 80);
 
@@ -81,11 +86,15 @@ export async function boot() {
   // ---------- window API ----------
   window.setT = (t) => {
     manualT = Math.min(Math.max(0, t), DURATION);
-    if (audio) { try { audio.pause(); } catch {} }
+    if (audio) {
+      try { audio.pause(); } catch {}
+      try { audio.currentTime = manualT; } catch {}
+    }
     render(manualT);
     return manualT;
   };
   window.releaseT = () => { manualT = null; };
+  window.getTime = () => clockT();
   window.auditCamera = (t) => auditCamera(t);
   window.worldStats = () => world.stats();
   window.filmDuration = DURATION;

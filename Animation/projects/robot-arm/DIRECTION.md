@@ -112,6 +112,33 @@ framing the meshes.
   (brightness, caption ink, wipe flatness, reveal arm colors, final-test
   dimming, end-card gold, boundary change).
 
+## Pass 2 — visual/player polish (user feedback round)
+
+1. **Better visuals:** ACES tone mapping (exposure 1.1), cinematic vignette on
+   the overlay, floating dust motes (140 pts, additive), workshop backdrop
+   (bokeh, pegboard + hanging tools, shelf), textured workbench top with gold
+   front trim, rivets on base/frame, emissive gold accent strips, warm floor
+   light pool, drop-shadowed label textures, hemi light 0.62→0.55 for contrast.
+2. **Bug fixes:** pause now holds the transport position (was: loop snapped to
+   frame 0 while paused); `setT` scrubs the audio clock with the visual;
+   papers blast off when the turntable arrives (used to intersect the spinning
+   joint); the grab-fail ball disappears after floating out of frame (used to
+   linger all film); scan capture no longer starves on the render loop
+   (`window.__pauseLoop` + clip screenshot); `currentT` naming clash fixed.
+3. **Caption box tightened:** fit text first, box hugs it — height 147–209 px
+   (was fixed 269), width 736–1314 px (was fixed 1354), font up to 128 px
+   (was 115), minimal padding + thin gold rail, drop shadow for lift.
+4. **Player redesign (simpler, all key controls):** play/pause (also click the
+   film), restart, scrubbable progress with fill+knob, current/total time,
+   CC toggle (state visible), volume slider + mute, fullscreen, keyboard:
+   space / ←→ 5 s / C / F / M / R; one compact navy+gold pill.
+5. **SFX volume down:** events gain ×0.38 → ×0.20 (VO untouched at ×1.0,
+   bed ×0.40, duck 0.30); mix rebuilt + loudnorm (mean −15.2 dB, max −2.8 dB).
+
+Gates re-run after pass 2: production **6/6**, browser **ok:true / errors:[]**
+(93 meshes, 40 textures, audit 0 pre-reveal fails + 5/5 at reveal), scan
+**68 frames / PIL 68/68 ok**.
+
 ## Next
 
 User reviews the preview; on explicit approval, write a 2K render tool

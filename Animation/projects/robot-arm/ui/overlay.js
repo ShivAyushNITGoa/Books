@@ -35,23 +35,29 @@ export function createOverlay({ w: W, h: H, narration }) {
   function drawCaptions(t) {
     const c = cueAt(t);
     if (!c) return null;
-    const barX = W * 0.03, barW = W * 0.94;
-    const barH = H * 0.105;
-    const barY = H * 0.862;
-    const inner = barW * 0.9;
 
-    // measure words at a base size, shrink to fit
-    let size = Math.round(H * 0.045);
-    let wordsW = 0;
+    // fit the text first, then size the box tightly around it
+    let size = Math.round(H * 0.05);
+    const maxTextW = W * 0.84;
     const measure = (sz) => {
       ctx.font = `800 ${sz}px ${FAM}`;
       let total = 0;
       for (const w of c.words) total += ctx.measureText(w.w).width;
-      total += (c.words.length - 1) * sz * 0.28;
+      total += (c.words.length - 1) * sz * 0.26;
       return total;
     };
-    while (size > 18 && measure(size) > inner) size -= 2;
-    wordsW = measure(size);
+    while (size > 18 && measure(size) > maxTextW) size -= 2;
+    const textW = measure(size);
+
+    const padX = Math.round(size * 0.5);
+    const lineH = Math.round(size * 1.12);
+    const padT = Math.round(size * 0.18);
+    const padB = Math.round(size * 0.24);
+    const railH = Math.max(5, Math.round(size * 0.09));
+    const barW = Math.min(W * 0.94, Math.round(textW + padX * 2));
+    const barH = padT + lineH + padB + railH;
+    const barX = Math.round((W - barW) / 2);
+    const barY = Math.round(H * 0.965 - barH);
 
     // current word: last word whose start <= t (highlight holds through gaps)
     let cur = 0;
@@ -59,37 +65,43 @@ export function createOverlay({ w: W, h: H, narration }) {
 
     // entrance slide
     const age = t - c.start;
-    const slide = age < 0.12 ? (1 - age / 0.12) * 26 : 0;
+    const slide = age < 0.12 ? (1 - age / 0.12) * 22 : 0;
 
-    // bar
     ctx.save();
     ctx.translate(0, slide);
-    const r = 22;
-    ctx.fillStyle = 'rgba(13,20,38,0.93)';
+    const r = Math.min(16, Math.round(barH * 0.18));
+    // soft shadow lifts the chip off the picture
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = 'rgba(13,20,38,0.94)';
     ctx.beginPath();
     ctx.roundRect(barX, barY, barW, barH, r);
     ctx.fill();
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = 'rgba(242,177,56,0.9)';
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = 'rgba(242,177,56,0.92)';
     ctx.stroke();
-    // channel gold rail along the bottom
+    // channel gold rail hugging the bottom edge
     ctx.fillStyle = GOLD;
     ctx.beginPath();
-    ctx.roundRect(barX + 14, barY + barH - 16, barW - 28, 8, 4);
+    ctx.roundRect(barX + padX * 0.6, barY + barH - railH - Math.round(size * 0.07),
+      barW - padX * 1.2, railH, railH / 2);
     ctx.fill();
 
     // words
     ctx.font = `800 ${size}px ${FAM}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    let x = barX + (barW - wordsW) / 2;
-    const cy = barY + barH * 0.44;
+    let x = barX + (barW - textW) / 2;
+    const cy = barY + padT + lineH / 2;
     c.words.forEach((w, i) => {
       const ww = ctx.measureText(w.w).width;
       const isCur = i === cur;
       const isPast = i < cur;
       if (isCur) {
-        // slight pop on the spoken word
         const wa = Math.min(1, Math.max(0, (t - w.start) / 0.07));
         ctx.save();
         ctx.translate(x + ww / 2, cy);
@@ -101,10 +113,23 @@ export function createOverlay({ w: W, h: H, narration }) {
         ctx.fillStyle = isPast ? 'rgba(253,241,216,0.42)' : CREAM;
         ctx.fillText(w.w, x, cy);
       }
-      x += ww + size * 0.28;
+      x += ww + size * 0.26;
     });
     ctx.restore();
-    return { text: c.text, word: c.words[cur].w, size };
+    return { text: c.text, word: c.words[cur].w, size, barH, barW };
+  }
+
+  // subtle cinematic vignette over the picture, under the UI
+  let vignette = null;
+  function drawVignette() {
+    if (!vignette) {
+      vignette = ctx.createRadialGradient(W / 2, H * 0.47, H * 0.32, W / 2, H * 0.52, H * 0.76);
+      vignette.addColorStop(0, 'rgba(0,0,0,0)');
+      vignette.addColorStop(0.62, 'rgba(4,7,14,0.05)');
+      vignette.addColorStop(1, 'rgba(4,7,14,0.44)');
+    }
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, W, H);
   }
 
   function drawPop(t) {
@@ -241,6 +266,7 @@ export function createOverlay({ w: W, h: H, narration }) {
   function draw(state) {
     const t = state.t;
     ctx.clearRect(0, 0, W, H);
+    drawVignette();
     const cap = captionsOn ? drawCaptions(t) : null;
     const end = drawEndCard(t);
     const pop = end ? null : drawPop(t);

@@ -18,6 +18,7 @@ const out = { ok: false, errors, probes: [] };
 try {
   await page.goto(`${base}/projects/robot-arm/index.html`, { waitUntil: 'load', timeout: 30000 });
   await page.waitForFunction('window.__filmReady === true', null, { timeout: 30000 });
+  await page.evaluate(() => { window.__pauseLoop = true; }); // setT renders synchronously
   out.stats = await page.evaluate(() => window.worldStats());
   out.duration = await page.evaluate(() => window.filmDuration);
 
