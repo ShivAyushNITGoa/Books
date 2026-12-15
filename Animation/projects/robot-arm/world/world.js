@@ -240,10 +240,27 @@ export async function createWorld() {
   reveal(shoulderDisc, R.shoulder, { drop: 1.4 });
   yawG.add(shoulderDisc);
 
+  // shoulder pitch joint: gold axle pin (rides with the yaw disc) + a
+  // housing knuckle on the pitch pivot — the visible hinge between the
+  // disc below and the frame above (narration: the joint the frame mounts to)
+  const pitchAxle = mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.74, 14), matGold, 0, 0.16, 0);
+  pitchAxle.rotation.x = Math.PI / 2; // axis z = pitch axis
+  reveal(pitchAxle, R.shoulder, { drop: 0.5 });
+  yawG.add(pitchAxle);
+
   // shoulder pitch -> upper arm -> elbow -> forearm -> wrist -> gripper
   const pitchG = new THREE.Group();
   pitchG.position.set(0, 0.16, 0);
   yawG.add(pitchG);
+
+  const pitchHouseG = new THREE.Group();
+  const phBarrel = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.62, 18), matSteel, 0, 0, 0);
+  phBarrel.rotation.x = Math.PI / 2; // wraps the axle
+  const phCheekL = mesh(new THREE.BoxGeometry(0.3, 0.2, 0.07), matRed, 0, 0.12, 0.24);
+  const phCheekR = mesh(new THREE.BoxGeometry(0.3, 0.2, 0.07), matRed, 0, 0.12, -0.24);
+  pitchHouseG.add(phBarrel, phCheekL, phCheekR);
+  reveal(pitchHouseG, R.shoulder, { drop: 0.6 });
+  pitchG.add(pitchHouseG);
 
   const upperG = new THREE.Group();
   pitchG.add(upperG);
@@ -364,6 +381,7 @@ export async function createWorld() {
   addLed(elbowDisc, [0.34, 0.34, 0.1], 1.1);
   addLed(wristDisc, [0.2, 0.24, 0.24], 2.2);
   addLed(palm, [0.13, 0.28, 0.14], 3.3);
+  addLed(pitchHouseG, [0, 0.16, 0.29], 4.4);
 
   // ---------- props ----------
   // papers UNDER the base — the base sits on them (classic paperweight),
@@ -522,7 +540,8 @@ export async function createWorld() {
   // for 0.55s before it snaps into place ("deeper design" per build step)
   const ghosts = [];
   const GHOST_PARTS = [
-    [baseG, R.base], [shoulderDisc, R.shoulder], [frameG, R.frame],
+    [baseG, R.base], [shoulderDisc, R.shoulder], [pitchAxle, R.shoulder],
+    [pitchHouseG, R.shoulder], [frameG, R.frame],
     [elbowDisc, R.elbow], [foreG2, R.forearm], [wristDisc, R.wrist],
     [fingerL, R.fingerL], [fingerR, R.fingerR],
     [ctrl, R.controller], [batt, R.battery],

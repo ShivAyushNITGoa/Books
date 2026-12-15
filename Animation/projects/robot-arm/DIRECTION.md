@@ -195,6 +195,27 @@ paperweight gag: papers stay *below* the base.
 - **Gates:** production 6/6 · browser ok (errors [], auditFails [], fingers on
   gripper, captionIssues []) · scan 68 + PIL 68/68 · meshes 148 / tex 48.
 
+## Pass-5 (pitch joint + word-true captions)
+
+- **Pitch joint housing (user pick):** new visible hinge between the shoulder
+  disc and the frame — gold axle pin on the yaw disc + steel barrel with red
+  cheek plates on the pitch pivot (world y 0.73), blinking LED, blueprint
+  ghost preview; revealed with the shoulder beat (t 9.6). Probe added
+  (41 total, audit 0 fails).
+- **Caption word alignment (user note):** align.py had *estimated* word times
+  by character-length proportions — mean error 749 ms, max 2.2 s (highlights
+  landed in breaths). New `tools/refine_captions.py` runs pocketsphinx forced
+  alignment (`set_align_text` on the exact script, 16 kHz copy of the VO) and
+  snaps all 331 word boundaries to the actual speech; cue bounds re-derived,
+  butt-join contract preserved, `AnimationJsx!` tail extended to the VAD
+  speech end. Idempotent; validates 123 cues / 2-3 words / no overlap.
+- **Test contract updated:** production narration test now checks acoustic
+  timing (cue ≥ 0.15 s, word *intersects* a VAD segment — forced-align edges
+  may straddle energy-VAD edges by tens of ms).
+- **Gates:** production 6/6 · browser ok (errors [], auditFails [],
+  captionIssues [], fingers on gripper) · scan 68 + PIL 68/68 ·
+  meshes 158 / tex 52.
+
 ## Next
 
 User reviews the preview; on explicit approval, write a 2K render tool

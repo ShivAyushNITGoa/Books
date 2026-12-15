@@ -259,2518 +259,2518 @@
  ],
  "captions": [
   {
-   "start": 0.048,
-   "end": 0.597,
+   "start": 0.0,
+   "end": 0.51,
    "text": "What if we",
    "words": [
     {
      "w": "What",
-     "start": 0.048,
-     "end": 0.296
+     "start": 0.0,
+     "end": 0.26
     },
     {
      "w": "if",
-     "start": 0.3,
-     "end": 0.445
+     "start": 0.27,
+     "end": 0.37
     },
     {
      "w": "we",
-     "start": 0.449,
-     "end": 0.594
+     "start": 0.38,
+     "end": 0.5
     }
    ]
   },
   {
-   "start": 0.598,
-   "end": 1.392,
+   "start": 0.51,
+   "end": 1.32,
    "text": "built a robotic",
    "words": [
     {
      "w": "built",
-     "start": 0.598,
-     "end": 0.892
+     "start": 0.51,
+     "end": 0.75
     },
     {
      "w": "a",
-     "start": 0.896,
-     "end": 0.992
+     "start": 0.755,
+     "end": 0.795
     },
     {
      "w": "robotic",
-     "start": 0.996,
-     "end": 1.389
+     "start": 0.8,
+     "end": 1.31
     }
    ]
   },
   {
-   "start": 1.393,
-   "end": 2.236,
+   "start": 1.32,
+   "end": 2.53,
    "text": "arm… one tiny",
    "words": [
     {
      "w": "arm…",
-     "start": 1.393,
-     "end": 1.607
+     "start": 1.32,
+     "end": 1.77
     },
     {
      "w": "one",
-     "start": 1.785,
-     "end": 1.984
+     "start": 1.78,
+     "end": 2.13
     },
     {
      "w": "tiny",
-     "start": 1.988,
-     "end": 2.233
+     "start": 2.14,
+     "end": 2.52
     }
    ]
   },
   {
-   "start": 2.237,
-   "end": 2.782,
+   "start": 2.53,
+   "end": 2.95,
    "text": "piece at a",
    "words": [
     {
      "w": "piece",
-     "start": 2.237,
-     "end": 2.531
+     "start": 2.53,
+     "end": 2.82
     },
     {
      "w": "at",
-     "start": 2.535,
-     "end": 2.68
+     "start": 2.83,
+     "end": 2.88
     },
     {
      "w": "a",
-     "start": 2.684,
-     "end": 2.779
+     "start": 2.89,
+     "end": 2.94
     }
    ]
   },
   {
-   "start": 2.783,
-   "end": 3.716,
+   "start": 2.95,
+   "end": 3.86,
    "text": "time? We",
    "words": [
     {
      "w": "time?",
-     "start": 2.783,
-     "end": 3.077
+     "start": 2.95,
+     "end": 3.49
     },
     {
      "w": "We",
-     "start": 3.081,
-     "end": 3.226
+     "start": 3.75,
+     "end": 3.85
     }
    ]
   },
   {
-   "start": 3.717,
-   "end": 4.459,
+   "start": 3.86,
+   "end": 5.25,
    "text": "start with this.",
    "words": [
     {
      "w": "start",
-     "start": 3.717,
-     "end": 3.91
+     "start": 3.86,
+     "end": 4.27
     },
     {
      "w": "with",
-     "start": 3.914,
-     "end": 4.158
+     "start": 4.28,
+     "end": 4.45
     },
     {
      "w": "this.",
-     "start": 4.162,
-     "end": 4.456
+     "start": 4.46,
+     "end": 4.92
     }
    ]
   },
   {
-   "start": 4.46,
-   "end": 5.264,
+   "start": 5.25,
+   "end": 5.71,
    "text": "A simple",
    "words": [
     {
      "w": "A",
-     "start": 4.46,
-     "end": 4.556
+     "start": 5.25,
+     "end": 5.31
     },
     {
      "w": "simple",
-     "start": 4.56,
-     "end": 4.852
+     "start": 5.32,
+     "end": 5.7
     }
    ]
   },
   {
-   "start": 5.265,
-   "end": 5.864,
+   "start": 5.71,
+   "end": 6.79,
    "text": "metal base.",
    "words": [
     {
      "w": "metal",
-     "start": 5.265,
-     "end": 5.563
+     "start": 5.71,
+     "end": 5.98
     },
     {
      "w": "base.",
-     "start": 5.567,
-     "end": 5.861
+     "start": 5.99,
+     "end": 6.5
     }
    ]
   },
   {
-   "start": 5.865,
-   "end": 6.752,
+   "start": 6.79,
+   "end": 7.8,
    "text": "Right now,",
    "words": [
     {
      "w": "Right",
-     "start": 5.865,
-     "end": 6.159
+     "start": 6.79,
+     "end": 7.0
     },
     {
      "w": "now,",
-     "start": 6.163,
-     "end": 6.408
+     "start": 7.01,
+     "end": 7.5
     }
    ]
   },
   {
-   "start": 6.753,
-   "end": 7.768,
+   "start": 7.8,
+   "end": 8.46,
    "text": "it's about as",
    "words": [
     {
      "w": "it's",
-     "start": 6.753,
-     "end": 6.984
+     "start": 7.8,
+     "end": 8.05
     },
     {
      "w": "about",
-     "start": 6.988,
-     "end": 7.282
+     "start": 8.06,
+     "end": 8.3
     },
     {
      "w": "as",
-     "start": 7.286,
-     "end": 7.431
+     "start": 8.31,
+     "end": 8.45
     }
    ]
   },
   {
-   "start": 7.769,
-   "end": 8.295,
+   "start": 8.46,
+   "end": 8.99,
    "text": "useful as a",
    "words": [
     {
      "w": "useful",
-     "start": 7.769,
-     "end": 8.044
+     "start": 8.46,
+     "end": 8.83
     },
     {
      "w": "as",
-     "start": 8.048,
-     "end": 8.193
+     "start": 8.84,
+     "end": 8.94
     },
     {
      "w": "a",
-     "start": 8.197,
-     "end": 8.292
+     "start": 8.945,
+     "end": 8.985
     }
    ]
   },
   {
-   "start": 8.296,
-   "end": 9.438,
+   "start": 8.99,
+   "end": 10.47,
    "text": "fancy paperweight! But",
    "words": [
     {
      "w": "fancy",
-     "start": 8.296,
-     "end": 8.59
+     "start": 8.99,
+     "end": 9.39
     },
     {
      "w": "paperweight!",
-     "start": 8.594,
-     "end": 9.236
+     "start": 9.4,
+     "end": 10.15
     },
     {
      "w": "But",
-     "start": 9.24,
-     "end": 9.435
+     "start": 10.16,
+     "end": 10.46
     }
    ]
   },
   {
-   "start": 9.439,
-   "end": 10.153,
+   "start": 10.47,
+   "end": 10.75,
    "text": "add a",
    "words": [
     {
      "w": "add",
-     "start": 9.439,
-     "end": 9.633
+     "start": 10.47,
+     "end": 10.7
     },
     {
      "w": "a",
-     "start": 9.637,
-     "end": 9.733
+     "start": 10.705,
+     "end": 10.745
     }
    ]
   },
   {
-   "start": 10.154,
-   "end": 11.051,
+   "start": 10.75,
+   "end": 12.01,
    "text": "rotating joint, and",
    "words": [
     {
      "w": "rotating",
-     "start": 10.154,
-     "end": 10.502
+     "start": 10.75,
+     "end": 11.23
     },
     {
      "w": "joint,",
-     "start": 10.506,
-     "end": 10.849
+     "start": 11.24,
+     "end": 11.64
     },
     {
      "w": "and",
-     "start": 10.853,
-     "end": 11.048
+     "start": 11.87,
+     "end": 12.0
     }
    ]
   },
   {
-   "start": 11.052,
-   "end": 11.924,
+   "start": 12.01,
+   "end": 12.56,
    "text": "suddenly it",
    "words": [
     {
      "w": "suddenly",
-     "start": 11.052,
-     "end": 11.495
+     "start": 12.01,
+     "end": 12.49
     },
     {
      "w": "it",
-     "start": 11.499,
-     "end": 11.58
+     "start": 12.5,
+     "end": 12.55
     }
    ]
   },
   {
-   "start": 11.925,
-   "end": 12.624,
+   "start": 12.56,
+   "end": 13.25,
    "text": "can turn left",
    "words": [
     {
      "w": "can",
-     "start": 11.925,
-     "end": 12.124
+     "start": 12.56,
+     "end": 12.68
     },
     {
      "w": "turn",
-     "start": 12.128,
-     "end": 12.372
+     "start": 12.69,
+     "end": 12.91
     },
     {
      "w": "left",
-     "start": 12.376,
-     "end": 12.621
+     "start": 12.92,
+     "end": 13.24
     }
    ]
   },
   {
-   "start": 12.625,
-   "end": 13.95,
+   "start": 13.25,
+   "end": 14.3,
    "text": "and right. That's",
    "words": [
     {
      "w": "and",
-     "start": 12.625,
-     "end": 12.819
+     "start": 13.25,
+     "end": 13.33
     },
     {
      "w": "right.",
-     "start": 12.823,
-     "end": 13.167
+     "start": 13.34,
+     "end": 13.69
     },
     {
      "w": "That's",
-     "start": 13.171,
-     "end": 13.515
+     "start": 13.95,
+     "end": 14.29
     }
    ]
   },
   {
-   "start": 13.951,
-   "end": 14.514,
+   "start": 14.3,
+   "end": 14.77,
    "text": "our shoulder",
    "words": [
     {
      "w": "our",
-     "start": 13.951,
-     "end": 14.064
+     "start": 14.3,
+     "end": 14.47
     },
     {
      "w": "shoulder",
-     "start": 14.068,
-     "end": 14.511
+     "start": 14.48,
+     "end": 14.76
     }
    ]
   },
   {
-   "start": 14.515,
-   "end": 15.523,
+   "start": 14.77,
+   "end": 15.83,
    "text": "joint! Now",
    "words": [
     {
      "w": "joint!",
-     "start": 14.515,
-     "end": 14.859
+     "start": 14.77,
+     "end": 15.17
     },
     {
      "w": "Now",
-     "start": 14.863,
-     "end": 15.058
+     "start": 15.55,
+     "end": 15.82
     }
    ]
   },
   {
-   "start": 15.524,
-   "end": 16.066,
+   "start": 15.83,
+   "end": 16.34,
    "text": "we attach a",
    "words": [
     {
      "w": "we",
-     "start": 15.524,
-     "end": 15.616
+     "start": 15.83,
+     "end": 15.98
     },
     {
      "w": "attach",
-     "start": 15.62,
-     "end": 15.963
+     "start": 15.99,
+     "end": 16.29
     },
     {
      "w": "a",
-     "start": 15.967,
-     "end": 16.063
+     "start": 16.295,
+     "end": 16.335
     }
    ]
   },
   {
-   "start": 16.067,
-   "end": 17.059,
+   "start": 16.34,
+   "end": 17.9,
    "text": "strong metal frame.",
    "words": [
     {
      "w": "strong",
-     "start": 16.067,
-     "end": 16.41
+     "start": 16.34,
+     "end": 16.71
     },
     {
      "w": "metal",
-     "start": 16.414,
-     "end": 16.709
+     "start": 16.72,
+     "end": 16.99
     },
     {
      "w": "frame.",
-     "start": 16.713,
-     "end": 17.056
+     "start": 17.0,
+     "end": 17.48
     }
    ]
   },
   {
-   "start": 17.06,
-   "end": 17.862,
+   "start": 17.9,
+   "end": 18.06,
    "text": "Add a",
    "words": [
     {
      "w": "Add",
-     "start": 17.06,
-     "end": 17.255
+     "start": 17.9,
+     "end": 18.01
     },
     {
      "w": "a",
-     "start": 17.259,
-     "end": 17.354
+     "start": 18.015,
+     "end": 18.055
     }
    ]
   },
   {
-   "start": 17.863,
-   "end": 19.038,
+   "start": 18.06,
+   "end": 19.26,
    "text": "motor here, another",
    "words": [
     {
      "w": "motor",
-     "start": 17.863,
-     "end": 18.067
+     "start": 18.06,
+     "end": 18.32
     },
     {
      "w": "here,",
-     "start": 18.071,
-     "end": 18.365
+     "start": 18.33,
+     "end": 18.63
     },
     {
      "w": "another",
-     "start": 18.369,
-     "end": 18.685
+     "start": 19.01,
+     "end": 19.25
     }
    ]
   },
   {
-   "start": 19.039,
-   "end": 19.687,
+   "start": 19.26,
+   "end": 20.22,
    "text": "joint there…",
    "words": [
     {
      "w": "joint",
-     "start": 19.039,
-     "end": 19.337
+     "start": 19.26,
+     "end": 19.53
     },
     {
      "w": "there…",
-     "start": 19.341,
-     "end": 19.684
+     "start": 19.54,
+     "end": 19.87
     }
    ]
   },
   {
-   "start": 19.688,
-   "end": 21.002,
+   "start": 20.22,
+   "end": 21.04,
    "text": "and look!",
    "words": [
     {
      "w": "and",
-     "start": 19.688,
-     "end": 19.834
+     "start": 20.22,
+     "end": 20.37
     },
     {
      "w": "look!",
-     "start": 20.24,
-     "end": 20.538
+     "start": 20.38,
+     "end": 20.71
     }
    ]
   },
   {
-   "start": 21.003,
-   "end": 21.406,
+   "start": 21.04,
+   "end": 21.31,
    "text": "We've got",
    "words": [
     {
      "w": "We've",
-     "start": 21.027,
-     "end": 21.204
+     "start": 21.04,
+     "end": 21.17
     },
     {
      "w": "got",
-     "start": 21.208,
-     "end": 21.403
+     "start": 21.18,
+     "end": 21.3
     }
    ]
   },
   {
-   "start": 21.407,
-   "end": 22.349,
+   "start": 21.31,
+   "end": 22.29,
    "text": "an elbow.",
    "words": [
     {
      "w": "an",
-     "start": 21.407,
-     "end": 21.552
+     "start": 21.31,
+     "end": 21.39
     },
     {
      "w": "elbow.",
-     "start": 21.556,
-     "end": 21.785
+     "start": 21.4,
+     "end": 21.75
     }
    ]
   },
   {
-   "start": 22.35,
-   "end": 23.296,
+   "start": 22.29,
+   "end": 23.05,
    "text": "Our little machine",
    "words": [
     {
      "w": "Our",
-     "start": 22.35,
-     "end": 22.548
+     "start": 22.29,
+     "end": 22.43
     },
     {
      "w": "little",
-     "start": 22.552,
-     "end": 22.896
+     "start": 22.44,
+     "end": 22.63
     },
     {
      "w": "machine",
-     "start": 22.9,
-     "end": 23.293
+     "start": 22.64,
+     "end": 23.04
     }
    ]
   },
   {
-   "start": 23.297,
-   "end": 24.068,
+   "start": 23.05,
+   "end": 23.38,
    "text": "can now",
    "words": [
     {
      "w": "can",
-     "start": 23.297,
-     "end": 23.492
+     "start": 23.05,
+     "end": 23.19
     },
     {
      "w": "now",
-     "start": 23.496,
-     "end": 23.691
+     "start": 23.2,
+     "end": 23.37
     }
    ]
   },
   {
-   "start": 24.069,
-   "end": 24.626,
+   "start": 23.38,
+   "end": 24.49,
    "text": "bend! But an",
    "words": [
     {
      "w": "bend!",
-     "start": 24.069,
-     "end": 24.276
+     "start": 23.38,
+     "end": 23.85
     },
     {
      "w": "But",
-     "start": 24.28,
-     "end": 24.474
+     "start": 23.86,
+     "end": 24.39
     },
     {
      "w": "an",
-     "start": 24.478,
-     "end": 24.623
+     "start": 24.4,
+     "end": 24.48
     }
    ]
   },
   {
-   "start": 24.627,
-   "end": 25.272,
+   "start": 24.49,
+   "end": 24.94,
    "text": "arm that can",
    "words": [
     {
      "w": "arm",
-     "start": 24.627,
-     "end": 24.822
+     "start": 24.49,
+     "end": 24.68
     },
     {
      "w": "that",
-     "start": 24.826,
-     "end": 25.07
+     "start": 24.69,
+     "end": 24.8
     },
     {
      "w": "can",
-     "start": 25.074,
-     "end": 25.269
+     "start": 24.81,
+     "end": 24.93
     }
    ]
   },
   {
-   "start": 25.273,
-   "end": 25.918,
+   "start": 24.94,
+   "end": 25.76,
    "text": "only bend is",
    "words": [
     {
      "w": "only",
-     "start": 25.273,
-     "end": 25.517
+     "start": 24.94,
+     "end": 25.17
     },
     {
      "w": "bend",
-     "start": 25.521,
-     "end": 25.766
+     "start": 25.18,
+     "end": 25.61
     },
     {
      "w": "is",
-     "start": 25.77,
-     "end": 25.915
+     "start": 25.62,
+     "end": 25.75
     }
    ]
   },
   {
-   "start": 25.919,
-   "end": 26.762,
+   "start": 25.76,
+   "end": 26.57,
    "text": "basically a very",
    "words": [
     {
      "w": "basically",
-     "start": 25.919,
-     "end": 26.412
+     "start": 25.76,
+     "end": 26.27
     },
     {
      "w": "a",
-     "start": 26.416,
-     "end": 26.511
+     "start": 26.28,
+     "end": 26.33
     },
     {
      "w": "very",
-     "start": 26.515,
-     "end": 26.759
+     "start": 26.34,
+     "end": 26.56
     }
    ]
   },
   {
-   "start": 26.763,
-   "end": 27.905,
+   "start": 26.57,
+   "end": 28.23,
    "text": "confused metal noodle.",
    "words": [
     {
      "w": "confused",
-     "start": 26.763,
-     "end": 27.206
+     "start": 26.57,
+     "end": 27.27
     },
     {
      "w": "metal",
-     "start": 27.21,
-     "end": 27.504
+     "start": 27.28,
+     "end": 27.57
     },
     {
      "w": "noodle.",
-     "start": 27.508,
-     "end": 27.902
+     "start": 27.58,
+     "end": 27.98
     }
    ]
   },
   {
-   "start": 27.906,
-   "end": 28.607,
+   "start": 28.23,
+   "end": 28.735,
    "text": "So we add",
    "words": [
     {
      "w": "So",
-     "start": 27.906,
-     "end": 27.996
+     "start": 28.23,
+     "end": 28.47
     },
     {
      "w": "we",
-     "start": 28.257,
-     "end": 28.406
+     "start": 28.48,
+     "end": 28.62
     },
     {
      "w": "add",
-     "start": 28.41,
-     "end": 28.604
+     "start": 28.63,
+     "end": 28.73
     }
    ]
   },
   {
-   "start": 28.608,
-   "end": 29.844,
+   "start": 28.735,
+   "end": 29.87,
    "text": "a forearm section,",
    "words": [
     {
      "w": "a",
-     "start": 28.608,
-     "end": 28.704
+     "start": 28.735,
+     "end": 28.775
     },
     {
      "w": "forearm",
-     "start": 28.708,
-     "end": 29.101
+     "start": 28.78,
+     "end": 29.21
     },
     {
      "w": "section,",
-     "start": 29.105,
-     "end": 29.548
+     "start": 29.22,
+     "end": 29.65
     }
    ]
   },
   {
-   "start": 29.845,
-   "end": 30.765,
+   "start": 29.87,
+   "end": 30.72,
    "text": "connecting the elbow",
    "words": [
     {
      "w": "connecting",
-     "start": 29.845,
-     "end": 30.265
+     "start": 29.87,
+     "end": 30.25
     },
     {
      "w": "the",
-     "start": 30.269,
-     "end": 30.464
+     "start": 30.26,
+     "end": 30.37
     },
     {
      "w": "elbow",
-     "start": 30.468,
-     "end": 30.762
+     "start": 30.38,
+     "end": 30.71
     }
    ]
   },
   {
-   "start": 30.766,
-   "end": 31.113,
+   "start": 30.72,
+   "end": 30.92,
    "text": "to the",
    "words": [
     {
      "w": "to",
-     "start": 30.766,
-     "end": 30.911
+     "start": 30.72,
+     "end": 30.82
     },
     {
      "w": "the",
-     "start": 30.915,
-     "end": 31.11
+     "start": 30.83,
+     "end": 30.91
     }
    ]
   },
   {
-   "start": 31.114,
-   "end": 32.491,
+   "start": 30.92,
+   "end": 32.53,
    "text": "wrist. Inside,",
    "words": [
     {
      "w": "wrist.",
-     "start": 31.114,
-     "end": 31.287
+     "start": 30.92,
+     "end": 31.36
     },
     {
      "w": "Inside,",
-     "start": 31.781,
-     "end": 32.178
+     "start": 31.63,
+     "end": 32.3
     }
    ]
   },
   {
-   "start": 32.492,
-   "end": 33.225,
+   "start": 32.53,
+   "end": 33.31,
    "text": "motors and gears",
    "words": [
     {
      "w": "motors",
-     "start": 32.492,
-     "end": 32.726
+     "start": 32.53,
+     "end": 32.87
     },
     {
      "w": "and",
-     "start": 32.73,
-     "end": 32.924
+     "start": 32.88,
+     "end": 33.0
     },
     {
      "w": "gears",
-     "start": 32.928,
-     "end": 33.222
+     "start": 33.01,
+     "end": 33.3
     }
    ]
   },
   {
-   "start": 33.226,
-   "end": 33.871,
+   "start": 33.31,
+   "end": 33.91,
    "text": "help control",
    "words": [
     {
      "w": "help",
-     "start": 33.226,
-     "end": 33.471
+     "start": 33.31,
+     "end": 33.48
     },
     {
      "w": "control",
-     "start": 33.475,
-     "end": 33.868
+     "start": 33.49,
+     "end": 33.9
     }
    ]
   },
   {
-   "start": 33.872,
-   "end": 34.946,
+   "start": 33.91,
+   "end": 34.84,
    "text": "each movement,",
    "words": [
     {
      "w": "each",
-     "start": 33.872,
-     "end": 34.116
+     "start": 33.91,
+     "end": 34.08
     },
     {
      "w": "movement,",
-     "start": 34.12,
-     "end": 34.486
+     "start": 34.09,
+     "end": 34.59
     }
    ]
   },
   {
-   "start": 34.947,
-   "end": 35.944,
+   "start": 34.84,
+   "end": 35.76,
    "text": "while bearings help",
    "words": [
     {
      "w": "while",
-     "start": 34.947,
-     "end": 35.245
+     "start": 34.84,
+     "end": 35.06
     },
     {
      "w": "bearings",
-     "start": 35.249,
-     "end": 35.692
+     "start": 35.07,
+     "end": 35.56
     },
     {
      "w": "help",
-     "start": 35.696,
-     "end": 35.941
+     "start": 35.57,
+     "end": 35.75
     }
    ]
   },
   {
-   "start": 35.945,
-   "end": 36.49,
+   "start": 35.76,
+   "end": 36.26,
    "text": "the joints",
    "words": [
     {
      "w": "the",
-     "start": 35.945,
-     "end": 36.139
+     "start": 35.76,
+     "end": 35.83
     },
     {
      "w": "joints",
-     "start": 36.143,
-     "end": 36.487
+     "start": 35.84,
+     "end": 36.25
     }
    ]
   },
   {
-   "start": 36.491,
-   "end": 37.594,
+   "start": 36.26,
+   "end": 37.41,
    "text": "rotate smoothly.",
    "words": [
     {
      "w": "rotate",
-     "start": 36.491,
-     "end": 36.835
+     "start": 36.26,
+     "end": 36.63
     },
     {
      "w": "smoothly.",
-     "start": 36.839,
-     "end": 37.116
+     "start": 36.64,
+     "end": 37.15
     }
    ]
   },
   {
-   "start": 37.595,
-   "end": 38.679,
+   "start": 37.41,
+   "end": 38.07,
    "text": "Next comes the",
    "words": [
     {
      "w": "Next",
-     "start": 37.595,
-     "end": 37.844
+     "start": 37.41,
+     "end": 37.73
     },
     {
      "w": "comes",
-     "start": 37.848,
-     "end": 38.142
+     "start": 37.74,
+     "end": 37.98
     },
     {
      "w": "the",
-     "start": 38.146,
-     "end": 38.34
+     "start": 37.99,
+     "end": 38.06
     }
    ]
   },
   {
-   "start": 38.68,
-   "end": 39.446,
+   "start": 38.07,
+   "end": 39.2,
    "text": "wrist. A smaller",
    "words": [
     {
      "w": "wrist.",
-     "start": 38.68,
-     "end": 38.946
+     "start": 38.07,
+     "end": 38.47
     },
     {
      "w": "A",
-     "start": 38.95,
-     "end": 39.045
+     "start": 38.72,
+     "end": 38.77
     },
     {
      "w": "smaller",
-     "start": 39.049,
-     "end": 39.443
+     "start": 38.78,
+     "end": 39.19
     }
    ]
   },
   {
-   "start": 39.447,
-   "end": 40.191,
+   "start": 39.2,
+   "end": 39.88,
    "text": "joint lets the",
    "words": [
     {
      "w": "joint",
-     "start": 39.447,
-     "end": 39.741
+     "start": 39.2,
+     "end": 39.52
     },
     {
      "w": "lets",
-     "start": 39.745,
-     "end": 39.989
+     "start": 39.53,
+     "end": 39.74
     },
     {
      "w": "the",
-     "start": 39.993,
-     "end": 40.188
+     "start": 39.75,
+     "end": 39.87
     }
    ]
   },
   {
-   "start": 40.192,
-   "end": 41.181,
+   "start": 39.88,
+   "end": 40.69,
    "text": "end rotate and",
    "words": [
     {
      "w": "end",
-     "start": 40.192,
-     "end": 40.387
+     "start": 39.88,
+     "end": 40.1
     },
     {
      "w": "rotate",
-     "start": 40.391,
-     "end": 40.734
+     "start": 40.11,
+     "end": 40.55
     },
     {
      "w": "and",
-     "start": 40.738,
-     "end": 40.933
+     "start": 40.56,
+     "end": 40.68
     }
    ]
   },
   {
-   "start": 41.182,
-   "end": 41.963,
+   "start": 40.69,
+   "end": 41.55,
    "text": "tilt, giving the",
    "words": [
     {
      "w": "tilt,",
-     "start": 41.182,
-     "end": 41.414
+     "start": 40.69,
+     "end": 41.18
     },
     {
      "w": "giving",
-     "start": 41.418,
-     "end": 41.762
+     "start": 41.19,
+     "end": 41.42
     },
     {
      "w": "the",
-     "start": 41.766,
-     "end": 41.96
+     "start": 41.43,
+     "end": 41.54
     }
    ]
   },
   {
-   "start": 41.964,
-   "end": 43.433,
+   "start": 41.55,
+   "end": 42.2,
    "text": "arm much more",
    "words": [
     {
      "w": "arm",
-     "start": 41.964,
-     "end": 42.159
+     "start": 41.55,
+     "end": 41.75
     },
     {
      "w": "much",
-     "start": 42.163,
-     "end": 42.407
+     "start": 41.76,
+     "end": 42.05
     },
     {
      "w": "more",
-     "start": 42.411,
-     "end": 42.656
+     "start": 42.06,
+     "end": 42.19
     }
    ]
   },
   {
-   "start": 43.434,
-   "end": 44.475,
+   "start": 42.2,
+   "end": 44.23,
    "text": "flexibility. Suddenly, it",
    "words": [
     {
      "w": "flexibility.",
-     "start": 43.434,
-     "end": 43.826
+     "start": 42.2,
+     "end": 42.93
     },
     {
      "w": "Suddenly,",
-     "start": 43.83,
-     "end": 44.323
+     "start": 43.47,
+     "end": 43.99
     },
     {
      "w": "it",
-     "start": 44.327,
-     "end": 44.472
+     "start": 44.11,
+     "end": 44.22
     }
    ]
   },
   {
-   "start": 44.476,
-   "end": 45.27,
+   "start": 44.23,
+   "end": 44.79,
    "text": "can approach an",
    "words": [
     {
      "w": "can",
-     "start": 44.476,
-     "end": 44.671
+     "start": 44.23,
+     "end": 44.35
     },
     {
      "w": "approach",
-     "start": 44.675,
-     "end": 45.118
+     "start": 44.36,
+     "end": 44.71
     },
     {
      "w": "an",
-     "start": 45.122,
-     "end": 45.267
+     "start": 44.72,
+     "end": 44.78
     }
    ]
   },
   {
-   "start": 45.271,
-   "end": 46.359,
+   "start": 44.79,
+   "end": 45.3,
    "text": "object from",
    "words": [
     {
      "w": "object",
-     "start": 45.271,
-     "end": 45.615
+     "start": 44.79,
+     "end": 45.14
     },
     {
      "w": "from",
-     "start": 45.619,
-     "end": 45.863
+     "start": 45.15,
+     "end": 45.29
     }
    ]
   },
   {
-   "start": 46.36,
-   "end": 47.217,
+   "start": 45.3,
+   "end": 46.5,
    "text": "different angles. But",
    "words": [
     {
      "w": "different",
-     "start": 46.36,
-     "end": 46.618
+     "start": 45.3,
+     "end": 45.63
     },
     {
      "w": "angles.",
-     "start": 46.622,
-     "end": 47.015
+     "start": 45.64,
+     "end": 46.14
     },
     {
      "w": "But",
-     "start": 47.019,
-     "end": 47.214
+     "start": 46.38,
+     "end": 46.49
     }
    ]
   },
   {
-   "start": 47.218,
-   "end": 47.862,
+   "start": 46.5,
+   "end": 47.08,
    "text": "what good is",
    "words": [
     {
      "w": "what",
-     "start": 47.218,
-     "end": 47.462
+     "start": 46.5,
+     "end": 46.72
     },
     {
      "w": "good",
-     "start": 47.466,
-     "end": 47.71
+     "start": 46.73,
+     "end": 46.94
     },
     {
      "w": "is",
-     "start": 47.714,
-     "end": 47.859
+     "start": 46.95,
+     "end": 47.07
     }
    ]
   },
   {
-   "start": 47.863,
-   "end": 48.21,
+   "start": 47.08,
+   "end": 47.47,
    "text": "an arm",
    "words": [
     {
      "w": "an",
-     "start": 47.863,
-     "end": 48.008
+     "start": 47.08,
+     "end": 47.17
     },
     {
      "w": "arm",
-     "start": 48.012,
-     "end": 48.207
+     "start": 47.18,
+     "end": 47.46
     }
    ]
   },
   {
-   "start": 48.211,
-   "end": 48.815,
+   "start": 47.47,
+   "end": 47.68,
    "text": "if it",
    "words": [
     {
      "w": "if",
-     "start": 48.211,
-     "end": 48.356
+     "start": 47.47,
+     "end": 47.58
     },
     {
      "w": "it",
-     "start": 48.36,
-     "end": 48.505
+     "start": 47.59,
+     "end": 47.67
     }
    ]
   },
   {
-   "start": 48.816,
-   "end": 50.051,
+   "start": 47.68,
+   "end": 48.83,
    "text": "can't grab anything?",
    "words": [
     {
      "w": "can't",
-     "start": 48.816,
-     "end": 49.015
+     "start": 47.68,
+     "end": 47.93
     },
     {
      "w": "grab",
-     "start": 49.019,
-     "end": 49.264
+     "start": 47.94,
+     "end": 48.19
     },
     {
      "w": "anything?",
-     "start": 49.268,
-     "end": 49.76
+     "start": 48.2,
+     "end": 48.62
     }
    ]
   },
   {
-   "start": 50.052,
-   "end": 50.65,
+   "start": 48.83,
+   "end": 49.38,
    "text": "Time for the",
    "words": [
     {
      "w": "Time",
-     "start": 50.052,
-     "end": 50.25
+     "start": 48.83,
+     "end": 49.15
     },
     {
      "w": "for",
-     "start": 50.254,
-     "end": 50.448
+     "start": 49.16,
+     "end": 49.27
     },
     {
      "w": "the",
-     "start": 50.452,
-     "end": 50.647
+     "start": 49.28,
+     "end": 49.37
     }
    ]
   },
   {
-   "start": 50.651,
-   "end": 51.246,
+   "start": 49.38,
+   "end": 50.26,
    "text": "gripper! We",
    "words": [
     {
      "w": "gripper!",
-     "start": 50.651,
-     "end": 51.094
+     "start": 49.38,
+     "end": 49.77
     },
     {
      "w": "We",
-     "start": 51.098,
-     "end": 51.243
+     "start": 50.09,
+     "end": 50.25
     }
    ]
   },
   {
-   "start": 51.247,
-   "end": 51.921,
+   "start": 50.26,
+   "end": 50.72,
    "text": "add two",
    "words": [
     {
      "w": "add",
-     "start": 51.247,
-     "end": 51.442
+     "start": 50.26,
+     "end": 50.47
     },
     {
      "w": "two",
-     "start": 51.446,
-     "end": 51.558
+     "start": 50.48,
+     "end": 50.71
     }
    ]
   },
   {
-   "start": 51.922,
-   "end": 53.906,
+   "start": 50.72,
+   "end": 52.25,
    "text": "moving fingers, powered",
    "words": [
     {
      "w": "moving",
-     "start": 51.922,
-     "end": 52.27
+     "start": 50.72,
+     "end": 51.02
     },
     {
      "w": "fingers,",
-     "start": 52.274,
-     "end": 52.717
+     "start": 51.03,
+     "end": 51.59
     },
     {
      "w": "powered",
-     "start": 52.721,
-     "end": 53.114
+     "start": 51.85,
+     "end": 52.24
     }
    ]
   },
   {
-   "start": 53.907,
-   "end": 54.736,
+   "start": 52.25,
+   "end": 52.77,
    "text": "by a small",
    "words": [
     {
      "w": "by",
-     "start": 53.907,
-     "end": 53.987
+     "start": 52.25,
+     "end": 52.45
     },
     {
      "w": "a",
-     "start": 53.991,
-     "end": 54.086
+     "start": 52.454,
+     "end": 52.494
     },
     {
      "w": "small",
-     "start": 54.09,
-     "end": 54.384
+     "start": 52.498,
+     "end": 52.76
     }
    ]
   },
   {
-   "start": 54.737,
-   "end": 55.84,
+   "start": 52.77,
+   "end": 54.46,
    "text": "motor. They open…",
    "words": [
     {
      "w": "motor.",
-     "start": 54.737,
-     "end": 54.967
+     "start": 52.77,
+     "end": 53.22
     },
     {
      "w": "They",
-     "start": 54.971,
-     "end": 55.215
+     "start": 53.91,
+     "end": 54.08
     },
     {
      "w": "open…",
-     "start": 55.219,
-     "end": 55.367
+     "start": 54.09,
+     "end": 54.45
     }
    ]
   },
   {
-   "start": 55.841,
-   "end": 56.639,
+   "start": 54.46,
+   "end": 55.84,
    "text": "they close… and",
    "words": [
     {
      "w": "they",
-     "start": 55.841,
-     "end": 56.089
+     "start": 54.46,
+     "end": 54.86
     },
     {
      "w": "close…",
-     "start": 56.093,
-     "end": 56.437
+     "start": 54.87,
+     "end": 55.41
     },
     {
      "w": "and",
-     "start": 56.441,
-     "end": 56.636
+     "start": 55.69,
+     "end": 55.83
     }
    ]
   },
   {
-   "start": 56.64,
-   "end": 57.736,
+   "start": 55.84,
+   "end": 56.45,
    "text": "they can finally",
    "words": [
     {
      "w": "they",
-     "start": 56.64,
-     "end": 56.884
+     "start": 55.84,
+     "end": 55.89
     },
     {
      "w": "can",
-     "start": 56.888,
-     "end": 57.067
+     "start": 55.9,
+     "end": 56.03
     },
     {
      "w": "finally",
-     "start": 57.336,
-     "end": 57.733
+     "start": 56.04,
+     "end": 56.44
     }
    ]
   },
   {
-   "start": 57.737,
-   "end": 58.531,
+   "start": 56.45,
+   "end": 57.35,
    "text": "pick things up.",
    "words": [
     {
      "w": "pick",
-     "start": 57.737,
-     "end": 57.981
+     "start": 56.45,
+     "end": 56.63
     },
     {
      "w": "things",
-     "start": 57.985,
-     "end": 58.329
+     "start": 56.64,
+     "end": 56.88
     },
     {
      "w": "up.",
-     "start": 58.333,
-     "end": 58.528
+     "start": 56.89,
+     "end": 57.34
     }
    ]
   },
   {
-   "start": 58.532,
-   "end": 59.664,
+   "start": 57.35,
+   "end": 58.17,
    "text": "Now we connect",
    "words": [
     {
      "w": "Now",
-     "start": 58.532,
-     "end": 58.727
+     "start": 57.35,
+     "end": 57.74
     },
     {
      "w": "we",
-     "start": 58.731,
-     "end": 58.876
+     "start": 57.75,
+     "end": 57.89
     },
     {
      "w": "connect",
-     "start": 58.88,
-     "end": 59.273
+     "start": 57.9,
+     "end": 58.16
     }
    ]
   },
   {
-   "start": 59.665,
-   "end": 60.351,
+   "start": 58.17,
+   "end": 58.725,
    "text": "the motors to",
    "words": [
     {
      "w": "the",
-     "start": 59.665,
-     "end": 59.852
+     "start": 58.17,
+     "end": 58.22
     },
     {
      "w": "motors",
-     "start": 59.856,
-     "end": 60.199
+     "start": 58.23,
+     "end": 58.62
     },
     {
      "w": "to",
-     "start": 60.203,
-     "end": 60.348
+     "start": 58.63,
+     "end": 58.72
     }
    ]
   },
   {
-   "start": 60.352,
-   "end": 61.245,
+   "start": 58.725,
+   "end": 59.89,
    "text": "a controller. Add",
    "words": [
     {
      "w": "a",
-     "start": 60.352,
-     "end": 60.448
+     "start": 58.725,
+     "end": 58.765
     },
     {
      "w": "controller.",
-     "start": 60.452,
-     "end": 61.044
+     "start": 58.77,
+     "end": 59.24
     },
     {
      "w": "Add",
-     "start": 61.048,
-     "end": 61.242
+     "start": 59.69,
+     "end": 59.88
     }
    ]
   },
   {
-   "start": 61.246,
-   "end": 62.302,
+   "start": 59.89,
+   "end": 60.76,
    "text": "sensors to track",
    "words": [
     {
      "w": "sensors",
-     "start": 61.246,
-     "end": 61.584
+     "start": 59.89,
+     "end": 60.38
     },
     {
      "w": "to",
-     "start": 61.852,
-     "end": 62.001
+     "start": 60.39,
+     "end": 60.49
     },
     {
      "w": "track",
-     "start": 62.005,
-     "end": 62.299
+     "start": 60.5,
+     "end": 60.75
     }
    ]
   },
   {
-   "start": 62.303,
-   "end": 63.444,
+   "start": 60.76,
+   "end": 62.25,
    "text": "joint positions, wires",
    "words": [
     {
      "w": "joint",
-     "start": 62.303,
-     "end": 62.597
+     "start": 60.76,
+     "end": 61.02
     },
     {
      "w": "positions,",
-     "start": 62.601,
-     "end": 63.143
+     "start": 61.03,
+     "end": 61.63
     },
     {
      "w": "wires",
-     "start": 63.147,
-     "end": 63.441
+     "start": 61.81,
+     "end": 62.24
     }
    ]
   },
   {
-   "start": 63.445,
-   "end": 64.372,
+   "start": 62.25,
+   "end": 62.96,
    "text": "to carry power",
    "words": [
     {
      "w": "to",
-     "start": 63.445,
-     "end": 63.59
+     "start": 62.25,
+     "end": 62.34
     },
     {
      "w": "carry",
-     "start": 63.804,
-     "end": 64.071
+     "start": 62.35,
+     "end": 62.61
     },
     {
      "w": "power",
-     "start": 64.075,
-     "end": 64.369
+     "start": 62.62,
+     "end": 62.95
     }
    ]
   },
   {
-   "start": 64.373,
-   "end": 65.217,
+   "start": 62.96,
+   "end": 63.96,
    "text": "and signals, and",
    "words": [
     {
      "w": "and",
-     "start": 64.373,
-     "end": 64.568
+     "start": 62.96,
+     "end": 63.11
     },
     {
      "w": "signals,",
-     "start": 64.572,
-     "end": 65.015
+     "start": 63.12,
+     "end": 63.64
     },
     {
      "w": "and",
-     "start": 65.019,
-     "end": 65.214
+     "start": 63.82,
+     "end": 63.95
     }
    ]
   },
   {
-   "start": 65.218,
-   "end": 66.708,
+   "start": 63.96,
+   "end": 65.08,
    "text": "software that coordinates",
    "words": [
     {
      "w": "software",
-     "start": 65.218,
-     "end": 65.661
+     "start": 63.96,
+     "end": 64.41
     },
     {
      "w": "that",
-     "start": 65.905,
-     "end": 66.109
+     "start": 64.42,
+     "end": 64.54
     },
     {
      "w": "coordinates",
-     "start": 66.113,
-     "end": 66.705
+     "start": 64.55,
+     "end": 65.07
     }
    ]
   },
   {
-   "start": 66.709,
-   "end": 67.702,
+   "start": 65.08,
+   "end": 66.01,
    "text": "every movement. The",
    "words": [
     {
      "w": "every",
-     "start": 66.709,
-     "end": 67.003
+     "start": 65.08,
+     "end": 65.3
     },
     {
      "w": "movement.",
-     "start": 67.007,
-     "end": 67.5
+     "start": 65.31,
+     "end": 65.77
     },
     {
      "w": "The",
-     "start": 67.504,
-     "end": 67.699
+     "start": 65.92,
+     "end": 66.0
     }
    ]
   },
   {
-   "start": 67.703,
-   "end": 69.3,
+   "start": 66.01,
+   "end": 67.11,
    "text": "controller is basically",
    "words": [
     {
      "w": "controller",
-     "start": 67.703,
-     "end": 68.245
+     "start": 66.01,
+     "end": 66.49
     },
     {
      "w": "is",
-     "start": 68.249,
-     "end": 68.394
+     "start": 66.5,
+     "end": 66.64
     },
     {
      "w": "basically",
-     "start": 68.398,
-     "end": 68.891
+     "start": 66.65,
+     "end": 67.1
     }
    ]
   },
   {
-   "start": 69.301,
-   "end": 70.127,
+   "start": 67.11,
+   "end": 67.86,
    "text": "the brain telling",
    "words": [
     {
      "w": "the",
-     "start": 69.301,
-     "end": 69.428
+     "start": 67.11,
+     "end": 67.18
     },
     {
      "w": "brain",
-     "start": 69.432,
-     "end": 69.726
+     "start": 67.19,
+     "end": 67.59
     },
     {
      "w": "telling",
-     "start": 69.73,
-     "end": 70.124
+     "start": 67.6,
+     "end": 67.85
     }
    ]
   },
   {
-   "start": 70.128,
-   "end": 70.921,
+   "start": 67.86,
+   "end": 68.53,
    "text": "each joint when",
    "words": [
     {
      "w": "each",
-     "start": 70.128,
-     "end": 70.372
+     "start": 67.86,
+     "end": 68.06
     },
     {
      "w": "joint",
-     "start": 70.376,
-     "end": 70.67
+     "start": 68.07,
+     "end": 68.33
     },
     {
      "w": "when",
-     "start": 70.674,
-     "end": 70.918
+     "start": 68.34,
+     "end": 68.52
     }
    ]
   },
   {
-   "start": 70.922,
-   "end": 71.808,
+   "start": 68.53,
+   "end": 69.4,
    "text": "to move. A",
    "words": [
     {
      "w": "to",
-     "start": 70.922,
-     "end": 71.067
+     "start": 68.53,
+     "end": 68.62
     },
     {
      "w": "move.",
-     "start": 71.071,
-     "end": 71.365
+     "start": 68.63,
+     "end": 69.04
     },
     {
      "w": "A",
-     "start": 71.369,
-     "end": 71.465
+     "start": 69.35,
+     "end": 69.39
     }
    ]
   },
   {
-   "start": 71.809,
-   "end": 72.722,
+   "start": 69.4,
+   "end": 70.34,
    "text": "power supply keeps",
    "words": [
     {
      "w": "power",
-     "start": 71.809,
-     "end": 72.073
+     "start": 69.4,
+     "end": 69.67
     },
     {
      "w": "supply",
-     "start": 72.077,
-     "end": 72.421
+     "start": 69.68,
+     "end": 70.05
     },
     {
      "w": "keeps",
-     "start": 72.425,
-     "end": 72.719
+     "start": 70.06,
+     "end": 70.33
     }
    ]
   },
   {
-   "start": 72.723,
-   "end": 73.566,
+   "start": 70.34,
+   "end": 71.16,
    "text": "the whole system",
    "words": [
     {
      "w": "the",
-     "start": 72.723,
-     "end": 72.917
+     "start": 70.34,
+     "end": 70.42
     },
     {
      "w": "whole",
-     "start": 72.921,
-     "end": 73.215
+     "start": 70.43,
+     "end": 70.72
     },
     {
      "w": "system",
-     "start": 73.219,
-     "end": 73.563
+     "start": 70.73,
+     "end": 71.15
     }
    ]
   },
   {
-   "start": 73.567,
-   "end": 74.212,
+   "start": 71.16,
+   "end": 71.97,
    "text": "running. And",
    "words": [
     {
      "w": "running.",
-     "start": 73.567,
-     "end": 74.01
+     "start": 71.16,
+     "end": 71.51
     },
     {
      "w": "And",
-     "start": 74.014,
-     "end": 74.209
+     "start": 71.83,
+     "end": 71.96
     }
    ]
   },
   {
-   "start": 74.213,
-   "end": 74.867,
+   "start": 71.97,
+   "end": 72.33,
    "text": "we add",
    "words": [
     {
      "w": "we",
-     "start": 74.213,
-     "end": 74.358
+     "start": 71.97,
+     "end": 72.13
     },
     {
      "w": "add",
-     "start": 74.362,
-     "end": 74.556
+     "start": 72.14,
+     "end": 72.32
     }
    ]
   },
   {
-   "start": 74.868,
-   "end": 76.047,
+   "start": 72.33,
+   "end": 73.62,
    "text": "protective covers around",
    "words": [
     {
      "w": "protective",
-     "start": 74.868,
-     "end": 75.349
+     "start": 72.33,
+     "end": 72.82
     },
     {
      "w": "covers",
-     "start": 75.353,
-     "end": 75.696
+     "start": 72.83,
+     "end": 73.24
     },
     {
      "w": "around",
-     "start": 75.7,
-     "end": 76.044
+     "start": 73.25,
+     "end": 73.61
     }
    ]
   },
   {
-   "start": 76.048,
-   "end": 76.594,
+   "start": 73.62,
+   "end": 74.08,
    "text": "the moving",
    "words": [
     {
      "w": "the",
-     "start": 76.048,
-     "end": 76.243
+     "start": 73.62,
+     "end": 73.71
     },
     {
      "w": "moving",
-     "start": 76.247,
-     "end": 76.591
+     "start": 73.72,
+     "end": 74.07
     }
    ]
   },
   {
-   "start": 76.595,
-   "end": 77.686,
+   "start": 74.08,
+   "end": 75.24,
    "text": "parts, leaving",
    "words": [
     {
      "w": "parts,",
-     "start": 76.595,
-     "end": 76.938
+     "start": 74.08,
+     "end": 74.66
     },
     {
      "w": "leaving",
-     "start": 76.942,
-     "end": 77.17
+     "start": 74.9,
+     "end": 75.23
     }
    ]
   },
   {
-   "start": 77.687,
-   "end": 78.757,
+   "start": 75.24,
+   "end": 75.86,
    "text": "the important",
    "words": [
     {
      "w": "the",
-     "start": 77.687,
-     "end": 77.885
+     "start": 75.24,
+     "end": 75.34
     },
     {
      "w": "important",
-     "start": 77.889,
-     "end": 78.382
+     "start": 75.35,
+     "end": 75.85
     }
    ]
   },
   {
-   "start": 78.758,
-   "end": 79.336,
+   "start": 75.86,
+   "end": 76.79,
    "text": "joints free to",
    "words": [
     {
      "w": "joints",
-     "start": 78.758,
-     "end": 78.936
+     "start": 75.86,
+     "end": 76.31
     },
     {
      "w": "free",
-     "start": 78.94,
-     "end": 79.184
+     "start": 76.32,
+     "end": 76.64
     },
     {
      "w": "to",
-     "start": 79.188,
-     "end": 79.333
+     "start": 76.65,
+     "end": 76.78
     }
    ]
   },
   {
-   "start": 79.337,
-   "end": 80.081,
+   "start": 76.79,
+   "end": 78.07,
    "text": "move. Piece by",
    "words": [
     {
      "w": "move.",
-     "start": 79.337,
-     "end": 79.631
+     "start": 76.79,
+     "end": 77.24
     },
     {
      "w": "Piece",
-     "start": 79.635,
-     "end": 79.929
+     "start": 77.53,
+     "end": 77.85
     },
     {
      "w": "by",
-     "start": 79.933,
-     "end": 80.078
+     "start": 77.86,
+     "end": 78.06
     }
    ]
   },
   {
-   "start": 80.082,
-   "end": 80.876,
+   "start": 78.07,
+   "end": 79.36,
    "text": "piece, our tiny",
    "words": [
     {
      "w": "piece,",
-     "start": 80.082,
-     "end": 80.426
+     "start": 78.07,
+     "end": 78.56
     },
     {
      "w": "our",
-     "start": 80.43,
-     "end": 80.625
+     "start": 78.8,
+     "end": 78.97
     },
     {
      "w": "tiny",
-     "start": 80.629,
-     "end": 80.873
+     "start": 78.98,
+     "end": 79.35
     }
    ]
   },
   {
-   "start": 80.877,
-   "end": 81.82,
+   "start": 79.36,
+   "end": 80.39,
    "text": "tabletop model has",
    "words": [
     {
      "w": "tabletop",
-     "start": 80.877,
-     "end": 81.32
+     "start": 79.36,
+     "end": 79.87
     },
     {
      "w": "model",
-     "start": 81.324,
-     "end": 81.618
+     "start": 79.88,
+     "end": 80.2
     },
     {
      "w": "has",
-     "start": 81.622,
-     "end": 81.817
+     "start": 80.21,
+     "end": 80.38
     }
    ]
   },
   {
-   "start": 81.821,
-   "end": 82.774,
+   "start": 80.39,
+   "end": 80.95,
    "text": "grown into a",
    "words": [
     {
      "w": "grown",
-     "start": 81.821,
-     "end": 82.115
+     "start": 80.39,
+     "end": 80.67
     },
     {
      "w": "into",
-     "start": 82.119,
-     "end": 82.363
+     "start": 80.68,
+     "end": 80.9
     },
     {
      "w": "a",
-     "start": 82.367,
-     "end": 82.462
+     "start": 80.905,
+     "end": 80.945
     }
    ]
   },
   {
-   "start": 82.775,
-   "end": 83.67,
+   "start": 80.95,
+   "end": 81.97,
    "text": "much more capable",
    "words": [
     {
      "w": "much",
-     "start": 82.775,
-     "end": 83.022
+     "start": 80.95,
+     "end": 81.28
     },
     {
      "w": "more",
-     "start": 83.026,
-     "end": 83.27
+     "start": 81.29,
+     "end": 81.47
     },
     {
      "w": "capable",
-     "start": 83.274,
-     "end": 83.667
+     "start": 81.48,
+     "end": 81.96
     }
    ]
   },
   {
-   "start": 83.671,
-   "end": 84.914,
+   "start": 81.97,
+   "end": 83.13,
    "text": "machine. But let's",
    "words": [
     {
      "w": "machine.",
-     "start": 83.671,
-     "end": 84.114
+     "start": 81.97,
+     "end": 82.47
     },
     {
      "w": "But",
-     "start": 84.118,
-     "end": 84.313
+     "start": 82.74,
+     "end": 82.9
     },
     {
      "w": "let's",
-     "start": 84.317,
-     "end": 84.479
+     "start": 82.91,
+     "end": 83.12
     }
    ]
   },
   {
-   "start": 84.915,
-   "end": 85.81,
+   "start": 83.13,
+   "end": 83.65,
    "text": "give it one",
    "words": [
     {
      "w": "give",
-     "start": 84.915,
-     "end": 85.164
+     "start": 83.13,
+     "end": 83.27
     },
     {
      "w": "it",
-     "start": 85.168,
-     "end": 85.313
+     "start": 83.28,
+     "end": 83.36
     },
     {
      "w": "one",
-     "start": 85.317,
-     "end": 85.511
+     "start": 83.37,
+     "end": 83.64
     }
    ]
   },
   {
-   "start": 85.811,
-   "end": 86.831,
+   "start": 83.65,
+   "end": 84.88,
    "text": "final test. The",
    "words": [
     {
      "w": "final",
-     "start": 85.811,
-     "end": 86.068
+     "start": 83.65,
+     "end": 84.06
     },
     {
      "w": "test.",
-     "start": 86.072,
-     "end": 86.366
+     "start": 84.07,
+     "end": 84.5
     },
     {
      "w": "The",
-     "start": 86.37,
-     "end": 86.565
+     "start": 84.77,
+     "end": 84.87
     }
    ]
   },
   {
-   "start": 86.832,
-   "end": 88.01,
+   "start": 84.88,
+   "end": 85.89,
    "text": "fingers open. The",
    "words": [
     {
      "w": "fingers",
-     "start": 86.832,
-     "end": 87.168
+     "start": 84.88,
+     "end": 85.2
     },
     {
      "w": "open.",
-     "start": 87.172,
-     "end": 87.466
+     "start": 85.21,
+     "end": 85.56
     },
     {
      "w": "The",
-     "start": 87.47,
-     "end": 87.665
+     "start": 85.83,
+     "end": 85.88
     }
    ]
   },
   {
-   "start": 88.011,
-   "end": 88.561,
+   "start": 85.89,
+   "end": 86.84,
    "text": "wrist turns.",
    "words": [
     {
      "w": "wrist",
-     "start": 88.011,
-     "end": 88.21
+     "start": 85.89,
+     "end": 86.14
     },
     {
      "w": "turns.",
-     "start": 88.214,
-     "end": 88.558
+     "start": 86.15,
+     "end": 86.64
     }
    ]
   },
   {
-   "start": 88.562,
-   "end": 89.409,
+   "start": 86.84,
+   "end": 87.25,
    "text": "The elbow",
    "words": [
     {
      "w": "The",
-     "start": 88.562,
-     "end": 88.756
+     "start": 86.84,
+     "end": 86.95
     },
     {
      "w": "elbow",
-     "start": 88.76,
-     "end": 89.054
+     "start": 86.96,
+     "end": 87.24
     }
    ]
   },
   {
-   "start": 89.41,
-   "end": 90.708,
+   "start": 87.25,
+   "end": 88.45,
    "text": "bends. The shoulder",
    "words": [
     {
      "w": "bends.",
-     "start": 89.41,
-     "end": 89.718
+     "start": 87.25,
+     "end": 87.79
     },
     {
      "w": "The",
-     "start": 89.722,
-     "end": 89.917
+     "start": 88.01,
+     "end": 88.1
     },
     {
      "w": "shoulder",
-     "start": 89.921,
-     "end": 90.214
+     "start": 88.11,
+     "end": 88.44
     }
    ]
   },
   {
-   "start": 90.709,
-   "end": 91.87,
+   "start": 88.45,
+   "end": 89.66,
    "text": "rotates. And it",
    "words": [
     {
      "w": "rotates.",
-     "start": 90.709,
-     "end": 91.156
+     "start": 88.45,
+     "end": 89.13
     },
     {
      "w": "And",
-     "start": 91.16,
-     "end": 91.355
+     "start": 89.41,
+     "end": 89.57
     },
     {
      "w": "it",
-     "start": 91.359,
-     "end": 91.504
+     "start": 89.58,
+     "end": 89.65
     }
    ]
   },
   {
-   "start": 91.871,
-   "end": 93.03,
+   "start": 89.66,
+   "end": 90.85,
    "text": "reaches out… grabs",
    "words": [
     {
      "w": "reaches",
-     "start": 91.871,
-     "end": 92.124
+     "start": 89.66,
+     "end": 89.99
     },
     {
      "w": "out…",
-     "start": 92.128,
-     "end": 92.372
+     "start": 90.0,
+     "end": 90.34
     },
     {
      "w": "grabs",
-     "start": 92.376,
-     "end": 92.53
+     "start": 90.57,
+     "end": 90.84
     }
    ]
   },
   {
-   "start": 93.031,
-   "end": 93.434,
+   "start": 90.85,
+   "end": 91.17,
    "text": "a metal",
    "words": [
     {
      "w": "a",
-     "start": 93.033,
-     "end": 93.133
+     "start": 90.85,
+     "end": 90.89
     },
     {
      "w": "metal",
-     "start": 93.137,
-     "end": 93.431
+     "start": 90.9,
+     "end": 91.16
     }
    ]
   },
   {
-   "start": 93.435,
-   "end": 94.465,
+   "start": 91.17,
+   "end": 92.05,
    "text": "object… and",
    "words": [
     {
      "w": "object…",
-     "start": 93.435,
-     "end": 93.828
+     "start": 91.17,
+     "end": 91.69
     },
     {
      "w": "and",
-     "start": 93.832,
-     "end": 94.027
+     "start": 91.88,
+     "end": 92.04
     }
    ]
   },
   {
-   "start": 94.466,
-   "end": 95.388,
+   "start": 92.05,
+   "end": 93.19,
    "text": "lifts it! Now",
    "words": [
     {
      "w": "lifts",
-     "start": 94.466,
-     "end": 94.659
+     "start": 92.05,
+     "end": 92.31
     },
     {
      "w": "it!",
-     "start": 94.663,
-     "end": 94.857
+     "start": 92.32,
+     "end": 92.59
     },
     {
      "w": "Now",
-     "start": 94.861,
-     "end": 95.056
+     "start": 92.92,
+     "end": 93.18
     }
    ]
   },
   {
-   "start": 95.389,
-   "end": 96.153,
+   "start": 93.19,
+   "end": 93.84,
    "text": "pull the camera",
    "words": [
     {
      "w": "pull",
-     "start": 95.389,
-     "end": 95.604
+     "start": 93.19,
+     "end": 93.43
     },
     {
      "w": "the",
-     "start": 95.608,
-     "end": 95.802
+     "start": 93.44,
+     "end": 93.51
     },
     {
      "w": "camera",
-     "start": 95.806,
-     "end": 96.15
+     "start": 93.52,
+     "end": 93.83
     }
    ]
   },
   {
-   "start": 96.154,
-   "end": 97.089,
+   "start": 93.84,
+   "end": 94.77,
    "text": "back. Here it",
    "words": [
     {
      "w": "back.",
-     "start": 96.154,
-     "end": 96.448
+     "start": 93.84,
+     "end": 94.26
     },
     {
      "w": "Here",
-     "start": 96.452,
-     "end": 96.696
+     "start": 94.47,
+     "end": 94.65
     },
     {
      "w": "it",
-     "start": 96.7,
-     "end": 96.845
+     "start": 94.66,
+     "end": 94.76
     }
    ]
   },
   {
-   "start": 97.09,
-   "end": 97.899,
+   "start": 94.77,
+   "end": 96.07,
    "text": "is: our finished",
    "words": [
     {
      "w": "is:",
-     "start": 97.09,
-     "end": 97.25
+     "start": 94.77,
+     "end": 95.11
     },
     {
      "w": "our",
-     "start": 97.254,
-     "end": 97.449
+     "start": 95.43,
+     "end": 95.63
     },
     {
      "w": "finished",
-     "start": 97.453,
-     "end": 97.896
+     "start": 95.64,
+     "end": 96.06
     }
    ]
   },
   {
-   "start": 97.9,
-   "end": 98.991,
+   "start": 96.07,
+   "end": 97.72,
    "text": "robotic arm, inspired",
    "words": [
     {
      "w": "robotic",
-     "start": 97.9,
-     "end": 98.293
+     "start": 96.07,
+     "end": 96.52
     },
     {
      "w": "arm,",
-     "start": 98.297,
-     "end": 98.541
+     "start": 96.53,
+     "end": 96.89
     },
     {
      "w": "inspired",
-     "start": 98.545,
-     "end": 98.988
+     "start": 97.12,
+     "end": 97.71
     }
    ]
   },
   {
-   "start": 98.992,
-   "end": 100.181,
+   "start": 97.72,
+   "end": 98.44,
    "text": "by the mechanical",
    "words": [
     {
      "w": "by",
-     "start": 98.992,
-     "end": 99.137
+     "start": 97.72,
+     "end": 97.87
     },
     {
      "w": "the",
-     "start": 99.141,
-     "end": 99.336
+     "start": 97.88,
+     "end": 97.94
     },
     {
      "w": "mechanical",
-     "start": 99.34,
-     "end": 99.717
+     "start": 97.95,
+     "end": 98.43
     }
    ]
   },
   {
-   "start": 100.182,
-   "end": 101.029,
+   "start": 98.44,
+   "end": 99.28,
    "text": "suits of science",
    "words": [
     {
      "w": "suits",
-     "start": 100.182,
-     "end": 100.48
+     "start": 98.44,
+     "end": 98.83
     },
     {
      "w": "of",
-     "start": 100.484,
-     "end": 100.629
+     "start": 98.84,
+     "end": 98.91
     },
     {
      "w": "science",
-     "start": 100.633,
-     "end": 101.026
+     "start": 98.92,
+     "end": 99.27
     }
    ]
   },
   {
-   "start": 101.03,
-   "end": 101.675,
+   "start": 99.28,
+   "end": 100.2,
    "text": "fiction, but",
    "words": [
     {
      "w": "fiction,",
-     "start": 101.03,
-     "end": 101.473
+     "start": 99.28,
+     "end": 99.68
     },
     {
      "w": "but",
-     "start": 101.477,
-     "end": 101.672
+     "start": 99.69,
+     "end": 100.19
     }
    ]
   },
   {
-   "start": 101.676,
-   "end": 102.667,
+   "start": 100.2,
+   "end": 100.87,
    "text": "built around",
    "words": [
     {
      "w": "built",
-     "start": 101.676,
-     "end": 101.97
+     "start": 100.2,
+     "end": 100.55
     },
     {
      "w": "around",
-     "start": 101.974,
-     "end": 102.259
+     "start": 100.56,
+     "end": 100.86
     }
    ]
   },
   {
-   "start": 102.668,
-   "end": 104.125,
+   "start": 100.87,
+   "end": 102.59,
    "text": "real robotics principles.",
    "words": [
     {
      "w": "real",
-     "start": 102.668,
-     "end": 102.917
+     "start": 100.87,
+     "end": 101.17
     },
     {
      "w": "robotics",
-     "start": 102.921,
-     "end": 103.364
+     "start": 101.18,
+     "end": 101.66
     },
     {
      "w": "principles.",
-     "start": 103.368,
-     "end": 103.896
+     "start": 101.67,
+     "end": 102.29
     }
    ]
   },
   {
-   "start": 104.126,
-   "end": 105.163,
+   "start": 102.59,
+   "end": 103.43,
    "text": "From one simple",
    "words": [
     {
      "w": "From",
-     "start": 104.126,
-     "end": 104.374
+     "start": 102.59,
+     "end": 102.79
     },
     {
      "w": "one",
-     "start": 104.378,
-     "end": 104.573
+     "start": 102.8,
+     "end": 103.01
     },
     {
      "w": "simple",
-     "start": 104.577,
-     "end": 104.779
+     "start": 103.02,
+     "end": 103.42
     }
    ]
   },
   {
-   "start": 105.164,
-   "end": 105.567,
+   "start": 103.43,
+   "end": 104.204,
    "text": "base to",
    "words": [
     {
      "w": "base",
-     "start": 105.167,
-     "end": 105.415
+     "start": 103.43,
+     "end": 103.91
     },
     {
      "w": "to",
-     "start": 105.419,
-     "end": 105.564
+     "start": 104.07,
+     "end": 104.2
     }
    ]
   },
   {
-   "start": 105.568,
-   "end": 106.394,
+   "start": 104.204,
+   "end": 105.02,
    "text": "a moving,",
    "words": [
     {
      "w": "a",
-     "start": 105.568,
-     "end": 105.663
+     "start": 104.204,
+     "end": 104.244
     },
     {
      "w": "moving,",
-     "start": 105.667,
-     "end": 105.98
+     "start": 104.248,
+     "end": 105.01
     }
    ]
   },
   {
-   "start": 106.395,
-   "end": 107.639,
+   "start": 105.02,
+   "end": 106.62,
    "text": "gripping machine. That's",
    "words": [
     {
      "w": "gripping",
-     "start": 106.395,
-     "end": 106.842
+     "start": 105.02,
+     "end": 105.45
     },
     {
      "w": "machine.",
-     "start": 106.846,
-     "end": 107.289
+     "start": 105.46,
+     "end": 105.99
     },
     {
      "w": "That's",
-     "start": 107.293,
-     "end": 107.636
+     "start": 106.31,
+     "end": 106.61
     }
    ]
   },
   {
-   "start": 107.64,
-   "end": 108.769,
+   "start": 106.62,
+   "end": 107.47,
    "text": "how a robotic",
    "words": [
     {
      "w": "how",
-     "start": 107.64,
-     "end": 107.835
+     "start": 106.62,
+     "end": 106.91
     },
     {
      "w": "a",
-     "start": 107.839,
-     "end": 107.934
+     "start": 106.915,
+     "end": 106.955
     },
     {
      "w": "robotic",
-     "start": 107.938,
-     "end": 108.332
+     "start": 106.96,
+     "end": 107.46
     }
    ]
   },
   {
-   "start": 108.77,
-   "end": 109.697,
+   "start": 107.47,
+   "end": 108.81,
    "text": "arm comes together.",
    "words": [
     {
      "w": "arm",
-     "start": 108.77,
-     "end": 108.9
+     "start": 107.47,
+     "end": 107.72
     },
     {
      "w": "comes",
-     "start": 108.904,
-     "end": 109.198
+     "start": 107.73,
+     "end": 107.99
     },
     {
      "w": "together.",
-     "start": 109.202,
-     "end": 109.694
+     "start": 108.0,
+     "end": 108.43
     }
    ]
   },
   {
-   "start": 109.698,
-   "end": 110.961,
+   "start": 108.81,
+   "end": 110.782,
    "text": "This is AnimationJsx!",
    "words": [
     {
      "w": "This",
-     "start": 109.698,
-     "end": 109.943
+     "start": 108.81,
+     "end": 109.24
     },
     {
      "w": "is",
-     "start": 109.947,
-     "end": 110.092
+     "start": 109.25,
+     "end": 109.47
     },
     {
      "w": "AnimationJsx!",
-     "start": 110.096,
-     "end": 110.787
+     "start": 109.48,
+     "end": 110.782
     }
    ]
   }
