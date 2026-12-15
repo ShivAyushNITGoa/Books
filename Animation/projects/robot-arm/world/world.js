@@ -5,6 +5,7 @@ import * as THREE from '../../../engine/vendor/three.module.js';
 import {
   PAL, textTexture, gridTexture, backdropTexture, metalTexture,
   shadowTexture, gearTexture, logoTexture, tableTexture, glowTexture,
+  blueprintTexture,
 } from './art.js';
 
 const D2R = Math.PI / 180;
@@ -47,6 +48,7 @@ export async function createWorld() {
   const texGear = gearTexture();
   const texTable = tableTexture();
   const texGlow = glowTexture();
+  const texBlueprint = blueprintTexture();
   const logoTex = await logoTexture('assets/logo-circle.png');
 
   const matSteel = new THREE.MeshPhongMaterial({ color: '#aab6cb', map: texMetal, shininess: 55, specular: '#e8eef8' });
@@ -161,6 +163,53 @@ export async function createWorld() {
     new THREE.MeshPhongMaterial({ map: texGear, shininess: 40 }), -0.3, 0.03, -0.9);
   root.add(spareGear);
 
+  // blueprint sheet on the bench (gear rests on its corner)
+  const bp = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.56),
+    new THREE.MeshBasicMaterial({ map: texBlueprint }));
+  bp.rotation.x = -Math.PI / 2;
+  bp.rotation.z = 0.28;
+  bp.position.set(-0.9, 0.014, -0.7);
+  bp.renderOrder = 1;
+  root.add(bp);
+
+  // coffee mug at the bench corner
+  const mug = new THREE.Group();
+  mug.add(mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.24, 16), matCream, 0, 0.12, 0));
+  const mugRim = mesh(new THREE.TorusGeometry(0.105, 0.018, 8, 20), matRed, 0, 0.24, 0);
+  mugRim.rotation.x = Math.PI / 2;
+  const coffee = mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.02, 16),
+    new THREE.MeshPhongMaterial({ color: '#3a2313', shininess: 70 }), 0, 0.225, 0);
+  const mugHandle = mesh(new THREE.TorusGeometry(0.06, 0.02, 8, 16, Math.PI * 1.5), matRed, 0.13, 0.13, 0);
+  mugHandle.rotation.y = Math.PI / 2;
+  mug.add(mugRim, coffee, mugHandle);
+  mug.position.set(-1.05, 0, -1.15);
+  root.add(mug);
+
+  // floor: walkway chevrons pointing at the work zone + drain grate
+  const chevMat = new THREE.MeshBasicMaterial({ color: 0xf2b138, transparent: true, opacity: 0.85 });
+  for (const [cx, cz] of [[0.9, 2.05], [2.4, 2.05]]) {
+    const ch = new THREE.Mesh(new THREE.CircleGeometry(0.17, 3), chevMat);
+    ch.rotation.x = -Math.PI / 2;
+    ch.rotation.z = Math.PI / 2; // triangle points toward the table
+    ch.position.set(cx, -0.892, cz);
+    root.add(ch);
+  }
+  const grate = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.02, 0.5),
+    new THREE.MeshPhongMaterial({ map: texGrid, shininess: 8 }));
+  grate.position.set(4.6, -0.895, 1.7);
+  root.add(grate);
+
+  // power cable draped down the back wall to the bench
+  const cableCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.4, 3.55, -2.88),
+    new THREE.Vector3(1.0, 2.6, -2.92),
+    new THREE.Vector3(1.9, 1.4, -2.9),
+    new THREE.Vector3(2.7, 0.6, -2.4),
+    new THREE.Vector3(3.1, 0.2, -1.5),
+  ]);
+  const wallCable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 40, 0.04, 8), matDark);
+  root.add(wallCable);
+
   // ---------- lights ----------
   const hemi = new THREE.HemisphereLight('#46597f', '#141a26', 0.55);
   scene.add(hemi);
@@ -239,6 +288,18 @@ export async function createWorld() {
   const shoulderDisc = mesh(new THREE.CylinderGeometry(0.66, 0.72, 0.3, 24), matGold, 0, 0, 0);
   reveal(shoulderDisc, R.shoulder, { drop: 1.4 });
   yawG.add(shoulderDisc);
+  // index tick ring — makes the turntable rotation readable
+  const tickG = new THREE.Group();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const tick = mesh(new THREE.BoxGeometry(0.03, 0.014, 0.11),
+      i % 3 === 0 ? matCream : matDark,
+      Math.sin(a) * 0.55, 0.157, Math.cos(a) * 0.55);
+    tick.rotation.y = a;
+    tickG.add(tick);
+  }
+  reveal(tickG, R.shoulder, { drop: 1.4 });
+  yawG.add(tickG);
 
   // shoulder pitch joint: gold axle pin (rides with the yaw disc) + a
   // housing knuckle on the pitch pivot — the visible hinge between the
@@ -288,6 +349,18 @@ export async function createWorld() {
   motorB.rotation.z = Math.PI / 2;
   reveal(motorB, R.motorB, { drop: 0.8 });
   upperG.add(motorB);
+  // motor dress-up: gold end caps + cooling fins (dark-on-dark otherwise)
+  for (const [m, hr, rr] of [[motorA, 0.25, 0.2], [motorB, 0.23, 0.17]]) {
+    for (const s of [-1, 1]) {
+      m.add(mesh(new THREE.CylinderGeometry(rr * 0.9, rr * 0.9, 0.05, 16),
+        matGold, 0, s * (hr + 0.02), 0));
+    }
+    for (const fy of [-hr * 0.45, 0, hr * 0.45]) {
+      const fin = mesh(new THREE.TorusGeometry(rr + 0.015, 0.02, 6, 20), matSteel, 0, fy, 0);
+      fin.rotation.x = Math.PI / 2;
+      m.add(fin);
+    }
+  }
 
   const elbowG = new THREE.Group();
   elbowG.position.set(0, 1.97, 0);
@@ -296,6 +369,14 @@ export async function createWorld() {
   elbowDisc.rotation.x = Math.PI / 2;
   reveal(elbowDisc, R.elbow, { drop: 0.9 });
   elbowG.add(elbowDisc);
+  // bolt circle on both drum faces
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    for (const s of [-1, 1]) {
+      elbowDisc.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.05, 6), matDark,
+        Math.cos(a) * 0.29, s * 0.21, Math.sin(a) * 0.29));
+    }
+  }
   const elbowCapL = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 14), matRed, 0, 0, 0.27);
   elbowCapL.rotation.x = Math.PI / 2;
   reveal(elbowCapL, R.elbow, { drop: 0.9 });
@@ -339,6 +420,10 @@ export async function createWorld() {
   const wristPlate = mesh(new THREE.BoxGeometry(0.14, 0.4, 0.4), matSteel, 0.2, 0, 0);
   reveal(wristPlate, R.wrist, { drop: 0.6 });
   wristG.add(wristPlate);
+  const collar = mesh(new THREE.TorusGeometry(0.33, 0.05, 10, 28), matDark, 0.06, 0, 0);
+  collar.rotation.y = Math.PI / 2;
+  reveal(collar, R.wrist, { drop: 0.6 });
+  wristG.add(collar);
 
   // gripper (palm + 2 fingers + micro motor)
   const gripG = new THREE.Group();
@@ -357,7 +442,8 @@ export async function createWorld() {
     fg.position.set(0.24, sign * 0.2, 0);
     const f1 = mesh(new THREE.BoxGeometry(0.5, 0.1, 0.16), matSteel, 0.25, 0, 0);
     const pad = mesh(new THREE.BoxGeometry(0.2, 0.12, 0.18), matRubber, 0.45, -sign * 0.04, 0);
-    fg.add(f1, pad);
+    const riv = mesh(new THREE.SphereGeometry(0.025, 8, 6), matGold, 0.45, -sign * 0.1, 0);
+    fg.add(f1, pad, riv);
     gripG.add(fg);
     return fg;
   }
@@ -382,6 +468,8 @@ export async function createWorld() {
   addLed(wristDisc, [0.2, 0.24, 0.24], 2.2);
   addLed(palm, [0.13, 0.28, 0.14], 3.3);
   addLed(pitchHouseG, [0, 0.16, 0.29], 4.4);
+  addLed(upperG, [0, 0.35, 0.245], 5.5);
+  addLed(upperG, [0, 1.75, 0.215], 6.6);
 
   // ---------- props ----------
   // papers UNDER the base — the base sits on them (classic paperweight),
@@ -545,6 +633,9 @@ export async function createWorld() {
     [elbowDisc, R.elbow], [foreG2, R.forearm], [wristDisc, R.wrist],
     [fingerL, R.fingerL], [fingerR, R.fingerR],
     [ctrl, R.controller], [batt, R.battery],
+    [motorA, R.motorA], [motorB, R.motorB], [gearGrp, R.gears],
+    [bearing, R.bearing], [wristPlate, R.wrist], [brain, R.brain],
+    [cube, R.cube], [ball, R.ball], [tickG, R.shoulder],
   ];
   for (const [obj, rt] of GHOST_PARTS) {
     const g = obj.clone(true);
@@ -585,6 +676,38 @@ export async function createWorld() {
   sparks.visible = false;
   sparks.renderOrder = 3;
   root.add(sparks);
+
+  // celebration confetti: BUILT FROM SCRATCH. pop + the outro line
+  const CONF = [
+    { t0: 97.9, n: 80, o: [0, 2.7, 0.7], life: 2.0 },
+    { t0: 110.45, n: 60, o: [0, 3.0, 0.4], life: 1.6 },
+  ];
+  const CF_COLORS = [new THREE.Color(0xf2b138), new THREE.Color(0xd84a3a), new THREE.Color(0xf5f1de)];
+  const cfDir = [], cfSpd = [];
+  for (let i = 0; i < 80; i++) {
+    const d = [(Math.random() - 0.5) * 2.4, Math.random() * 1.6 + 0.4, (Math.random() - 0.5) * 1.6];
+    const l = Math.hypot(...d) || 1;
+    cfDir.push(d.map((v) => v / l));
+    cfSpd.push(2.0 + Math.random() * 2.4);
+  }
+  const cfPos = new Float32Array(80 * 3);
+  const cfCol = new Float32Array(80 * 3);
+  for (let i = 0; i < 80; i++) {
+    const c = CF_COLORS[i % 3];
+    cfPos[i * 3 + 1] = -99; // parked until a burst
+    cfCol[i * 3] = c.r; cfCol[i * 3 + 1] = c.g; cfCol[i * 3 + 2] = c.b;
+  }
+  const cfGeo = new THREE.BufferGeometry();
+  cfGeo.setAttribute('position', new THREE.BufferAttribute(cfPos, 3));
+  cfGeo.setAttribute('color', new THREE.BufferAttribute(cfCol, 3));
+  const cfMat = new THREE.PointsMaterial({
+    size: 0.09, vertexColors: true, transparent: true, opacity: 1, depthWrite: false,
+  });
+  const confetti = new THREE.Points(cfGeo, cfMat);
+  confetti.visible = false;
+  confetti.frustumCulled = false;
+  confetti.renderOrder = 3;
+  root.add(confetti);
 
   // ---------- animation state ----------
   const st = {
@@ -644,6 +767,26 @@ export async function createWorld() {
       }
     }
 
+    // confetti bursts
+    {
+      let active = null, age = 0;
+      for (const c of CONF) if (t >= c.t0 && t < c.t0 + c.life) { active = c; age = t - c.t0; break; }
+      confetti.visible = !!active;
+      if (active) {
+        const arr = cfGeo.attributes.position.array;
+        for (let i = 0; i < active.n; i++) {
+          const a = age;
+          arr[i * 3] = active.o[0] + cfDir[i][0] * cfSpd[i] * a;
+          arr[i * 3 + 1] = active.o[1] + cfDir[i][1] * cfSpd[i] * a - 2.6 * a * a;
+          arr[i * 3 + 2] = active.o[2] + cfDir[i][2] * cfSpd[i] * a;
+        }
+        for (let i = active.n; i < 80; i++) arr[i * 3 + 1] = -99;
+        cfGeo.attributes.position.needsUpdate = true;
+        cfMat.opacity = age > active.life * 0.6
+          ? Math.max(0, 1 - (age - active.life * 0.6) / (active.life * 0.4)) : 1;
+      }
+    }
+
     // prop lifecycle fixes:
     // papers slide in under the base, then get yanked out when the joint starts
     if (papers.visible) {
@@ -681,13 +824,15 @@ export async function createWorld() {
       const u = win(t, 9.6, 14.6);
       st.yaw = (45 * Math.sin(u * Math.PI * 2.2)) * D2R;
     } else if (t >= 14.86 && t < 84.12) {
-      st.yaw *= 0.9; // settle
-      if (t >= 14.86) st.yaw = 0;
+      st.yaw = 0;
+    } else if (t < 9.6) {
+      st.yaw = 0; // before the shoulder exists (backwards scrub)
     }
     // scene7-8 (19.69-27.91): elbow bend + noodle
     if (t >= 19.95 && t < 24.28) {
       const u = win(t, 19.95, 24.2);
       st.elbow = (-22 - 58 * Math.sin(u * Math.PI)) * D2R;
+      st.noodle = 0; st.pitch = 0; // pre-noodle (scrub-safe)
     } else if (t >= 24.28 && t < 27.91) {
       const u = win(t, 24.28, 27.91);
       st.noodle = Math.sin(u * Math.PI);
@@ -695,8 +840,12 @@ export async function createWorld() {
       st.pitch = 9 * Math.sin(u * Math.PI * 2.4) * D2R;
     } else if (t >= 27.91) {
       st.noodle = 0;
-      st.pitch *= 0.9;
+      // closed form of the old per-frame *0.9 settle — scrub-order independent
+      const ph = 9 * Math.sin(2.4 * Math.PI) * D2R * Math.pow(0.9, (t - 27.91) * 30);
+      st.pitch = ph > 1e-6 ? ph : 0; // no denormal dust
       st.elbow = -22 * D2R;
+    } else {
+      st.noodle = 0; st.pitch = 0; st.elbow = -22 * D2R; // pre-elbow (scrub)
     }
     // scene12-13 (38.95-47.02): wrist rotate + tilt
     if (t >= 38.95 && t < 47.02) {
@@ -704,12 +853,15 @@ export async function createWorld() {
       st.wristRoll = (90 * Math.sin(u * Math.PI * 2.5)) * D2R;
       st.wristPitch = (24 * Math.sin(u * Math.PI * 4)) * D2R;
     } else if (t >= 47.02 && t < 50.05) {
-      st.wristRoll *= 0.92; st.wristPitch *= 0.92;
+      // closed form of the old per-frame *0.92 decay from the scene13 end pose
+      const wr = 90 * D2R * Math.pow(0.92, (t - 47.02) * 30);
+      st.wristRoll = wr > 1e-6 ? wr : 0; // no denormal dust
+      st.wristPitch = 0;
+    } else {
+      st.wristRoll = 0; st.wristPitch = 0; // pre-wrist / settled (scrub)
     }
     // scene14 (47.02-50.05): ball drifts up out of reach
-    if (t >= 47.3) {
-      st.ballDrift = t < 50.05 ? win(t, 47.3, 50.0) : 1;
-    }
+    st.ballDrift = t >= 47.3 ? (t < 50.05 ? win(t, 47.3, 50.0) : 1) : 0;
     // scene16 (54.97-58.53): pinch + pick up cube
     if (t >= 54.97 && t < 58.53) {
       const u = win(t, 54.97, 58.5);
@@ -723,6 +875,8 @@ export async function createWorld() {
     } else if (t >= 61.05) {
       st.cubeState = 'rest';
       if (t < 84.12) st.fingerOpen = 0.5;
+    } else {
+      st.fingerOpen = 0.28; st.cubeState = 'air'; // pre-pinch (scrub)
     }
     // scene19 (67.5-71.37): lid opens, brain pops
     st.lid = t >= 67.7 && t < 71.37 ? easeInOut(win(t, 67.7, 68.4)) * (t > 71.0 ? 0.3 : 1)
@@ -824,8 +978,9 @@ export async function createWorld() {
       cube.rotation.y = t * 1.5;
     } else if (st.cubeState === 'fall') {
       const u = win(t, 58.3, 59.1);
-      const start = cube.position.clone();
-      cube.position.y = Math.max(0.16, start.y - 6 * u * u);
+      const anchor = new THREE.Vector3(0.62, 0, 0);
+      gripG.localToWorld(anchor); // where it was released
+      cube.position.y = Math.max(0.16, anchor.y - 6 * u * u);
       if (u >= 1) cube.position.y = 0.16;
     } else {
       cube.position.y = 0.16;
@@ -939,6 +1094,9 @@ export async function createWorld() {
     stats,
     vis,
     state: st,
-    _internals: { yawG, pitchG, elbowG, wristG, gripG, tags, logoPlane, ctrl, batt, reachBolt, fingerL, fingerR },
+    _internals: {
+      yawG, pitchG, elbowG, wristG, gripG, tags, logoPlane, ctrl, ctrlLid,
+      batt, reachBolt, fingerL, fingerR, cube, ball, st,
+    },
   };
 }

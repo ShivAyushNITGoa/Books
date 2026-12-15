@@ -249,6 +249,40 @@ export function tableTexture() {
 }
 
 /** Soft warm light pool for the floor. */
+export function blueprintTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 384;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#16305f';
+  ctx.fillRect(0, 0, 512, 384);
+  ctx.strokeStyle = 'rgba(214,232,255,0.55)';
+  ctx.lineWidth = 2;
+  for (let x = 16; x < 512; x += 32) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 384); ctx.stroke();
+  }
+  for (let y = 16; y < 384; y += 32) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(240,246,255,0.95)';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(10, 10, 492, 364);
+  // part sketch: a simple arm elevation
+  ctx.lineWidth = 8;
+  ctx.strokeRect(150, 90, 60, 170);
+  ctx.beginPath(); ctx.arc(180, 90, 46, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(220, 90); ctx.lineTo(340, 140); ctx.stroke();
+  ctx.strokeRect(330, 120, 70, 44);
+  // title block
+  ctx.fillStyle = 'rgba(240,246,255,0.95)';
+  ctx.font = 'bold 26px monospace';
+  ctx.fillText('AX-07', 28, 344);
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText('SHOULDER MOUNT', 150, 344);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export function glowTexture() {
   const S = 512;
   const c = makeCanvas(S, S);

@@ -216,6 +216,32 @@ paperweight gag: papers stay *below* the base.
   captionIssues [], fingers on gripper) · scan 68 + PIL 68/68 ·
   meshes 158 / tex 52.
 
+## Pass-6 (deep detail + scrub-safety)
+
+- **Bug hunt — scrub-order independence:** `setT` jumps (arrow-key ±5 s
+  scrub) used to leak animation state: wrist wobble, ball drift, finger/cube
+  pose, yaw, pitch/noodle all persisted across backwards jumps, and the
+  elbow/wrist "settle" decays were per-frame (`*0.9`/`*0.92`) so the pose
+  depended on how many frames ran. All joint chains now have total
+  if/else coverage with explicit defaults, and the two decays are closed
+  forms of t (`pow(0.9, Δt·30)`, clamped against denormal dust). Cube fall
+  re-anchors deterministically to the release point instead of integrating
+  from the live position. New browser regression `out.scrub` jumps 8
+  (big,small) pairs and requires `__poseDump()` to match a clean approach —
+  **0 leaks**.
+- **Deep details:** motor dress-up (gold end caps, cooling fins, 2 status
+  LEDs — they read as dark-on-dark before), 12-mark index tick ring on the
+  turntable (makes yaw readable), elbow drum bolt circles (both faces),
+  wrist cable collar, gold fingertip grip rivets, blueprint sheet on the
+  bench (new canvas texture, gear rests on its corner), coffee mug, floor
+  walkway chevrons + drain grate, draped wall power cable, celebration
+  confetti at the BUILT FROM SCRATCH. pop (97.9) and the outro line
+  (110.45). Blueprint ghost previews extended to 19 parts (motors, gears,
+  bearing, wrist plate, brain, cube, ball, tick ring…).
+- **Gates:** production 6/6 · browser ok (errors [], auditFails [],
+  captionIssues [], scrub 0, fingers on gripper) · scan 68 + PIL 68/68 ·
+  meshes 254 / tex 68 · audit 0 fails over 43 probes.
+
 ## Next
 
 User reviews the preview; on explicit approval, write a 2K render tool

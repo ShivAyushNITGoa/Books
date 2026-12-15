@@ -146,6 +146,21 @@ export async function boot() {
         chain };
     });
   };
+  window.__poseDump = () => {
+    const i = world._internals;
+    const r = (o) => [+o.rotation.x.toFixed(3), +o.rotation.y.toFixed(3), +o.rotation.z.toFixed(3)];
+    const p = (o) => [+o.position.x.toFixed(3), +o.position.y.toFixed(3), +o.position.z.toFixed(3)];
+    const s = i.st;
+    return {
+      yaw: r(i.yawG), pitch: r(i.pitchG), elbow: r(i.elbowG),
+      wrist: r(i.wristG), grip: r(i.gripG),
+      fingerL: r(i.fingerL), fingerR: r(i.fingerR),
+      ctrlLid: r(i.ctrlLid), reach: p(i.reachBolt),
+      cube: p(i.cube), ball: p(i.ball),
+      st: [s.yaw, s.pitch, s.elbow, s.wristRoll, s.wristPitch, s.fingerOpen,
+        s.noodle, s.lid, s.ballDrift, s.cubeState, s.boltHeld],
+    };
+  };
   window.__overlay = overlay;
   window.__filmReady = true;
   window.__filmError = null;

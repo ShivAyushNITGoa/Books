@@ -50,6 +50,21 @@ try {
   // fingers must be ON the gripper (regression: reveal() used to strand them)
   out.fingers = await page.evaluate(() => { window.setT(57); return window.__fingerWorld(); });
 
+  // scrub-leak regression: jumping around must land on the same pose as a
+  // clean approach to the same time (setT is order-independent)
+  out.scrub = await page.evaluate(() => {
+    const pairs = [[100, 30], [60, 20], [95, 45], [75, 52], [114, 5], [57, 40], [84, 25], [50, 48.5]];
+    const bad = [];
+    for (const [big, small] of pairs) {
+      window.setT(big); window.setT(small);
+      const a = JSON.stringify(window.__poseDump());
+      window.setT(0); window.setT(small);
+      const b = JSON.stringify(window.__poseDump());
+      if (a !== b) bad.push({ big, small, a, b });
+    }
+    return bad;
+  });
+
   // camera audit through the window
   out.auditFails = await page.evaluate(() => {
     const fails = [];
@@ -142,6 +157,7 @@ try {
     && out.wipeProbe !== null
     && out.endCard.end === true
     && out.fingers.every((f) => f.x > 1.2 && f.x < 3.4)
+    && out.scrub.length === 0
     && out.meshCount >= 40
     && out.texCount >= 8;
 } catch (e) {

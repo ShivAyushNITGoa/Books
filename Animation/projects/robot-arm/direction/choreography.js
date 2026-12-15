@@ -17,6 +17,8 @@ export const PROBES = [
   { p: [0, 0.5, 0], from: 0 },            // drop zone (empty stage)
   { p: [0, 0.05, 0], from: 0 },           // table contact spot
   { p: [0, 0.73, 0.4], from: 9.6 },       // pitch joint housing (axle front)
+  { p: [-1.3, 0.05, -1.0], from: 0 },     // blueprint sheet corner
+  { p: [-1.05, 0.22, -1.25], from: 0 },   // coffee mug
   { p: [0.9, 0.12, 1.1], from: 0 },       // wrench zone (front-right)
   { p: [-1.0, 0.12, 0.95], from: 0 },     // screwdriver zone (front-left)
   { p: [2.35, 0.12, 0.95], from: 0 },     // bolt pile
