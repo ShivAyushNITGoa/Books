@@ -139,6 +139,35 @@ Gates re-run after pass 2: production **6/6**, browser **ok:true / errors:[]**
 (93 meshes, 40 textures, audit 0 pre-reveal fails + 5/5 at reveal), scan
 **68 frames / PIL 68/68 ok**.
 
+## Pass 3 — no-crop cameras + normal player bar (user feedback)
+
+1. **Camera rule replaced:** "keep camera enough far so that it captures all
+   without cutting/cropping" supersedes the close-up/hide-the-arm rule.
+   `direction/choreography.js` now auto-fits every shot: **36 content probes
+   with lifetimes** (arm extremes, all 4 tags, ball, cube, controller, brain,
+   battery, wires, bolt, reach/lift poses, logo) → per-scene bbox centre →
+   camera placed at the exact distance that fits the box in the portrait
+   fov (93% margin × 1.06 air), with per-scene azimuth/elevation/roll
+   variation for energy. Distances: 4.7 (hook) → 6.5 → 10.6 → 12 → 14.4
+   (full set) → 15.8 (reveal). `auditCamera()` proves **0 crops across the
+   whole timeline** (0.2 s sampling, production + browser both enforce it).
+   Outro frames logo + arm together; scene 25 keeps its 4 hard sub-cuts
+   (fitted, snug); scene 27 is an ease-out dolly between two fitted keys.
+   Prop nudges to tighten the set: battery 3.7→3.35, controller/brain/wires
+   2.75→2.6 (+ their contact shadows).
+2. **Player moved out of the picture:** shell layout = flex column with the
+   video stage on top and a **full-width control bar underneath** (normal
+   player look); fullscreen targets the shell so both stay visible.
+   `fit()` scales the film to the stage box only. Layout bug fixed: `#film`
+   was flex-shrinking below 1440 px viewport (aspect broke to 0.5) — now
+   `flex: 0 0 auto`, verified 0.5625 aspect at 1280/900/1440 widths with
+   zero player overlap.
+
+Gates after pass 3: production **6/6** (incl. full-timeline no-crop audit),
+browser **ok:true / errors:[] / auditFails:[]** (34/34 probes at reveal),
+scan **68 frames / PIL 68/68** (reveal arm-color threshold recalibrated for
+the wider framing: 400→250).
+
 ## Next
 
 User reviews the preview; on explicit approval, write a 2K render tool
