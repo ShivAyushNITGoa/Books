@@ -2,15 +2,45 @@
   "film": "elevator-doors",
   "mode": "preview-only",
   "note": "2K render needs an explicit user request for this film. Set mode to \"authorized-full-2k\" when the user authorizes a render, and back to \"preview-only\" after delivery.",
-  "target": {"width": 1440, "height": 2560, "fps": 24, "speed": 1.0, "frames": 4845,
+  "target": {
+    "width": 1440,
+    "height": 2560,
+    "fps": 24,
+    "speed": 1.17,
+    "frames": 4141,
     "clean": "output/elevator-doors/elevator-doors-clean-2k.mp4",
     "final": "output/elevator-doors/elevator-doors-2k.mp4",
-    "audio": "projects/elevator-doors/delivery/mix.flac"},
+    "audio": "projects/elevator-doors/delivery/mix.flac"
+  },
   "delivered": [
-    {"revision": "ed4 (flicker + glitch pass: Hermite walk paths, centred Hann pose blend, softened textures)", "date": "2026-11-22",
-     "file": "output/elevator-doors/elevator-doors-2k.mp4", "width": 1440, "height": 2560, "fps": 24,
-     "frames": 4845, "durationSeconds": 201.875, "bytes": 168921556,
-     "sha256": "5c2eff19397a91714788f090aaa5ba3328a1267f4271763db2244639aef9c726", "integratedLufs": -16.14,
-     "authorization": "User 2026-11-22: \"flix gliches and flickering s across video. then render the video at 2K and continuously monitor until it finishes. open rendered video in preview.\""}
+    {
+      "revision": "ed4 (flicker + glitch pass: Hermite walk paths, centred Hann pose blend, softened textures)",
+      "date": "2026-11-22",
+      "file": "output/elevator-doors/elevator-doors-2k.mp4",
+      "width": 1440,
+      "height": 2560,
+      "fps": 24,
+      "frames": 4845,
+      "durationSeconds": 201.875,
+      "bytes": 168921556,
+      "sha256": "5c2eff19397a91714788f090aaa5ba3328a1267f4271763db2244639aef9c726",
+      "integratedLufs": -16.14,
+      "authorization": "User 2026-11-22: \"flix gliches and flickering s across video. then render the video at 2K and continuously monitor until it finishes. open rendered video in preview.\""
+    },
+    {
+      "revision": "ed5 (1.17x narration; frame-by-frame audit: caption fit, towed suitcase, umbrella, ponytail, edge/button camera, hero hold key, sign pop)",
+      "date": "2026-11-22",
+      "file": "output/elevator-doors/elevator-doors-2k.mp4",
+      "width": 1440,
+      "height": 2560,
+      "fps": 24,
+      "speed": 1.17,
+      "frames": 4141,
+      "durationSeconds": 172.54167,
+      "bytes": 150579706,
+      "sha256": "9d1ca4468a04150f8e5d6dc9e6b0d03cb2e45d914d7d232b3d395fd7c616dacf",
+      "integratedLufs": -16.14,
+      "authorization": "User 2026-11-22: \"deeply analyze the whole video frame by frame and fix errors and bugs. then render the video at 2K and continuously monitor until it finisghes. then open rendered video in preview poer.\""
+    }
   ]
 }
