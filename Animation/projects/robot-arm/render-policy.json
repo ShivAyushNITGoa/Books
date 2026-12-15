@@ -1,8 +1,9 @@
 {
-  "mode": "preview-only",
-  "render": "forbidden",
-  "reason": "user said: 'dont render until i say' — preview and browser QA only until explicit approval",
-  "delivery": "voiceover.wav @1.1x (voice-16), mixed in-browser",
+  "mode": "approved",
+  "render": "allowed",
+  "reason": "user-approved pass-7: deeply analyze the video frame by frame, fix bugs, then render at 2K and continuously monitor until it finishes, then open it in a preview port",
+  "approvedFor": "robot-arm single 2K (1440x2560) export",
+  "delivery": "delivery/mix.m4a (voiceover + music + sfx, 115.16 s)",
   "durationSeconds": 114.56,
   "fps": 30
 }

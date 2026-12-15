@@ -242,7 +242,36 @@ paperweight gag: papers stay *below* the base.
   captionIssues [], scrub 0, fingers on gripper) · scan 68 + PIL 68/68 ·
   meshes 254 / tex 68 · audit 0 fails over 43 probes.
 
+## Pass-7 (frame-by-frame review + 2K render)
+
+- **Deep frame-by-frame analysis of the whole film:** all 68 scan frames
+  reviewed on contact sheets (build → elbow/wrist/gripper → snap test →
+  power → covers → final test → grab/lift → reveal → recap → endcard),
+  plus a 0.5 s-step canvas sweep (230 samples: no blank/dead frames, no
+  console errors), a butt-join caption presence check (68/68 PIL), the
+  43-probe camera audit, and the pass-6 scrub/back-jump regression.
+  **Verdict: no defects found** — pass-6 state fixes hold; base drop,
+  sparks, blueprint, gear ghosts, wipes, pops, cube fall, glow ball,
+  confetti and endcard all render exactly as choreographed.
+- **Render tool** `tools/render2k.mjs` (war-bonds recipe): policy-guarded
+  headless capture of the `#film` canvases (glc + overlay composited per
+  frame at 1440×2560), JPEG pipe → ffmpeg libx264 CRF 17 (env `CRF`,
+  `LIMIT` for smoke), muxed with `delivery/mix.m4a` (aac 192k),
+  `+faststart`, temp `.part.mp4` then rename into `Animation/output/`.
+  Fixes along the way: `filmDuration` is a number (not a function),
+  ffmpeg binary resolved from `node_modules/@ffmpeg-installer`, spawn
+  error + exit-code handling, page-side canvas capture must not close
+  over Node consts.
+- **`render-policy.json` → mode=approved / render=allowed** (user:
+  "render the video at 2K and continuously monitor until it finishes").
+- **Delivery:** `Animation/output/robot-arm-2k.mp4` — 3437 frames,
+  114.56 s, 1440×2560 @30, CRF 17, h264 6.7 Mbps + AAC 192k, 98.5 MB,
+  rendered in ~118 min under continuous monitoring (smoke 30-frame run
+  validated first). Watch page `projects/robot-arm/watch.html` served on
+  the preview port (video element with range-seek + link back to the
+  live film page).
+
 ## Next
 
-User reviews the preview; on explicit approval, write a 2K render tool
-(war-bonds `render2k.mjs` recipe) and flip `render-policy.json`.
+Ship the mp4; the film page stays on the preview port via the watch
+page's link. No open defects.
