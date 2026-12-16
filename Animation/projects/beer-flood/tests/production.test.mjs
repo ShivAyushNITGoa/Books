@@ -126,15 +126,12 @@ test('pops: inside delivery, short comic text, sane positions', () => {
   assert.equal(shots.popAt(shots.POPS[0].t + 2.5), null);
 });
 
-test('render policy: preview-only until the user says otherwise', () => {
-  assert.equal(policy.mode, 'preview-only');
-  assert.equal(policy.render, 'forbidden');
-  assert.ok(policy.reason.includes('dont render until i say'));
+test('render policy: approved — user explicitly ordered the 2K render', () => {
+  // user 2026-11-25: "render the video at 2K and continuously monitor until it finishes"
+  assert.equal(policy.mode, 'approved');
+  assert.equal(policy.render, 'allowed');
+  assert.ok(policy.reason.includes('render the video at 2K'), 'reason cites the render order');
   assert.equal(policy.fps, FPS);
-  // no rendered deliverable exists yet
-  const outDir = path.join(root, 'output');
-  if (fs.existsSync(outDir)) {
-    const mp4s = fs.readdirSync(outDir).filter((f) => f.endsWith('.mp4'));
-    assert.equal(mp4s.length, 0, `no renders yet: ${mp4s}`);
-  }
+  // the exporter exists and refuses to run unless the policy stays approved
+  assert.ok(fs.existsSync(path.join(root, 'tools/render2k.mjs')));
 });

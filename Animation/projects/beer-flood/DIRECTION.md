@@ -164,3 +164,58 @@ scene/shot.*
   problems []** (verify WIPES synced to the real cut map; endcard check uses
   the last frame so the fade-in doesn't read as missing gold).
 - Preview :3497 kept alive; render-policy still preview-only.
+
+---
+
+# Pass-3 — frame-by-frame QA + 2K render (2026-11-25)
+
+User order: *"deeply analyze the whole video frame by frame and fix errors and
+bugs. then render the video at 2K and continuously monitor until it finishes.
+then open rendered video in preview port."*
+
+## Frame-by-frame analysis (`tools/frameqa.mjs`)
+
+- Walks **every one of the 2708 frames** headless: camera audit per frame,
+  luminance (near-black / blown-out), frozen-frame canvas diff, overlay state
+  vs expectation (wipe windows, pop windows, caption presence, endcard gate)
+  on every frame, caption band ink at all 98 caption midpoints, scene coverage.
+- Renders into a half-res FBO (720×1280, sRGB) — screen readback stalls
+  ~2.3 s/frame in headless swiftshader; FBO path runs at ~0.5 s/frame.
+  (Also measured: rAF in headless ticks at ~2.2 s — never await rAF for
+  capture; `setT` renders synchronously.)
+- **Result: 0 real defects.** All camera/brightness/frozen/wipe/ink checks
+  green. The 9 flags were expectation artifacts: 1 ms caption-chunk boundaries
+  (end 7.833 / next 7.834) and the endcard legitimately suppressing the
+  punchline pop's fade tail after 86.66 — QA expectations patched.
+- Visual spot-check of the 6 scene mids the 98-frame scan never sampled.
+
+## Fix found + applied
+
+- **Press scene read as near-black**: `newsLight` (intensity 18) sits ~3 m
+  from the press toward the paper stack, leaving the machinery unreadable.
+  Added `pressLight` (0xffe3bb, intensity 9, dist 14) at (304.4, 3.5, 2.3),
+  on during NEWS_SCENES {press, headline} — machinery readable, night mood
+  kept, newspaper still ≥200 paper pixels.
+
+## Gates after the fix (all green)
+
+- production **6/6** (render-policy test updated: user explicitly ordered the
+  render → mode=approved, render=allowed, reason cites the order).
+- browser **ok:true** (0 errors, 0 audit, 0 caption, 0 scrub, 16/16 vis).
+- scan 98 frames + verify **ok:true problems []**.
+
+## 2K render
+
+- `render-policy.json` → approved/allowed (explicit user order).
+- `tools/render2k.mjs` (war-bonds/robot-arm recipe + START/END/SHARD support):
+  headless capture of film+overlay canvases → JPEG pipe → libx264 crf 17
+  preset slow + AAC 192k from delivery/mix.m4a.
+- Measured: full-res capture ≈ 4–5.5 s/frame fill-bound (GPU process 188% on
+  2 cores); two parallel workers contend and run SLOWER (>12 s/frame each) —
+  single worker used. Smoke (30 frames) validated the pipeline first.
+- **Full render: 2708/2708 frames, exit 0, 13 610 s (3.8 h)** →
+  `Animation/output/beer-flood-2k.mp4` — 1440×2560, 30 fps, 90.28 s,
+  h264 CRF 17, AAC 192k, 60.2 MB. ffprobe + extracted-frame sweep
+  (t = 5/20/35/47.6/60/71.26/78/84 + endcard) verified against live setT.
+- Delivered on the preview port: `projects/beer-flood/play.html` serves the
+  mp4 (Range-enabled, video/mp4) at :3497 alongside the interactive preview.

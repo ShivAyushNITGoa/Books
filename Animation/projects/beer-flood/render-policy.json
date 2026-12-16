@@ -1,6 +1,6 @@
 {
-  "mode": "preview-only",
-  "render": "forbidden",
-  "reason": "user: dont render until i say — preview cut only (new short vertical video, same voice, sound design, 1.1x VO)",
+  "mode": "approved",
+  "render": "allowed",
+  "reason": "user 2026-11-25: 'render the video at 2K and continuously monitor until it finishes' — explicit render order after frame-by-frame QA",
   "fps": 30
 }

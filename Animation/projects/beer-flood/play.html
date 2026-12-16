@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beer Flood 1814 — 2K render</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1220;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 24px;
+    font-family: system-ui, "Segoe UI", sans-serif; color: #fdf1d8;
+  }
+  h1 { font-size: 18px; font-weight: 800; letter-spacing: .04em; color: #f2b138; }
+  .stage {
+    width: min(405px, 92vw);
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border: 2px solid #f2b138; border-radius: 14px;
+    overflow: hidden; box-shadow: 0 18px 60px rgba(0,0,0,.55);
+  }
+  video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .meta { font-size: 13px; opacity: .75; text-align: center; line-height: 1.5; }
+  .meta a { color: #f2b138; }
+</style>
+</head>
+<body>
+  <h1>THE LONDON BEER FLOOD 1814 — 2K RENDER</h1>
+  <div class="stage">
+    <video id="v" controls autoplay muted loop playsinline
+           src="../output/beer-flood-2k.mp4"></video>
+  </div>
+  <div class="meta" id="meta">loading beer-flood-2k.mp4 …</div>
+  <script>
+    const v = document.getElementById('v');
+    const meta = document.getElementById('meta');
+    v.addEventListener('loadedmetadata', () => {
+      meta.innerHTML = `${v.videoWidth}×${v.videoHeight} · ${v.duration.toFixed(2)} s · 30 fps delivery<br>
+        <a href="../output/beer-flood-2k.mp4" download>download mp4</a> ·
+        <a href="./index.html">interactive preview</a>`;
+    });
+    v.addEventListener('error', () => {
+      meta.textContent = 'render not available yet — waiting for beer-flood-2k.mp4';
+    });
+  </script>
+</body>
+</html>

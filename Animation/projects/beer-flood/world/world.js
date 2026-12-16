@@ -64,6 +64,11 @@ export async function createWorld() {
   const lampLight = new THREE.PointLight(0xffcf7a, 0, 12);
   const newsLight = new THREE.PointLight(0xfff3dd, 0, 16);
   newsLight.position.set(300, 4.8, 3.4);
+  // press-room key: newsLight is aimed at the paper stack; the press itself
+  // sits ~3 m further in and read as near-black without its own source
+  const pressLight = new THREE.PointLight(0xffe3bb, 0, 14);
+  pressLight.position.set(304.4, 3.5, 2.3);
+  scene.add(pressLight);
   lampLight.position.set(402, 3.4, -1);
   scene.add(lampLight);
   scene.add(newsLight);
@@ -1179,6 +1184,7 @@ export async function createWorld() {
     brewLight.intensity = inBrew ? 1.3 : 0;
     lampLight.intensity = STRANGE_SCENES.has(sc) ? 1.5 : 0;
     newsLight.intensity = NEWS_SCENES.has(sc) ? 18 : 0;
+    pressLight.intensity = NEWS_SCENES.has(sc) ? 9 : 0;
     scene.fog.near = dark ? 18 : 46;
     scene.fog.far = dark ? 60 : 130;
 
