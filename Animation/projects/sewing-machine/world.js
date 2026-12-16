@@ -125,7 +125,10 @@ export function buildWorld(scene) {
       const skim = camera ? clamp(1 - (camera.position.y - FAB_TOP) / .014) : 0;
       // motion blur for the feeding cloth: how far it travels during one delivered frame (1.1/24 s of story time)
       const half = SPEED / 32, travel = Math.abs(K.fabricOffset(stitches(t + half)) - K.fabricOffset(stitches(t - half)));
-      weaveBlur.value = Math.min(travel / .004, 4);                       // in texture tiles (1 tile = 4 mm)
+      // at full sewing speed a 1-frame shutter catches the intermittent feed on some frames and not others, so
+      // the weave pulses crisp/blurred every frame (reads as flicker): blur over one whole stitch instead → steady
+      const r = rate(t), cycle = look.fast > 0 && r > 0 ? look.fast * Math.abs(K.fabricOffset(stitches(t + .5 / r)) - K.fabricOffset(stitches(t - .5 / r))) : 0;
+      weaveBlur.value = Math.min(Math.max(travel, cycle) / .004, 4);      // in texture tiles (1 tile = 4 mm)
       weaveBias.value = Math.max(1.6 * look.fast, 1.3 * skim, Math.log2(1 + weaveBlur.value * 16 / 9));
       const camDist = camera ? camera.position.distanceTo(new T.Vector3(X0, BED_Y, 0)) : .3;
       const rFar = Math.max(THREAD.r, Math.min(.0014, camDist * .0021)), rNear = Math.max(THREAD.r, Math.min(.0009, camDist * .0016));
