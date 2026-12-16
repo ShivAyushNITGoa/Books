@@ -1,0 +1,188 @@
+{
+  "title": "The Dancing Plague of 1518 \u2014 Strasbourg",
+  "channel": "AnimationJsx",
+  "fps": 30,
+  "voSpeed": 1.1,
+  "duration": 94.223,
+  "sections": [
+    {
+      "id": "01-endless",
+      "t0": 0.28,
+      "t1": 13.637
+    },
+    {
+      "id": "02-woman",
+      "t0": 13.837,
+      "t1": 17.144
+    },
+    {
+      "id": "03-crowd",
+      "t0": 17.324,
+      "t1": 25.321
+    },
+    {
+      "id": "04-serious",
+      "t0": 25.541,
+      "t1": 37.785
+    },
+    {
+      "id": "05-curse",
+      "t0": 38.005,
+      "t1": 47.246
+    },
+    {
+      "id": "06-stress",
+      "t0": 47.466,
+      "t1": 59.199
+    },
+    {
+      "id": "07-ergot",
+      "t0": 59.399,
+      "t1": 71.253
+    },
+    {
+      "id": "08-shrine",
+      "t0": 71.473,
+      "t1": 77.594
+    },
+    {
+      "id": "09-punchline",
+      "t0": 77.834,
+      "t1": 92.223
+    }
+  ],
+  "beats": {
+    "party_3days": {
+      "t0": 0.42,
+      "t1": 4.5,
+      "section": "01-endless",
+      "text": "Imagine joining a dance party... and then realizing it has been going on for three days."
+    },
+    "no_breaks": {
+      "t0": 4.9,
+      "t1": 9.3,
+      "section": "01-endless",
+      "text": "No DJ break. No snack break. And apparently, no one can find the exit."
+    },
+    "strasbourg": {
+      "t0": 9.8,
+      "t1": 13.44,
+      "section": "01-endless",
+      "text": "That's the strange story of Strasbourg's dancing plague of 1518."
+    },
+    "july_woman": {
+      "t0": 13.977,
+      "t1": 16.857,
+      "section": "02-woman",
+      "text": "In July, records say a woman began dancing in the street."
+    },
+    "dozens_join": {
+      "t0": 17.444,
+      "t1": 20.084,
+      "section": "03-crowd",
+      "text": "She kept going, and soon dozens of others joined."
+    },
+    "hundreds": {
+      "t0": 20.604,
+      "t1": 25.144,
+      "section": "03-crowd",
+      "text": "Within weeks, accounts described hundreds of people dancing wildly through the city."
+    },
+    "not_flashmob": {
+      "t0": 25.681,
+      "t1": 27.741,
+      "section": "04-serious",
+      "text": "This wasn't a fun medieval flash mob."
+    },
+    "collapsed": {
+      "t0": 28.121,
+      "t1": 32.941,
+      "section": "04-serious",
+      "text": "Some dancers collapsed from exhaustion, and historical accounts report that some people died."
+    },
+    "uncertain": {
+      "t0": 33.641,
+      "t1": 37.641,
+      "section": "04-serious",
+      "text": "The exact number is uncertain, so be careful with dramatic claims online."
+    },
+    "baffled": {
+      "t0": 38.145,
+      "t1": 39.405,
+      "section": "05-curse",
+      "text": "The authorities were baffled."
+    },
+    "st_vitus": {
+      "t0": 39.845,
+      "t1": 45.645,
+      "section": "05-curse",
+      "text": "Many people at the time believed the dancing was a curse linked to Saint Vitus, who was associated with dancing illnesses."
+    },
+    "what_caused": {
+      "t0": 45.985,
+      "t1": 46.905,
+      "section": "05-curse",
+      "text": "So what caused it?"
+    },
+    "psychogenic": {
+      "t0": 47.606,
+      "t1": 50.866,
+      "section": "06-stress",
+      "text": "One leading modern explanation is mass psychogenic illness:"
+    },
+    "hardship": {
+      "t0": 51.386,
+      "t1": 58.986,
+      "section": "06-stress",
+      "text": "severe stress and shared beliefs may have helped trigger the outbreak in a population already facing famine, hardship, and an unusually hot summer."
+    },
+    "ergot_grain": {
+      "t0": 59.479,
+      "t1": 62.839,
+      "section": "07-ergot",
+      "text": "Another theory blamed ergot, a fungus that can contaminate grain."
+    },
+    "researchers": {
+      "t0": 63.219,
+      "t1": 67.559,
+      "section": "07-ergot",
+      "text": "But researchers point out that it doesn't neatly explain the symptoms or all similar outbreaks."
+    },
+    "maddening": {
+      "t0": 67.899,
+      "t1": 71.079,
+      "section": "07-ergot",
+      "text": "And here's the maddening part: no one can prove the exact cause."
+    },
+    "sept_shrine": {
+      "t0": 71.653,
+      "t1": 77.373,
+      "section": "08-shrine",
+      "text": "By September, authorities sent affected people to a shrine dedicated to Saint Vitus, and the outbreak faded."
+    },
+    "stress_or": {
+      "t0": 78.034,
+      "t1": 82.014,
+      "section": "09-punchline",
+      "text": "So was it stress, belief, illness, or something else?"
+    },
+    "dont_know": {
+      "t0": 82.534,
+      "t1": 83.454,
+      "section": "09-punchline",
+      "text": "We still don't know."
+    },
+    "viral_trend": {
+      "t0": 83.974,
+      "t1": 89.414,
+      "section": "09-punchline",
+      "text": "But one thing is certain: this was one dance trend nobody wanted to go viral."
+    },
+    "this_is_jsx": {
+      "t0": 89.854,
+      "t1": 91.994,
+      "section": "09-punchline",
+      "text": "This is AnimationJsx!"
+    }
+  }
+}

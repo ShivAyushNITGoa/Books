@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Dancing Plague of 1518 — 2.5D Live Preview • AnimationJsx</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("./assets/Inter.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 20%, #26181A 0%, #0B080D 100%);
+      color: #F6EAD2;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .stage-wrap {
+      position: relative;
+      height: min(calc(100vh - 140px), calc(94vw * 16 / 9));
+      width: min(94vw, calc((100vh - 140px) * 9 / 16));
+      min-height: 320px;
+      min-width: 180px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0B080D;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(255, 209, 102, 0.34);
+    }
+    canvas#stage { width: 100%; height: 100%; display: block; }
+    #status {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(11, 8, 13, 0.85);
+      color: #FFD166; font-weight: 800; font-size: 14px;
+      text-align: center; padding: 20px;
+      pointer-events: none;
+    }
+    #status.hidden { display: none; }
+    .controls {
+      width: min(760px, 96vw);
+      background: rgba(18, 13, 16, 0.92);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .row { display: flex; align-items: center; gap: 12px; }
+    button#playBtn {
+      background: #FFD166; color: #16100C; border: none; border-radius: 10px;
+      padding: 7px 16px; font-weight: 900; font-size: 13px; cursor: pointer; min-width: 88px;
+    }
+    input#scrub { flex: 1; accent-color: #FFD166; cursor: pointer; }
+    #timeLabel {
+      font-size: 12.5px; font-weight: 800; color: #FFD166;
+      font-variant-numeric: tabular-nums; min-width: 98px; text-align: right;
+    }
+    .scenes { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    .scenes button {
+      background: rgba(255, 248, 232, 0.08); color: #E8D8BE;
+      border: 1px solid rgba(255, 209, 102, 0.22); border-radius: 8px;
+      padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .scenes button.active { background: #B82222; border-color: #FFD166; color: #FFF8EA; }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="stage" width="720" height="1280"></canvas>
+    <div id="status">Loading 42-shot 2.5D preview...</div>
+  </div>
+  <div class="controls">
+    <div class="row">
+      <button id="playBtn">▶ Play</button>
+      <input id="scrub" type="range" min="0" max="94.2" step="0.033" value="0.45" />
+      <span id="timeLabel">0:00.5 / 1:34.2</span>
+    </div>
+    <div id="sceneBtns" class="scenes"></div>
+  </div>
+  <audio id="audio" preload="metadata" src="./render/master-audio.m4a"></audio>
+  <script type="module" src="./src/main.js?v=42"></script>
+</body>
+</html>

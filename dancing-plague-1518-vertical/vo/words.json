@@ -1,0 +1,1496 @@
+[
+  {
+    "w": "Imagine",
+    "t0": 0.42,
+    "t1": 0.828,
+    "beat": "party_3days"
+  },
+  {
+    "w": "joining",
+    "t0": 0.828,
+    "t1": 1.236,
+    "beat": "party_3days"
+  },
+  {
+    "w": "a",
+    "t0": 1.236,
+    "t1": 1.353,
+    "beat": "party_3days"
+  },
+  {
+    "w": "dance",
+    "t0": 1.353,
+    "t1": 1.644,
+    "beat": "party_3days"
+  },
+  {
+    "w": "party...",
+    "t0": 1.644,
+    "t1": 1.935,
+    "beat": "party_3days"
+  },
+  {
+    "w": "and",
+    "t0": 1.935,
+    "t1": 2.11,
+    "beat": "party_3days"
+  },
+  {
+    "w": "then",
+    "t0": 2.11,
+    "t1": 2.343,
+    "beat": "party_3days"
+  },
+  {
+    "w": "realizing",
+    "t0": 2.343,
+    "t1": 2.868,
+    "beat": "party_3days"
+  },
+  {
+    "w": "it",
+    "t0": 2.868,
+    "t1": 2.985,
+    "beat": "party_3days"
+  },
+  {
+    "w": "has",
+    "t0": 2.985,
+    "t1": 3.159,
+    "beat": "party_3days"
+  },
+  {
+    "w": "been",
+    "t0": 3.159,
+    "t1": 3.393,
+    "beat": "party_3days"
+  },
+  {
+    "w": "going",
+    "t0": 3.393,
+    "t1": 3.684,
+    "beat": "party_3days"
+  },
+  {
+    "w": "on",
+    "t0": 3.684,
+    "t1": 3.801,
+    "beat": "party_3days"
+  },
+  {
+    "w": "for",
+    "t0": 3.801,
+    "t1": 3.975,
+    "beat": "party_3days"
+  },
+  {
+    "w": "three",
+    "t0": 3.975,
+    "t1": 4.267,
+    "beat": "party_3days"
+  },
+  {
+    "w": "days.",
+    "t0": 4.267,
+    "t1": 4.5,
+    "beat": "party_3days"
+  },
+  {
+    "w": "No",
+    "t0": 4.9,
+    "t1": 5.066,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "DJ",
+    "t0": 5.066,
+    "t1": 5.232,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "break.",
+    "t0": 5.232,
+    "t1": 5.647,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "No",
+    "t0": 5.647,
+    "t1": 5.813,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "snack",
+    "t0": 5.813,
+    "t1": 6.228,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "break.",
+    "t0": 6.228,
+    "t1": 6.643,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "And",
+    "t0": 6.643,
+    "t1": 6.892,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "apparently,",
+    "t0": 6.892,
+    "t1": 7.723,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "no",
+    "t0": 7.723,
+    "t1": 7.889,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "one",
+    "t0": 7.889,
+    "t1": 8.138,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "can",
+    "t0": 8.138,
+    "t1": 8.387,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "find",
+    "t0": 8.387,
+    "t1": 8.719,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "the",
+    "t0": 8.719,
+    "t1": 8.968,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "exit.",
+    "t0": 8.968,
+    "t1": 9.3,
+    "beat": "no_breaks"
+  },
+  {
+    "w": "That's",
+    "t0": 9.8,
+    "t1": 10.204,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "the",
+    "t0": 10.204,
+    "t1": 10.407,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "strange",
+    "t0": 10.407,
+    "t1": 10.879,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "story",
+    "t0": 10.879,
+    "t1": 11.216,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "of",
+    "t0": 11.216,
+    "t1": 11.35,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "Strasbourg's",
+    "t0": 11.35,
+    "t1": 12.159,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "dancing",
+    "t0": 12.159,
+    "t1": 12.631,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "plague",
+    "t0": 12.631,
+    "t1": 13.036,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "of",
+    "t0": 13.036,
+    "t1": 13.17,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "1518.",
+    "t0": 13.17,
+    "t1": 13.44,
+    "beat": "strasbourg"
+  },
+  {
+    "w": "In",
+    "t0": 13.977,
+    "t1": 14.102,
+    "beat": "july_woman"
+  },
+  {
+    "w": "July,",
+    "t0": 14.102,
+    "t1": 14.353,
+    "beat": "july_woman"
+  },
+  {
+    "w": "records",
+    "t0": 14.353,
+    "t1": 14.791,
+    "beat": "july_woman"
+  },
+  {
+    "w": "say",
+    "t0": 14.791,
+    "t1": 14.979,
+    "beat": "july_woman"
+  },
+  {
+    "w": "a",
+    "t0": 14.979,
+    "t1": 15.104,
+    "beat": "july_woman"
+  },
+  {
+    "w": "woman",
+    "t0": 15.104,
+    "t1": 15.417,
+    "beat": "july_woman"
+  },
+  {
+    "w": "began",
+    "t0": 15.417,
+    "t1": 15.73,
+    "beat": "july_woman"
+  },
+  {
+    "w": "dancing",
+    "t0": 15.73,
+    "t1": 16.168,
+    "beat": "july_woman"
+  },
+  {
+    "w": "in",
+    "t0": 16.168,
+    "t1": 16.294,
+    "beat": "july_woman"
+  },
+  {
+    "w": "the",
+    "t0": 16.294,
+    "t1": 16.481,
+    "beat": "july_woman"
+  },
+  {
+    "w": "street.",
+    "t0": 16.481,
+    "t1": 16.857,
+    "beat": "july_woman"
+  },
+  {
+    "w": "She",
+    "t0": 17.444,
+    "t1": 17.647,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "kept",
+    "t0": 17.647,
+    "t1": 17.918,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "going,",
+    "t0": 17.918,
+    "t1": 18.256,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "and",
+    "t0": 18.256,
+    "t1": 18.459,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "soon",
+    "t0": 18.459,
+    "t1": 18.73,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "dozens",
+    "t0": 18.73,
+    "t1": 19.136,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "of",
+    "t0": 19.136,
+    "t1": 19.272,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "others",
+    "t0": 19.272,
+    "t1": 19.678,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "joined.",
+    "t0": 19.678,
+    "t1": 20.084,
+    "beat": "dozens_join"
+  },
+  {
+    "w": "Within",
+    "t0": 20.604,
+    "t1": 20.988,
+    "beat": "hundreds"
+  },
+  {
+    "w": "weeks,",
+    "t0": 20.988,
+    "t1": 21.307,
+    "beat": "hundreds"
+  },
+  {
+    "w": "accounts",
+    "t0": 21.307,
+    "t1": 21.819,
+    "beat": "hundreds"
+  },
+  {
+    "w": "described",
+    "t0": 21.819,
+    "t1": 22.394,
+    "beat": "hundreds"
+  },
+  {
+    "w": "hundreds",
+    "t0": 22.394,
+    "t1": 22.906,
+    "beat": "hundreds"
+  },
+  {
+    "w": "of",
+    "t0": 22.906,
+    "t1": 23.034,
+    "beat": "hundreds"
+  },
+  {
+    "w": "people",
+    "t0": 23.034,
+    "t1": 23.418,
+    "beat": "hundreds"
+  },
+  {
+    "w": "dancing",
+    "t0": 23.418,
+    "t1": 23.865,
+    "beat": "hundreds"
+  },
+  {
+    "w": "wildly",
+    "t0": 23.865,
+    "t1": 24.249,
+    "beat": "hundreds"
+  },
+  {
+    "w": "through",
+    "t0": 24.249,
+    "t1": 24.696,
+    "beat": "hundreds"
+  },
+  {
+    "w": "the",
+    "t0": 24.696,
+    "t1": 24.888,
+    "beat": "hundreds"
+  },
+  {
+    "w": "city.",
+    "t0": 24.888,
+    "t1": 25.144,
+    "beat": "hundreds"
+  },
+  {
+    "w": "This",
+    "t0": 25.681,
+    "t1": 25.947,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "wasn't",
+    "t0": 25.947,
+    "t1": 26.346,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "a",
+    "t0": 26.346,
+    "t1": 26.478,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "fun",
+    "t0": 26.478,
+    "t1": 26.678,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "medieval",
+    "t0": 26.678,
+    "t1": 27.209,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "flash",
+    "t0": 27.209,
+    "t1": 27.542,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "mob.",
+    "t0": 27.542,
+    "t1": 27.741,
+    "beat": "not_flashmob"
+  },
+  {
+    "w": "Some",
+    "t0": 28.121,
+    "t1": 28.365,
+    "beat": "collapsed"
+  },
+  {
+    "w": "dancers",
+    "t0": 28.365,
+    "t1": 28.792,
+    "beat": "collapsed"
+  },
+  {
+    "w": "collapsed",
+    "t0": 28.792,
+    "t1": 29.341,
+    "beat": "collapsed"
+  },
+  {
+    "w": "from",
+    "t0": 29.341,
+    "t1": 29.585,
+    "beat": "collapsed"
+  },
+  {
+    "w": "exhaustion,",
+    "t0": 29.585,
+    "t1": 30.195,
+    "beat": "collapsed"
+  },
+  {
+    "w": "and",
+    "t0": 30.195,
+    "t1": 30.378,
+    "beat": "collapsed"
+  },
+  {
+    "w": "historical",
+    "t0": 30.378,
+    "t1": 30.989,
+    "beat": "collapsed"
+  },
+  {
+    "w": "accounts",
+    "t0": 30.989,
+    "t1": 31.477,
+    "beat": "collapsed"
+  },
+  {
+    "w": "report",
+    "t0": 31.477,
+    "t1": 31.843,
+    "beat": "collapsed"
+  },
+  {
+    "w": "that",
+    "t0": 31.843,
+    "t1": 32.087,
+    "beat": "collapsed"
+  },
+  {
+    "w": "some",
+    "t0": 32.087,
+    "t1": 32.331,
+    "beat": "collapsed"
+  },
+  {
+    "w": "people",
+    "t0": 32.331,
+    "t1": 32.697,
+    "beat": "collapsed"
+  },
+  {
+    "w": "died.",
+    "t0": 32.697,
+    "t1": 32.941,
+    "beat": "collapsed"
+  },
+  {
+    "w": "The",
+    "t0": 33.641,
+    "t1": 33.841,
+    "beat": "uncertain"
+  },
+  {
+    "w": "exact",
+    "t0": 33.841,
+    "t1": 34.174,
+    "beat": "uncertain"
+  },
+  {
+    "w": "number",
+    "t0": 34.174,
+    "t1": 34.574,
+    "beat": "uncertain"
+  },
+  {
+    "w": "is",
+    "t0": 34.574,
+    "t1": 34.708,
+    "beat": "uncertain"
+  },
+  {
+    "w": "uncertain,",
+    "t0": 34.708,
+    "t1": 35.308,
+    "beat": "uncertain"
+  },
+  {
+    "w": "so",
+    "t0": 35.308,
+    "t1": 35.441,
+    "beat": "uncertain"
+  },
+  {
+    "w": "be",
+    "t0": 35.441,
+    "t1": 35.574,
+    "beat": "uncertain"
+  },
+  {
+    "w": "careful",
+    "t0": 35.574,
+    "t1": 36.041,
+    "beat": "uncertain"
+  },
+  {
+    "w": "with",
+    "t0": 36.041,
+    "t1": 36.308,
+    "beat": "uncertain"
+  },
+  {
+    "w": "dramatic",
+    "t0": 36.308,
+    "t1": 36.841,
+    "beat": "uncertain"
+  },
+  {
+    "w": "claims",
+    "t0": 36.841,
+    "t1": 37.241,
+    "beat": "uncertain"
+  },
+  {
+    "w": "online.",
+    "t0": 37.241,
+    "t1": 37.641,
+    "beat": "uncertain"
+  },
+  {
+    "w": "The",
+    "t0": 38.145,
+    "t1": 38.296,
+    "beat": "baffled"
+  },
+  {
+    "w": "authorities",
+    "t0": 38.296,
+    "t1": 38.851,
+    "beat": "baffled"
+  },
+  {
+    "w": "were",
+    "t0": 38.851,
+    "t1": 39.052,
+    "beat": "baffled"
+  },
+  {
+    "w": "baffled.",
+    "t0": 39.052,
+    "t1": 39.405,
+    "beat": "baffled"
+  },
+  {
+    "w": "Many",
+    "t0": 39.845,
+    "t1": 40.075,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "people",
+    "t0": 40.075,
+    "t1": 40.419,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "at",
+    "t0": 40.419,
+    "t1": 40.534,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "the",
+    "t0": 40.534,
+    "t1": 40.706,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "time",
+    "t0": 40.706,
+    "t1": 40.936,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "believed",
+    "t0": 40.936,
+    "t1": 41.395,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "the",
+    "t0": 41.395,
+    "t1": 41.568,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "dancing",
+    "t0": 41.568,
+    "t1": 41.97,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "was",
+    "t0": 41.97,
+    "t1": 42.142,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "a",
+    "t0": 42.142,
+    "t1": 42.257,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "curse",
+    "t0": 42.257,
+    "t1": 42.544,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "linked",
+    "t0": 42.544,
+    "t1": 42.889,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "to",
+    "t0": 42.889,
+    "t1": 43.003,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "Saint",
+    "t0": 43.003,
+    "t1": 43.291,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "Vitus,",
+    "t0": 43.291,
+    "t1": 43.578,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "who",
+    "t0": 43.578,
+    "t1": 43.75,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "was",
+    "t0": 43.75,
+    "t1": 43.922,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "associated",
+    "t0": 43.922,
+    "t1": 44.496,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "with",
+    "t0": 44.496,
+    "t1": 44.726,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "dancing",
+    "t0": 44.726,
+    "t1": 45.128,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "illnesses.",
+    "t0": 45.128,
+    "t1": 45.645,
+    "beat": "st_vitus"
+  },
+  {
+    "w": "So",
+    "t0": 45.985,
+    "t1": 46.116,
+    "beat": "what_caused"
+  },
+  {
+    "w": "what",
+    "t0": 46.116,
+    "t1": 46.379,
+    "beat": "what_caused"
+  },
+  {
+    "w": "caused",
+    "t0": 46.379,
+    "t1": 46.774,
+    "beat": "what_caused"
+  },
+  {
+    "w": "it?",
+    "t0": 46.774,
+    "t1": 46.905,
+    "beat": "what_caused"
+  },
+  {
+    "w": "One",
+    "t0": 47.606,
+    "t1": 47.798,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "leading",
+    "t0": 47.798,
+    "t1": 48.245,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "modern",
+    "t0": 48.245,
+    "t1": 48.629,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "explanation",
+    "t0": 48.629,
+    "t1": 49.332,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "is",
+    "t0": 49.332,
+    "t1": 49.46,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "mass",
+    "t0": 49.46,
+    "t1": 49.715,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "psychogenic",
+    "t0": 49.715,
+    "t1": 50.419,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "illness:",
+    "t0": 50.419,
+    "t1": 50.866,
+    "beat": "psychogenic"
+  },
+  {
+    "w": "severe",
+    "t0": 51.386,
+    "t1": 51.757,
+    "beat": "hardship"
+  },
+  {
+    "w": "stress",
+    "t0": 51.757,
+    "t1": 52.127,
+    "beat": "hardship"
+  },
+  {
+    "w": "and",
+    "t0": 52.127,
+    "t1": 52.313,
+    "beat": "hardship"
+  },
+  {
+    "w": "shared",
+    "t0": 52.313,
+    "t1": 52.684,
+    "beat": "hardship"
+  },
+  {
+    "w": "beliefs",
+    "t0": 52.684,
+    "t1": 53.116,
+    "beat": "hardship"
+  },
+  {
+    "w": "may",
+    "t0": 53.116,
+    "t1": 53.301,
+    "beat": "hardship"
+  },
+  {
+    "w": "have",
+    "t0": 53.301,
+    "t1": 53.549,
+    "beat": "hardship"
+  },
+  {
+    "w": "helped",
+    "t0": 53.549,
+    "t1": 53.919,
+    "beat": "hardship"
+  },
+  {
+    "w": "trigger",
+    "t0": 53.919,
+    "t1": 54.352,
+    "beat": "hardship"
+  },
+  {
+    "w": "the",
+    "t0": 54.352,
+    "t1": 54.537,
+    "beat": "hardship"
+  },
+  {
+    "w": "outbreak",
+    "t0": 54.537,
+    "t1": 55.032,
+    "beat": "hardship"
+  },
+  {
+    "w": "in",
+    "t0": 55.032,
+    "t1": 55.155,
+    "beat": "hardship"
+  },
+  {
+    "w": "a",
+    "t0": 55.155,
+    "t1": 55.279,
+    "beat": "hardship"
+  },
+  {
+    "w": "population",
+    "t0": 55.279,
+    "t1": 55.897,
+    "beat": "hardship"
+  },
+  {
+    "w": "already",
+    "t0": 55.897,
+    "t1": 56.329,
+    "beat": "hardship"
+  },
+  {
+    "w": "facing",
+    "t0": 56.329,
+    "t1": 56.7,
+    "beat": "hardship"
+  },
+  {
+    "w": "famine,",
+    "t0": 56.7,
+    "t1": 57.071,
+    "beat": "hardship"
+  },
+  {
+    "w": "hardship,",
+    "t0": 57.071,
+    "t1": 57.565,
+    "beat": "hardship"
+  },
+  {
+    "w": "and",
+    "t0": 57.565,
+    "t1": 57.75,
+    "beat": "hardship"
+  },
+  {
+    "w": "an",
+    "t0": 57.75,
+    "t1": 57.874,
+    "beat": "hardship"
+  },
+  {
+    "w": "unusually",
+    "t0": 57.874,
+    "t1": 58.43,
+    "beat": "hardship"
+  },
+  {
+    "w": "hot",
+    "t0": 58.43,
+    "t1": 58.615,
+    "beat": "hardship"
+  },
+  {
+    "w": "summer.",
+    "t0": 58.615,
+    "t1": 58.986,
+    "beat": "hardship"
+  },
+  {
+    "w": "Another",
+    "t0": 59.479,
+    "t1": 59.907,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "theory",
+    "t0": 59.907,
+    "t1": 60.273,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "blamed",
+    "t0": 60.273,
+    "t1": 60.64,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "ergot,",
+    "t0": 60.64,
+    "t1": 60.945,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "a",
+    "t0": 60.945,
+    "t1": 61.067,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "fungus",
+    "t0": 61.067,
+    "t1": 61.434,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "that",
+    "t0": 61.434,
+    "t1": 61.678,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "can",
+    "t0": 61.678,
+    "t1": 61.862,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "contaminate",
+    "t0": 61.862,
+    "t1": 62.534,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "grain.",
+    "t0": 62.534,
+    "t1": 62.839,
+    "beat": "ergot_grain"
+  },
+  {
+    "w": "But",
+    "t0": 63.219,
+    "t1": 63.382,
+    "beat": "researchers"
+  },
+  {
+    "w": "researchers",
+    "t0": 63.382,
+    "t1": 63.979,
+    "beat": "researchers"
+  },
+  {
+    "w": "point",
+    "t0": 63.979,
+    "t1": 64.25,
+    "beat": "researchers"
+  },
+  {
+    "w": "out",
+    "t0": 64.25,
+    "t1": 64.413,
+    "beat": "researchers"
+  },
+  {
+    "w": "that",
+    "t0": 64.413,
+    "t1": 64.63,
+    "beat": "researchers"
+  },
+  {
+    "w": "it",
+    "t0": 64.63,
+    "t1": 64.738,
+    "beat": "researchers"
+  },
+  {
+    "w": "doesn't",
+    "t0": 64.738,
+    "t1": 65.118,
+    "beat": "researchers"
+  },
+  {
+    "w": "neatly",
+    "t0": 65.118,
+    "t1": 65.443,
+    "beat": "researchers"
+  },
+  {
+    "w": "explain",
+    "t0": 65.443,
+    "t1": 65.823,
+    "beat": "researchers"
+  },
+  {
+    "w": "the",
+    "t0": 65.823,
+    "t1": 65.986,
+    "beat": "researchers"
+  },
+  {
+    "w": "symptoms",
+    "t0": 65.986,
+    "t1": 66.42,
+    "beat": "researchers"
+  },
+  {
+    "w": "or",
+    "t0": 66.42,
+    "t1": 66.528,
+    "beat": "researchers"
+  },
+  {
+    "w": "all",
+    "t0": 66.528,
+    "t1": 66.691,
+    "beat": "researchers"
+  },
+  {
+    "w": "similar",
+    "t0": 66.691,
+    "t1": 67.071,
+    "beat": "researchers"
+  },
+  {
+    "w": "outbreaks.",
+    "t0": 67.071,
+    "t1": 67.559,
+    "beat": "researchers"
+  },
+  {
+    "w": "And",
+    "t0": 67.899,
+    "t1": 68.086,
+    "beat": "maddening"
+  },
+  {
+    "w": "here's",
+    "t0": 68.086,
+    "t1": 68.46,
+    "beat": "maddening"
+  },
+  {
+    "w": "the",
+    "t0": 68.46,
+    "t1": 68.647,
+    "beat": "maddening"
+  },
+  {
+    "w": "maddening",
+    "t0": 68.647,
+    "t1": 69.208,
+    "beat": "maddening"
+  },
+  {
+    "w": "part:",
+    "t0": 69.208,
+    "t1": 69.458,
+    "beat": "maddening"
+  },
+  {
+    "w": "no",
+    "t0": 69.458,
+    "t1": 69.583,
+    "beat": "maddening"
+  },
+  {
+    "w": "one",
+    "t0": 69.583,
+    "t1": 69.77,
+    "beat": "maddening"
+  },
+  {
+    "w": "can",
+    "t0": 69.77,
+    "t1": 69.957,
+    "beat": "maddening"
+  },
+  {
+    "w": "prove",
+    "t0": 69.957,
+    "t1": 70.268,
+    "beat": "maddening"
+  },
+  {
+    "w": "the",
+    "t0": 70.268,
+    "t1": 70.455,
+    "beat": "maddening"
+  },
+  {
+    "w": "exact",
+    "t0": 70.455,
+    "t1": 70.767,
+    "beat": "maddening"
+  },
+  {
+    "w": "cause.",
+    "t0": 70.767,
+    "t1": 71.079,
+    "beat": "maddening"
+  },
+  {
+    "w": "By",
+    "t0": 71.653,
+    "t1": 71.78,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "September,",
+    "t0": 71.78,
+    "t1": 72.352,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "authorities",
+    "t0": 72.352,
+    "t1": 73.051,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "sent",
+    "t0": 73.051,
+    "t1": 73.305,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "affected",
+    "t0": 73.305,
+    "t1": 73.814,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "people",
+    "t0": 73.814,
+    "t1": 74.195,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "to",
+    "t0": 74.195,
+    "t1": 74.322,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "a",
+    "t0": 74.322,
+    "t1": 74.449,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "shrine",
+    "t0": 74.449,
+    "t1": 74.831,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "dedicated",
+    "t0": 74.831,
+    "t1": 75.403,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "to",
+    "t0": 75.403,
+    "t1": 75.53,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "Saint",
+    "t0": 75.53,
+    "t1": 75.848,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "Vitus,",
+    "t0": 75.848,
+    "t1": 76.165,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "and",
+    "t0": 76.165,
+    "t1": 76.356,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "the",
+    "t0": 76.356,
+    "t1": 76.547,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "outbreak",
+    "t0": 76.547,
+    "t1": 77.055,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "faded.",
+    "t0": 77.055,
+    "t1": 77.373,
+    "beat": "sept_shrine"
+  },
+  {
+    "w": "So",
+    "t0": 78.034,
+    "t1": 78.228,
+    "beat": "stress_or"
+  },
+  {
+    "w": "was",
+    "t0": 78.228,
+    "t1": 78.519,
+    "beat": "stress_or"
+  },
+  {
+    "w": "it",
+    "t0": 78.519,
+    "t1": 78.714,
+    "beat": "stress_or"
+  },
+  {
+    "w": "stress,",
+    "t0": 78.714,
+    "t1": 79.296,
+    "beat": "stress_or"
+  },
+  {
+    "w": "belief,",
+    "t0": 79.296,
+    "t1": 79.878,
+    "beat": "stress_or"
+  },
+  {
+    "w": "illness,",
+    "t0": 79.878,
+    "t1": 80.558,
+    "beat": "stress_or"
+  },
+  {
+    "w": "or",
+    "t0": 80.558,
+    "t1": 80.752,
+    "beat": "stress_or"
+  },
+  {
+    "w": "something",
+    "t0": 80.752,
+    "t1": 81.626,
+    "beat": "stress_or"
+  },
+  {
+    "w": "else?",
+    "t0": 81.626,
+    "t1": 82.014,
+    "beat": "stress_or"
+  },
+  {
+    "w": "We",
+    "t0": 82.534,
+    "t1": 82.649,
+    "beat": "dont_know"
+  },
+  {
+    "w": "still",
+    "t0": 82.649,
+    "t1": 82.936,
+    "beat": "dont_know"
+  },
+  {
+    "w": "don't",
+    "t0": 82.936,
+    "t1": 83.224,
+    "beat": "dont_know"
+  },
+  {
+    "w": "know.",
+    "t0": 83.224,
+    "t1": 83.454,
+    "beat": "dont_know"
+  },
+  {
+    "w": "But",
+    "t0": 83.974,
+    "t1": 84.242,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "one",
+    "t0": 84.242,
+    "t1": 84.509,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "thing",
+    "t0": 84.509,
+    "t1": 84.955,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "is",
+    "t0": 84.955,
+    "t1": 85.133,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "certain:",
+    "t0": 85.133,
+    "t1": 85.758,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "this",
+    "t0": 85.758,
+    "t1": 86.114,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "was",
+    "t0": 86.114,
+    "t1": 86.382,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "one",
+    "t0": 86.382,
+    "t1": 86.649,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "dance",
+    "t0": 86.649,
+    "t1": 87.095,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "trend",
+    "t0": 87.095,
+    "t1": 87.541,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "nobody",
+    "t0": 87.541,
+    "t1": 88.076,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "wanted",
+    "t0": 88.076,
+    "t1": 88.611,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "to",
+    "t0": 88.611,
+    "t1": 88.79,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "go",
+    "t0": 88.79,
+    "t1": 88.968,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "viral.",
+    "t0": 88.968,
+    "t1": 89.414,
+    "beat": "viral_trend"
+  },
+  {
+    "w": "This",
+    "t0": 89.854,
+    "t1": 90.33,
+    "beat": "this_is_jsx"
+  },
+  {
+    "w": "is",
+    "t0": 90.33,
+    "t1": 90.567,
+    "beat": "this_is_jsx"
+  },
+  {
+    "w": "AnimationJsx!",
+    "t0": 90.567,
+    "t1": 91.994,
+    "beat": "this_is_jsx"
+  }
+]
