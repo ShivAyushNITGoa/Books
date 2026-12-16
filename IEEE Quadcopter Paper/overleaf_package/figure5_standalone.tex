@@ -1,0 +1,120 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{amsmath}
+
+% Category colors: hardware, software, and combined activities.
+\definecolor{hardwarecolor}{RGB}{225,238,246}
+\definecolor{softwarecolor}{RGB}{228,241,226}
+\definecolor{combinedcolor}{RGB}{221,241,236}
+\definecolor{headercolor}{RGB}{225,234,239}
+\definecolor{safetycolor}{RGB}{255,242,221}
+
+% #1 color, #2 category, #3 title, #4 description.
+\newcommand{\workflowbox}[4]{%
+  \colorbox{#1}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \raggedright
+      {\scriptsize\textbf{#2}}\\[-1pt]
+      {\footnotesize\textbf{#3}}\\[-1pt]
+      {\scriptsize #4}%
+    }%
+  }%
+}
+\newcommand{\flowarrow}{\centering{\large$\downarrow$}\par}
+
+\begin{document}
+
+% Standalone preview only: delete when moving the figure into the paper.
+\setcounter{figure}{4}
+
+\begin{figure*}[!t]
+\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{m{0.40\textwidth} m{0.54\textwidth}}
+
+\cellcolor{headercolor}\centering\textbf{Process and brief description}
+& \cellcolor{headercolor}\centering\textbf{Real photographs and software screenshots}
+\tabularnewline
+
+\workflowbox{hardwarecolor}{HARDWARE}{1. Frame and power}
+{Assemble the frame and connect the battery and power system.}
+& \centering
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/01_frame_image.jpeg}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/01_power_connection.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{hardwarecolor}{HARDWARE}{2. Component assembly}
+{Mount the motors, ESCs, Pixhawk, receiver and GPS module.}
+& \centering
+\includegraphics[width=0.80\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/02_component_assembly.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{hardwarecolor}{HARDWARE}{3. Wiring}
+{Connect the ESC outputs, receiver, sensors and power module to the Pixhawk.}
+& \centering
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_motor_outputs.png}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{hardwarecolor}{HARDWARE}{4. Radio setup}
+{Configure the FlySky transmitter and receiver output settings.}
+& \centering
+\includegraphics[width=0.80\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/04_radio_output_setup.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{softwarecolor}{SOFTWARE}{5. Firmware and frame}
+{Connect by USB; use Mission Planner for ArduCopter firmware and Quad-X frame selection.}
+& \centering
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/05_firmware_screen.jpeg}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/05_quad_x_frame_selection.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{combinedcolor}{HARDWARE AND SOFTWARE}{6. Calibration and flight modes}
+{Calibrate the accelerometer, compass and radio. Calibrate the ESCs using the transmitter, then configure flight modes.}
+& \centering
+\includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_01_accelerometer_calibration.jpeg}\hfill
+\includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_02_compass_calibration.jpeg}
+\par\smallskip
+\includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_03_radio_calibration.jpeg}\hfill
+\includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_05_flight_modes.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{combinedcolor}{HARDWARE AND SOFTWARE}{7. Parameters and motor test}
+{Review initial parameters and failsafes; check motor order and direction.}
+& \centering
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/07_initial_parameters.jpeg}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/07_motor_test.jpeg}
+\tabularnewline
+\flowarrow & \tabularnewline
+
+\workflowbox{combinedcolor}{HARDWARE AND SOFTWARE}{8. Pre-flight and flight}
+{Inspect the aircraft, check readiness and conduct the flight in an authorized area.}
+& \centering
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/08_aircraft_on_ground.jpeg}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/08_aircraft_in_flight.jpeg}
+\tabularnewline
+
+\multicolumn{2}{l}{%
+  \colorbox{safetycolor}{%
+    \parbox{0.94\textwidth}{\scriptsize\textbf{Safety:} Remove all propellers during ESC calibration and motor tests.}%
+  }%
+}
+\tabularnewline
+\end{tabular}
+
+\caption{Quadcopter assembly, configuration, calibration and flight workflow. The left column describes each stage; the right column shows the supplied photographs and software screenshots. The radio calibration screenshot displays ArduCopter V4.8.0-dev, while the other indicated setup screenshots display V4.7.1.}
+\label{fig:setup_workflow}
+\end{figure*}
+
+\clearpage
+\end{document}
