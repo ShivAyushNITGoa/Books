@@ -1,0 +1,2194 @@
+{
+ "title": "How Does a Sewing Machine Work?",
+ "thumbnail": "NO KNOTS?!",
+ "voice": "voice-28 (same male voice as the vending-machine / elevator-doors shorts), six takes; delivered at 1.1x",
+ "fps": 24,
+ "duration": 104.70833333333333,
+ "frames": 2513,
+ "chapters": [
+  {
+   "index": 1,
+   "name": "hook",
+   "start": 0.45,
+   "speechStart": 0.57,
+   "speechEnd": 19.79,
+   "end": 20.3816,
+   "duration": 19.4816,
+   "text": "This machine can stitch two pieces of fabric together... without tying a single knot by hand! A needle goes down, comes back up, and somehow two threads lock together inside the cloth. So what's happening underneath that tiny metal plate? Let's open up a sewing machine and follow one stitch!",
+   "source": "audio/01.flac",
+   "sha256": "93da5915e17524814e3661aa6fc2414a60ff025f77ea1e74c168e31107c81ff8"
+  },
+  {
+   "index": 2,
+   "name": "threads",
+   "start": 20.3816,
+   "speechStart": 20.3816,
+   "speechEnd": 34.1916,
+   "end": 34.7751,
+   "duration": 13.9436,
+   "text": "First, the upper thread comes from a spool on top. It passes through guides, tension discs and a moving take-up lever, before reaching the needle. Under the fabric, a second thread waits on a tiny spool called the bobbin.",
+   "source": "audio/02.flac",
+   "sha256": "d4160aab4a17246ed12a5f326507628c985e11fb27cb264248c6fb913c8c55a8"
+  },
+  {
+   "index": 3,
+   "name": "needle",
+   "start": 34.7751,
+   "speechStart": 34.9051,
+   "speechEnd": 49.7051,
+   "end": 50.1556,
+   "duration": 14.9304,
+   "text": "Now the motor turns the machine's main shaft. Linkages convert that rotation into the needle's rapid up-and-down motion. The needle pushes the upper thread through the fabric. As it begins to rise, it leaves a small loop of thread underneath.",
+   "source": "audio/03.flac",
+   "sha256": "9dd85371d6a47d15d949c3d8a3ed2073a11119021c0020ac504e48e21986d0e4"
+  },
+  {
+   "index": 4,
+   "name": "hookloop",
+   "start": 50.1556,
+   "speechStart": 50.2656,
+   "speechEnd": 65.7556,
+   "end": 66.3719,
+   "duration": 15.7664,
+   "text": "And here's the clever part! A rotating hook catches that loop and carries it around the bobbin case, bringing the upper thread around the lower bobbin thread. Then the take-up lever pulls the upper thread tight. The two threads lock together inside the fabric, forming one stitch.",
+   "source": "audio/04.flac",
+   "sha256": "eca54599a47ee59824801420429c4e5946390d7654f9c2851a6c8e55c1896d2d"
+  },
+  {
+   "index": 5,
+   "name": "feed",
+   "start": 66.3719,
+   "speechStart": 66.3719,
+   "speechEnd": 87.5519,
+   "end": 88.1843,
+   "duration": 21.3624,
+   "text": "But how does the machine keep sewing in a straight line? Look underneath! Tiny toothed bars called feed dogs rise through the needle plate, grip the fabric, and move it forward by a controlled distance while the needle is out of the way. The presser foot holds the fabric down, and the cycle repeats: needle down, loop caught, threads tightened, fabric moved.",
+   "source": "audio/05.flac",
+   "sha256": "5487aa0dd36ab801fcbcedbcfc6ee4d11d07f0622d5a3af1f1e955cb2e7500b5"
+  },
+  {
+   "index": 6,
+   "name": "payoff",
+   "start": 88.1843,
+   "speechStart": 88.3443,
+   "speechEnd": 102.3243,
+   "end": 104.6743,
+   "duration": 14.2919,
+   "text": "And just like that, a line of tiny stitches becomes a strong seam! So the next time you hear a sewing machine rattling away, remember: there's a miniature dance happening above and below the fabric. This is Animation J S X!",
+   "source": "audio/06.flac",
+   "sha256": "3cfea7c26cf1c436c8176c60d99b3b2cc55ae96cdf34d146185803e44f7dacef"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.51,
+   "end": 1.43,
+   "text": "This machine can",
+   "words": [
+    {
+     "text": "This",
+     "start": 0.57,
+     "end": 0.8
+    },
+    {
+     "text": "machine",
+     "start": 0.8,
+     "end": 1.26
+    },
+    {
+     "text": "can",
+     "start": 1.26,
+     "end": 1.43
+    }
+   ]
+  },
+  {
+   "start": 1.43,
+   "end": 2.46,
+   "text": "stitch two pieces",
+   "words": [
+    {
+     "text": "stitch",
+     "start": 1.43,
+     "end": 1.8
+    },
+    {
+     "text": "two",
+     "start": 1.8,
+     "end": 2.06
+    },
+    {
+     "text": "pieces",
+     "start": 2.06,
+     "end": 2.46
+    }
+   ]
+  },
+  {
+   "start": 2.46,
+   "end": 3.81,
+   "text": "of fabric together...",
+   "words": [
+    {
+     "text": "of",
+     "start": 2.46,
+     "end": 2.54
+    },
+    {
+     "text": "fabric",
+     "start": 2.54,
+     "end": 2.93
+    },
+    {
+     "text": "together...",
+     "start": 2.93,
+     "end": 3.51
+    }
+   ]
+  },
+  {
+   "start": 4.14,
+   "end": 5.04,
+   "text": "without tying",
+   "words": [
+    {
+     "text": "without",
+     "start": 4.2,
+     "end": 4.58
+    },
+    {
+     "text": "tying",
+     "start": 4.58,
+     "end": 5.04
+    }
+   ]
+  },
+  {
+   "start": 5.04,
+   "end": 5.93,
+   "text": "a single knot",
+   "words": [
+    {
+     "text": "a",
+     "start": 5.04,
+     "end": 5.12
+    },
+    {
+     "text": "single",
+     "start": 5.12,
+     "end": 5.61
+    },
+    {
+     "text": "knot",
+     "start": 5.61,
+     "end": 5.93
+    }
+   ]
+  },
+  {
+   "start": 5.93,
+   "end": 6.88,
+   "text": "by hand!",
+   "words": [
+    {
+     "text": "by",
+     "start": 5.93,
+     "end": 6.1
+    },
+    {
+     "text": "hand!",
+     "start": 6.1,
+     "end": 6.58
+    }
+   ]
+  },
+  {
+   "start": 7.23,
+   "end": 7.63,
+   "text": "A needle",
+   "words": [
+    {
+     "text": "A",
+     "start": 7.29,
+     "end": 7.33
+    },
+    {
+     "text": "needle",
+     "start": 7.33,
+     "end": 7.63
+    }
+   ]
+  },
+  {
+   "start": 7.63,
+   "end": 8.46,
+   "text": "goes down,",
+   "words": [
+    {
+     "text": "goes",
+     "start": 7.63,
+     "end": 7.87
+    },
+    {
+     "text": "down,",
+     "start": 7.87,
+     "end": 8.31
+    }
+   ]
+  },
+  {
+   "start": 8.46,
+   "end": 9.9,
+   "text": "comes back up,",
+   "words": [
+    {
+     "text": "comes",
+     "start": 8.52,
+     "end": 8.81
+    },
+    {
+     "text": "back",
+     "start": 8.81,
+     "end": 9.04
+    },
+    {
+     "text": "up,",
+     "start": 9.04,
+     "end": 9.38
+    }
+   ]
+  },
+  {
+   "start": 9.9,
+   "end": 10.66,
+   "text": "and somehow",
+   "words": [
+    {
+     "text": "and",
+     "start": 9.96,
+     "end": 10.1
+    },
+    {
+     "text": "somehow",
+     "start": 10.1,
+     "end": 10.66
+    }
+   ]
+  },
+  {
+   "start": 10.66,
+   "end": 11.7,
+   "text": "two threads lock",
+   "words": [
+    {
+     "text": "two",
+     "start": 10.66,
+     "end": 10.99
+    },
+    {
+     "text": "threads",
+     "start": 10.99,
+     "end": 11.48
+    },
+    {
+     "text": "lock",
+     "start": 11.48,
+     "end": 11.7
+    }
+   ]
+  },
+  {
+   "start": 11.7,
+   "end": 12.61,
+   "text": "together inside",
+   "words": [
+    {
+     "text": "together",
+     "start": 11.7,
+     "end": 12.12
+    },
+    {
+     "text": "inside",
+     "start": 12.12,
+     "end": 12.61
+    }
+   ]
+  },
+  {
+   "start": 12.61,
+   "end": 13.44,
+   "text": "the cloth.",
+   "words": [
+    {
+     "text": "the",
+     "start": 12.61,
+     "end": 12.68
+    },
+    {
+     "text": "cloth.",
+     "start": 12.68,
+     "end": 13.22
+    }
+   ]
+  },
+  {
+   "start": 13.44,
+   "end": 14.48,
+   "text": "So what's happening",
+   "words": [
+    {
+     "text": "So",
+     "start": 13.5,
+     "end": 13.77
+    },
+    {
+     "text": "what's",
+     "start": 13.77,
+     "end": 14.01
+    },
+    {
+     "text": "happening",
+     "start": 14.01,
+     "end": 14.48
+    }
+   ]
+  },
+  {
+   "start": 14.48,
+   "end": 15.59,
+   "text": "underneath that tiny",
+   "words": [
+    {
+     "text": "underneath",
+     "start": 14.48,
+     "end": 15.02
+    },
+    {
+     "text": "that",
+     "start": 15.02,
+     "end": 15.21
+    },
+    {
+     "text": "tiny",
+     "start": 15.21,
+     "end": 15.59
+    }
+   ]
+  },
+  {
+   "start": 15.59,
+   "end": 16.54,
+   "text": "metal plate?",
+   "words": [
+    {
+     "text": "metal",
+     "start": 15.59,
+     "end": 15.93
+    },
+    {
+     "text": "plate?",
+     "start": 15.93,
+     "end": 16.35
+    }
+   ]
+  },
+  {
+   "start": 16.54,
+   "end": 17.31,
+   "text": "Let's open up",
+   "words": [
+    {
+     "text": "Let's",
+     "start": 16.6,
+     "end": 16.9
+    },
+    {
+     "text": "open",
+     "start": 16.9,
+     "end": 17.18
+    },
+    {
+     "text": "up",
+     "start": 17.18,
+     "end": 17.31
+    }
+   ]
+  },
+  {
+   "start": 17.31,
+   "end": 18.19,
+   "text": "a sewing machine",
+   "words": [
+    {
+     "text": "a",
+     "start": 17.31,
+     "end": 17.36
+    },
+    {
+     "text": "sewing",
+     "start": 17.36,
+     "end": 17.71
+    },
+    {
+     "text": "machine",
+     "start": 17.71,
+     "end": 18.19
+    }
+   ]
+  },
+  {
+   "start": 18.19,
+   "end": 18.84,
+   "text": "and follow",
+   "words": [
+    {
+     "text": "and",
+     "start": 18.19,
+     "end": 18.47
+    },
+    {
+     "text": "follow",
+     "start": 18.47,
+     "end": 18.84
+    }
+   ]
+  },
+  {
+   "start": 18.84,
+   "end": 20.09,
+   "text": "one stitch!",
+   "words": [
+    {
+     "text": "one",
+     "start": 18.84,
+     "end": 19.19
+    },
+    {
+     "text": "stitch!",
+     "start": 19.19,
+     "end": 19.79
+    }
+   ]
+  },
+  {
+   "start": 20.3816,
+   "end": 21.6716,
+   "text": "First, the upper",
+   "words": [
+    {
+     "text": "First,",
+     "start": 20.3816,
+     "end": 20.9816
+    },
+    {
+     "text": "the",
+     "start": 21.2216,
+     "end": 21.4116
+    },
+    {
+     "text": "upper",
+     "start": 21.4116,
+     "end": 21.6716
+    }
+   ]
+  },
+  {
+   "start": 21.6716,
+   "end": 22.3916,
+   "text": "thread comes",
+   "words": [
+    {
+     "text": "thread",
+     "start": 21.6716,
+     "end": 22.0416
+    },
+    {
+     "text": "comes",
+     "start": 22.0416,
+     "end": 22.3916
+    }
+   ]
+  },
+  {
+   "start": 22.3916,
+   "end": 22.9616,
+   "text": "from a spool",
+   "words": [
+    {
+     "text": "from",
+     "start": 22.3916,
+     "end": 22.5316
+    },
+    {
+     "text": "a",
+     "start": 22.5316,
+     "end": 22.5716
+    },
+    {
+     "text": "spool",
+     "start": 22.5716,
+     "end": 22.9616
+    }
+   ]
+  },
+  {
+   "start": 22.9616,
+   "end": 23.8216,
+   "text": "on top.",
+   "words": [
+    {
+     "text": "on",
+     "start": 22.9616,
+     "end": 23.1016
+    },
+    {
+     "text": "top.",
+     "start": 23.1016,
+     "end": 23.4816
+    }
+   ]
+  },
+  {
+   "start": 23.8216,
+   "end": 24.7416,
+   "text": "It passes through",
+   "words": [
+    {
+     "text": "It",
+     "start": 23.8816,
+     "end": 24.0116
+    },
+    {
+     "text": "passes",
+     "start": 24.0116,
+     "end": 24.5116
+    },
+    {
+     "text": "through",
+     "start": 24.5116,
+     "end": 24.7416
+    }
+   ]
+  },
+  {
+   "start": 24.7416,
+   "end": 26.7716,
+   "text": "guides, tension discs",
+   "words": [
+    {
+     "text": "guides,",
+     "start": 24.7416,
+     "end": 25.4216
+    },
+    {
+     "text": "tension",
+     "start": 25.6216,
+     "end": 26.0016
+    },
+    {
+     "text": "discs",
+     "start": 26.0016,
+     "end": 26.5216
+    }
+   ]
+  },
+  {
+   "start": 26.7716,
+   "end": 27.4116,
+   "text": "and a moving",
+   "words": [
+    {
+     "text": "and",
+     "start": 26.8316,
+     "end": 26.9816
+    },
+    {
+     "text": "a",
+     "start": 26.9816,
+     "end": 27.0116
+    },
+    {
+     "text": "moving",
+     "start": 27.0116,
+     "end": 27.4116
+    }
+   ]
+  },
+  {
+   "start": 27.4116,
+   "end": 28.8716,
+   "text": "take-up lever, before",
+   "words": [
+    {
+     "text": "take-up",
+     "start": 27.4116,
+     "end": 27.8116
+    },
+    {
+     "text": "lever,",
+     "start": 27.8116,
+     "end": 28.2116
+    },
+    {
+     "text": "before",
+     "start": 28.5416,
+     "end": 28.8716
+    }
+   ]
+  },
+  {
+   "start": 28.8716,
+   "end": 29.9716,
+   "text": "reaching the needle.",
+   "words": [
+    {
+     "text": "reaching",
+     "start": 28.8716,
+     "end": 29.2316
+    },
+    {
+     "text": "the",
+     "start": 29.2316,
+     "end": 29.2916
+    },
+    {
+     "text": "needle.",
+     "start": 29.2916,
+     "end": 29.7016
+    }
+   ]
+  },
+  {
+   "start": 29.9716,
+   "end": 30.9716,
+   "text": "Under the fabric,",
+   "words": [
+    {
+     "text": "Under",
+     "start": 30.0316,
+     "end": 30.2216
+    },
+    {
+     "text": "the",
+     "start": 30.2216,
+     "end": 30.3316
+    },
+    {
+     "text": "fabric,",
+     "start": 30.3316,
+     "end": 30.8716
+    }
+   ]
+  },
+  {
+   "start": 30.9716,
+   "end": 31.8316,
+   "text": "a second thread",
+   "words": [
+    {
+     "text": "a",
+     "start": 31.0316,
+     "end": 31.1116
+    },
+    {
+     "text": "second",
+     "start": 31.1116,
+     "end": 31.5316
+    },
+    {
+     "text": "thread",
+     "start": 31.5316,
+     "end": 31.8316
+    }
+   ]
+  },
+  {
+   "start": 31.8316,
+   "end": 32.3616,
+   "text": "waits on",
+   "words": [
+    {
+     "text": "waits",
+     "start": 31.8316,
+     "end": 32.2116
+    },
+    {
+     "text": "on",
+     "start": 32.2116,
+     "end": 32.3616
+    }
+   ]
+  },
+  {
+   "start": 32.3616,
+   "end": 33.3116,
+   "text": "a tiny spool",
+   "words": [
+    {
+     "text": "a",
+     "start": 32.3616,
+     "end": 32.4116
+    },
+    {
+     "text": "tiny",
+     "start": 32.4116,
+     "end": 32.8716
+    },
+    {
+     "text": "spool",
+     "start": 32.8716,
+     "end": 33.3116
+    }
+   ]
+  },
+  {
+   "start": 33.3116,
+   "end": 34.4916,
+   "text": "called the bobbin.",
+   "words": [
+    {
+     "text": "called",
+     "start": 33.3116,
+     "end": 33.6116
+    },
+    {
+     "text": "the",
+     "start": 33.6116,
+     "end": 33.7016
+    },
+    {
+     "text": "bobbin.",
+     "start": 33.7016,
+     "end": 34.1916
+    }
+   ]
+  },
+  {
+   "start": 34.8451,
+   "end": 35.7951,
+   "text": "Now the motor",
+   "words": [
+    {
+     "text": "Now",
+     "start": 34.9051,
+     "end": 35.3451
+    },
+    {
+     "text": "the",
+     "start": 35.3451,
+     "end": 35.4351
+    },
+    {
+     "text": "motor",
+     "start": 35.4351,
+     "end": 35.7951
+    }
+   ]
+  },
+  {
+   "start": 35.7951,
+   "end": 36.8951,
+   "text": "turns the machine's",
+   "words": [
+    {
+     "text": "turns",
+     "start": 35.7951,
+     "end": 36.2851
+    },
+    {
+     "text": "the",
+     "start": 36.2851,
+     "end": 36.3551
+    },
+    {
+     "text": "machine's",
+     "start": 36.3551,
+     "end": 36.8951
+    }
+   ]
+  },
+  {
+   "start": 36.8951,
+   "end": 38.0051,
+   "text": "main shaft.",
+   "words": [
+    {
+     "text": "main",
+     "start": 36.8951,
+     "end": 37.1351
+    },
+    {
+     "text": "shaft.",
+     "start": 37.1351,
+     "end": 37.6651
+    }
+   ]
+  },
+  {
+   "start": 38.0051,
+   "end": 39.1251,
+   "text": "Linkages convert",
+   "words": [
+    {
+     "text": "Linkages",
+     "start": 38.0651,
+     "end": 38.6651
+    },
+    {
+     "text": "convert",
+     "start": 38.6651,
+     "end": 39.1251
+    }
+   ]
+  },
+  {
+   "start": 39.1251,
+   "end": 39.9351,
+   "text": "that rotation",
+   "words": [
+    {
+     "text": "that",
+     "start": 39.1251,
+     "end": 39.3151
+    },
+    {
+     "text": "rotation",
+     "start": 39.3151,
+     "end": 39.9351
+    }
+   ]
+  },
+  {
+   "start": 39.9351,
+   "end": 40.7651,
+   "text": "into the needle's",
+   "words": [
+    {
+     "text": "into",
+     "start": 39.9351,
+     "end": 40.2051
+    },
+    {
+     "text": "the",
+     "start": 40.2051,
+     "end": 40.2951
+    },
+    {
+     "text": "needle's",
+     "start": 40.2951,
+     "end": 40.7651
+    }
+   ]
+  },
+  {
+   "start": 40.7651,
+   "end": 42.8151,
+   "text": "rapid up-and-down motion.",
+   "words": [
+    {
+     "text": "rapid",
+     "start": 40.7651,
+     "end": 41.3051
+    },
+    {
+     "text": "up-and-down",
+     "start": 41.3051,
+     "end": 41.9551
+    },
+    {
+     "text": "motion.",
+     "start": 41.9551,
+     "end": 42.4951
+    }
+   ]
+  },
+  {
+   "start": 42.8151,
+   "end": 43.8651,
+   "text": "The needle pushes",
+   "words": [
+    {
+     "text": "The",
+     "start": 42.8751,
+     "end": 42.9551
+    },
+    {
+     "text": "needle",
+     "start": 42.9551,
+     "end": 43.3951
+    },
+    {
+     "text": "pushes",
+     "start": 43.3951,
+     "end": 43.8651
+    }
+   ]
+  },
+  {
+   "start": 43.8651,
+   "end": 44.5251,
+   "text": "the upper thread",
+   "words": [
+    {
+     "text": "the",
+     "start": 43.8651,
+     "end": 43.9951
+    },
+    {
+     "text": "upper",
+     "start": 43.9951,
+     "end": 44.2151
+    },
+    {
+     "text": "thread",
+     "start": 44.2151,
+     "end": 44.5251
+    }
+   ]
+  },
+  {
+   "start": 44.5251,
+   "end": 45.5751,
+   "text": "through the fabric.",
+   "words": [
+    {
+     "text": "through",
+     "start": 44.5251,
+     "end": 44.7651
+    },
+    {
+     "text": "the",
+     "start": 44.7651,
+     "end": 44.8551
+    },
+    {
+     "text": "fabric.",
+     "start": 44.8551,
+     "end": 45.4451
+    }
+   ]
+  },
+  {
+   "start": 45.5751,
+   "end": 46.2151,
+   "text": "As it begins",
+   "words": [
+    {
+     "text": "As",
+     "start": 45.6351,
+     "end": 45.7951
+    },
+    {
+     "text": "it",
+     "start": 45.7951,
+     "end": 45.8651
+    },
+    {
+     "text": "begins",
+     "start": 45.8651,
+     "end": 46.2151
+    }
+   ]
+  },
+  {
+   "start": 46.2151,
+   "end": 47.1651,
+   "text": "to rise,",
+   "words": [
+    {
+     "text": "to",
+     "start": 46.2151,
+     "end": 46.3151
+    },
+    {
+     "text": "rise,",
+     "start": 46.3151,
+     "end": 46.9051
+    }
+   ]
+  },
+  {
+   "start": 47.1651,
+   "end": 47.6751,
+   "text": "it leaves",
+   "words": [
+    {
+     "text": "it",
+     "start": 47.2251,
+     "end": 47.3751
+    },
+    {
+     "text": "leaves",
+     "start": 47.3751,
+     "end": 47.6751
+    }
+   ]
+  },
+  {
+   "start": 47.6751,
+   "end": 48.4751,
+   "text": "a small loop",
+   "words": [
+    {
+     "text": "a",
+     "start": 47.6751,
+     "end": 47.7351
+    },
+    {
+     "text": "small",
+     "start": 47.7351,
+     "end": 48.0851
+    },
+    {
+     "text": "loop",
+     "start": 48.0851,
+     "end": 48.4751
+    }
+   ]
+  },
+  {
+   "start": 48.4751,
+   "end": 50.2056,
+   "text": "of thread underneath.",
+   "words": [
+    {
+     "text": "of",
+     "start": 48.4751,
+     "end": 48.6051
+    },
+    {
+     "text": "thread",
+     "start": 48.6051,
+     "end": 48.9651
+    },
+    {
+     "text": "underneath.",
+     "start": 48.9651,
+     "end": 49.7051
+    }
+   ]
+  },
+  {
+   "start": 50.2056,
+   "end": 50.6856,
+   "text": "And here's",
+   "words": [
+    {
+     "text": "And",
+     "start": 50.2656,
+     "end": 50.3956
+    },
+    {
+     "text": "here's",
+     "start": 50.3956,
+     "end": 50.6856
+    }
+   ]
+  },
+  {
+   "start": 50.6856,
+   "end": 51.7656,
+   "text": "the clever part!",
+   "words": [
+    {
+     "text": "the",
+     "start": 50.6856,
+     "end": 50.7756
+    },
+    {
+     "text": "clever",
+     "start": 50.7756,
+     "end": 51.0656
+    },
+    {
+     "text": "part!",
+     "start": 51.0656,
+     "end": 51.4856
+    }
+   ]
+  },
+  {
+   "start": 51.7656,
+   "end": 52.9856,
+   "text": "A rotating hook",
+   "words": [
+    {
+     "text": "A",
+     "start": 51.8256,
+     "end": 51.9056
+    },
+    {
+     "text": "rotating",
+     "start": 51.9056,
+     "end": 52.5156
+    },
+    {
+     "text": "hook",
+     "start": 52.5156,
+     "end": 52.9856
+    }
+   ]
+  },
+  {
+   "start": 52.9856,
+   "end": 54.1156,
+   "text": "catches that loop",
+   "words": [
+    {
+     "text": "catches",
+     "start": 52.9856,
+     "end": 53.5056
+    },
+    {
+     "text": "that",
+     "start": 53.5056,
+     "end": 53.6956
+    },
+    {
+     "text": "loop",
+     "start": 53.6956,
+     "end": 54.1156
+    }
+   ]
+  },
+  {
+   "start": 54.1156,
+   "end": 54.8256,
+   "text": "and carries it",
+   "words": [
+    {
+     "text": "and",
+     "start": 54.1156,
+     "end": 54.2956
+    },
+    {
+     "text": "carries",
+     "start": 54.2956,
+     "end": 54.6956
+    },
+    {
+     "text": "it",
+     "start": 54.6956,
+     "end": 54.8256
+    }
+   ]
+  },
+  {
+   "start": 54.8256,
+   "end": 55.5656,
+   "text": "around the bobbin",
+   "words": [
+    {
+     "text": "around",
+     "start": 54.8256,
+     "end": 55.1756
+    },
+    {
+     "text": "the",
+     "start": 55.1756,
+     "end": 55.2356
+    },
+    {
+     "text": "bobbin",
+     "start": 55.2356,
+     "end": 55.5656
+    }
+   ]
+  },
+  {
+   "start": 55.5656,
+   "end": 56.6056,
+   "text": "case, bringing",
+   "words": [
+    {
+     "text": "case,",
+     "start": 55.5656,
+     "end": 56.0156
+    },
+    {
+     "text": "bringing",
+     "start": 56.2856,
+     "end": 56.6056
+    }
+   ]
+  },
+  {
+   "start": 56.6056,
+   "end": 57.3356,
+   "text": "the upper thread",
+   "words": [
+    {
+     "text": "the",
+     "start": 56.6056,
+     "end": 56.7456
+    },
+    {
+     "text": "upper",
+     "start": 56.7456,
+     "end": 57.0156
+    },
+    {
+     "text": "thread",
+     "start": 57.0156,
+     "end": 57.3356
+    }
+   ]
+  },
+  {
+   "start": 57.3356,
+   "end": 58.0856,
+   "text": "around the lower",
+   "words": [
+    {
+     "text": "around",
+     "start": 57.3356,
+     "end": 57.7156
+    },
+    {
+     "text": "the",
+     "start": 57.7156,
+     "end": 57.7756
+    },
+    {
+     "text": "lower",
+     "start": 57.7756,
+     "end": 58.0856
+    }
+   ]
+  },
+  {
+   "start": 58.0856,
+   "end": 58.8656,
+   "text": "bobbin thread.",
+   "words": [
+    {
+     "text": "bobbin",
+     "start": 58.0856,
+     "end": 58.3856
+    },
+    {
+     "text": "thread.",
+     "start": 58.3856,
+     "end": 58.7456
+    }
+   ]
+  },
+  {
+   "start": 58.8656,
+   "end": 59.8056,
+   "text": "Then the take-up",
+   "words": [
+    {
+     "text": "Then",
+     "start": 58.9256,
+     "end": 59.2856
+    },
+    {
+     "text": "the",
+     "start": 59.2856,
+     "end": 59.3756
+    },
+    {
+     "text": "take-up",
+     "start": 59.3756,
+     "end": 59.8056
+    }
+   ]
+  },
+  {
+   "start": 59.8056,
+   "end": 60.5756,
+   "text": "lever pulls the",
+   "words": [
+    {
+     "text": "lever",
+     "start": 59.8056,
+     "end": 60.1056
+    },
+    {
+     "text": "pulls",
+     "start": 60.1056,
+     "end": 60.4556
+    },
+    {
+     "text": "the",
+     "start": 60.4556,
+     "end": 60.5756
+    }
+   ]
+  },
+  {
+   "start": 60.5756,
+   "end": 61.7056,
+   "text": "upper thread tight.",
+   "words": [
+    {
+     "text": "upper",
+     "start": 60.5756,
+     "end": 60.7956
+    },
+    {
+     "text": "thread",
+     "start": 60.7956,
+     "end": 61.1556
+    },
+    {
+     "text": "tight.",
+     "start": 61.1556,
+     "end": 61.6156
+    }
+   ]
+  },
+  {
+   "start": 61.7056,
+   "end": 62.5756,
+   "text": "The two threads",
+   "words": [
+    {
+     "text": "The",
+     "start": 61.7656,
+     "end": 61.9056
+    },
+    {
+     "text": "two",
+     "start": 61.9056,
+     "end": 62.1656
+    },
+    {
+     "text": "threads",
+     "start": 62.1656,
+     "end": 62.5756
+    }
+   ]
+  },
+  {
+   "start": 62.5756,
+   "end": 63.6456,
+   "text": "lock together inside",
+   "words": [
+    {
+     "text": "lock",
+     "start": 62.5756,
+     "end": 62.8256
+    },
+    {
+     "text": "together",
+     "start": 62.8256,
+     "end": 63.2856
+    },
+    {
+     "text": "inside",
+     "start": 63.2856,
+     "end": 63.6456
+    }
+   ]
+  },
+  {
+   "start": 63.6456,
+   "end": 64.5156,
+   "text": "the fabric,",
+   "words": [
+    {
+     "text": "the",
+     "start": 63.6456,
+     "end": 63.7156
+    },
+    {
+     "text": "fabric,",
+     "start": 63.7156,
+     "end": 64.2356
+    }
+   ]
+  },
+  {
+   "start": 64.5156,
+   "end": 66.0556,
+   "text": "forming one stitch.",
+   "words": [
+    {
+     "text": "forming",
+     "start": 64.5756,
+     "end": 65.0156
+    },
+    {
+     "text": "one",
+     "start": 65.0156,
+     "end": 65.2256
+    },
+    {
+     "text": "stitch.",
+     "start": 65.2256,
+     "end": 65.7556
+    }
+   ]
+  },
+  {
+   "start": 66.3719,
+   "end": 66.9719,
+   "text": "But how does",
+   "words": [
+    {
+     "text": "But",
+     "start": 66.3719,
+     "end": 66.5719
+    },
+    {
+     "text": "how",
+     "start": 66.5719,
+     "end": 66.8219
+    },
+    {
+     "text": "does",
+     "start": 66.8219,
+     "end": 66.9719
+    }
+   ]
+  },
+  {
+   "start": 66.9719,
+   "end": 67.6919,
+   "text": "the machine keep",
+   "words": [
+    {
+     "text": "the",
+     "start": 66.9719,
+     "end": 67.0419
+    },
+    {
+     "text": "machine",
+     "start": 67.0419,
+     "end": 67.4719
+    },
+    {
+     "text": "keep",
+     "start": 67.4719,
+     "end": 67.6919
+    }
+   ]
+  },
+  {
+   "start": 67.6919,
+   "end": 68.1419,
+   "text": "sewing in",
+   "words": [
+    {
+     "text": "sewing",
+     "start": 67.6919,
+     "end": 68.0419
+    },
+    {
+     "text": "in",
+     "start": 68.0419,
+     "end": 68.1419
+    }
+   ]
+  },
+  {
+   "start": 68.1419,
+   "end": 69.2219,
+   "text": "a straight line?",
+   "words": [
+    {
+     "text": "a",
+     "start": 68.1419,
+     "end": 68.1719
+    },
+    {
+     "text": "straight",
+     "start": 68.1719,
+     "end": 68.5119
+    },
+    {
+     "text": "line?",
+     "start": 68.5119,
+     "end": 68.9719
+    }
+   ]
+  },
+  {
+   "start": 69.2219,
+   "end": 70.2619,
+   "text": "Look underneath!",
+   "words": [
+    {
+     "text": "Look",
+     "start": 69.2819,
+     "end": 69.4519
+    },
+    {
+     "text": "underneath!",
+     "start": 69.4519,
+     "end": 70.0719
+    }
+   ]
+  },
+  {
+   "start": 70.2619,
+   "end": 71.5819,
+   "text": "Tiny toothed bars",
+   "words": [
+    {
+     "text": "Tiny",
+     "start": 70.3219,
+     "end": 70.7619
+    },
+    {
+     "text": "toothed",
+     "start": 70.7619,
+     "end": 71.1519
+    },
+    {
+     "text": "bars",
+     "start": 71.1519,
+     "end": 71.5819
+    }
+   ]
+  },
+  {
+   "start": 71.5819,
+   "end": 72.5519,
+   "text": "called feed dogs",
+   "words": [
+    {
+     "text": "called",
+     "start": 71.5819,
+     "end": 71.8619
+    },
+    {
+     "text": "feed",
+     "start": 71.8619,
+     "end": 72.2119
+    },
+    {
+     "text": "dogs",
+     "start": 72.2119,
+     "end": 72.5519
+    }
+   ]
+  },
+  {
+   "start": 72.5519,
+   "end": 73.1519,
+   "text": "rise through",
+   "words": [
+    {
+     "text": "rise",
+     "start": 72.5519,
+     "end": 72.9519
+    },
+    {
+     "text": "through",
+     "start": 72.9519,
+     "end": 73.1519
+    }
+   ]
+  },
+  {
+   "start": 73.1519,
+   "end": 74.3019,
+   "text": "the needle plate,",
+   "words": [
+    {
+     "text": "the",
+     "start": 73.1519,
+     "end": 73.2219
+    },
+    {
+     "text": "needle",
+     "start": 73.2219,
+     "end": 73.5019
+    },
+    {
+     "text": "plate,",
+     "start": 73.5019,
+     "end": 73.9219
+    }
+   ]
+  },
+  {
+   "start": 74.3019,
+   "end": 75.5619,
+   "text": "grip the fabric,",
+   "words": [
+    {
+     "text": "grip",
+     "start": 74.3619,
+     "end": 74.5719
+    },
+    {
+     "text": "the",
+     "start": 74.5719,
+     "end": 74.6819
+    },
+    {
+     "text": "fabric,",
+     "start": 74.6819,
+     "end": 75.2719
+    }
+   ]
+  },
+  {
+   "start": 75.5619,
+   "end": 76.1419,
+   "text": "and move it",
+   "words": [
+    {
+     "text": "and",
+     "start": 75.6219,
+     "end": 75.8119
+    },
+    {
+     "text": "move",
+     "start": 75.8119,
+     "end": 76.0419
+    },
+    {
+     "text": "it",
+     "start": 76.0419,
+     "end": 76.1419
+    }
+   ]
+  },
+  {
+   "start": 76.1419,
+   "end": 76.7819,
+   "text": "forward by",
+   "words": [
+    {
+     "text": "forward",
+     "start": 76.1419,
+     "end": 76.5919
+    },
+    {
+     "text": "by",
+     "start": 76.5919,
+     "end": 76.7819
+    }
+   ]
+  },
+  {
+   "start": 76.7819,
+   "end": 78.0619,
+   "text": "a controlled distance",
+   "words": [
+    {
+     "text": "a",
+     "start": 76.7819,
+     "end": 76.8219
+    },
+    {
+     "text": "controlled",
+     "start": 76.8219,
+     "end": 77.3519
+    },
+    {
+     "text": "distance",
+     "start": 77.3519,
+     "end": 77.9819
+    }
+   ]
+  },
+  {
+   "start": 78.0619,
+   "end": 78.7119,
+   "text": "while the needle",
+   "words": [
+    {
+     "text": "while",
+     "start": 78.1219,
+     "end": 78.3119
+    },
+    {
+     "text": "the",
+     "start": 78.3119,
+     "end": 78.3819
+    },
+    {
+     "text": "needle",
+     "start": 78.3819,
+     "end": 78.7119
+    }
+   ]
+  },
+  {
+   "start": 78.7119,
+   "end": 79.0119,
+   "text": "is out",
+   "words": [
+    {
+     "text": "is",
+     "start": 78.7119,
+     "end": 78.8219
+    },
+    {
+     "text": "out",
+     "start": 78.8219,
+     "end": 79.0119
+    }
+   ]
+  },
+  {
+   "start": 79.0119,
+   "end": 79.7319,
+   "text": "of the way.",
+   "words": [
+    {
+     "text": "of",
+     "start": 79.0119,
+     "end": 79.0719
+    },
+    {
+     "text": "the",
+     "start": 79.0719,
+     "end": 79.1319
+    },
+    {
+     "text": "way.",
+     "start": 79.1319,
+     "end": 79.5719
+    }
+   ]
+  },
+  {
+   "start": 79.7319,
+   "end": 80.4819,
+   "text": "The presser foot",
+   "words": [
+    {
+     "text": "The",
+     "start": 79.7919,
+     "end": 79.9019
+    },
+    {
+     "text": "presser",
+     "start": 79.9019,
+     "end": 80.2419
+    },
+    {
+     "text": "foot",
+     "start": 80.2419,
+     "end": 80.4819
+    }
+   ]
+  },
+  {
+   "start": 80.4819,
+   "end": 81.2719,
+   "text": "holds the fabric",
+   "words": [
+    {
+     "text": "holds",
+     "start": 80.4819,
+     "end": 80.8019
+    },
+    {
+     "text": "the",
+     "start": 80.8019,
+     "end": 80.8919
+    },
+    {
+     "text": "fabric",
+     "start": 80.8919,
+     "end": 81.2719
+    }
+   ]
+  },
+  {
+   "start": 81.2719,
+   "end": 82.0819,
+   "text": "down, and",
+   "words": [
+    {
+     "text": "down,",
+     "start": 81.2719,
+     "end": 81.6419
+    },
+    {
+     "text": "and",
+     "start": 81.9619,
+     "end": 82.0819
+    }
+   ]
+  },
+  {
+   "start": 82.0819,
+   "end": 83.5119,
+   "text": "the cycle repeats:",
+   "words": [
+    {
+     "text": "the",
+     "start": 82.0819,
+     "end": 82.1419
+    },
+    {
+     "text": "cycle",
+     "start": 82.1419,
+     "end": 82.5519
+    },
+    {
+     "text": "repeats:",
+     "start": 82.5519,
+     "end": 83.2319
+    }
+   ]
+  },
+  {
+   "start": 83.5119,
+   "end": 84.5019,
+   "text": "needle down,",
+   "words": [
+    {
+     "text": "needle",
+     "start": 83.5719,
+     "end": 83.8619
+    },
+    {
+     "text": "down,",
+     "start": 83.8619,
+     "end": 84.2719
+    }
+   ]
+  },
+  {
+   "start": 84.5019,
+   "end": 85.4219,
+   "text": "loop caught,",
+   "words": [
+    {
+     "text": "loop",
+     "start": 84.5619,
+     "end": 84.8019
+    },
+    {
+     "text": "caught,",
+     "start": 84.8019,
+     "end": 85.2619
+    }
+   ]
+  },
+  {
+   "start": 85.4219,
+   "end": 86.6219,
+   "text": "threads tightened,",
+   "words": [
+    {
+     "text": "threads",
+     "start": 85.4819,
+     "end": 85.8419
+    },
+    {
+     "text": "tightened,",
+     "start": 85.8419,
+     "end": 86.3919
+    }
+   ]
+  },
+  {
+   "start": 86.6219,
+   "end": 87.8519,
+   "text": "fabric moved.",
+   "words": [
+    {
+     "text": "fabric",
+     "start": 86.6819,
+     "end": 87.0919
+    },
+    {
+     "text": "moved.",
+     "start": 87.0919,
+     "end": 87.5519
+    }
+   ]
+  },
+  {
+   "start": 88.2843,
+   "end": 88.7343,
+   "text": "And just",
+   "words": [
+    {
+     "text": "And",
+     "start": 88.3443,
+     "end": 88.5043
+    },
+    {
+     "text": "just",
+     "start": 88.5043,
+     "end": 88.7343
+    }
+   ]
+  },
+  {
+   "start": 88.7343,
+   "end": 89.5643,
+   "text": "like that,",
+   "words": [
+    {
+     "text": "like",
+     "start": 88.7343,
+     "end": 88.9643
+    },
+    {
+     "text": "that,",
+     "start": 88.9643,
+     "end": 89.3043
+    }
+   ]
+  },
+  {
+   "start": 89.5643,
+   "end": 90.1143,
+   "text": "a line of",
+   "words": [
+    {
+     "text": "a",
+     "start": 89.6243,
+     "end": 89.7143
+    },
+    {
+     "text": "line",
+     "start": 89.7143,
+     "end": 90.0243
+    },
+    {
+     "text": "of",
+     "start": 90.0243,
+     "end": 90.1143
+    }
+   ]
+  },
+  {
+   "start": 90.1143,
+   "end": 91.3543,
+   "text": "tiny stitches becomes",
+   "words": [
+    {
+     "text": "tiny",
+     "start": 90.1143,
+     "end": 90.4643
+    },
+    {
+     "text": "stitches",
+     "start": 90.4643,
+     "end": 90.9643
+    },
+    {
+     "text": "becomes",
+     "start": 90.9643,
+     "end": 91.3543
+    }
+   ]
+  },
+  {
+   "start": 91.3543,
+   "end": 92.6643,
+   "text": "a strong seam!",
+   "words": [
+    {
+     "text": "a",
+     "start": 91.3543,
+     "end": 91.3843
+    },
+    {
+     "text": "strong",
+     "start": 91.3843,
+     "end": 91.7943
+    },
+    {
+     "text": "seam!",
+     "start": 91.7943,
+     "end": 92.3243
+    }
+   ]
+  },
+  {
+   "start": 92.6643,
+   "end": 93.2343,
+   "text": "So the next",
+   "words": [
+    {
+     "text": "So",
+     "start": 92.7243,
+     "end": 92.9043
+    },
+    {
+     "text": "the",
+     "start": 92.9043,
+     "end": 92.9943
+    },
+    {
+     "text": "next",
+     "start": 92.9943,
+     "end": 93.2343
+    }
+   ]
+  },
+  {
+   "start": 93.2343,
+   "end": 93.7943,
+   "text": "time you hear",
+   "words": [
+    {
+     "text": "time",
+     "start": 93.2343,
+     "end": 93.4643
+    },
+    {
+     "text": "you",
+     "start": 93.4643,
+     "end": 93.5943
+    },
+    {
+     "text": "hear",
+     "start": 93.5943,
+     "end": 93.7943
+    }
+   ]
+  },
+  {
+   "start": 93.7943,
+   "end": 94.5543,
+   "text": "a sewing machine",
+   "words": [
+    {
+     "text": "a",
+     "start": 93.7943,
+     "end": 93.8243
+    },
+    {
+     "text": "sewing",
+     "start": 93.8243,
+     "end": 94.1943
+    },
+    {
+     "text": "machine",
+     "start": 94.1943,
+     "end": 94.5543
+    }
+   ]
+  },
+  {
+   "start": 94.5543,
+   "end": 95.4943,
+   "text": "rattling away,",
+   "words": [
+    {
+     "text": "rattling",
+     "start": 94.5543,
+     "end": 94.9143
+    },
+    {
+     "text": "away,",
+     "start": 94.9143,
+     "end": 95.3343
+    }
+   ]
+  },
+  {
+   "start": 95.4943,
+   "end": 96.6243,
+   "text": "remember: there's",
+   "words": [
+    {
+     "text": "remember:",
+     "start": 95.5543,
+     "end": 96.1343
+    },
+    {
+     "text": "there's",
+     "start": 96.4543,
+     "end": 96.6243
+    }
+   ]
+  },
+  {
+   "start": 96.6243,
+   "end": 97.4343,
+   "text": "a miniature dance",
+   "words": [
+    {
+     "text": "a",
+     "start": 96.6243,
+     "end": 96.6643
+    },
+    {
+     "text": "miniature",
+     "start": 96.6643,
+     "end": 97.0543
+    },
+    {
+     "text": "dance",
+     "start": 97.0543,
+     "end": 97.4343
+    }
+   ]
+  },
+  {
+   "start": 97.4343,
+   "end": 98.4343,
+   "text": "happening above and",
+   "words": [
+    {
+     "text": "happening",
+     "start": 97.4343,
+     "end": 97.8143
+    },
+    {
+     "text": "above",
+     "start": 97.8143,
+     "end": 98.2343
+    },
+    {
+     "text": "and",
+     "start": 98.2343,
+     "end": 98.4343
+    }
+   ]
+  },
+  {
+   "start": 98.4343,
+   "end": 99.7043,
+   "text": "below the fabric.",
+   "words": [
+    {
+     "text": "below",
+     "start": 98.4343,
+     "end": 98.7943
+    },
+    {
+     "text": "the",
+     "start": 98.7943,
+     "end": 98.8743
+    },
+    {
+     "text": "fabric.",
+     "start": 98.8743,
+     "end": 99.3943
+    }
+   ]
+  },
+  {
+   "start": 99.7043,
+   "end": 102.6243,
+   "text": "This is AnimationJsx!",
+   "words": [
+    {
+     "text": "This",
+     "start": 99.7643,
+     "end": 100.0743
+    },
+    {
+     "text": "is",
+     "start": 100.0743,
+     "end": 100.2943
+    },
+    {
+     "text": "AnimationJsx!",
+     "start": 100.2943,
+     "end": 102.3243
+    }
+   ]
+  }
+ ],
+ "captionTiming": "2\u20133 word cues, per-word times from PocketSphinx forced alignment (audio/words.json)",
+ "voiceoverSha256": "2ee89232e07f352606452641dbcd0a964a2c77e10b3c22a2897d26408ab533b6"
+}

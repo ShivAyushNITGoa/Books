@@ -1,0 +1,38 @@
+[
+ {
+  "index": 1,
+  "chapter": "hook",
+  "file": "01.flac",
+  "text": "This machine can stitch two pieces of fabric together... without tying a single knot by hand! A needle goes down, comes back up, and somehow two threads lock together inside the cloth. So what's happening underneath that tiny metal plate? Let's open up a sewing machine and follow one stitch!"
+ },
+ {
+  "index": 2,
+  "chapter": "threads",
+  "file": "02.flac",
+  "text": "First, the upper thread comes from a spool on top. It passes through guides, tension discs and a moving take-up lever, before reaching the needle. Under the fabric, a second thread waits on a tiny spool called the bobbin."
+ },
+ {
+  "index": 3,
+  "chapter": "needle",
+  "file": "03.flac",
+  "text": "Now the motor turns the machine's main shaft. Linkages convert that rotation into the needle's rapid up-and-down motion. The needle pushes the upper thread through the fabric. As it begins to rise, it leaves a small loop of thread underneath."
+ },
+ {
+  "index": 4,
+  "chapter": "hookloop",
+  "file": "04.flac",
+  "text": "And here's the clever part! A rotating hook catches that loop and carries it around the bobbin case, bringing the upper thread around the lower bobbin thread. Then the take-up lever pulls the upper thread tight. The two threads lock together inside the fabric, forming one stitch."
+ },
+ {
+  "index": 5,
+  "chapter": "feed",
+  "file": "05.flac",
+  "text": "But how does the machine keep sewing in a straight line? Look underneath! Tiny toothed bars called feed dogs rise through the needle plate, grip the fabric, and move it forward by a controlled distance while the needle is out of the way. The presser foot holds the fabric down, and the cycle repeats: needle down, loop caught, threads tightened, fabric moved."
+ },
+ {
+  "index": 6,
+  "chapter": "payoff",
+  "file": "06.flac",
+  "text": "And just like that, a line of tiny stitches becomes a strong seam! So the next time you hear a sewing machine rattling away, remember: there's a miniature dance happening above and below the fabric. This is Animation J S X!"
+ }
+]

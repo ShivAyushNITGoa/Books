@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How does a sewing machine stitch two pieces of fabric together without tying a knot? A playful vertical 3D explainer: the thread path, the needle bar, the loop, the rotary hook and bobbin, the take-up lever and the feed dogs, in one continuous real-scale journey.">
+  <title>How a Sewing Machine Works · AnimationJsx</title>
+  <style>
+    @font-face { font-family: Caption; src: url('../alexandria/assets/Caption-Heavy.ttf'); font-display: block; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141a24; color: #eef2f7; font: 14px system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+    /* Fit the 9:16 frame AND the controls inside the viewport (preview panes are often short). */
+    main { width: min(100%, 430px, calc((100vh - 128px) * 9 / 16)); width: min(100%, 430px, calc((100dvh - 128px) * 9 / 16)); position: relative; }
+    #status { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 9 / 16; display: grid; place-items: center; text-align: center; padding: 24px; background: #141a24; color: #ffd25a; font: 600 16px system-ui, sans-serif; white-space: pre-wrap; }
+    #status[hidden] { display: none; }
+    small { font-size: 11px; }
+    canvas { display: block; width: 100%; height: auto; }
+    nav { display: flex; gap: 9px; align-items: center; padding: 12px; background: #222c3a; }
+    button { background: #2f5d8a; color: white; border: 1px solid #7fb0de; padding: 8px; border-radius: 6px; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffd25a; }
+    input { flex: 1; min-width: 40px; accent-color: #ff5a4a; }
+    .review { display: flex; gap: 12px; padding: 10px 12px; background: #1b2330; }
+    .review label { display: grid; gap: 5px; flex: 1; color: #c6d2e0; font-size: 11px; }
+    select { min-width: 0; width: 100%; color: #eef2f7; background: #141a24; border: 1px solid #3c4c62; border-radius: 5px; padding: 7px 5px; }
+    small { display: block; padding: 10px; color: #c6d2e0; line-height: 1.5; }
+    @media (max-height: 820px) { small { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="status" role="status">Loading film…</div>
+    <canvas id="film" aria-label="One continuous camera journey into a sewing machine on a sewing table: the needle stitching, an x-ray of the lockstitch, the casing flying off, the red upper thread from spool to needle eye, the blue bobbin thread, the motor and main shaft driving the needle, the loop, the rotary hook carrying it around the bobbin case, the take-up lever pulling the stitch tight, feed dogs walking the fabric, and the AnimationJsx logo"></canvas>
+    <nav aria-label="Film playback controls">
+      <button id="play" type="button">Play</button>
+      <input id="seek" aria-label="Film timeline" type="range" min="0" max="95.19" step="0.01" value="0">
+      <button id="cc" type="button" aria-label="Toggle English captions">CC</button>
+      <span id="clock">0:00</span>
+    </nav>
+    <div class="review" aria-label="Preview review controls">
+      <label>Jump to beat <select id="shot"></select></label>
+      <label>Preview quality
+        <select id="quality"><option value="360">360 × 640 (fast)</option><option value="540">540 × 960</option><option value="720">720 × 1280</option><option value="1080">1080 × 1920</option></select>
+      </label>
+    </div>
+    <small>Live, unrendered preview. Voice-28 + sound design (delivery/mix.flac) played at 1.1x, pitch preserved. Everything is code: sewing corner, real-scale machine, both threads, camera, captions. Threads are drawn thicker than real so they read on a phone.</small>
+    <audio id="vo" src="delivery/mix.flac" preload="auto"></audio>
+  </main>
+  <script type="module" src="film.js"></script>
+</body>
+</html>
