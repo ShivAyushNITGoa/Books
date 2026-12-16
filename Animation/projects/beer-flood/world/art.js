@@ -401,3 +401,207 @@ export function blobTex() {
     ctx.fillRect(0, 0, w, h);
   }, { srgb: false });
 }
+
+// ---------- pass-2 insert-shot textures ----------
+
+/** Wall bill / poster (street dressing + damage scenes). */
+export function posterTex(title, sub = '', { bg = '#d8c9a3', fg = '#3a2c1c' } = {}) {
+  return canvasTex(256, 340, (ctx, w, h) => {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.font = '700 40px Georgia, serif';
+    const words = title.split(' ');
+    let y = 78;
+    for (const word of words) {
+      ctx.fillText(word, w / 2, y);
+      y += 46;
+    }
+    if (sub) {
+      ctx.font = 'italic 22px Georgia, serif';
+      ctx.fillText(sub, w / 2, y + 18);
+    }
+    ctx.fillRect(40, h - 66, w - 80, 4);
+    ctx.font = '16px Georgia, serif';
+    ctx.fillText('BY AUTHORITY', w / 2, h - 36);
+  });
+}
+
+/** Hanging calendar page for the 1814 insert. */
+export function yearTex() {
+  return canvasTex(320, 400, (ctx, w, h) => {
+    ctx.fillStyle = '#efe6d2';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#8a2f26';
+    ctx.fillRect(0, 0, w, 84);
+    ctx.fillStyle = '#f7efe0';
+    ctx.font = '700 44px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('LONDON', w / 2, 58);
+    ctx.fillStyle = '#1c1a16';
+    ctx.font = '900 128px Georgia, serif';
+    ctx.fillText('1814', w / 2, 240);
+    ctx.font = 'italic 26px Georgia, serif';
+    ctx.fillText('DECEMBER', w / 2, 300);
+    // torn corner + rings
+    ctx.fillStyle = '#d9cbae';
+    ctx.beginPath();
+    ctx.moveTo(w, h); ctx.lineTo(w - 60, h); ctx.lineTo(w, h - 60);
+    ctx.fill();
+    ctx.fillStyle = '#555';
+    for (const x of [w * 0.25, w * 0.5, w * 0.75]) {
+      ctx.beginPath(); ctx.arc(x, 14, 9, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+}
+
+/** Pub hanging sign for the callback insert. */
+export function pubSignTex() {
+  return canvasTex(384, 300, (ctx, w, h) => {
+    ctx.fillStyle = '#14304d';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#f2b138';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+    ctx.fillStyle = '#f7efe0';
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 46px Georgia, serif';
+    ctx.fillText('The Drowned', w / 2, 96);
+    ctx.fillText('Rat', w / 2, 152);
+    // beer mug icon
+    ctx.fillStyle = '#f2b138';
+    ctx.fillRect(w / 2 - 34, 186, 56, 62);
+    ctx.strokeStyle = '#f7efe0';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(w / 2 - 34, 186, 56, 62);
+    ctx.beginPath();
+    ctx.arc(w / 2 + 30, 214, 18, -Math.PI / 2, Math.PI / 2);
+    ctx.stroke();
+    ctx.fillStyle = '#f7efe0';
+    ctx.font = '20px Georgia, serif';
+    ctx.fillText('EST. 1780', w / 2, 276);
+  });
+}
+
+/** Memorial plaque (plaque insert — respectful stone). */
+export function plaqueTex() {
+  return canvasTex(420, 320, (ctx, w, h) => {
+    ctx.fillStyle = '#9a917f';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#87806f';
+    ctx.fillRect(14, 14, w - 28, h - 28);
+    ctx.strokeStyle = '#5d574a';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(26, 26, w - 52, h - 52);
+    ctx.fillStyle = '#3f3a30';
+    ctx.textAlign = 'center';
+    ctx.font = '700 54px Georgia, serif';
+    ctx.fillText('1814', w / 2, 108);
+    ctx.font = 'italic 26px Georgia, serif';
+    ctx.fillText('THE LONDON', w / 2, 160);
+    ctx.fillText('BEER FLOOD', w / 2, 196);
+    ctx.font = '20px Georgia, serif';
+    ctx.fillText('IN MEMORY OF THOSE LOST', w / 2, 250);
+  });
+}
+
+/** Engraved map of Great Britain for the legacy insert. */
+export function mapTex() {
+  return canvasTex(440, 560, (ctx, w, h) => {
+    ctx.fillStyle = '#e6d9b8';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#6b5b3e';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+    // crude GB silhouette
+    ctx.fillStyle = '#b7a57c';
+    ctx.strokeStyle = '#4a3f2a';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(232, 60);
+    ctx.bezierCurveTo(268, 88, 258, 130, 276, 158);
+    ctx.bezierCurveTo(300, 190, 292, 226, 274, 252);
+    ctx.bezierCurveTo(300, 290, 318, 340, 300, 396);
+    ctx.bezierCurveTo(284, 448, 244, 470, 206, 456);
+    ctx.bezierCurveTo(176, 446, 168, 412, 150, 392);
+    ctx.bezierCurveTo(128, 366, 136, 330, 152, 308);
+    ctx.bezierCurveTo(132, 286, 140, 252, 158, 236);
+    ctx.bezierCurveTo(140, 210, 150, 176, 172, 164);
+    ctx.bezierCurveTo(190, 148, 196, 116, 210, 92);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // London pin + ring
+    const lx = 252, ly = 372;
+    ctx.fillStyle = '#8a2f26';
+    ctx.beginPath(); ctx.arc(lx, ly, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#8a2f26';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(lx, ly, 22, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#3f3a30';
+    ctx.font = '700 26px Georgia, serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('LONDON', lx + 30, ly + 8);
+    ctx.font = 'italic 22px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('GREAT BRITAIN', w / 2, h - 44);
+  });
+}
+
+/** VAT pressure gauge dial (vatGauge insert). */
+export function gaugeTex() {
+  return canvasTex(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#2b2b2e';
+    ctx.beginPath(); ctx.arc(w / 2, h / 2, 124, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e8e0cf';
+    ctx.beginPath(); ctx.arc(w / 2, h / 2, 106, 0, Math.PI * 2); ctx.fill();
+    // ticks
+    ctx.strokeStyle = '#1c1a16';
+    for (let i = 0; i <= 10; i++) {
+      const a = Math.PI * (0.75 + i * 0.15);
+      ctx.lineWidth = i % 5 === 0 ? 7 : 3;
+      const r0 = i % 5 === 0 ? 74 : 84;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 + Math.cos(a) * r0, h / 2 + Math.sin(a) * r0);
+      ctx.lineTo(w / 2 + Math.cos(a) * 98, h / 2 + Math.sin(a) * 98);
+      ctx.stroke();
+    }
+    // red zone
+    ctx.strokeStyle = '#8a2f26';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, 92, Math.PI * 1.62, Math.PI * 1.75);
+    ctx.stroke();
+    ctx.fillStyle = '#1c1a16';
+    ctx.font = '700 30px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('PSI', w / 2, h / 2 + 62);
+  });
+}
+
+/** Soft radial sprite for smoke / glow / spray. */
+export function radialTex(inner = 'rgba(255,255,255,0.9)', outer = 'rgba(255,255,255,0)') {
+  return canvasTex(128, 128, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+    g.addColorStop(0, inner);
+    g.addColorStop(1, outer);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  });
+}
+
+/** Striped market awning. */
+export function awningTex() {
+  return canvasTex(256, 128, (ctx, w, h) => {
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 ? '#b5432f' : '#efe0c4';
+      ctx.fillRect((i * w) / 8, 0, w / 8 + 1, h);
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.fillRect(0, h - 18, w, 18);
+  });
+}

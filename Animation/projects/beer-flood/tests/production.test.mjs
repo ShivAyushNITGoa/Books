@@ -22,7 +22,7 @@ test('timing contract: frames, VO + tail, scenes, wipes', () => {
   assert.ok(Math.abs(VO_SECONDS + TAIL - DURATION) < 0.02, 'VO + tail = duration');
   assert.ok(Math.abs(FRAMES - DURATION * FPS) <= 1, 'frames @30');
   assert.equal(SCENE_STARTS.length, SCENE_NAMES.length, 'scene names match starts');
-  assert.ok(SCENE_STARTS.length >= 20, `fast-paced scene count (${SCENE_STARTS.length})`);
+  assert.ok(SCENE_STARTS.length >= 40, `fast-paced scene count (${SCENE_STARTS.length})`);
   let prev = -1;
   for (const s of SCENE_STARTS) {
     assert.ok(s > prev, 'scene starts monotonic');
@@ -72,7 +72,7 @@ test('camera frames ALL content — nothing cropped at any time', () => {
     const a = auditCamera(t);
     assert.ok(a.ok, `crop at t=${t.toFixed(2)} scene=${a.scene} inside=${a.inside}/${a.probes} missing=${a.missing}`);
   }
-  assert.ok(PROBES.length >= 30, `content probes cover the build (${PROBES.length})`);
+  assert.ok(PROBES.length >= 60, `content probes cover the build (${PROBES.length})`);
   assert.ok(Math.abs(CAM.aspect - 1440 / 2560) < 1e-9, 'portrait aspect');
 });
 
@@ -114,7 +114,7 @@ test('narration: VO sha/speed, captions 2-3 words, word-aligned to script', () =
 });
 
 test('pops: inside delivery, short comic text, sane positions', () => {
-  assert.ok(shots.POPS.length >= 6, 'enough comic beats');
+  assert.ok(shots.POPS.length >= 10, 'enough comic beats');
   for (const p of shots.POPS) {
     assert.ok(p.t > 0 && p.t < DURATION - 1, `pop time ${p.t} ${p.text}`);
     assert.ok(typeof p.text === 'string' && p.text.length <= 24, `pop text short: ${p.text}`);

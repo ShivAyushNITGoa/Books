@@ -41,8 +41,11 @@ for f in files:
     stats.append({'t': t, 'mean': round(mean, 1), 'band': goldish + creamish})
 
 # 1) caption band has ink on VO frames (skip wipe moments and end card)
-WIPES = [3.0, 5.9, 8.5, 12.75, 16.76, 21.13, 24.48, 26.98, 29.68, 31.64, 36.05,
-         39.5, 44.3, 49.13, 56.05, 59.62, 65.37, 70.62, 74.29, 78.14, 84.0]
+WIPES = [1.7, 3.01, 4.55, 5.88, 7.3, 8.47, 10.6, 12.75, 15.07, 16.76,
+         18.85, 21.13, 22.9, 24.48, 26.98, 28.5, 30.2, 31.64, 34.25, 36.05,
+         37.7, 39.5, 41.6, 44.3, 47.14, 49.13, 52.0, 54.03, 56.05, 57.87,
+         59.62, 61.93, 63.6, 65.37, 67.5, 70.62, 71.9, 74.29, 76.4, 78.14,
+         80.3, 82.12, 84.0, 85.4]
 VO_FRAMES = [t for t in frames if t < 86.66 and not any(abs(t - w) < 0.3 for w in WIPES)]
 missing = [t for t in VO_FRAMES if frames[t]['band_gold'] + frames[t]['band_cream'] < 60]
 if missing:
@@ -65,7 +68,7 @@ for w in [12.75, 31.64, 59.62, 74.29]:
         problems.append(f'wipe t={key}: flat share {top:.2f} < 0.35')
 
 # 3) headline frames: the newspaper (white paper + ink) is in frame
-reveal_keys = sorted(t for t in frames if 71.5 <= t < 74.2)
+reveal_keys = sorted(t for t in frames if 72.3 <= t < 74.2)
 if len(reveal_keys) < 2:
     problems.append('missing headline frames')
 for key in reveal_keys:
@@ -88,7 +91,7 @@ ec = [t for t in frames if t >= 86.7]
 if not ec:
     problems.append('missing end-card frame')
 else:
-    im = frames[min(ec)]['im']
+    im = frames[max(ec)]['im']
     title = im.crop((0, int(2560*0.12), 1440, int(2560*0.28))).resize((240, 60))
     gold_title = sum(1 for r, g, b in title.getdata() if r > 190 and 130 < g < 220 and b < 120)
     if gold_title < 200:

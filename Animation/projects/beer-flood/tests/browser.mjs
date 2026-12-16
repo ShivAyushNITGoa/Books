@@ -29,18 +29,22 @@ try {
 
   // scene visibility contract (progressive build + logo)
   const visChecks = [
-    { t: 2.0, expect: { _street: true, _dream: false, _brewery: false, _wave: true, _party: false } },
+    { t: 1.0, expect: { _street: true, _walkers: true, _dream: false, _brewery: false } },
+    { t: 2.0, expect: { _street: true, _wave: true, _party: false } },
     { t: 7.0, expect: { _street: false, _dream: true, _wave: false } },
     { t: 18.0, expect: { _brewery: true, _street: false, _news: false } },
     { t: 27.5, expect: { _brewery: true, _heroHoop: true } },
     { t: 33.0, expect: { _staves: true, _brewWave: true, _heroHoop: false } },
+    { t: 43.0, expect: { _street: true, _flood: true, _float: true } },
     { t: 45.0, expect: { _street: true, _flood: true, _wave: true, _brewery: false } },
-    { t: 57.0, expect: { _party: true, _damage: false } },
-    { t: 62.0, expect: { _damage: true, _party: false, _cart: false } },
-    { t: 67.0, expect: { _damage: true, _cart: true } },
+    { t: 57.0, expect: { _party: true, _damage: false, _hat: false } },
+    { t: 58.5, expect: { _party: true, _hat: true } },
+    { t: 62.0, expect: { _damage: true, _party: false, _cart: false, _candles: true } },
+    { t: 67.0, expect: { _damage: true, _cart: true, _candles: false } },
+    { t: 71.0, expect: { _news: true, _press: true, _street: false } },
     { t: 72.0, expect: { _news: true, _street: false, _strange: false } },
     { t: 76.0, expect: { _strange: true, _news: false } },
-    { t: 85.0, expect: { _street: true, _flood: false, _wave: true } },
+    { t: 85.0, expect: { _street: true, _flood: false, _wave: false } },
   ];
   out.vis = [];
   for (const c of visChecks) {
@@ -126,7 +130,7 @@ try {
   out.captionIssues = capIssues;
 
   out.popProbe = await page.evaluate(() => {
-    window.setT(28.7 + 0.3); // SNAP! at 28.7
+    window.setT(29.0 + 0.3); // SNAP! at 29.0 (word: broke)
     const p = window.__overlay.debugPop();
     window.setT(85.7 + 0.3);
     const p2 = window.__overlay.debugPop();

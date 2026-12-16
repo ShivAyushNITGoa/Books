@@ -91,3 +91,76 @@ stateAt, 41 PROBES, `auditCamera` — every probe inside |ndc| ≤ 0.96 at all t
   "strange brown wave" line; keep.
 - Newspaper scales 0.5→0.82 (full masthead stays in frame); news key light is
   physical-units intensity 18 (three r155+ candela).
+
+---
+
+# Pass-2 — deep redesign (2026-11-25)
+
+User brief: *the beer flood is not looking good across the video — deeply
+redesign it; add more scenes and shots, faster pacing, more detail per
+scene/shot.*
+
+## Pacing: 45 scenes, word-driven cuts
+
+- Scene count **22 → 45** (avg ~1.9 s/scene, cuts land on narration
+  word boundaries from `narration.json`). `direction/timing.js` holds the
+  new `T` map (street 0 · doorman 1.7 · waveFar 3.01 · waveRush 4.55 ·
+  dream 5.88 · volcano 7.3 · nightmare 8.47 · year1814 10.6 · brewery 12.75 ·
+  brewSign 15.07 · vatHall 16.76 · vatGauge 18.85 · business 21.13 ·
+  ledger 22.9 · struck 24.48 · hoopClose 26.98 · snap 28.5 · leak 30.2 ·
+  burst 31.64 · smash 34.25 · chain 36.05 · cascade 37.7 · flood 39.5 ·
+  floodRush 41.6 · door 44.3 · tsunami 47.14 · hood 49.13 · damage 52.0 ·
+  surprise 54.03 · party 56.05 · notParty 57.87 · serious 59.62 ·
+  toll 61.93 · destruction 63.6 · crews 65.37 · mud 67.5 · press 70.62 ·
+  headline 71.9 · strange 74.29 · mapGB 76.4 · callback 78.14 ·
+  pubSign 80.3 · plaque 82.12 · teacup2 84.0 · seconds 85.4 · end 90.264).
+- `WIPES = SCENE_STARTS.slice(1, -1)` — every cut is a 0.36 s colour swipe.
+- 8 chapters unchanged in name; chapter anchors re-fit to the new map.
+- **14 pops** on word beats (`direction/shots.js`): A WAVE?! 3.1 · DREAM JOB!
+  6.0 · 1814! 10.75 · IMPORTANT BUSINESS! 21.9 · SIGN HERE! 23.2 · SNAP! 29.0 ·
+  SPLASH ZONE! 30.7 · BURST! 31.8 · CHAIN REACTION! 36.4 · TSUNAMI! 47.55 ·
+  UNBELIEVABLE! 56.6 · NOT A PARTY! 58.1 · FRONT PAGE! 72.2 ·
+  NOBODY ORDERED SECONDS! 85.7. None in the serious/toll/destruction runs.
+
+## Depth pass — new world detail (`world/art.js`, `world/world.js`)
+
+- New textures (26 exports): `posterTex`, `yearTex`, `pubSignTex`,
+  `plaqueTex`, `mapTex`, `gaugeTex`, `radialTex`, `awningTex`.
+- New set dressing/props: doorman + swinging pub sign, wave-far/wave-rush
+  geometry, year-1814 calendar flip, MEUX brew sign, vat hall + sight-glass
+  gauge (PSI needle + bubbles), ledger + stamp, hoop-close/snap hero rig
+  (snap at **28.95**), smash/cascade props, floodRush spray, tsunami crest,
+  resident faces (worried/sideEye), party hats (visible only in party scene),
+  bucket brigade, mud run, printing press (wheel + rollers + fly-papers),
+  LONDON CHRONICLE front page, engraved GB map + pin, DROWNED RAT pub sign,
+  1814 memorial plaque, teacup callback (raise at 84.0), seconds scene.
+- Ambient life animates every frame (pure f(t), scrub-safe): smoke, birds,
+  laundry, stall steam, lamp glow, candle flames (memorial only), walkers
+  (street scenes only), float debris (flood scenes only), gauge needle,
+  furnace flicker, pulley sway, clock hands, map pin, quill, press cycle.
+- `stateDump` keys: + walk, sig, cal, press, gauge; vis flags: + _walkers,
+  _press, _candles, _float, _hat (all unconditionally assigned per update).
+
+## Sound design pass-2 (`tools/build_sfx.py`, 67 events)
+
+- Hoop beat retimed to the word: tension 27.0 (1.95 s) → **metal snap 28.95**
+  → wood crack 29.0 → debris 29.3/29.6 → trickle 30.3.
+- New inserts: calendar flip 10.75 · sign creak 15.4 · gauge bubbles 19.2 ·
+  stamp 23.4 · rush splash 42.2 · umbrella pop 54.4 · bucket 68.2 ·
+  press clanks 70.8/71.5 · paper rustle 72.1 · headline ding 72.7 ·
+  map rustle 76.7 · pub-sign creak 80.6 · plaque tap 82.4.
+- Bed sections follow the new chapter anchors; sting 85.75, endcard 86.66.
+- Mix: duck + loudnorm (I=-14) → `delivery/mix.m4a` 90.86 s, 67 events.
+
+## Gates (pass-2)
+
+- `tests/production.test.mjs` → **6/6** (thresholds raised: scenes ≥40,
+  probes ≥60, pops ≥10).
+- `tests/browser.mjs` → **ok:true** (0 errors, 0 audit fails, 0 caption
+  issues, 0 scrub mismatches, 16/16 vis checks, bright min 0.16, blown max
+  0.006, 795 meshes / 406 textures). Scrub fix: walker position + press
+  wheel computed unconditionally so state never goes stale when hidden.
+- `tools/scan.mjs` → 98 frames; `tools/verify_scan.py` → **ok:true,
+  problems []** (verify WIPES synced to the real cut map; endcard check uses
+  the last frame so the fade-in doesn't read as missing gold).
+- Preview :3497 kept alive; render-policy still preview-only.

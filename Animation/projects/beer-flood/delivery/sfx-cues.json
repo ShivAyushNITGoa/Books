@@ -84,30 +84,30 @@
   {
    "t": 27.0,
    "kind": "metal-tension",
-   "gain": 0.9
+   "gain": 0.95
   },
   {
-   "t": 28.6,
+   "t": 28.95,
    "kind": "hoop-snap",
    "gain": 1.15
   },
   {
-   "t": 28.64,
+   "t": 29.0,
    "kind": "wood-crack",
    "gain": 1.2
   },
   {
-   "t": 28.9,
+   "t": 29.3,
    "kind": "debris",
    "gain": 0.7
   },
   {
-   "t": 29.15,
+   "t": 29.6,
    "kind": "debris",
    "gain": 0.55
   },
   {
-   "t": 29.7,
+   "t": 30.3,
    "kind": "small-leak",
    "gain": 0.6
   },
@@ -275,6 +275,76 @@
    "t": 86.85,
    "kind": "logo-boing",
    "gain": 0.7
+  },
+  {
+   "t": 10.75,
+   "kind": "calendar-flip",
+   "gain": 0.55
+  },
+  {
+   "t": 15.4,
+   "kind": "sign-creak",
+   "gain": 0.45
+  },
+  {
+   "t": 19.2,
+   "kind": "gauge-bubbles",
+   "gain": 0.5
+  },
+  {
+   "t": 23.4,
+   "kind": "stamp-thud",
+   "gain": 0.6
+  },
+  {
+   "t": 42.2,
+   "kind": "rush-splash",
+   "gain": 0.75
+  },
+  {
+   "t": 54.4,
+   "kind": "umbrella-pop",
+   "gain": 0.4
+  },
+  {
+   "t": 68.2,
+   "kind": "bucket-splash",
+   "gain": 0.5
+  },
+  {
+   "t": 70.8,
+   "kind": "press-clank",
+   "gain": 0.7
+  },
+  {
+   "t": 71.5,
+   "kind": "press-clank",
+   "gain": 0.6
+  },
+  {
+   "t": 72.1,
+   "kind": "paper-rustle",
+   "gain": 0.6
+  },
+  {
+   "t": 72.7,
+   "kind": "headline-ding-2",
+   "gain": 0.45
+  },
+  {
+   "t": 76.7,
+   "kind": "map-rustle",
+   "gain": 0.5
+  },
+  {
+   "t": 80.6,
+   "kind": "pub-sign-creak",
+   "gain": 0.5
+  },
+  {
+   "t": 82.4,
+   "kind": "plaque-tap",
+   "gain": 0.45
   }
  ]
 }

@@ -14,14 +14,34 @@ const lerp = (a, b, u) => a + (b - a) * u;
 
 // scene indices (must match direction/timing.js SCENE_NAMES order)
 const S = {
-  street: 0, wave: 1, dream: 2, nightmare: 3, brewery: 4, vats: 5,
-  business: 6, struck: 7, hoop: 8, leak: 9, burst: 10, chain: 11,
-  flood: 12, door: 13, hood: 14, party: 15, serious: 16, aftermath: 17,
-  headline: 18, strange: 19, callback: 20, seconds: 21,
+  street: 0, doorman: 1, waveFar: 2, waveRush: 3,
+  dream: 4, volcano: 5, nightmare: 6, year1814: 7,
+  brewery: 8, brewSign: 9,
+  vatHall: 10, vatGauge: 11, business: 12, ledger: 13,
+  struck: 14, hoopClose: 15, snap: 16, leak: 17,
+  burst: 18, smash: 19, chain: 20, cascade: 21,
+  flood: 22, floodRush: 23,
+  door: 24, tsunami: 25,
+  hood: 26, damage: 27, surprise: 28,
+  party: 29, notParty: 30,
+  serious: 31, toll: 32, destruction: 33,
+  crews: 34, mud: 35,
+  press: 36, headline: 37,
+  strange: 38, mapGB: 39,
+  callback: 40, pubSign: 41, plaque: 42,
+  teacup2: 43, seconds: 44,
 };
 
-const STREET_SCENES = new Set([0, 1, 3, 4, 12, 13, 14, 15, 16, 17, 20, 21]);
-const BREWERY_SCENES = new Set([5, 6, 7, 8, 9, 10, 11]);
+const STREET_SCENES = new Set([0, 1, 2, 3, 6, 7, 8, 9, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 40, 41, 42, 43, 44]);
+const BREWERY_SCENES = new Set([10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]);
+const DREAM_SCENES = new Set([4, 5]);
+const NEWS_SCENES = new Set([36, 37]);
+const STRANGE_SCENES = new Set([38, 39]);
+// which street-set scenes carry the wave / flood water
+const WAVE_SCENES = new Set([0, 1, 2, 3, 6, 22, 23, 24, 25, 26, 40, 44]);
+const FLOOD_SCENES = new Set([22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]);
+const FLOOD_MOOD = new Set([22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 34, 35]); // door-man worried
+const WALK_SCENES = new Set([0, 1, 40, 41, 42]);
 
 export async function createWorld() {
   const root = new THREE.Group();
@@ -242,8 +262,7 @@ export async function createWorld() {
   box(pub, 0.18, 2.6, 1.5, M.woodDark, 5.32, 1.3, 2.4);
   // hanging pub sign
   const signArm = box(pub, 0.1, 0.1, 1.4, M.dark, 5.2, 5.9, 0.4);
-  const signTex = A.signTex('THE GOLDEN KEG', { bg: '#4a2f14', fg: '#f2d9a0' });
-  const signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.8, side: THREE.DoubleSide });
+  const signMat = new THREE.MeshStandardMaterial({ map: A.pubSignTex(), roughness: 0.8, side: THREE.DoubleSide });
   const pubSign = mesh(new THREE.PlaneGeometry(2.0, 0.66), signMat, 5.1, 5.4, -0.4, pub);
   pubSign.rotation.y = -Math.PI / 2;
   // barrels by the pub door
@@ -398,40 +417,61 @@ export async function createWorld() {
     const pail = mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.22, 10), M.iron, 0.42, 0.78, 0.14, c.group);
   }
 
-  // ---- THE WAVE (stylised curl) ----
+  // ---- THE WAVE (pass-2: broad curling wall of beer, no face) ----
   const wave = new THREE.Group();
   street.add(wave);
   const waveBodyMat = new THREE.MeshStandardMaterial({
-    map: A.beerTex(), color: 0xdb9433, roughness: 0.3, emissive: 0x3a2205, emissiveIntensity: 0.35,
+    map: A.beerTex(), color: 0xc97f28, roughness: 0.32, emissive: 0x3a2205, emissiveIntensity: 0.3,
   });
-  for (const [sx, sy, sz, r, wy] of [[0, 1.3, 0, 2.3, 0], [-1.7, 1.0, -0.4, 1.7, -0.1], [1.7, 1.0, -0.4, 1.7, -0.1], [0, 2.1, -0.7, 1.6, 0]]) {
+  // mass: overlapping lobes, wide and low like a breaking wall
+  for (const [sx, sy, sz, r, wy] of [
+    [0, 1.1, 0, 2.4, 0], [-2.3, 0.9, -0.4, 1.8, -0.1], [2.3, 0.9, -0.4, 1.8, -0.1],
+    [0, 1.9, -0.8, 1.7, 0], [-1.2, 1.6, 0.3, 1.5, 0], [1.2, 1.6, 0.3, 1.5, 0],
+  ]) {
     const s = mesh(new THREE.SphereGeometry(r, 16, 12), waveBodyMat, sx, wy + sy * 0.4, sz, wave);
-    s.scale.set(1.25, 0.85, 1.0);
+    s.scale.set(1.3, 0.8, 1.0);
   }
-  // crest curl
-  const crest = mesh(new THREE.TorusGeometry(1.7, 0.75, 10, 22, Math.PI * 1.15), waveBodyMat, 0, 2.6, 0.5, wave);
-  crest.rotation.x = Math.PI / 2 + 0.5;
-  crest.rotation.z = Math.PI * 0.92;
-  // foam cluster
+  // crest curl (bigger arc, leaning toward camera)
+  const crest = mesh(new THREE.TorusGeometry(2.1, 0.85, 10, 26, Math.PI * 1.2), waveBodyMat, 0, 2.3, 0.6, wave);
+  crest.rotation.x = Math.PI / 2 + 0.55;
+  crest.rotation.z = Math.PI * 0.9;
+  // foam along the crest
   const foamBits = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 1.2 + Math.PI * 0.9;
+    const fx = Math.cos(a) * 2.1;
+    const fy = 2.3 + Math.sin(a) * 1.35;
+    const f = mesh(new THREE.SphereGeometry(0.36 + (i % 3) * 0.1, 10, 8), M.foam, fx, fy, 0.6, wave);
+    foamBits.push(f);
+  }
+  // leading foam row at the foot (breaks the silhouette so it never reads as a face)
   for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 1.15 + Math.PI * 0.92;
-    const fx = Math.cos(a) * 1.7;
-    const fy = 2.6 + Math.sin(a) * 1.15;
-    const f = mesh(new THREE.SphereGeometry(0.34 + (i % 3) * 0.1, 10, 8), M.foam, fx, fy, 0.5, wave);
+    const f = mesh(new THREE.SphereGeometry(0.24 + (i % 4) * 0.09, 10, 8), M.foam,
+      -3.2 + i * 0.71, 0.42 + (i % 3) * 0.24, 1.4 + (i % 2) * 0.25, wave);
     foamBits.push(f);
   }
-  for (let i = 0; i < 6; i++) {
-    const f = mesh(new THREE.SphereGeometry(0.26 + (i % 2) * 0.12, 10, 8), M.foam,
-      -2.6 + i * 1.05, 0.5 + (i % 2) * 0.3, 0.9 + (i % 3) * 0.4, wave);
-    foamBits.push(f);
-  }
-  // splash droplets
+  // spray droplets
   const drops = [];
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 10; i++) {
     const d = mesh(new THREE.SphereGeometry(0.12, 8, 6), M.foam,
-      -2 + (i % 4) * 1.3, 3.2 + (i % 3) * 0.5, 0.2 + (i % 2) * 0.7, wave);
+      -2.8 + (i % 5) * 1.4, 3.0 + (i % 3) * 0.55, 0.3 + (i % 2) * 0.8, wave);
     drops.push(d);
+  }
+  // debris riding the crest: barrel, crate, top hat
+  const waveDebris = [];
+  {
+    const bar = mesh(new THREE.CylinderGeometry(0.32, 0.35, 0.8, 12), M.wood, 1.9, 0.75, 1.6, wave);
+    bar.rotation.z = 1.2;
+    waveDebris.push(bar);
+    const crate = box(wave, 0.6, 0.5, 0.55, M.woodDark, -2.1, 0.6, 1.7);
+    crate.rotation.y = 0.6;
+    waveDebris.push(crate);
+    const hat = new THREE.Group();
+    wave.add(hat);
+    hat.position.set(0.3, 0.5, 1.9);
+    mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.22, 12), M.dark, 0, 0.14, 0, hat);
+    mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.04, 14), M.dark, 0, 0.03, 0, hat);
+    waveDebris.push(hat);
   }
 
   // ---- FLOOD PLANE ----
@@ -692,6 +732,426 @@ export async function createWorld() {
   sBarrel3.rotation.z = Math.PI / 2;
 
   // ============================================================
+  // PASS-2 DEPTH: street dressing, insert props, set detail
+  // ============================================================
+
+  // -- skyline silhouettes: clock tower + church spire --
+  const silMat = new THREE.MeshBasicMaterial({ color: 0x5d6a74, fog: false });
+  box(street, 3.2, 13, 1, silMat, 13, 6.5, -34.7);
+  mesh(new THREE.ConeGeometry(2.1, 4.4, 4), silMat, 13, 15.2, -34.7, street);
+  const clockFace = mesh(new THREE.CircleGeometry(1.0, 20),
+    new THREE.MeshBasicMaterial({ color: 0xe8dcc0, fog: false }), 13, 11.4, -34.1, street);
+  mesh(new THREE.ConeGeometry(1.6, 6, 5), silMat, -15, 12, -34.7, street);
+
+  // -- chimney smoke (soft sprites rising) --
+  const smokePuffs = [];
+  const smokeMat0 = new THREE.SpriteMaterial({
+    map: A.radialTex('rgba(210,206,200,0.9)', 'rgba(210,206,200,0)'),
+    transparent: true, opacity: 0.3, depthWrite: false,
+  });
+  for (const [sx, sy, sz] of [[-6.5, 8.6, -27.5], [-6.5, 9.8, -20.5], [-6.5, 8.2, -13.5],
+    [6.5, 9.4, -27], [6.5, 8.4, -20], [6.5, 10.0, -13.5]]) {
+    const p = new THREE.Sprite(smokeMat0.clone());
+    p.position.set(sx, sy, sz);
+    p.scale.setScalar(1.4);
+    p.userData.y0 = sy;
+    street.add(p);
+    smokePuffs.push(p);
+  }
+
+  // -- birds circling (dry scenes) --
+  const birds = [];
+  for (let i = 0; i < 3; i++) {
+    const b = new THREE.Group();
+    const wingL = box(b, 0.5, 0.04, 0.14, M.dark, -0.24, 0, 0);
+    const wingR = box(b, 0.5, 0.04, 0.14, M.dark, 0.24, 0, 0);
+    wingL.rotation.z = 0.5; wingR.rotation.z = -0.5;
+    b.userData.wings = [wingL, wingR];
+    street.add(b);
+    birds.push(b);
+  }
+
+  // -- laundry line across the street --
+  const laundry = [];
+  {
+    const line = mesh(new THREE.CylinderGeometry(0.015, 0.015, 9.0, 5),
+      new THREE.MeshStandardMaterial({ color: 0x8a7a5c, roughness: 1 }), 0, 4.5, -18.5, street);
+    line.rotation.z = Math.PI / 2;
+    const clothCols = [0xc9c2b4, 0x8fa4b8, 0xb89a7a, 0xa8b89a, 0xb88a8a];
+    for (let i = 0; i < 5; i++) {
+      const c = mesh(new THREE.PlaneGeometry(0.75, 0.95),
+        new THREE.MeshStandardMaterial({ color: clothCols[i], roughness: 1, side: THREE.DoubleSide }),
+        -3.0 + i * 1.5, 4.0, -18.5, street);
+      laundry.push(c);
+    }
+  }
+
+  // -- market stall (left side) --
+  const stall = new THREE.Group();
+  street.add(stall);
+  stall.position.set(-3.6, 0, -13);
+  box(stall, 1.9, 0.75, 1.15, M.wood, 0, 0.38, 0);
+  box(stall, 2.1, 0.08, 1.3, M.woodDark, 0, 0.78, 0);
+  const awning = mesh(new THREE.PlaneGeometry(2.3, 1.3),
+    new THREE.MeshStandardMaterial({ map: A.awningTex(), roughness: 0.9, side: THREE.DoubleSide }),
+    0, 1.7, 0.35, stall);
+  awning.rotation.x = -0.6;
+  for (const px of [-0.9, 0.9]) {
+    mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.7, 6), M.woodDark, px, 0.85, 0.5, stall);
+  }
+  for (let i = 0; i < 6; i++) {
+    mesh(new THREE.SphereGeometry(0.09, 8, 6),
+      new THREE.MeshStandardMaterial({ color: i % 2 ? 0xc0392b : 0x2f7a3f, roughness: 0.6 }),
+      -0.6 + (i % 3) * 0.3, 0.88, -0.25 + Math.floor(i / 3) * 0.3, stall);
+  }
+  box(stall, 0.5, 0.4, 0.4, M.woodDark, 1.3, 0.2, -0.3);
+
+  // -- iron railings + door steps + knocker --
+  for (let i = 0; i < 6; i++) {
+    mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 6), M.iron, -4.9, 0.45, -2.6 + i * 1.1, street);
+  }
+  box(street, 0.06, 0.06, 6.0, M.iron, -4.9, 0.9, -0.05);
+  box(street, 1.5, 0.18, 0.7, new THREE.MeshStandardMaterial({ color: 0x8d8577, roughness: 1 }), 4.95, 0.09, 2.4, street);
+  mesh(new THREE.TorusGeometry(0.08, 0.02, 6, 14), M.iron, 5.34, 1.55, 2.4, street).rotation.y = Math.PI / 2;
+
+  // -- wall bills / posters --
+  const posters = [
+    [5.36, 3.1, -14, -Math.PI / 2, A.posterTex('WANTED', 'REWARD')],
+    [-5.36, 2.9, -20, Math.PI / 2, A.posterTex('ALE TODAY', 'AT THE GOLDEN KEG')],
+    [5.36, 2.5, -23.5, -Math.PI / 2, A.posterTex('HOY', 'EVERY HOUR')],
+  ];
+  for (const [px, py, pz, ry, tex] of posters) {
+    const p = mesh(new THREE.PlaneGeometry(0.95, 1.25),
+      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }), px, py, pz, street);
+    p.rotation.y = ry;
+    p.rotation.z = 0.03;
+  }
+
+  // -- puddles (wet cobbles) --
+  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x272d31, roughness: 0.18, metalness: 0.4 });
+  for (const [px, pz, pr] of [[1.5, -9, 1.2], [-2, -3, 0.9], [0.8, -21, 1.4]]) {
+    const p = mesh(new THREE.CircleGeometry(pr, 18), puddleMat, px, 0.016, pz, street);
+    p.rotation.x = -Math.PI / 2;
+    p.scale.y = 0.7;
+  }
+
+  // -- gas-lamp glow sprites (3rd lamp added right side) --
+  const lampGlows = [];
+  {
+    const post = mesh(new THREE.CylinderGeometry(0.07, 0.1, 3.4, 8), M.dark, 4.0, 1.7, -10, street);
+    box(street, 0.34, 0.4, 0.34, M.dark, 4.0, 3.5, -10);
+    mesh(new THREE.SphereGeometry(0.13, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffe6a8, emissive: 0xffc766, emissiveIntensity: 0.9, fog: false }),
+      4.0, 3.5, -10, street);
+  }
+  const glowTex = A.radialTex('rgba(255,214,140,0.95)', 'rgba(255,190,90,0)');
+  for (const [gx, gz] of [[-4.0, -7], [-4.0, -17], [4.0, -10]]) {
+    const g = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, transparent: true, opacity: 0.3, depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }));
+    g.position.set(gx, 3.5, gz);
+    g.scale.setScalar(1.7);
+    street.add(g);
+    lampGlows.push(g);
+  }
+
+  // -- 1814 calendar (year insert) on the right wall --
+  const calGroup = new THREE.Group();
+  street.add(calGroup);
+  calGroup.position.set(5.3, 2.6, -8);
+  box(calGroup, 0.06, 1.3, 1.0, M.woodDark, 0.03, 0, 0);
+  const calPage = mesh(new THREE.PlaneGeometry(0.92, 1.16),
+    new THREE.MeshStandardMaterial({ map: A.yearTex(), roughness: 0.9, side: THREE.DoubleSide }),
+    -0.02, 0, 0, calGroup);
+  calPage.rotation.y = -Math.PI / 2;
+
+  // -- memorial plaque + candles (legacy + toll) --
+  const plaqueGroup = new THREE.Group();
+  street.add(plaqueGroup);
+  box(plaqueGroup, 0.1, 1.0, 1.3, new THREE.MeshStandardMaterial({ color: 0x8d8577, roughness: 1 }), -5.3, 2.2, -6.2);
+  const plaqueFace = mesh(new THREE.PlaneGeometry(1.15, 0.9),
+    new THREE.MeshStandardMaterial({ map: A.plaqueTex(), roughness: 0.95 }), -5.24, 2.2, -6.2, plaqueGroup);
+  plaqueFace.rotation.y = Math.PI / 2;
+
+  const memorial = new THREE.Group();
+  street.add(memorial);
+  memorial.position.set(-4.5, 0, -6.3);
+  const flameTex = A.radialTex('rgba(255,206,110,1)', 'rgba(255,150,40,0)');
+  const candleFlames = [];
+  for (let i = 0; i < 5; i++) {
+    const cx = (i - 2) * 0.3, cz = (i % 2) * 0.22;
+    mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.24, 8),
+      new THREE.MeshStandardMaterial({ color: 0xe8e0cf, roughness: 0.7 }), cx, 0.12, cz, memorial);
+    const fl = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: flameTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    }));
+    fl.position.set(cx, 0.32, cz);
+    fl.scale.set(0.16, 0.24, 1);
+    memorial.add(fl);
+    candleFlames.push(fl);
+  }
+  const wreath = mesh(new THREE.TorusGeometry(0.34, 0.1, 8, 20),
+    new THREE.MeshStandardMaterial({ color: 0x2f4a33, roughness: 1 }), -0.7, 1.5, -0.1, memorial);
+  wreath.rotation.y = Math.PI / 2;
+  box(memorial, 0.1, 0.34, 0.1, M.white, -0.7, 1.28, -0.02);
+
+  // -- umbrella resident (surprise scene) --
+  const umbrellaRes = person(street, { x: -4.1, z: -9.5, rotY: Math.PI / 2, coat: 0x5a4a6a, mood: 'shock', hat: null });
+  const umbrellaGrp = new THREE.Group();
+  umbrellaRes.group.add(umbrellaGrp);
+  mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), M.woodDark, 0.3, 1.9, 0, umbrellaGrp);
+  const umbCanopy = mesh(new THREE.ConeGeometry(0.78, 0.4, 12),
+    new THREE.MeshStandardMaterial({ color: 0x2c3e66, roughness: 0.9 }), 0.3, 2.5, 0, umbrellaGrp);
+  umbrellaRes.group.visible = false;
+
+  // -- rubble + fallen chimney (destruction) --
+  const rubble = new THREE.Group();
+  street.add(rubble);
+  for (const [rx, rz, ry, rs] of [[4.3, -6.6, 0.5, 1], [4.8, -7.6, -0.3, 0.8], [3.9, -8.2, 1.1, 0.9],
+    [4.6, -7.0, 0.2, 1.15], [4.1, -7.5, -0.8, 0.7]]) {
+    const br = box(rubble, 0.55 * rs, 0.32 * rs, 0.4 * rs, brickMats[1], rx, 0.16 * rs, rz);
+    br.rotation.y = ry;
+    br.rotation.z = ry * 0.2;
+  }
+  // fallen chimney stack
+  const ch1 = box(rubble, 0.7, 0.7, 2.4, brickMats[0], 4.7, 0.35, -7.0);
+  ch1.rotation.y = 0.9; ch1.rotation.z = 0.15;
+  box(rubble, 0.6, 0.6, 1.6, brickMats[3], 4.4, 0.85, -7.4).rotation.y = 1.3;
+
+  // -- sandbags (crews/mud) --
+  const sandbags = new THREE.Group();
+  street.add(sandbags);
+  const sandMat = new THREE.MeshStandardMaterial({ color: 0x8a7a5c, roughness: 1 });
+  for (const [sx, sy, sz] of [[-2.6, 0.18, -6.0], [-2.0, 0.18, -6.1], [-2.3, 0.5, -6.05],
+    [-1.7, 0.18, -6.2], [-2.0, 0.5, -6.15], [-2.3, 0.82, -6.1]]) {
+    const sb = mesh(new THREE.SphereGeometry(0.3, 10, 8), sandMat, sx, sy, sz, sandbags);
+    sb.scale.set(1.2, 0.6, 0.9);
+  }
+
+  // -- bucket brigade (mud scene) --
+  const brigade1 = person(street, { x: -1.3, z: -3.4, rotY: -0.5, coat: 0x6b5a3f, mood: 'determined', hat: 'cap' });
+  const brigade2 = person(street, { x: -2.5, z: -3.9, rotY: 2.4, coat: 0x40525f, mood: 'determined', hat: 'bonnet' });
+  const bucketFly = mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.2, 10), M.iron, -1.3, 1.15, -3.4, street);
+  brigade1.group.visible = brigade2.group.visible = false;
+  bucketFly.visible = false;
+
+  // -- party-hat resident (notParty close-up) --
+  const hatRes = person(street, { x: 0.4, z: -3.6, rotY: 0.3, coat: 0x3f7a72, mood: 'worried', hat: null });
+  {
+    const cone = mesh(new THREE.ConeGeometry(0.17, 0.44, 10),
+      new THREE.MeshStandardMaterial({ color: 0xf2b138, roughness: 0.7 }), 0, 1.95, 0, hatRes.group);
+    cone.rotation.z = 0.12;
+  }
+  hatRes.group.visible = false;
+  // party hat for the window resident
+  const winHat = mesh(new THREE.ConeGeometry(0.15, 0.4, 10),
+    new THREE.MeshStandardMaterial({ color: 0xe4572e, roughness: 0.7 }), 0, 1.9, 0, winRes1.group);
+  winHat.visible = false;
+
+  // -- floating debris on the flood --
+  const floatGroup = new THREE.Group();
+  street.add(floatGroup);
+  const floatItems = [];
+  {
+    const fb = mesh(new THREE.CylinderGeometry(0.3, 0.33, 0.75, 12), M.wood, 0, 0, 0, floatGroup);
+    fb.rotation.z = 1.45;
+    floatItems.push({ m: fb, x: -2.4, z0: -20, sp: 0.055, ph: 0 });
+    const fc = box(floatGroup, 0.55, 0.45, 0.5, M.woodDark, 0, 0, 0);
+    floatItems.push({ m: fc, x: 1.8, z0: -26, sp: 0.048, ph: 0.4 });
+    const fh = new THREE.Group();
+    floatGroup.add(fh);
+    mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.2, 12), M.dark, 0, 0.1, 0, fh);
+    mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.04, 14), M.dark, 0, 0.02, 0, fh);
+    floatItems.push({ m: fh, x: 0.3, z0: -14, sp: 0.06, ph: 0.8 });
+    const fp = new THREE.Group();
+    floatGroup.add(fp);
+    box(fp, 0.5, 0.32, 0.4, M.white, 0, 0, 0);
+    const tag = mesh(new THREE.PlaneGeometry(0.36, 0.18),
+      new THREE.MeshStandardMaterial({ map: A.signTex('FRAGILE', { bg: '#8a2f26', fg: '#f7efe0' }), roughness: 0.9 }),
+      0, 0.17, 0, fp);
+    tag.rotation.x = -Math.PI / 2;
+    floatItems.push({ m: fp, x: 3.2, z0: -30, sp: 0.05, ph: 1.2 });
+  }
+
+  // -- walkers (dry scenes) --
+  const walkers = [];
+  {
+    const w1 = person(street, { x: -3.0, z: -2.0, rotY: Math.PI / 2, coat: 0x4c6650, mood: 'calm', hat: 'cap' });
+    const w2 = person(street, { x: 3.0, z: -16.5, rotY: -Math.PI / 2, coat: 0x74465c, mood: 'calm', hat: 'bonnet', scale: 0.97 });
+    walkers.push(w1, w2);
+    w2.group.visible = false;
+  }
+
+  // ============================================================
+  // DREAM extras: night window + bedside tea
+  // ============================================================
+  const nightWin = mesh(new THREE.PlaneGeometry(1.6, 1.9), winDark, 103, 3.6, -2.78, dream);
+  mesh(new THREE.CircleGeometry(0.32, 16),
+    new THREE.MeshBasicMaterial({ color: 0xe8e4d0, fog: false }), 103.4, 4.1, -2.74, dream);
+  box(dream, 0.7, 0.5, 0.6, M.woodDark, 98.3, 0.25, -1.6);
+  mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.12, 10), M.white, 98.3, 0.56, -1.6, dream);
+
+  // ============================================================
+  // BREWERY extras: ladder, sacks, pipes, furnace, pulley,
+  // background vats, pressure gauge, hogsheads, quill, rope
+  // ============================================================
+  {
+    const ladder = new THREE.Group();
+    brewery.add(ladder);
+    ladder.position.set(202.2, 2.3, -5.9);
+    ladder.rotation.set(0.24, -0.85, 0);
+    for (const lx of [-0.24, 0.24]) {
+      mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.6, 6), M.wood, lx, 0, 0, ladder);
+    }
+    for (let i = 0; i < 7; i++) {
+      const rung = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.48, 6), M.wood, 0, -2.0 + i * 0.66, 0, ladder);
+      rung.rotation.z = Math.PI / 2;
+    }
+  }
+  const sackMat = new THREE.MeshStandardMaterial({ color: 0x8a8354, roughness: 1 });
+  for (const [sx, sy, sz] of [[193.5, 0.32, -8.8], [194.4, 0.28, -9.4], [193.9, 0.85, -9.05]]) {
+    const sk = mesh(new THREE.SphereGeometry(0.5, 10, 8), sackMat, sx, sy, sz, brewery);
+    sk.scale.set(1.1, 0.75, 0.95);
+  }
+  // copper pipes along the left wall + valve
+  const pipeMat = new THREE.MeshStandardMaterial({ color: 0x9a6b3f, roughness: 0.45, metalness: 0.6 });
+  for (const py of [6.6, 7.3]) {
+    const pipe = mesh(new THREE.CylinderGeometry(0.09, 0.09, 22, 8), pipeMat, 186.3, py, -2, brewery);
+    pipe.rotation.x = Math.PI / 2;
+  }
+  mesh(new THREE.CylinderGeometry(0.09, 0.09, 3.4, 8), pipeMat, 192, 5.2, -2, brewery);
+  mesh(new THREE.TorusGeometry(0.26, 0.05, 6, 16), M.iron, 192, 4.0, -2, brewery).rotation.y = Math.PI / 2;
+  // furnace with flickering door
+  box(brewery, 1.6, 2.0, 1.1, brickMats[1], 213.9, 1.0, -9.5);
+  const furnaceDoor = mesh(new THREE.PlaneGeometry(0.9, 1.0),
+    new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7a1f, emissiveIntensity: 0.8, roughness: 0.8 }),
+    213.9, 1.0, -8.93, brewery);
+  const furnaceGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  furnaceGlow.position.set(213.5, 1.1, -8.7);
+  furnaceGlow.scale.setScalar(2.2);
+  brewery.add(furnaceGlow);
+  // pulley + hoisted barrel
+  const pulley = new THREE.Group();
+  brewery.add(pulley);
+  pulley.position.set(200, 9.3, -8);
+  box(pulley, 1.4, 0.18, 0.3, M.woodDark, 0, 0.1, 0);
+  mesh(new THREE.TorusGeometry(0.36, 0.07, 8, 18), M.iron, 0, -0.1, 0, pulley);
+  mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.9, 5), M.wood, 0, -1.1, 0, pulley);
+  const hoistBarrel = mesh(new THREE.CylinderGeometry(0.4, 0.43, 0.9, 12), M.wood, 0, -2.4, 0, pulley);
+  for (const hy of [-0.28, 0.28]) {
+    const hp = mesh(new THREE.TorusGeometry(0.42, 0.03, 6, 16), M.iron, 0, -2.4 + hy, 0, pulley);
+    hp.rotation.x = Math.PI / 2;
+  }
+  // background vat row
+  vat(194, -10.6, { r: 1.6, h: 5.8 });
+  vat(206, -10.6, { r: 1.6, h: 5.8 });
+  // pressure gauge on a stand (vatGauge insert)
+  mesh(new THREE.CylinderGeometry(0.06, 0.07, 3.4, 8), M.iron, 201.35, 1.7, -2.35, brewery);
+  mesh(new THREE.CircleGeometry(0.42, 24),
+    new THREE.MeshStandardMaterial({ map: A.gaugeTex(), roughness: 0.7 }), 201.35, 3.55, -2.29, brewery);
+  const gaugeNeedle = box(brewery, 0.035, 0.3, 0.02, M.red, 201.35, 3.55, -2.26);
+  // hogsheads that get smashed (smash + cascade)
+  function hogshead(x, z) {
+    const g = new THREE.Group();
+    brewery.add(g);
+    g.position.set(x, 0, z);
+    mesh(new THREE.CylinderGeometry(0.62, 0.66, 1.5, 14), M.wood, 0, 0.75, 0, g);
+    for (const hy of [0.35, 1.15]) {
+      const hp = mesh(new THREE.TorusGeometry(0.65, 0.045, 6, 18), M.iron, 0, hy, 0, g);
+      hp.rotation.x = Math.PI / 2;
+    }
+    const gush = new THREE.Group();
+    g.add(gush);
+    gush.position.set(0, 1.0, 0.5);
+    for (let i = 0; i < 6; i++) {
+      mesh(new THREE.SphereGeometry(0.24 + (i % 3) * 0.1, 8, 6), M.foam,
+        Math.cos(i * 1.1) * 0.7, (i % 2) * 0.4, Math.sin(i * 1.1) * 0.5, gush);
+    }
+    gush.visible = false;
+    blob(brewery, x, z, 2.0, 1.7);
+    return { g, gush };
+  }
+  const hog1 = hogshead(204.7, -6.6);
+  const hog2 = hogshead(195.3, -6.9);
+  // quill on the ledger
+  const quill = mesh(new THREE.ConeGeometry(0.03, 0.3, 6), M.white, 198.62, 0.64, -0.4, brewery);
+  quill.rotation.z = 0.7;
+  // rope coil
+  for (let i = 0; i < 3; i++) {
+    const rc = mesh(new THREE.TorusGeometry(0.34 - i * 0.05, 0.05, 6, 16),
+      new THREE.MeshStandardMaterial({ color: 0x9a8a62, roughness: 1 }), 192.5, 0.06 + i * 0.07, 1.5, brewery);
+    rc.rotation.x = Math.PI / 2;
+  }
+
+  // ============================================================
+  // NEWS extras: printing press + pressman + stack + flying sheets
+  // ============================================================
+  const pressGroup = new THREE.Group();
+  news.add(pressGroup);
+  pressGroup.position.set(303.2, 0, 0.6);
+  pressGroup.rotation.y = -0.35;
+  box(pressGroup, 1.7, 0.3, 1.3, M.woodDark, 0, 0.15, 0);
+  box(pressGroup, 1.4, 1.1, 1.0, M.iron, 0, 0.85, 0);
+  const pressRoll1 = mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.3, 14), M.wood, 0, 1.55, -0.24, pressGroup);
+  pressRoll1.rotation.z = Math.PI / 2;
+  const pressRoll2 = mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.3, 14), M.wood, 0, 1.55, 0.24, pressGroup);
+  pressRoll2.rotation.z = Math.PI / 2;
+  const pressWheel = mesh(new THREE.TorusGeometry(0.55, 0.08, 8, 22), M.iron, -0.85, 1.0, 0, pressGroup);
+  pressWheel.rotation.y = Math.PI / 2;
+  const pressLever = box(pressGroup, 0.1, 1.2, 0.1, M.woodDark, 0.6, 2.1, 0);
+  mesh(new THREE.SphereGeometry(0.12, 10, 8), M.red, 0.6, 2.75, 0, pressGroup);
+  const pressman = person(news, { x: 304.7, z: 1.7, rotY: -2.3, coat: 0x3a3f4a, mood: 'determined', hat: 'cap', scale: 0.95 });
+  // paper stack
+  for (let i = 0; i < 6; i++) {
+    const st = box(news, 0.9, 0.05, 0.65, M.white, 301.5, 0.03 + i * 0.055, 1.9);
+    st.rotation.y = 0.04 * (i % 3);
+  }
+  // flying sheets
+  const flyPapers = [];
+  for (let i = 0; i < 3; i++) {
+    const fp = mesh(new THREE.PlaneGeometry(0.7, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0xe8e2d2, roughness: 0.95, side: THREE.DoubleSide }),
+      299 + i, 2.6 + i * 0.5, -1 + i * 0.8, news);
+    flyPapers.push(fp);
+  }
+
+  // ============================================================
+  // STRANGE extras: wall clock, rope, engraved map (mapGB insert)
+  // ============================================================
+  const wallClock = new THREE.Group();
+  strange.add(wallClock);
+  wallClock.position.set(399.4, 5.4, -4.24);
+  mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.07, 20),
+    new THREE.MeshStandardMaterial({ color: 0x2b2b2e, roughness: 0.7 }), 0, 0, 0, wallClock)
+    .rotation.x = Math.PI / 2;
+  mesh(new THREE.CircleGeometry(0.38, 20),
+    new THREE.MeshStandardMaterial({ color: 0xe8e0cf, roughness: 0.8 }), 0, 0, 0.05, wallClock);
+  const clockMin = box(wallClock, 0.03, 0.3, 0.02, M.dark, 0, 0.13, 0.07);
+  const clockHr = box(wallClock, 0.035, 0.2, 0.02, M.dark, 0, 0.08, 0.08);
+  for (const [rx, rz] of [[398.4, 1.2]]) {
+    for (let i = 0; i < 3; i++) {
+      const rc = mesh(new THREE.TorusGeometry(0.3 - i * 0.05, 0.05, 6, 16),
+        new THREE.MeshStandardMaterial({ color: 0x9a8a62, roughness: 1 }), rx, 0.06 + i * 0.06, rz, strange);
+      rc.rotation.x = Math.PI / 2;
+    }
+  }
+  const mapGroup = new THREE.Group();
+  strange.add(mapGroup);
+  box(mapGroup, 1.9, 2.3, 0.1, M.woodDark, 400.8, 2.5, -4.25);
+  mesh(new THREE.PlaneGeometry(1.7, 2.1),
+    new THREE.MeshStandardMaterial({ map: A.mapTex(), roughness: 0.9 }), 400.8, 2.5, -4.18, mapGroup);
+  const mapPin = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: A.radialTex('rgba(255,90,60,1)', 'rgba(255,60,40,0)'),
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  mapPin.position.set(400.92, 2.17, -4.1);
+  mapPin.scale.setScalar(0.5);
+  strange.add(mapPin);
+
+  // ============================================================
   // per-frame updates (all pure functions of t)
   // ============================================================
   const allPersons = [];
@@ -702,22 +1162,23 @@ export async function createWorld() {
 
     // ---------- visibility ----------
     street.visible = STREET_SCENES.has(sc);
-    dream.visible = sc === S.dream;
+    dream.visible = DREAM_SCENES.has(sc);
     brewery.visible = BREWERY_SCENES.has(sc);
-    news.visible = sc === S.headline;
-    strange.visible = sc === S.strange;
+    news.visible = NEWS_SCENES.has(sc);
+    strange.visible = STRANGE_SCENES.has(sc);
 
     // lights per scene mood
-    const sombre = sc === S.serious || sc === S.aftermath;
-    const dark = sc === S.headline || sc === S.strange;
+    const sombre = sc === S.serious || sc === S.toll || sc === S.destruction
+      || sc === S.crews || sc === S.mud;
+    const dark = NEWS_SCENES.has(sc) || STRANGE_SCENES.has(sc);
     const inBrew = BREWERY_SCENES.has(sc);
-    sun.intensity = sombre ? 0.42 : dark ? 0.35 : inBrew ? 0.55 : sc === S.dream ? 0.5 : 1.05;
-    sun.color.set(sombre ? 0xbcc7d4 : inBrew || sc === S.dream ? 0xffe6c0 : 0xfff1dd);
+    sun.intensity = sombre ? 0.42 : dark ? 0.35 : inBrew ? 0.55 : DREAM_SCENES.has(sc) ? 0.5 : 1.05;
+    sun.color.set(sombre ? 0xbcc7d4 : inBrew || DREAM_SCENES.has(sc) ? 0xffe6c0 : 0xfff1dd);
     hemi.intensity = sombre ? 0.45 : dark ? 0.35 : inBrew ? 0.5 : 0.75;
-    dreamLight.intensity = sc === S.dream ? 1.6 : 0;
+    dreamLight.intensity = DREAM_SCENES.has(sc) ? 1.6 : 0;
     brewLight.intensity = inBrew ? 1.3 : 0;
-    lampLight.intensity = sc === S.strange ? 1.5 : 0;
-    newsLight.intensity = sc === S.headline ? 18 : 0;
+    lampLight.intensity = STRANGE_SCENES.has(sc) ? 1.5 : 0;
+    newsLight.intensity = NEWS_SCENES.has(sc) ? 18 : 0;
     scene.fog.near = dark ? 18 : 46;
     scene.fog.far = dark ? 60 : 130;
 
@@ -726,32 +1187,40 @@ export async function createWorld() {
       // wave choreography (pure f(t))
       let wx = 0, wy = 1.1, wz = -30, wrot = 0, wscale = 1;
       if (sc === S.street) {
-        const u = clamp01((t - 1.2) / 1.8);
-        wz = lerp(-30, -24, u); wy = 1.0; wscale = 0.9;
-      } else if (sc === S.wave) {
-        const u = smooth(clamp01((t - T.wave) / (T.dream - T.wave)));
-        wz = lerp(-24, -6.5, u); wy = 1.15; wscale = lerp(0.9, 1.15, u);
+        const u = clamp01((t - 0.8) / 0.9);
+        wz = lerp(-31, -27, u); wy = 1.0; wscale = 0.85;
+      } else if (sc === S.doorman) {
+        const u = clamp01((t - T.doorman) / (T.waveFar - T.doorman));
+        wz = lerp(-27, -24.5, u); wy = 1.0; wscale = 0.88;
+      } else if (sc === S.waveFar) {
+        const u = smooth(clamp01((t - T.waveFar) / (T.waveRush - T.waveFar)));
+        wz = lerp(-24.5, -16, u); wy = 1.1; wscale = lerp(0.9, 1.1, u);
+      } else if (sc === S.waveRush) {
+        const u = smooth(clamp01((t - T.waveRush) / (T.dream - T.waveRush)));
+        wz = lerp(-16, -7, u); wy = 1.2; wscale = lerp(1.1, 1.3, u);
       } else if (sc === S.nightmare) {
-        const u = clamp01((t - T.nightmare) / 2.2);
         wx = 3.4; wz = -3.6; wy = 1.7 + Math.sin(t * 5) * 0.12;
         wrot = -0.55; wscale = 1.35;
-      } else if (sc === S.flood) {
+      } else if (sc === S.flood || sc === S.floodRush) {
         const u = smooth(clamp01((t - T.flood) / (T.door - T.flood)));
-        wz = lerp(-27, -9, u); wy = 1.3; wscale = 1.25;
+        wz = lerp(-24, -9.5, u); wy = 1.3; wscale = 1.25;
       } else if (sc === S.door) {
-        const u = smooth(clamp01((t - T.door) / (T.hood - T.door)));
-        wz = lerp(-9, 3.2, u); wy = 1.35; wscale = 1.3;
+        const u = smooth(clamp01((t - T.door) / (T.tsunami - T.door)));
+        wz = lerp(-9.5, 3.0, u); wy = 1.35; wscale = 1.3;
+      } else if (sc === S.tsunami) {
+        const u = smooth(clamp01((t - T.tsunami) / (T.hood - T.tsunami)));
+        wz = lerp(3.0, 6.2, u); wy = 1.4; wscale = 1.35;
       } else if (sc === S.hood) {
-        const u = clamp01((t - T.hood) / 2.5);
-        wz = lerp(3.2, 6.5, u); wy = 1.4; wscale = 1.3;
+        const u = clamp01((t - T.hood) / 2.8);
+        wz = lerp(6.2, 8.0, u); wy = 1.4; wscale = 1.3;
       } else if (sc === S.callback) {
-        const u = clamp01((t - T.callback) / (T.seconds - T.callback));
-        wz = lerp(-27, -21, u); wy = 1.0; wscale = 0.95;
+        const u = clamp01((t - T.callback) / (T.pubSign - T.callback));
+        wz = lerp(-28, -25, u); wy = 1.0; wscale = 0.95;
       } else if (sc === S.seconds) {
         const u = smooth(clamp01((t - T.seconds) / (DURATION - T.seconds)));
-        wz = lerp(-21, -7, u); wy = 1.15; wscale = lerp(0.95, 1.2, u);
+        wz = lerp(-24, -7, u); wy = 1.15; wscale = lerp(0.95, 1.25, u);
       }
-      const waveOn = [S.street, S.wave, S.nightmare, S.flood, S.door, S.hood, S.callback, S.seconds].includes(sc);
+      const waveOn = WAVE_SCENES.has(sc);
       wave.visible = waveOn;
       if (waveOn) {
         wave.position.set(wx, wy, wz);
@@ -773,15 +1242,14 @@ export async function createWorld() {
       // flood plane level (pure)
       let fy = -2, murky = false;
       if (t >= T.flood && t < T.serious) {
-        const rise = smooth(clamp01((t - T.flood) / 8));
+        const rise = smooth(clamp01((t - T.flood) / 7));
         fy = lerp(-0.4, 1.18, rise);
       } else if (t >= T.serious && t < DURATION) {
-        const ebb = smooth(clamp01((t - T.serious) / 4));
-        fy = lerp(0.9, 0.16, ebb);
+        const ebb = smooth(clamp01((t - T.serious) / 5));
+        fy = lerp(1.0, 0.16, ebb);
         murky = t >= T.serious;
       }
-      const floodOn = t >= T.flood && t < DURATION && sc !== S.callback && sc !== S.seconds
-        && sc !== S.dream && !BREWERY_SCENES.has(sc) && sc !== S.headline && sc !== S.strange;
+      const floodOn = FLOOD_SCENES.has(sc);
       flood.visible = floodOn;
       floodFoamEdge.visible = floodOn && t < T.serious;
       if (floodOn) {
@@ -793,30 +1261,43 @@ export async function createWorld() {
       }
 
       // door-man moods + teacup gag
-      if (t >= T.door && t < T.hood) {
-        doorMan.setMood(t >= 47.0 ? 'shock' : 'worried');
-        // teacup flies at the splash
-        const u = clamp01((t - 47.15) / 0.9);
-        if (u > 0 && u < 1) {
-          teacup.position.set(u * -1.4, Math.sin(u * Math.PI) * 1.6, u * -0.8);
-          teacup.rotation.z = u * 7;
+      // teacup flight at the tsunami hit, then restored
+      const cupU = clamp01((t - 47.15) / 0.9);
+      if (t >= 47.15 && t < T.hood) {
+        if (cupU > 0 && cupU < 1) {
+          teacup.position.set(cupU * -1.4, Math.sin(cupU * Math.PI) * 1.6, cupU * -0.8);
+          teacup.rotation.z = cupU * 7;
+          teacup.visible = true;
         } else {
           teacup.position.set(0, 0, 0);
           teacup.rotation.z = 0;
-          teacup.visible = u === 0;
+          teacup.visible = cupU === 0;
         }
-      } else if (sc === S.hood || sc === S.party || sc === S.serious || sc === S.aftermath) {
+      } else {
+        teacup.position.set(0, 0, 0);
+        teacup.rotation.z = 0;
+        teacup.visible = true;
+      }
+      // moods: worried through the flood, shocked on impact, calm otherwise
+      if (t >= 47.0 && t < T.hood) {
+        doorMan.setMood('shock');
+      } else if (FLOOD_MOOD.has(sc)) {
         doorMan.setMood('worried');
-        teacup.position.set(0, 0, 0); teacup.rotation.z = 0; teacup.visible = true;
       } else {
         doorMan.setMood('calm');
-        teacup.position.set(0, 0, 0); teacup.rotation.z = 0; teacup.visible = true;
+      }
+      // teacup2: proud raise on "And trust me"
+      const raise = sc === S.teacup2 ? smooth(clamp01((t - T.teacup2) / 0.5)) : 0;
+      doorMan.arms[1].rotation.x = -0.5 * raise * 2.4;
+      if (raise > 0) {
+        teacup.position.set(0.44 - raise * 0.06, raise * 0.62, 0.1 - raise * 0.16);
+        teacup.rotation.z = -raise * 0.35;
       }
 
       // residents
       const hoodOn = sc === S.hood;
       runner.group.visible = hoodOn;
-      winRes1.group.visible = hoodOn || sc === S.party;
+      winRes1.group.visible = hoodOn || sc === S.party || sc === S.notParty;
       winRes2.group.visible = hoodOn;
       if (hoodOn) {
         const u = smooth(clamp01((t - T.hood) / (T.party - T.hood)));
@@ -828,7 +1309,7 @@ export async function createWorld() {
       }
 
       // party dressing
-      party.visible = sc === S.party;
+      party.visible = sc === S.party || sc === S.notParty;
       if (party.visible) {
         balloons.forEach((b, i) => {
           b.position.y = 3.1 + Math.sin(t * 2.2 + i * 2) * 0.14;
@@ -840,18 +1321,31 @@ export async function createWorld() {
       }
 
       // damage / aftermath
-      damage.visible = sc === S.serious || sc === S.aftermath;
-      const after = sc === S.aftermath;
-      cart.visible = after;
-      crew1.group.visible = after;
-      crew2.group.visible = after;
-      mudPatches.visible = after;
-      if (damage.visible) {
-        // crew shuffles buckets
-        if (after) {
-          crew1.group.position.y = Math.abs(Math.sin(t * 4)) * 0.03;
-          crew1.arms[1].rotation.x = -0.6 + Math.sin(t * 4) * 0.3;
-        }
+      damage.visible = sombre;
+      const workOn = sc === S.crews || sc === S.mud;
+      cart.visible = workOn;
+      crew1.group.visible = workOn;
+      crew2.group.visible = workOn;
+      mudPatches.visible = workOn;
+      rubble.visible = sc === S.destruction || workOn;
+      sandbags.visible = workOn;
+      memorial.visible = sc === S.toll;
+      brigade1.group.visible = brigade2.group.visible = sc === S.mud;
+      if (damage.visible && workOn) {
+        crew1.group.position.y = Math.abs(Math.sin(t * 4)) * 0.03;
+        crew1.arms[1].rotation.x = -0.6 + Math.sin(t * 4) * 0.3;
+        crew2.group.position.y = Math.abs(Math.sin(t * 4 + 2)) * 0.03;
+      }
+      // bucket hand-off (mud scene): bucket arcs between the two crew
+      if (sc === S.mud) {
+        const bu = (Math.sin((t - T.mud) * 3.2) + 1) / 2;
+        bucketFly.visible = true;
+        bucketFly.position.set(lerp(-1.3, -2.5, bu), 1.15 + Math.sin(bu * Math.PI) * 0.5, lerp(-3.4, -3.9, bu));
+        bucketFly.rotation.z = (bu - 0.5) * 1.2;
+        brigade1.arms[1].rotation.x = -0.6 - bu * 0.7;
+        brigade2.arms[0].rotation.x = -0.6 - (1 - bu) * 0.7;
+      } else {
+        bucketFly.visible = false;
       }
 
       // party-bunting flags flutter (cheap: whole-group sway)
@@ -912,7 +1406,7 @@ export async function createWorld() {
       }
 
       // hero hoop: tension → snap → pieces fly
-      const snapT = 28.6;
+      const snapT = 28.95;
       heroHoop.visible = t < snapT;
       hoopA.visible = hoopB.visible = t >= snapT && t < T.burst + 1.5;
       if (t < snapT && t >= T.struck) {
@@ -1014,6 +1508,148 @@ export async function createWorld() {
       sBarrel3.rotation.x = Math.sin(u * 2) * 0.05;
       lampGlow.material.emissiveIntensity = 1.0 + Math.sin(u * 8) * 0.15;
     }
+
+    // ---------- pass-2 dressing animation (all pure f(t)) ----------
+    {
+      const dryish = [0, 1, 2, 3, 6, 7, 8, 9, 40, 41, 42, 43, 44].includes(sc);
+      smokePuffs.forEach((p, i) => {
+        const u = ((t * 0.15) + i * 0.19) % 1;
+        p.visible = dryish;
+        p.position.y = p.userData.y0 + u * 2.4;
+        p.material.opacity = 0.32 * (1 - u) * Math.min(1, u * 6);
+        p.scale.setScalar(1.0 + u * 1.7);
+      });
+      birds.forEach((b, i) => {
+        b.visible = [0, 1, 2, 40, 41].includes(sc);
+        const a = t * 0.35 + i * 2.1;
+        b.position.set(Math.cos(a) * 5.5, 8.6 + Math.sin(a * 1.7 + i) * 0.7, -18 + Math.sin(a) * 4);
+        b.rotation.y = -a;
+        b.userData.wings[0].rotation.z = 0.5 + Math.sin(t * 7 + i) * 0.25;
+        b.userData.wings[1].rotation.z = -0.5 - Math.sin(t * 7 + i) * 0.25;
+      });
+      laundry.forEach((c, i) => {
+        c.visible = [0, 1, 2, 3, 40, 41, 42].includes(sc);
+        c.rotation.x = Math.sin(t * 1.6 + i * 1.3) * 0.16;
+        c.rotation.z = Math.sin(t * 1.1 + i) * 0.05;
+      });
+      stall.visible = [0, 1, 2, 3, 40, 41, 42].includes(sc);
+      // gas lamps: brighter when the mood drops
+      const glowBase = sombre || dark ? 0.85 : 0.3;
+      lampGlows.forEach((g, i) => {
+        g.material.opacity = glowBase * (0.86 + 0.14 * Math.sin(t * 9 + i * 2));
+      });
+      // calendar page: flutter + flip on the 1814 insert
+      const calU = sc === S.year1814 ? clamp01((t - T.year1814) / (T.brewery - T.year1814))
+        : (t >= T.brewery ? 1 : 0);
+      calPage.rotation.y = -Math.PI / 2 + Math.sin(t * 3.2) * 0.05
+        - smooth(clamp01((calU - 0.55) / 0.45)) * 1.15;
+      // Drowned Rat sign swing (bigger on its insert)
+      pubSign.rotation.y = -Math.PI / 2 + Math.sin(t * 1.7) * 0.05
+        + (sc === S.pubSign ? Math.sin(t * 3.4) * 0.1 : 0);
+      // memorial candle flames
+      candleFlames.forEach((f, i) => {
+        f.scale.set(0.14 + Math.sin(t * 11 + i * 2.4) * 0.03, 0.22 + Math.sin(t * 9 + i) * 0.05, 1);
+      });
+      // umbrella resident ducks the spray
+      umbrellaRes.group.visible = sc === S.surprise;
+      if (umbrellaRes.group.visible) {
+        const duck = Math.max(0, Math.sin((t - T.surprise) * 4.2));
+        umbrellaRes.group.position.y = -duck * 0.14;
+        umbrellaGrp.rotation.z = 0.28 * Math.sin(t * 3.1) - duck * 0.3;
+      }
+      // party-hat resident on the notParty close-up
+      hatRes.group.visible = sc === S.notParty;
+      if (hatRes.group.visible) {
+        hatRes.group.position.y = Math.abs(Math.sin(t * 3.4)) * 0.05;
+        hatRes.setMood('worried');
+      }
+      winHat.visible = sc === S.party || sc === S.notParty;
+      // walkers ping-pong the street (dry scenes)
+      walkers.forEach((w, i) => {
+        // always compute (pure f(t)); visibility is a separate flag so scrubs stay clean
+        const ph = ((t * 0.13) + i * 0.5) % 1;
+        const tri = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+        w.group.position.x = lerp(-3.2, 3.2, tri);
+        w.group.rotation.y = ph < 0.5 ? Math.PI / 2 : -Math.PI / 2;
+        w.group.position.y = Math.abs(Math.sin(t * 7 + i)) * 0.045;
+        const legs = w.group.children.filter((c) => c.name === 'leg');
+        legs.forEach((lg, li) => { lg.rotation.x = Math.sin(t * 7 + li * Math.PI + i) * 0.55; });
+        w.group.visible = WALK_SCENES.has(sc);
+      });
+      // floating debris rides the flood
+      floatGroup.visible = FLOOD_SCENES.has(sc);
+      if (floatGroup.visible) {
+        const fy = Math.max(flood.position.y, 0.2);
+        floatItems.forEach((it) => {
+          const u = ((t - T.flood) * it.sp + it.ph) % 1;
+          it.m.position.set(
+            it.x + Math.sin(t * 0.7 + it.ph * 6) * 0.5,
+            fy + 0.16 + Math.sin(t * 2 + it.ph * 5) * 0.06,
+            lerp(-30, 8, u),
+          );
+          it.m.rotation.y = t * 0.4 + it.ph * 3;
+        });
+      }
+      // pressure gauge: idle → sweep on the insert → red-line → drops at the snap
+      let ga = -0.9;
+      if (t >= T.vatGauge && t < T.business) {
+        const gu = smooth(clamp01((t - T.vatGauge) / (T.business - T.vatGauge)));
+        ga = lerp(-0.9, 1.15, gu) + Math.sin(t * 18) * 0.05 * gu;
+      } else if (t >= T.business && t < T.snap + 0.05) {
+        ga = 1.15 + Math.sin(t * 22) * 0.07;
+      } else if (t >= T.snap + 0.05) {
+        ga = -1.35;
+      }
+      gaugeNeedle.rotation.z = ga;
+      // furnace breathes
+      furnaceDoor.material.emissiveIntensity = 0.75 + Math.sin(t * 7.3) * 0.2 + Math.sin(t * 17) * 0.1;
+      furnaceGlow.material.opacity = 0.5 + Math.sin(t * 7.3) * 0.12;
+      // hoisted barrel sways on the pulley
+      pulley.rotation.z = Math.sin(t * 0.9) * 0.05;
+      // hogsheads tip + gush (smash + cascade beats)
+      const tip1 = smooth(clamp01((t - 34.55) / 0.7));
+      hog1.g.rotation.z = -tip1 * 1.35;
+      hog1.g.position.y = Math.sin(tip1 * Math.PI) * 0.15;
+      hog1.gush.visible = tip1 > 0.4 && t < 36.4;
+      if (hog1.gush.visible) hog1.gush.scale.setScalar(0.5 + smooth(clamp01((t - 34.9) / 1.2)) * 1.6);
+      const tip2 = smooth(clamp01((t - 37.85) / 0.7));
+      hog2.g.rotation.z = tip2 * 1.35;
+      hog2.g.position.y = Math.sin(tip2 * Math.PI) * 0.15;
+      hog2.gush.visible = tip2 > 0.4 && t < 39.4;
+      if (hog2.gush.visible) hog2.gush.scale.setScalar(0.5 + smooth(clamp01((t - 38.2) / 1.2)) * 1.6);
+      // quill scratches while the barrel does business
+      quill.rotation.z = 0.7 + ((t >= T.business && t < T.struck) ? Math.sin(t * 9) * 0.14 : 0);
+      // printing press cycles on the legacy scenes
+      const pressOn = NEWS_SCENES.has(sc);
+      pressWheel.rotation.z = pressOn ? t * 2.2 : 0;
+      if (pressOn) {
+        pressRoll1.rotation.x = t * 3.0;
+        pressRoll2.rotation.x = -t * 3.0;
+        pressLever.rotation.z = Math.sin(t * 4.4) * 0.12;
+        pressman.arms[0].rotation.x = -0.6 + Math.sin(t * 4.4) * 0.5;
+        pressman.arms[1].rotation.x = -0.6 - Math.sin(t * 4.4) * 0.5;
+        pressman.group.position.y = Math.abs(Math.sin(t * 4.4)) * 0.04;
+      }
+      flyPapers.forEach((fp, i) => {
+        fp.visible = pressOn;
+        if (!fp.visible) return;
+        fp.position.set(
+          299.5 + i + Math.sin(t * 0.9 + i * 2.1) * 1.5,
+          2.6 + i * 0.5 + Math.sin(t * 1.3 + i) * 0.7,
+          -0.6 + Math.cos(t * 0.8 + i * 1.7) * 1.3,
+        );
+        fp.rotation.set(t * 0.7 + i, t * 0.9 + i * 2, Math.sin(t + i));
+      });
+      // wall clock hands sweep (pivot-corrected)
+      const ma = -t * 0.5, ha = -t * 0.042;
+      clockMin.rotation.z = ma;
+      clockMin.position.set(-Math.sin(ma) * 0.13, Math.cos(ma) * 0.13, 0.07);
+      clockHr.rotation.z = ha;
+      clockHr.position.set(-Math.sin(ha) * 0.08, Math.cos(ha) * 0.08, 0.08);
+      // London pin pulses on the map
+      mapPin.material.opacity = 0.75 + Math.sin(t * 4) * 0.25;
+      mapPin.scale.setScalar(0.45 + Math.sin(t * 4) * 0.1);
+    }
   }
 
   function vis() {
@@ -1034,6 +1670,11 @@ export async function createWorld() {
       _brewWave: brewWave.visible,
       _paper: news.visible,
       _dancer: party.visible,
+      _walkers: walkers[0].group.visible,
+      _press: NEWS_SCENES.has(sc),
+      _candles: memorial.visible,
+      _float: floatGroup.visible,
+      _hat: hatRes.group.visible,
       scene: sc,
     };
   }
@@ -1060,6 +1701,11 @@ export async function createWorld() {
       runnerZ: runner.group.visible ? +runner.group.position.z.toFixed(3) : null,
       stampY: stamp.visible ? +stamp.position.y.toFixed(3) : null,
       mood: doorMan.face.material.uuid.slice(0, 8),
+      walk: +walkers[0].group.position.x.toFixed(3),
+      sig: +pubSign.rotation.y.toFixed(3),
+      cal: +calPage.rotation.y.toFixed(3),
+      press: +pressWheel.rotation.z.toFixed(3),
+      gauge: +gaugeNeedle.rotation.z.toFixed(3),
     };
   }
 

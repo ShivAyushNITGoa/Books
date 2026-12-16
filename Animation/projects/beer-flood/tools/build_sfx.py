@@ -281,14 +281,14 @@ ev(22.1, bubbles(2.2, 7), 0.4, 'beer-bubbles')
 ev(24.5, rumble(2.0, 44, 30, 0.5), 0.85, 'deep-rumble')
 ev(24.9, creak(0.9, 55, 175), 0.8, 'wood-creak')
 ev(26.3, creak(1.0, 50, 190), 0.9, 'wood-creak')
-ev(27.0, metal_tension(1.65), 0.9, 'metal-tension')
+ev(27.0, metal_tension(1.95), 0.95, 'metal-tension')
 
 # — the failure: SNAP + massive wooden crack + debris —
-ev(28.6, snap_metal(), 1.15, 'hoop-snap')
-ev(28.64, wood_crack(1.25), 1.2, 'wood-crack')
-ev(28.9, knock(0.3, 210), 0.7, 'debris')
-ev(29.15, knock(0.26, 170), 0.55, 'debris')
-ev(29.7, trickle(1.8), 0.6, 'small-leak')
+ev(28.95, snap_metal(), 1.15, 'hoop-snap')
+ev(29.0, wood_crack(1.25), 1.2, 'wood-crack')
+ev(29.3, knock(0.3, 210), 0.7, 'debris')
+ev(29.6, knock(0.26, 170), 0.55, 'debris')
+ev(30.3, trickle(1.6), 0.6, 'small-leak')
 
 # — the burst + chain reaction —
 ev(31.64, wood_crack(1.5), 1.35, 'vat-burst')
@@ -334,6 +334,22 @@ ev(82.5, rumble(1.6, 38, 28, 0.45), 0.55, 'deep-rumble')
 ev(84.0, rush(2.7, 0.5), 0.75, 'flood-rush')
 ev(85.75, sting_comedy(), 1.1, 'comedy-sting')
 ev(86.85, boing(0.55), 0.7, 'logo-boing')
+
+# — pass-2 insert shots —
+ev(10.75, paper_whoosh(0.4), 0.55, 'calendar-flip')          # 1814 page turns
+ev(15.4, creak(0.6, 70, 130), 0.45, 'sign-creak')            # MEUX sign swings
+ev(19.2, bubbles(2.0, 9), 0.5, 'gauge-bubbles')              # sight-glass insert
+ev(23.4, knock(0.18, 320), 0.6, 'stamp-thud')                # ledger stamp
+ev(42.2, splash(0.9, 0.8), 0.75, 'rush-splash')              # floodRush spray
+ev(54.4, party_blower(0.22), 0.4, 'umbrella-pop')            # resident ducked
+ev(68.2, splash(0.5, 0.45), 0.5, 'bucket-splash')            # bucket brigade
+ev(70.8, knock(0.3, 140), 0.7, 'press-clank')                # printing press
+ev(71.5, knock(0.3, 160), 0.6, 'press-clank')
+ev(72.1, paper_whoosh(0.5), 0.6, 'paper-rustle')             # headline lands
+ev(72.7, ding(0.9), 0.45, 'headline-ding-2')
+ev(76.7, paper_whoosh(0.45), 0.5, 'map-rustle')              # engraved map
+ev(80.6, creak(0.7, 60, 120), 0.5, 'pub-sign-creak')         # Drowned Rat swings
+ev(82.4, knock(0.2, 260), 0.45, 'plaque-tap')                # memorial plaque
 
 # ---------------- music bed ----------------
 BED = np.zeros(N)
