@@ -25,7 +25,7 @@ export const CALLOUTS = [
   ['TENSION DISCS', B.tension - .1, until('discs') + .4, A.discs, 1],
   ['TAKE-UP LEVER', B.takeup - .1, until('lever') + .3, takeUp, -1],
   ['NEEDLE EYE', B.reaching - .05, until('needle', 29) + .2, eye, 1],
-  ['BOBBIN', B.bobbin - .25, Math.min(until('bobbin', 33) + .4, 34.22), A.bobbin, 1],   // gone before the camera climbs out
+  ['BOBBIN', B.bobbin - .45, Math.min(until('bobbin', 33) + .4, 34.05), A.bobbin, 1],   // gone before the camera climbs out
   ['CASE TENSION SPRING', B.waits - .1, B.bobbin - .2, A.spring, -1],
   ['MOTOR', B.motor - .1, until('turns') + .3, A.motor, 1],
   ['BELT', B.turns - .05, B.shaft - .25, A.belt, -1],
@@ -39,7 +39,7 @@ export const CALLOUTS = [
   ['INTERLOCK', B.lock2 - .1, until('fabric', 63) + .2, freshStitch, 1],
   ['FEED DOGS', B.feedDogs - .1, until('dogs') + .55, dogTop, 1],
   ['NEEDLE PLATE', at('needle', 73) - .1, until('plate', 73) + .2, [X0 + .006, BED_Y - .0012, -.0035], -1],
-  ['PRESSER FOOT', B.presser - .1, until('down', 81) + .2, A.foot, 1],
+  ['PRESSER FOOT', B.presser - .1, B.holds + .15, A.foot, 1],
 ];
 export const BUBBLES = [
   ['I\'M RED — THE UPPER THREAD!', B.upper - .05, B.guides - .3, [SPOOL.x, 1.13, SPOOL.z], false],
@@ -48,7 +48,7 @@ export const BUBBLES = [
   ['GOTCHA!', B.catches - .02, until('loop', 53) + .3, hookTip, true],
   ['WHEEE!', B.carries + .05, until('case') - .05, hookTip, false],
   ['WE\'RE LINKED!', B.lock2 - .05, until('fabric', 63) + .3, freshStitch, false],
-  ['WOOF! LEFT, RIGHT…', B.feedDogs + .05, until('plate', 73) + .1, dogTop, true],
-  ['I\'M OUT!', at('while', 78) - .05, until('way') + .2, eye, false],
-  ['STAY PUT!', B.holds - .05, until('down', 81) + .25, A.foot, false],
+  ['WOOF! LEFT, RIGHT…', B.feedDogs + .05, at('needle', 73) - .2, dogTop, true],   // clears before the NEEDLE PLATE label
+  ['I\'M OUT!', at('while', 78) - .05, Math.min(until('way') + .2, B.presser - .3), eye, false],   // gone before the foot shot
+  ['STAY PUT!', B.holds + .1, until('down', 81) + .25, A.foot, false],   // after the PRESSER FOOT label
 ];

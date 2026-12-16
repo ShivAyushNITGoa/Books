@@ -15,6 +15,7 @@ import {stitches, rate, HERO_STITCH} from './story/stitch.js';
 import {at} from './story/words.js';
 import {CALLOUTS, BUBBLES} from './story/callouts.js';
 import {clamp, smooth, ramp} from './direction/math.js';
+import {SPEED} from './speed.js';
 
 const PI = Math.PI, TAU = PI * 2, X0 = N[0];
 export const win = (t, a, b, fi = .25, fo = .3) => Math.min(ramp(a - fi, a, t), 1 - ramp(b, b + fo, t));
@@ -25,9 +26,9 @@ const keys = (t, list) => { let v = list[0][1]; for (let i = 1; i < list.length;
 export function lookAt(t) {
   const explode = win(t, B.open + .45, 19.75, .45, .55);
   const ghost = keys(t, [[0, 1], [B.open, 1], [B.open + .6, .35], [19.7, .35], [20.3, .07], [92.62, .07], [93.37, 1], [95.47, 1], [96.07, .12], [98.77, .12], [99.47, 1]]);
-  const plateGhost = keys(t, [[0, 1], [29.9, 1], [30.4, .18], [34.5, .18], [34.9, 1], [45.4, 1], [45.8, .16], [58.53, .16], [58.97, .5], [61.78, .5], [62.03, 1], [82.23, 1], [82.62, .35], [87.46, .35], [87.87, 1], [96.87, 1], [97.37, .25], [98.87, .25], [99.37, 1]]);
+  const plateGhost = keys(t, [[0, 1], [29.9, 1], [30.4, .18], [34.5, .18], [34.9, 1], [45.15, 1], [45.48, .16], [58.53, .16], [58.97, .5], [61.78, .5], [62.03, 1], [82.23, 1], [82.62, .35], [87.46, .35], [87.87, 1], [96.87, 1], [97.37, .25], [98.87, .25], [99.37, 1]]);
   // the cloth also turns see-through for the moments the camera dives under the plate / climbs back out
-  const fabricO = keys(t, [[0, 1], [10.95, 1], [11.6, .2], [13.3, .2], [13.8, 1], [30.25, 1], [30.5, .22], [30.95, .22], [31.25, 1], [34.0, 1], [34.22, .22], [34.5, .22], [34.75, 1], [45.25, 1], [45.5, .22], [45.95, .22], [46.25, 1], [57.1, 1], [57.35, .22], [57.85, .22], [58.1, 1], [61.91, 1], [62.44, .32], [66.33, .32], [66.75, 1], [82.23, 1], [82.62, .3], [87.46, .3], [87.87, 1], [96.87, 1], [97.37, .3], [98.87, .3], [99.37, 1]]);
+  const fabricO = keys(t, [[0, 1], [10.95, 1], [11.6, .2], [13.3, .2], [13.8, 1], [30.25, 1], [30.5, .22], [30.95, .22], [31.25, 1], [33.75, 1], [33.97, .22], [34.4, .22], [34.7, 1], [45.25, 1], [45.5, .22], [45.95, .22], [46.25, 1], [57.1, 1], [57.35, .22], [57.85, .22], [58.1, 1], [61.91, 1], [62.44, .32], [66.33, .32], [66.75, 1], [82.23, 1], [82.62, .3], [87.46, .3], [87.87, 1], [96.87, 1], [97.37, .3], [98.87, .3], [99.37, 1]]);
   const footGhost = keys(t, [[0, 1], [10.95, 1], [11.5, .22], [13.3, .22], [13.8, 1], [42.6, 1], [42.9, .3], [45.3, .3], [45.6, 1], [50.22, 1], [50.73, .3], [58.53, .3], [58.97, 1], [61.91, 1], [62.21, .2], [66.33, .2], [66.75, 1]]);
   const caseGhost = keys(t, [[0, 1], [30.2, 1], [30.6, .4], [34.3, .4], [34.6, 1], [52.09, 1], [52.65, .45], [58.53, .45], [58.97, 1]]);
   // cross-section cut: x ≤ cut is kept (camera looks from +x)
@@ -45,7 +46,7 @@ export function lookAt(t) {
 // ── which mechanism lights up, when ──
 export function glowAt(t) {
   const g = Object.fromEntries(SYSTEMS.map(s => [s, 0]));
-  const add = (s, a, b, v = .9) => { g[s] = Math.max(g[s], v * win(t, a, b, .12, .2)); };
+  const add = (s, a, b, v = .9) => { g[s] = Math.max(g[s], v * win(t, a, b, .25, .25)); };   // glows ease in/out (≥5 frames)
   add('shaft', 18.45, 19.85); add('lower', 18.75, 19.85); add('hook', 19.05, 19.85); add('link', 18.6, 19.85); add('needle', 18.75, 19.85);
   add('spool', B.spool - .1, 23.7); add('guides', B.guides - .1, 25.5); add('tension', B.tension - .1, 26.9); add('takeup', B.takeup - .1, 28.5); add('needle', B.reaching, 29.95);
   add('bobbin', B.second, 34.5, .35);
@@ -70,8 +71,22 @@ export function buildWorld(scene) {
   const rep = (tex, w, l) => { const c = tex.clone(); c.wrapS = c.wrapT = T.RepeatWrapping; c.repeat.set(w / .004, l / .004); c.needsUpdate = true; return c; };
   const denimM = new T.MeshStandardMaterial({map: rep(TX.denim(), W, Lz), roughness: .85, clippingPlanes: [clipX], side: T.DoubleSide});
   const cottonM = new T.MeshStandardMaterial({map: rep(TX.cotton(), W + .006, Lz), roughness: .85, clippingPlanes: [clipX], side: T.DoubleSide});
+  // texture LOD bias shared by both cloth layers (raised while the fabric races under the needle)
+  const weaveBias = {value: 0}, weaveBlur = {value: 0};
+  for (const m of [denimM, cottonM]) {
+    m.onBeforeCompile = sh => { sh.uniforms.weaveBias = weaveBias; sh.uniforms.weaveBlur = weaveBlur;
+      // shutter: average the weave along the feed direction (texture v = world z) over one frame's travel
+      sh.fragmentShader = 'uniform float weaveBias;\nuniform float weaveBlur;\n' + sh.fragmentShader.replace('#include <map_fragment>', [
+        '#ifdef USE_MAP',
+        '  vec4 sampledDiffuseColor = vec4( 0.0 );',
+        '  for ( int i = 0; i < 9; i ++ ) sampledDiffuseColor += texture2D( map, vMapUv + vec2( 0.0, ( float( i ) / 8.0 - 0.5 ) * weaveBlur ), weaveBias );',
+        '  diffuseColor *= sampledDiffuseColor / 9.0;',
+        '#endif'].join('\n')); };
+    m.customProgramCacheKey = () => 'weave-bias';
+  }
   const top = mesh(fabric, new T.BoxGeometry(W, FAB.layer, Lz), denimM, [(FAB.x0 + FAB.x1) / 2, BED_Y + FAB.layer * 1.5, (FAB.z0 + FAB.z1) / 2]);
-  const bot = mesh(fabric, new T.BoxGeometry(W + .006, FAB.layer * .999, Lz), cottonM, [(FAB.x0 + FAB.x1) / 2 - .002, BED_Y + FAB.layer * .5, (FAB.z0 + FAB.z1) / 2]);
+  // underside lifted 0.1 mm off the table/plate plane: coplanar faces z-fought when seen from below
+  const bot = mesh(fabric, new T.BoxGeometry(W + .006, FAB.layer - .0001, Lz), cottonM, [(FAB.x0 + FAB.x1) / 2 - .002, BED_Y + .0001 + (FAB.layer - .0001) / 2, (FAB.z0 + FAB.z1) / 2]);
   top.receiveShadow = bot.receiveShadow = true;
   machine.plateM.clippingPlanes = [clipP]; for (const m of machine.dogMats) m.clippingPlanes = [clipX]; machine.footM.clippingPlanes = [clipX];
   for (const m of details.clipMats) m.clippingPlanes = [clipX];
@@ -104,6 +119,14 @@ export function buildWorld(scene) {
       fabric.position.z = K.fabricOffset(S);
       clipX.constant = look.cut; clipP.constant = look.plateCut;
       fade(denimM, look.fabricO); fade(cottonM, look.fabricO);
+      denimM.depthWrite = cottonM.depthWrite = true;   // the nearer cloth layer always hides the farther one (no pop when it turns opaque again)
+      // fast sewing: the weave is sampled softer (acts like motion blur, no strobing); a camera skimming the
+      // cloth sees it at a grazing angle, where the fine twill beats into moiré waves — soften that too
+      const skim = camera ? clamp(1 - (camera.position.y - FAB_TOP) / .014) : 0;
+      // motion blur for the feeding cloth: how far it travels during one delivered frame (1.1/24 s of story time)
+      const half = SPEED / 32, travel = Math.abs(K.fabricOffset(stitches(t + half)) - K.fabricOffset(stitches(t - half)));
+      weaveBlur.value = Math.min(travel / .004, 4);                       // in texture tiles (1 tile = 4 mm)
+      weaveBias.value = Math.max(1.6 * look.fast, 1.3 * skim, Math.log2(1 + weaveBlur.value * 16 / 9));
       const camDist = camera ? camera.position.distanceTo(new T.Vector3(X0, BED_Y, 0)) : .3;
       const rFar = Math.max(THREAD.r, Math.min(.0014, camDist * .0021)), rNear = Math.max(THREAD.r, Math.min(.0009, camDist * .0016));
       const hero = win(t, B.hook - .1, 58.53, .2, .3), lockG = win(t, 61.91, 66.43, .2, .3);
@@ -122,7 +145,7 @@ export function buildWorld(scene) {
         for (const [text, a, b, p, shout] of BUBBLES) { const k = win(t, a, b, .12, .18); if (k > 0) ui.bubbles.push({text, k, shout, at: scr(typeof p === 'function' ? p(S) : p, camera)}); }
       }
       const fx = ui.fx;
-      fx.freeze = win(t, B.threads - .05, B.cloth - .2, .08, .2);
+      fx.freeze = win(t, B.threads - .05, B.cloth - .2, .1, .45);   // long, soft release (no 4-frame pop)
       const stamps = [
         ['NO KNOTS!', B.knot, until('hand') + .3, '#e8412f', 560, -.1],
         ['YANK!', B.tight - .05, until('tight') + .25, '#e8412f', 540, .08],

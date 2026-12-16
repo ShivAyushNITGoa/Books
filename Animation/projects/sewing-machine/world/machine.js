@@ -35,10 +35,16 @@ function sysMats() {
   return {
     m(sys, color, rough = .45, metal = .5, extra = {}) {
       const k = sys + '|' + color + '|' + rough + '|' + metal + '|' + JSON.stringify(extra);
-      if (!reg.has(k)) { const m = new T.MeshStandardMaterial({color, roughness: rough, metalness: metal, emissive: GLOW, emissiveIntensity: 0, ...extra}); reg.set(k, m); bySys[sys].push(m); }
+      if (!reg.has(k)) {
+        // saturated parts glow in their OWN hue (a red spool stays red, not washed to cream); neutral metal glows warm
+        const c = new T.Color(color), hsl = {}; c.getHSL(hsl);
+        const textured = !!extra.map, colorful = hsl.s > .4 || textured;
+        const em = textured ? new T.Color(0xffffff).lerp(new T.Color(GLOW), .3) : colorful ? c.clone().lerp(new T.Color(GLOW), .3) : new T.Color(GLOW);
+        const m = new T.MeshStandardMaterial({color, roughness: rough, metalness: metal, emissive: em, emissiveIntensity: 0, ...(textured ? {emissiveMap: extra.map} : {}), ...extra}); m.userData.glowGain = colorful ? .55 : 1; reg.set(k, m); bySys[sys].push(m);
+      }
       return reg.get(k);
     },
-    glow(sys, v) { for (const m of bySys[sys]) m.emissiveIntensity = v; },
+    glow(sys, v) { for (const m of bySys[sys]) m.emissiveIntensity = v * m.userData.glowGain; },
   };
 }
 // rounded soft "toy" box: rounded rect in XY extruded along z, bevelled

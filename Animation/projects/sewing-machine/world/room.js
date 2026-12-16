@@ -48,7 +48,7 @@ export function buildRoom(scene) {
   rod(lamp, mat(0x2b6cb0, .4, .3), [0, .02, 0], [.05, .3, .05], .008); rod(lamp, mat(0x2b6cb0, .4, .3), [.05, .3, .05], [.17, .36, .14], .008);
   const shade = mesh(lamp, new T.ConeGeometry(.06, .09, 24, 1, true), new T.MeshStandardMaterial({color: 0x2b6cb0, roughness: .4, metalness: .3, side: T.DoubleSide}), [.19, .33, .16]); shade.rotation.z = -.9;
   // ── wall: pegboard with tools, thread rack, posters
-  const peg = mesh(g, new T.PlaneGeometry(1.2, .6), new T.MeshStandardMaterial({map: TX.pegboard(), roughness: .8}), [-.35, 1.45, -1.54]);
+  const peg = mesh(g, new T.PlaneGeometry(1.2, .6), new T.MeshStandardMaterial({map: TX.pegboard(), roughness: .8}), [-.35, 1.45, -1.537]);   // 3 mm proud of its backing board (was coplanar → z-fighting shimmer)
   peg.receiveShadow = true;
   box(stat, mat(0x9a6a40, .6, 0), [-.35, 1.45, -1.545], [1.24, .64, .01]);
   for (let i = 0; i < 5; i++) { const r = mesh(g, new T.TorusGeometry(.05 + i * .006, .006, 8, 24), mat([0xff4b5c, 0xffd23f, 0x2f86ff, 0x7ad65a, 0xe86a8a][i], .6, 0), [-.75 + i * .2, 1.5, -1.52]); r.scale.set(1, 1, .6); }

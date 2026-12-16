@@ -23,7 +23,7 @@
  "belowSixteen": [],
  "master": {
   "integratedLufs": -16.0,
-  "truePeakDb": -6.12,
+  "truePeakDb": -6.17,
   "lra": 2.3,
   "sampleRate": 48000,
   "channels": 2
@@ -813,10 +813,10 @@
   },
   {
    "kind": "calloutTick",
-   "time": 33.352,
+   "time": 33.152,
    "pan": 0.02,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 23.4
+   "marginUnderVoiceDb": 36.1
   },
   {
    "kind": "bobbinPlip",
@@ -835,14 +835,14 @@
   {
    "kind": "calloutTick",
    "time": 35.235,
-   "pan": 0.39,
+   "pan": 0.44,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 32.0
   },
   {
    "kind": "motorStart",
    "time": 35.285,
-   "pan": 0.39,
+   "pan": 0.41,
    "targetReSpeechDb": -25,
    "marginUnderVoiceDb": 27.6
   },
@@ -1701,18 +1701,18 @@
    "marginUnderVoiceDb": null
   },
   {
-   "kind": "bubblePop",
-   "time": 80.593,
-   "pan": -0.26,
-   "targetReSpeechDb": -28,
-   "marginUnderVoiceDb": 29.0
-  },
-  {
    "kind": "pressDown",
    "time": 80.713,
    "pan": -0.26,
    "targetReSpeechDb": -24,
    "marginUnderVoiceDb": 23.6
+  },
+  {
+   "kind": "bubblePop",
+   "time": 80.743,
+   "pan": -0.26,
+   "targetReSpeechDb": -28,
+   "marginUnderVoiceDb": 27.8
   },
   {
    "kind": "cardPop",
@@ -2558,9 +2558,9 @@
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 34.25,
+   "time": 34,
    "targetReSpeechDb": -25,
-   "marginUnderVoiceDb": 21.2
+   "marginUnderVoiceDb": 22.1
   },
   {
    "kind": "camera transfer whoosh",
