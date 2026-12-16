@@ -14,8 +14,8 @@
 
 % #1 color, #2 category, #3 title, #4 description.
 \newcommand{\workflowbox}[4]{%
-  \colorbox{#1}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \fbox{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
       \raggedright
       {\scriptsize\textbf{#2}}\\[-1pt]
       {\footnotesize\textbf{#3}}\\[-1pt]
@@ -36,8 +36,8 @@
 \renewcommand{\arraystretch}{1.05}
 \begin{tabular}{m{0.40\textwidth} m{0.54\textwidth}}
 
-\cellcolor{headercolor}\centering\textbf{Process and brief description}
-& \cellcolor{headercolor}\centering\textbf{Real photographs and software screenshots}
+\centering\textbf{Process and brief description}
+& \centering\textbf{Real photographs and software screenshots}
 \tabularnewline
 
 \workflowbox{hardwarecolor}{HARDWARE}{1. Frame and power}
@@ -58,7 +58,7 @@
 \workflowbox{hardwarecolor}{HARDWARE}{3. Wiring}
 {Connect the ESC outputs, receiver, sensors and power module to the Pixhawk.}
 & \centering
-\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_motor_outputs.png}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio,angle=180]{figures/fig5_workflow/03_wiring_motor_outputs.png}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}
 \tabularnewline
 \flowarrow & \tabularnewline
@@ -105,7 +105,7 @@
 \tabularnewline
 
 \multicolumn{2}{l}{%
-  \colorbox{safetycolor}{%
+  \fbox{%
     \parbox{0.94\textwidth}{\scriptsize\textbf{Safety:} Remove all propellers during ESC calibration and motor tests.}%
   }%
 }
