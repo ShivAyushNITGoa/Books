@@ -63,9 +63,9 @@ def main():
     levels = json.loads(re.findall(r'\{[^{}]*"input_i"[^{}]*\}', measured.stderr, re.S)[-1])
     if abs(float(levels['input_i']) + 16) > 1 or float(levels['input_tp']) > -.5: raise ValueError('Levels out of bounds')
     os.replace(part, final)
-    times = [1, 4.5, 11, 16, 27.8, 34, 40, 49.5, 54, 58, 62.6, 71, 76.4, 83.2, 91, 98, 109, 122, 126.5, 137.5, 146, 153, 158.8, 169, 183, 194, 199, 201.5]
+    times = [1, 5, 10, 14, 19, 22.4, 26, 30, 33.5, 36, 40, 45, 50, 54, 56.6, 60, 64, 68.6, 71.6, 74.5, 78.5, 82, 86, 90, 93, 97.5, 103.2, 107]   # narration seconds
     for i, t in enumerate(times):
-        run('-y', '-v', 'error', '-ss', round(t / SPEED, 3), '-i', final, '-frames:v', '1', '-vf', 'scale=270:480', output / f'final-review-{i:02d}.jpg')
+        run('-y', '-v', 'error', '-ss', round(t / SPEED, 3), '-i', final, '-frames:v', '1', '-vf', 'scale=270:480:out_range=pc,format=yuvj420p', output / f'final-review-{i:02d}.jpg')
     run('-y', '-v', 'error', '-pattern_type', 'glob', '-i', str(output / 'final-review-*.jpg'), '-vf', 'tile=7x4', '-frames:v', '1', output / 'final-contact-sheet.jpg')
     sources = [p for p in P.rglob('*') if p.is_file() and p.suffix in {'.js', '.mjs', '.py', '.html', '.txt', '.json'} and 'delivery' not in p.parts]
     manifest = {

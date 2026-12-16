@@ -12,5 +12,14 @@
     "final": "output/vending-machine/vending-machine-2k.mp4",
     "audio": "projects/vending-machine/delivery/mix.flac"
   },
-  "delivered": []
+  "delivered": [
+    {
+      "file": "output/vending-machine/vending-machine-2k.mp4",
+      "width": 1440,
+      "height": 2560,
+      "frames": 2390,
+      "commit": "4e8196f0",
+      "date": "2026-11-22"
+    }
+  ]
 }
