@@ -1,0 +1,3 @@
+file 'vo-part1.wav'
+file 'vo-part2.wav'
+file 'vo-part3.wav'

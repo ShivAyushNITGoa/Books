@@ -1,0 +1,136 @@
+// beer-flood — film runtime: perspective camera from choreography, world tick,
+// overlay draw. Window API mirrors the channel contract (setT/releaseT/...).
+
+import * as THREE from '../../engine/vendor/three.module.js';
+import { stateAt, auditCamera, CAM } from './direction/choreography.js';
+import { DURATION, FRAMES, FPS, SCENE_NAMES } from './direction/timing.js';
+import { createWorld } from './world/world.js';
+import { createOverlay } from './ui/overlay.js';
+
+const W = 1440, H = 2560;
+
+let renderer, camera, world, overlay, narration, scene;
+let currentT = 0;
+let ready = false;
+let manualT = null;
+let raf = 0;
+let audio = null;
+
+function applyCamera(cam) {
+  camera.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
+  if (cam.roll) camera.rotateZ((cam.roll * Math.PI) / 180);
+}
+
+function clockT() {
+  if (manualT !== null) return manualT;
+  if (audio && audio.readyState >= 1) {
+    if (audio.ended) return DURATION;
+    return audio.currentTime; // playing OR paused: hold the transport position
+  }
+  return 0;
+}
+
+function render(t) {
+  const s = stateAt(t);
+  applyCamera(s.cam);
+  world.setCameraRef(camera.position);
+  world.update(t, s);
+  renderer.render(scene, camera);
+  overlay.draw(s);
+  currentT = t;
+  const hud = document.getElementById('hud');
+  if (hud) {
+    hud.textContent = `t=${t.toFixed(2)}s  scene=${s.scene + 1}/${SCENE_NAMES.length} ${s.sceneName}  ${s.chapter}`;
+  }
+  return s;
+}
+
+function loop() {
+  // __pauseLoop lets tools capture frames without the render loop competing
+  if (!window.__pauseLoop) render(Math.min(Math.max(0, clockT()), DURATION));
+  raf = requestAnimationFrame(loop);
+}
+
+export async function boot() {
+  audio = document.getElementById('vo');
+  const glc = document.getElementById('glc');
+  renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  camera = new THREE.PerspectiveCamera(CAM.fovY, CAM.aspect, 0.05, 80);
+
+  narration = await (await fetch('narration.json')).json();
+  world = await createWorld();
+  scene = world.scene;
+  overlay = createOverlay({ w: W, h: H, narration });
+
+  // fit the film into the stage (video area above the player bar)
+  function fit() {
+    const stage = document.getElementById('stage');
+    const film = document.getElementById('film');
+    const scale = Math.min(stage.clientWidth / W, stage.clientHeight / H);
+    film.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  render(0);
+  ready = true;
+  raf = requestAnimationFrame(loop);
+
+  // ---------- window API ----------
+  window.setT = (t) => {
+    manualT = Math.min(Math.max(0, t), DURATION);
+    if (audio) {
+      try { audio.pause(); } catch {}
+      try { audio.currentTime = manualT; } catch {}
+    }
+    render(manualT);
+    return manualT;
+  };
+  window.releaseT = () => { manualT = null; };
+  window.getTime = () => clockT();
+  window.auditCamera = (t) => auditCamera(t);
+  window.worldStats = () => world.stats();
+  window.filmDuration = DURATION;
+  window.filmFrames = FRAMES;
+  window.filmFps = FPS;
+  window.__sceneVis = () => world.vis();
+  window.__meshDump = () => {
+    const out = [];
+    world.root.traverse((o) => {
+      if (o.isMesh) out.push({
+        name: o.name || o.geometry?.type || 'mesh',
+        visible: o.visible,
+        tris: o.geometry?.index ? o.geometry.index.count / 3
+          : o.geometry?.attributes?.position ? o.geometry.attributes.position.count / 3 : 0,
+      });
+    });
+    return out;
+  };
+  window.__texInfo = () => {
+    const out = [];
+    renderer.info && null;
+    world.root.traverse((o) => {
+      if (o.isMesh && o.material && o.material.map) {
+        const im = o.material.map.image;
+        out.push({ tex: o.material.map.uuid.slice(0, 8), w: im?.width, h: im?.height });
+      }
+    });
+    return out;
+  };
+  window.__stateDump = () => world.stateDump();
+  window.__dbg = () => ({ scene, camera, renderer });
+  window.__overlay = overlay;
+  window.__filmReady = true;
+  window.__filmError = null;
+  return { renderer, camera, world, overlay, narration, audio };
+}
+
+export function isReady() { return ready; }

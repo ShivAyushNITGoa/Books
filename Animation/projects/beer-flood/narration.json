@@ -1,0 +1,2149 @@
+{
+ "title": "The London Beer Flood",
+ "voice": "Selected English narration (voice-16), reused unchanged, sped 1.1x",
+ "fps": 30,
+ "duration": 86.664,
+ "frames": 2600,
+ "voiceover": {
+  "source": "delivery/voiceover.wav",
+  "sha256": "7619e63287b1ffd64b2a36f0f9afabbf3ac4eea54498bc20545dcdab29d1e0a5",
+  "seconds": 86.664,
+  "speed": 1.1
+ },
+ "film": {
+  "duration": 90.26,
+  "frames": 2708,
+  "tail": 3.6
+ },
+ "segments": [
+  [
+   0.106,
+   2.048
+  ],
+  [
+   2.968,
+   3.627
+  ],
+  [
+   3.92,
+   6.396
+  ],
+  [
+   6.991,
+   8.851
+  ],
+  [
+   9.208,
+   9.466
+  ],
+  [
+   9.951,
+   11.736
+  ],
+  [
+   12.018,
+   13.315
+  ],
+  [
+   13.649,
+   16.282
+  ],
+  [
+   16.76,
+   19.997
+  ],
+  [
+   20.162,
+   21.953
+  ],
+  [
+   22.235,
+   22.847
+  ],
+  [
+   23.053,
+   23.927
+  ],
+  [
+   24.034,
+   25.616
+  ],
+  [
+   26.037,
+   26.643
+  ],
+  [
+   27.0,
+   27.787
+  ],
+  [
+   28.202,
+   28.385
+  ],
+  [
+   28.504,
+   30.643
+  ],
+  [
+   31.064,
+   32.553
+  ],
+  [
+   33.072,
+   33.836
+  ],
+  [
+   34.251,
+   37.441
+  ],
+  [
+   37.815,
+   39.165
+  ],
+  [
+   39.499,
+   40.593
+  ],
+  [
+   40.874,
+   41.33
+  ],
+  [
+   41.554,
+   44.668
+  ],
+  [
+   45.153,
+   47.692
+  ],
+  [
+   48.102,
+   50.043
+  ],
+  [
+   50.325,
+   51.75
+  ],
+  [
+   52.003,
+   53.596
+  ],
+  [
+   54.034,
+   55.663
+  ],
+  [
+   56.054,
+   57.427
+  ],
+  [
+   57.871,
+   59.256
+  ],
+  [
+   59.619,
+   61.595
+  ],
+  [
+   61.929,
+   62.907
+  ],
+  [
+   63.311,
+   63.743
+  ],
+  [
+   63.856,
+   65.032
+  ],
+  [
+   65.337,
+   70.285
+  ],
+  [
+   70.625,
+   71.661
+  ],
+  [
+   71.937,
+   73.902
+  ],
+  [
+   74.294,
+   77.733
+  ],
+  [
+   78.137,
+   80.107
+  ],
+  [
+   80.238,
+   80.978
+  ],
+  [
+   81.283,
+   83.422
+  ],
+  [
+   83.907,
+   84.519
+  ],
+  [
+   85.01,
+   86.481
+  ]
+ ],
+ "captions": [
+  {
+   "start": 0.106,
+   "end": 1.057,
+   "text": "Imagine walking down",
+   "words": [
+    {
+     "w": "Imagine",
+     "start": 0.106,
+     "end": 0.467
+    },
+    {
+     "w": "walking",
+     "start": 0.471,
+     "end": 0.829
+    },
+    {
+     "w": "down",
+     "start": 0.833,
+     "end": 1.054
+    }
+   ]
+  },
+  {
+   "start": 1.058,
+   "end": 1.464,
+   "text": "a London",
+   "words": [
+    {
+     "w": "a",
+     "start": 1.058,
+     "end": 1.145
+    },
+    {
+     "w": "London",
+     "start": 1.149,
+     "end": 1.461
+    }
+   ]
+  },
+  {
+   "start": 1.465,
+   "end": 3.012,
+   "text": "street... And",
+   "words": [
+    {
+     "w": "street...",
+     "start": 1.465,
+     "end": 1.912
+    },
+    {
+     "w": "And",
+     "start": 1.916,
+     "end": 2.048
+    }
+   ]
+  },
+  {
+   "start": 3.013,
+   "end": 3.919,
+   "text": "suddenly, a",
+   "words": [
+    {
+     "w": "suddenly,",
+     "start": 3.013,
+     "end": 3.465
+    },
+    {
+     "w": "a",
+     "start": 3.469,
+     "end": 3.555
+    }
+   ]
+  },
+  {
+   "start": 3.92,
+   "end": 4.483,
+   "text": "giant wave of",
+   "words": [
+    {
+     "w": "giant",
+     "start": 3.92,
+     "end": 4.119
+    },
+    {
+     "w": "wave",
+     "start": 4.123,
+     "end": 4.345
+    },
+    {
+     "w": "of",
+     "start": 4.349,
+     "end": 4.48
+    }
+   ]
+  },
+  {
+   "start": 4.484,
+   "end": 5.341,
+   "text": "beer comes rushing",
+   "words": [
+    {
+     "w": "beer",
+     "start": 4.484,
+     "end": 4.706
+    },
+    {
+     "w": "comes",
+     "start": 4.71,
+     "end": 4.977
+    },
+    {
+     "w": "rushing",
+     "start": 4.981,
+     "end": 5.338
+    }
+   ]
+  },
+  {
+   "start": 5.342,
+   "end": 5.883,
+   "text": "toward you!",
+   "words": [
+    {
+     "w": "toward",
+     "start": 5.342,
+     "end": 5.654
+    },
+    {
+     "w": "you!",
+     "start": 5.658,
+     "end": 5.88
+    }
+   ]
+  },
+  {
+   "start": 5.884,
+   "end": 7.016,
+   "text": "Sounds like",
+   "words": [
+    {
+     "w": "Sounds",
+     "start": 5.884,
+     "end": 6.196
+    },
+    {
+     "w": "like",
+     "start": 6.2,
+     "end": 6.396
+    }
+   ]
+  },
+  {
+   "start": 7.017,
+   "end": 7.833,
+   "text": "every pub owner's",
+   "words": [
+    {
+     "w": "every",
+     "start": 7.017,
+     "end": 7.288
+    },
+    {
+     "w": "pub",
+     "start": 7.292,
+     "end": 7.469
+    },
+    {
+     "w": "owner's",
+     "start": 7.473,
+     "end": 7.83
+    }
+   ]
+  },
+  {
+   "start": 7.834,
+   "end": 8.465,
+   "text": "dream, right?",
+   "words": [
+    {
+     "w": "dream,",
+     "start": 7.834,
+     "end": 8.146
+    },
+    {
+     "w": "right?",
+     "start": 8.15,
+     "end": 8.462
+    }
+   ]
+  },
+  {
+   "start": 8.466,
+   "end": 9.95,
+   "text": "Well, for the",
+   "words": [
+    {
+     "w": "Well,",
+     "start": 8.466,
+     "end": 8.733
+    },
+    {
+     "w": "for",
+     "start": 8.737,
+     "end": 8.851
+    },
+    {
+     "w": "the",
+     "start": 9.271,
+     "end": 9.451
+    }
+   ]
+  },
+  {
+   "start": 9.951,
+   "end": 10.707,
+   "text": "people of London",
+   "words": [
+    {
+     "w": "people",
+     "start": 9.951,
+     "end": 10.252
+    },
+    {
+     "w": "of",
+     "start": 10.256,
+     "end": 10.388
+    },
+    {
+     "w": "London",
+     "start": 10.392,
+     "end": 10.704
+    }
+   ]
+  },
+  {
+   "start": 10.708,
+   "end": 11.249,
+   "text": "in 1814, it",
+   "words": [
+    {
+     "w": "in",
+     "start": 10.708,
+     "end": 10.839
+    },
+    {
+     "w": "1814,",
+     "start": 10.843,
+     "end": 11.11
+    },
+    {
+     "w": "it",
+     "start": 11.114,
+     "end": 11.246
+    }
+   ]
+  },
+  {
+   "start": 11.25,
+   "end": 12.017,
+   "text": "was an",
+   "words": [
+    {
+     "w": "was",
+     "start": 11.25,
+     "end": 11.427
+    },
+    {
+     "w": "an",
+     "start": 11.431,
+     "end": 11.562
+    }
+   ]
+  },
+  {
+   "start": 12.018,
+   "end": 12.75,
+   "text": "absolute nightmare.",
+   "words": [
+    {
+     "w": "absolute",
+     "start": 12.018,
+     "end": 12.25
+    },
+    {
+     "w": "nightmare.",
+     "start": 12.254,
+     "end": 12.747
+    }
+   ]
+  },
+  {
+   "start": 12.751,
+   "end": 13.648,
+   "text": "It happened",
+   "words": [
+    {
+     "w": "It",
+     "start": 12.751,
+     "end": 12.883
+    },
+    {
+     "w": "happened",
+     "start": 12.887,
+     "end": 13.289
+    }
+   ]
+  },
+  {
+   "start": 13.649,
+   "end": 14.168,
+   "text": "at the Meux",
+   "words": [
+    {
+     "w": "at",
+     "start": 13.649,
+     "end": 13.759
+    },
+    {
+     "w": "the",
+     "start": 13.763,
+     "end": 13.939
+    },
+    {
+     "w": "Meux",
+     "start": 13.943,
+     "end": 14.165
+    }
+   ]
+  },
+  {
+   "start": 14.169,
+   "end": 15.071,
+   "text": "and Company Brewery",
+   "words": [
+    {
+     "w": "and",
+     "start": 14.169,
+     "end": 14.346
+    },
+    {
+     "w": "Company",
+     "start": 14.35,
+     "end": 14.707
+    },
+    {
+     "w": "Brewery",
+     "start": 14.711,
+     "end": 15.068
+    }
+   ]
+  },
+  {
+   "start": 15.072,
+   "end": 15.568,
+   "text": "in central",
+   "words": [
+    {
+     "w": "in",
+     "start": 15.072,
+     "end": 15.204
+    },
+    {
+     "w": "central",
+     "start": 15.208,
+     "end": 15.565
+    }
+   ]
+  },
+  {
+   "start": 15.569,
+   "end": 16.759,
+   "text": "London. Inside",
+   "words": [
+    {
+     "w": "London.",
+     "start": 15.569,
+     "end": 15.926
+    },
+    {
+     "w": "Inside",
+     "start": 15.93,
+     "end": 16.242
+    }
+   ]
+  },
+  {
+   "start": 16.76,
+   "end": 17.536,
+   "text": "the brewery stood",
+   "words": [
+    {
+     "w": "the",
+     "start": 16.76,
+     "end": 16.901
+    },
+    {
+     "w": "brewery",
+     "start": 16.905,
+     "end": 17.262
+    },
+    {
+     "w": "stood",
+     "start": 17.266,
+     "end": 17.533
+    }
+   ]
+  },
+  {
+   "start": 17.537,
+   "end": 18.846,
+   "text": "enormous wooden fermentation",
+   "words": [
+    {
+     "w": "enormous",
+     "start": 17.537,
+     "end": 17.94
+    },
+    {
+     "w": "wooden",
+     "start": 17.944,
+     "end": 18.256
+    },
+    {
+     "w": "fermentation",
+     "start": 18.26,
+     "end": 18.843
+    }
+   ]
+  },
+  {
+   "start": 18.847,
+   "end": 19.614,
+   "text": "vats filled with",
+   "words": [
+    {
+     "w": "vats",
+     "start": 18.847,
+     "end": 19.069
+    },
+    {
+     "w": "filled",
+     "start": 19.073,
+     "end": 19.385
+    },
+    {
+     "w": "with",
+     "start": 19.389,
+     "end": 19.611
+    }
+   ]
+  },
+  {
+   "start": 19.615,
+   "end": 20.727,
+   "text": "thousands of gallons",
+   "words": [
+    {
+     "w": "thousands",
+     "start": 19.615,
+     "end": 19.997
+    },
+    {
+     "w": "of",
+     "start": 20.227,
+     "end": 20.363
+    },
+    {
+     "w": "gallons",
+     "start": 20.367,
+     "end": 20.724
+    }
+   ]
+  },
+  {
+   "start": 20.728,
+   "end": 21.133,
+   "text": "of beer.",
+   "words": [
+    {
+     "w": "of",
+     "start": 20.728,
+     "end": 20.859
+    },
+    {
+     "w": "beer.",
+     "start": 20.863,
+     "end": 21.13
+    }
+   ]
+  },
+  {
+   "start": 21.134,
+   "end": 22.234,
+   "text": "Basically, giant",
+   "words": [
+    {
+     "w": "Basically,",
+     "start": 21.134,
+     "end": 21.627
+    },
+    {
+     "w": "giant",
+     "start": 21.631,
+     "end": 21.898
+    }
+   ]
+  },
+  {
+   "start": 22.235,
+   "end": 23.247,
+   "text": "barrels doing very",
+   "words": [
+    {
+     "w": "barrels",
+     "start": 22.235,
+     "end": 22.541
+    },
+    {
+     "w": "doing",
+     "start": 22.545,
+     "end": 22.812
+    },
+    {
+     "w": "very",
+     "start": 23.053,
+     "end": 23.244
+    }
+   ]
+  },
+  {
+   "start": 23.248,
+   "end": 24.483,
+   "text": "important beer business.",
+   "words": [
+    {
+     "w": "important",
+     "start": 23.248,
+     "end": 23.696
+    },
+    {
+     "w": "beer",
+     "start": 23.7,
+     "end": 23.921
+    },
+    {
+     "w": "business.",
+     "start": 24.034,
+     "end": 24.48
+    }
+   ]
+  },
+  {
+   "start": 24.484,
+   "end": 24.844,
+   "text": "But one",
+   "words": [
+    {
+     "w": "But",
+     "start": 24.484,
+     "end": 24.661
+    },
+    {
+     "w": "one",
+     "start": 24.665,
+     "end": 24.841
+    }
+   ]
+  },
+  {
+   "start": 24.845,
+   "end": 26.036,
+   "text": "day, disaster",
+   "words": [
+    {
+     "w": "day,",
+     "start": 24.845,
+     "end": 25.067
+    },
+    {
+     "w": "disaster",
+     "start": 25.071,
+     "end": 25.474
+    }
+   ]
+  },
+  {
+   "start": 26.037,
+   "end": 26.979,
+   "text": "struck. A huge",
+   "words": [
+    {
+     "w": "struck.",
+     "start": 26.037,
+     "end": 26.256
+    },
+    {
+     "w": "A",
+     "start": 26.26,
+     "end": 26.346
+    },
+    {
+     "w": "huge",
+     "start": 26.35,
+     "end": 26.572
+    }
+   ]
+  },
+  {
+   "start": 26.98,
+   "end": 27.383,
+   "text": "iron hoop",
+   "words": [
+    {
+     "w": "iron",
+     "start": 27.0,
+     "end": 27.155
+    },
+    {
+     "w": "hoop",
+     "start": 27.159,
+     "end": 27.38
+    }
+   ]
+  },
+  {
+   "start": 27.384,
+   "end": 28.291,
+   "text": "around one",
+   "words": [
+    {
+     "w": "around",
+     "start": 27.384,
+     "end": 27.697
+    },
+    {
+     "w": "one",
+     "start": 27.701,
+     "end": 27.787
+    }
+   ]
+  },
+  {
+   "start": 28.292,
+   "end": 28.956,
+   "text": "of the vats",
+   "words": [
+    {
+     "w": "of",
+     "start": 28.292,
+     "end": 28.385
+    },
+    {
+     "w": "the",
+     "start": 28.547,
+     "end": 28.727
+    },
+    {
+     "w": "vats",
+     "start": 28.731,
+     "end": 28.953
+    }
+   ]
+  },
+  {
+   "start": 28.957,
+   "end": 29.679,
+   "text": "broke. And that",
+   "words": [
+    {
+     "w": "broke.",
+     "start": 28.957,
+     "end": 29.269
+    },
+    {
+     "w": "And",
+     "start": 29.273,
+     "end": 29.45
+    },
+    {
+     "w": "that",
+     "start": 29.454,
+     "end": 29.676
+    }
+   ]
+  },
+  {
+   "start": 29.68,
+   "end": 30.221,
+   "text": "wasn't just",
+   "words": [
+    {
+     "w": "wasn't",
+     "start": 29.68,
+     "end": 29.992
+    },
+    {
+     "w": "just",
+     "start": 29.996,
+     "end": 30.218
+    }
+   ]
+  },
+  {
+   "start": 30.222,
+   "end": 31.063,
+   "text": "a small",
+   "words": [
+    {
+     "w": "a",
+     "start": 30.222,
+     "end": 30.308
+    },
+    {
+     "w": "small",
+     "start": 30.312,
+     "end": 30.579
+    }
+   ]
+  },
+  {
+   "start": 31.064,
+   "end": 31.635,
+   "text": "leak. The vat",
+   "words": [
+    {
+     "w": "leak.",
+     "start": 31.064,
+     "end": 31.271
+    },
+    {
+     "w": "The",
+     "start": 31.275,
+     "end": 31.451
+    },
+    {
+     "w": "vat",
+     "start": 31.455,
+     "end": 31.632
+    }
+   ]
+  },
+  {
+   "start": 31.636,
+   "end": 33.071,
+   "text": "burst, releasing a",
+   "words": [
+    {
+     "w": "burst,",
+     "start": 31.636,
+     "end": 31.948
+    },
+    {
+     "w": "releasing",
+     "start": 31.952,
+     "end": 32.4
+    },
+    {
+     "w": "a",
+     "start": 32.404,
+     "end": 32.49
+    }
+   ]
+  },
+  {
+   "start": 33.072,
+   "end": 34.25,
+   "text": "massive wave of",
+   "words": [
+    {
+     "w": "massive",
+     "start": 33.072,
+     "end": 33.37
+    },
+    {
+     "w": "wave",
+     "start": 33.374,
+     "end": 33.596
+    },
+    {
+     "w": "of",
+     "start": 33.6,
+     "end": 33.732
+    }
+   ]
+  },
+  {
+   "start": 34.251,
+   "end": 34.963,
+   "text": "beer that smashed",
+   "words": [
+    {
+     "w": "beer",
+     "start": 34.251,
+     "end": 34.372
+    },
+    {
+     "w": "that",
+     "start": 34.376,
+     "end": 34.598
+    },
+    {
+     "w": "smashed",
+     "start": 34.602,
+     "end": 34.96
+    }
+   ]
+  },
+  {
+   "start": 34.964,
+   "end": 36.046,
+   "text": "into nearby containers.",
+   "words": [
+    {
+     "w": "into",
+     "start": 34.964,
+     "end": 35.185
+    },
+    {
+     "w": "nearby",
+     "start": 35.189,
+     "end": 35.501
+    },
+    {
+     "w": "containers.",
+     "start": 35.505,
+     "end": 36.043
+    }
+   ]
+  },
+  {
+   "start": 36.047,
+   "end": 36.814,
+   "text": "Those containers",
+   "words": [
+    {
+     "w": "Those",
+     "start": 36.047,
+     "end": 36.314
+    },
+    {
+     "w": "containers",
+     "start": 36.318,
+     "end": 36.811
+    }
+   ]
+  },
+  {
+   "start": 36.815,
+   "end": 37.814,
+   "text": "failed too,",
+   "words": [
+    {
+     "w": "failed",
+     "start": 36.815,
+     "end": 37.127
+    },
+    {
+     "w": "too,",
+     "start": 37.131,
+     "end": 37.353
+    }
+   ]
+  },
+  {
+   "start": 37.815,
+   "end": 38.227,
+   "text": "creating a",
+   "words": [
+    {
+     "w": "creating",
+     "start": 37.815,
+     "end": 38.133
+    },
+    {
+     "w": "a",
+     "start": 38.137,
+     "end": 38.224
+    }
+   ]
+  },
+  {
+   "start": 38.228,
+   "end": 39.498,
+   "text": "chain reaction.",
+   "words": [
+    {
+     "w": "chain",
+     "start": 38.228,
+     "end": 38.495
+    },
+    {
+     "w": "reaction.",
+     "start": 38.499,
+     "end": 38.946
+    }
+   ]
+  },
+  {
+   "start": 39.499,
+   "end": 40.277,
+   "text": "Suddenly, an enormous",
+   "words": [
+    {
+     "w": "Suddenly,",
+     "start": 39.499,
+     "end": 39.732
+    },
+    {
+     "w": "an",
+     "start": 39.736,
+     "end": 39.867
+    },
+    {
+     "w": "enormous",
+     "start": 39.871,
+     "end": 40.274
+    }
+   ]
+  },
+  {
+   "start": 40.278,
+   "end": 41.553,
+   "text": "amount of beer",
+   "words": [
+    {
+     "w": "amount",
+     "start": 40.278,
+     "end": 40.59
+    },
+    {
+     "w": "of",
+     "start": 40.874,
+     "end": 41.006
+    },
+    {
+     "w": "beer",
+     "start": 41.01,
+     "end": 41.232
+    }
+   ]
+  },
+  {
+   "start": 41.554,
+   "end": 42.227,
+   "text": "came rushing out",
+   "words": [
+    {
+     "w": "came",
+     "start": 41.554,
+     "end": 41.682
+    },
+    {
+     "w": "rushing",
+     "start": 41.686,
+     "end": 42.043
+    },
+    {
+     "w": "out",
+     "start": 42.047,
+     "end": 42.224
+    }
+   ]
+  },
+  {
+   "start": 42.228,
+   "end": 43.175,
+   "text": "into the surrounding",
+   "words": [
+    {
+     "w": "into",
+     "start": 42.228,
+     "end": 42.45
+    },
+    {
+     "w": "the",
+     "start": 42.454,
+     "end": 42.63
+    },
+    {
+     "w": "surrounding",
+     "start": 42.634,
+     "end": 43.172
+    }
+   ]
+  },
+  {
+   "start": 43.176,
+   "end": 44.304,
+   "text": "streets. Imagine opening",
+   "words": [
+    {
+     "w": "streets.",
+     "start": 43.176,
+     "end": 43.579
+    },
+    {
+     "w": "Imagine",
+     "start": 43.583,
+     "end": 43.94
+    },
+    {
+     "w": "opening",
+     "start": 43.944,
+     "end": 44.301
+    }
+   ]
+  },
+  {
+   "start": 44.305,
+   "end": 45.282,
+   "text": "your front",
+   "words": [
+    {
+     "w": "your",
+     "start": 44.305,
+     "end": 44.527
+    },
+    {
+     "w": "front",
+     "start": 44.531,
+     "end": 44.668
+    }
+   ]
+  },
+  {
+   "start": 45.283,
+   "end": 46.054,
+   "text": "door expecting a",
+   "words": [
+    {
+     "w": "door",
+     "start": 45.283,
+     "end": 45.509
+    },
+    {
+     "w": "expecting",
+     "start": 45.513,
+     "end": 45.96
+    },
+    {
+     "w": "a",
+     "start": 45.964,
+     "end": 46.051
+    }
+   ]
+  },
+  {
+   "start": 46.055,
+   "end": 47.137,
+   "text": "delivery... And getting",
+   "words": [
+    {
+     "w": "delivery...",
+     "start": 46.055,
+     "end": 46.593
+    },
+    {
+     "w": "And",
+     "start": 46.597,
+     "end": 46.773
+    },
+    {
+     "w": "getting",
+     "start": 46.777,
+     "end": 47.134
+    }
+   ]
+  },
+  {
+   "start": 47.138,
+   "end": 47.454,
+   "text": "hit by",
+   "words": [
+    {
+     "w": "hit",
+     "start": 47.138,
+     "end": 47.315
+    },
+    {
+     "w": "by",
+     "start": 47.319,
+     "end": 47.451
+    }
+   ]
+  },
+  {
+   "start": 47.455,
+   "end": 48.176,
+   "text": "a beer",
+   "words": [
+    {
+     "w": "a",
+     "start": 47.455,
+     "end": 47.541
+    },
+    {
+     "w": "beer",
+     "start": 47.545,
+     "end": 47.692
+    }
+   ]
+  },
+  {
+   "start": 48.177,
+   "end": 49.128,
+   "text": "tsunami instead! The",
+   "words": [
+    {
+     "w": "tsunami",
+     "start": 48.177,
+     "end": 48.538
+    },
+    {
+     "w": "instead!",
+     "start": 48.542,
+     "end": 48.944
+    },
+    {
+     "w": "The",
+     "start": 48.948,
+     "end": 49.125
+    }
+   ]
+  },
+  {
+   "start": 49.129,
+   "end": 50.324,
+   "text": "flood swept through",
+   "words": [
+    {
+     "w": "flood",
+     "start": 49.129,
+     "end": 49.396
+    },
+    {
+     "w": "swept",
+     "start": 49.4,
+     "end": 49.667
+    },
+    {
+     "w": "through",
+     "start": 49.671,
+     "end": 50.028
+    }
+   ]
+  },
+  {
+   "start": 50.325,
+   "end": 52.002,
+   "text": "the neighbourhood, damaging",
+   "words": [
+    {
+     "w": "the",
+     "start": 50.325,
+     "end": 50.491
+    },
+    {
+     "w": "neighbourhood,",
+     "start": 50.495,
+     "end": 51.168
+    },
+    {
+     "w": "damaging",
+     "start": 51.172,
+     "end": 51.575
+    }
+   ]
+  },
+  {
+   "start": 52.003,
+   "end": 52.869,
+   "text": "buildings and flooding",
+   "words": [
+    {
+     "w": "buildings",
+     "start": 52.003,
+     "end": 52.279
+    },
+    {
+     "w": "and",
+     "start": 52.283,
+     "end": 52.46
+    },
+    {
+     "w": "flooding",
+     "start": 52.464,
+     "end": 52.866
+    }
+   ]
+  },
+  {
+   "start": 52.87,
+   "end": 54.033,
+   "text": "homes. People",
+   "words": [
+    {
+     "w": "homes.",
+     "start": 52.87,
+     "end": 53.182
+    },
+    {
+     "w": "People",
+     "start": 53.186,
+     "end": 53.499
+    }
+   ]
+  },
+  {
+   "start": 54.034,
+   "end": 54.978,
+   "text": "were caught completely",
+   "words": [
+    {
+     "w": "were",
+     "start": 54.034,
+     "end": 54.162
+    },
+    {
+     "w": "caught",
+     "start": 54.166,
+     "end": 54.478
+    },
+    {
+     "w": "completely",
+     "start": 54.482,
+     "end": 54.975
+    }
+   ]
+  },
+  {
+   "start": 54.979,
+   "end": 56.053,
+   "text": "off guard. And",
+   "words": [
+    {
+     "w": "off",
+     "start": 54.979,
+     "end": 55.156
+    },
+    {
+     "w": "guard.",
+     "start": 55.16,
+     "end": 55.472
+    },
+    {
+     "w": "And",
+     "start": 55.476,
+     "end": 55.653
+    }
+   ]
+  },
+  {
+   "start": 56.054,
+   "end": 56.543,
+   "text": "here's the",
+   "words": [
+    {
+     "w": "here's",
+     "start": 56.054,
+     "end": 56.36
+    },
+    {
+     "w": "the",
+     "start": 56.364,
+     "end": 56.54
+    }
+   ]
+  },
+  {
+   "start": 56.544,
+   "end": 57.87,
+   "text": "unbelievable part.",
+   "words": [
+    {
+     "w": "unbelievable",
+     "start": 56.544,
+     "end": 57.127
+    },
+    {
+     "w": "part.",
+     "start": 57.131,
+     "end": 57.398
+    }
+   ]
+  },
+  {
+   "start": 57.871,
+   "end": 58.478,
+   "text": "This wasn't a",
+   "words": [
+    {
+     "w": "This",
+     "start": 57.871,
+     "end": 58.068
+    },
+    {
+     "w": "wasn't",
+     "start": 58.072,
+     "end": 58.384
+    },
+    {
+     "w": "a",
+     "start": 58.388,
+     "end": 58.475
+    }
+   ]
+  },
+  {
+   "start": 58.479,
+   "end": 59.618,
+   "text": "giant party. It",
+   "words": [
+    {
+     "w": "giant",
+     "start": 58.479,
+     "end": 58.746
+    },
+    {
+     "w": "party.",
+     "start": 58.75,
+     "end": 59.062
+    },
+    {
+     "w": "It",
+     "start": 59.066,
+     "end": 59.197
+    }
+   ]
+  },
+  {
+   "start": 59.619,
+   "end": 60.15,
+   "text": "was a deadly",
+   "words": [
+    {
+     "w": "was",
+     "start": 59.619,
+     "end": 59.741
+    },
+    {
+     "w": "a",
+     "start": 59.745,
+     "end": 59.831
+    },
+    {
+     "w": "deadly",
+     "start": 59.835,
+     "end": 60.147
+    }
+   ]
+  },
+  {
+   "start": 60.151,
+   "end": 61.099,
+   "text": "industrial disaster.",
+   "words": [
+    {
+     "w": "industrial",
+     "start": 60.151,
+     "end": 60.644
+    },
+    {
+     "w": "disaster.",
+     "start": 60.648,
+     "end": 61.096
+    }
+   ]
+  },
+  {
+   "start": 61.1,
+   "end": 61.928,
+   "text": "The flood",
+   "words": [
+    {
+     "w": "The",
+     "start": 61.1,
+     "end": 61.276
+    },
+    {
+     "w": "flood",
+     "start": 61.28,
+     "end": 61.547
+    }
+   ]
+  },
+  {
+   "start": 61.929,
+   "end": 63.368,
+   "text": "caused deaths, injuries",
+   "words": [
+    {
+     "w": "caused",
+     "start": 61.929,
+     "end": 62.197
+    },
+    {
+     "w": "deaths,",
+     "start": 62.201,
+     "end": 62.559
+    },
+    {
+     "w": "injuries",
+     "start": 62.563,
+     "end": 62.907
+    }
+   ]
+  },
+  {
+   "start": 63.369,
+   "end": 64.023,
+   "text": "and serious",
+   "words": [
+    {
+     "w": "and",
+     "start": 63.369,
+     "end": 63.55
+    },
+    {
+     "w": "serious",
+     "start": 63.554,
+     "end": 63.743
+    }
+   ]
+  },
+  {
+   "start": 64.024,
+   "end": 65.367,
+   "text": "destruction. Emergency",
+   "words": [
+    {
+     "w": "destruction.",
+     "start": 64.024,
+     "end": 64.611
+    },
+    {
+     "w": "Emergency",
+     "start": 64.615,
+     "end": 65.032
+    }
+   ]
+  },
+  {
+   "start": 65.368,
+   "end": 66.093,
+   "text": "crews and local",
+   "words": [
+    {
+     "w": "crews",
+     "start": 65.368,
+     "end": 65.639
+    },
+    {
+     "w": "and",
+     "start": 65.643,
+     "end": 65.819
+    },
+    {
+     "w": "local",
+     "start": 65.823,
+     "end": 66.09
+    }
+   ]
+  },
+  {
+   "start": 66.094,
+   "end": 66.861,
+   "text": "residents had to",
+   "words": [
+    {
+     "w": "residents",
+     "start": 66.094,
+     "end": 66.542
+    },
+    {
+     "w": "had",
+     "start": 66.546,
+     "end": 66.722
+    },
+    {
+     "w": "to",
+     "start": 66.726,
+     "end": 66.858
+    }
+   ]
+  },
+  {
+   "start": 66.862,
+   "end": 67.493,
+   "text": "deal with the",
+   "words": [
+    {
+     "w": "deal",
+     "start": 66.862,
+     "end": 67.084
+    },
+    {
+     "w": "with",
+     "start": 67.088,
+     "end": 67.309
+    },
+    {
+     "w": "the",
+     "start": 67.313,
+     "end": 67.49
+    }
+   ]
+  },
+  {
+   "start": 67.494,
+   "end": 68.17,
+   "text": "aftermath of a",
+   "words": [
+    {
+     "w": "aftermath",
+     "start": 67.494,
+     "end": 67.942
+    },
+    {
+     "w": "of",
+     "start": 67.946,
+     "end": 68.077
+    },
+    {
+     "w": "a",
+     "start": 68.081,
+     "end": 68.167
+    }
+   ]
+  },
+  {
+   "start": 68.171,
+   "end": 69.119,
+   "text": "disaster that nobody",
+   "words": [
+    {
+     "w": "disaster",
+     "start": 68.171,
+     "end": 68.574
+    },
+    {
+     "w": "that",
+     "start": 68.578,
+     "end": 68.8
+    },
+    {
+     "w": "nobody",
+     "start": 68.804,
+     "end": 69.116
+    }
+   ]
+  },
+  {
+   "start": 69.12,
+   "end": 69.616,
+   "text": "could have",
+   "words": [
+    {
+     "w": "could",
+     "start": 69.12,
+     "end": 69.387
+    },
+    {
+     "w": "have",
+     "start": 69.391,
+     "end": 69.613
+    }
+   ]
+  },
+  {
+   "start": 69.617,
+   "end": 70.624,
+   "text": "imagined. The",
+   "words": [
+    {
+     "w": "imagined.",
+     "start": 69.617,
+     "end": 70.064
+    },
+    {
+     "w": "The",
+     "start": 70.068,
+     "end": 70.245
+    }
+   ]
+  },
+  {
+   "start": 70.625,
+   "end": 71.936,
+   "text": "brewery disaster later",
+   "words": [
+    {
+     "w": "brewery",
+     "start": 70.625,
+     "end": 70.946
+    },
+    {
+     "w": "disaster",
+     "start": 70.95,
+     "end": 71.352
+    },
+    {
+     "w": "later",
+     "start": 71.356,
+     "end": 71.623
+    }
+   ]
+  },
+  {
+   "start": 71.937,
+   "end": 72.625,
+   "text": "became known as",
+   "words": [
+    {
+     "w": "became",
+     "start": 71.937,
+     "end": 72.216
+    },
+    {
+     "w": "known",
+     "start": 72.22,
+     "end": 72.486
+    },
+    {
+     "w": "as",
+     "start": 72.49,
+     "end": 72.622
+    }
+   ]
+  },
+  {
+   "start": 72.626,
+   "end": 73.347,
+   "text": "the London Beer",
+   "words": [
+    {
+     "w": "the",
+     "start": 72.626,
+     "end": 72.803
+    },
+    {
+     "w": "London",
+     "start": 72.807,
+     "end": 73.119
+    },
+    {
+     "w": "Beer",
+     "start": 73.123,
+     "end": 73.344
+    }
+   ]
+  },
+  {
+   "start": 73.348,
+   "end": 74.293,
+   "text": "Flood. And",
+   "words": [
+    {
+     "w": "Flood.",
+     "start": 73.348,
+     "end": 73.661
+    },
+    {
+     "w": "And",
+     "start": 73.665,
+     "end": 73.841
+    }
+   ]
+  },
+  {
+   "start": 74.294,
+   "end": 74.914,
+   "text": "it remains one",
+   "words": [
+    {
+     "w": "it",
+     "start": 74.294,
+     "end": 74.369
+    },
+    {
+     "w": "remains",
+     "start": 74.373,
+     "end": 74.73
+    },
+    {
+     "w": "one",
+     "start": 74.734,
+     "end": 74.911
+    }
+   ]
+  },
+  {
+   "start": 74.915,
+   "end": 75.681,
+   "text": "of the strangest",
+   "words": [
+    {
+     "w": "of",
+     "start": 74.915,
+     "end": 75.046
+    },
+    {
+     "w": "the",
+     "start": 75.05,
+     "end": 75.227
+    },
+    {
+     "w": "strangest",
+     "start": 75.231,
+     "end": 75.678
+    }
+   ]
+  },
+  {
+   "start": 75.682,
+   "end": 76.765,
+   "text": "industrial accidents in",
+   "words": [
+    {
+     "w": "industrial",
+     "start": 75.682,
+     "end": 76.175
+    },
+    {
+     "w": "accidents",
+     "start": 76.179,
+     "end": 76.627
+    },
+    {
+     "w": "in",
+     "start": 76.631,
+     "end": 76.762
+    }
+   ]
+  },
+  {
+   "start": 76.766,
+   "end": 78.136,
+   "text": "British history. So",
+   "words": [
+    {
+     "w": "British",
+     "start": 76.766,
+     "end": 77.123
+    },
+    {
+     "w": "history.",
+     "start": 77.127,
+     "end": 77.53
+    },
+    {
+     "w": "So",
+     "start": 77.534,
+     "end": 77.665
+    }
+   ]
+  },
+  {
+   "start": 78.137,
+   "end": 78.885,
+   "text": "next time someone",
+   "words": [
+    {
+     "w": "next",
+     "start": 78.137,
+     "end": 78.295
+    },
+    {
+     "w": "time",
+     "start": 78.299,
+     "end": 78.521
+    },
+    {
+     "w": "someone",
+     "start": 78.525,
+     "end": 78.882
+    }
+   ]
+  },
+  {
+   "start": 78.886,
+   "end": 79.563,
+   "text": "says they want",
+   "words": [
+    {
+     "w": "says",
+     "start": 78.886,
+     "end": 79.108
+    },
+    {
+     "w": "they",
+     "start": 79.112,
+     "end": 79.334
+    },
+    {
+     "w": "want",
+     "start": 79.338,
+     "end": 79.56
+    }
+   ]
+  },
+  {
+   "start": 79.564,
+   "end": 80.277,
+   "text": "their street",
+   "words": [
+    {
+     "w": "their",
+     "start": 79.564,
+     "end": 79.831
+    },
+    {
+     "w": "street",
+     "start": 79.835,
+     "end": 80.107
+    }
+   ]
+  },
+  {
+   "start": 80.278,
+   "end": 81.282,
+   "text": "flooded with",
+   "words": [
+    {
+     "w": "flooded",
+     "start": 80.278,
+     "end": 80.639
+    },
+    {
+     "w": "with",
+     "start": 80.643,
+     "end": 80.865
+    }
+   ]
+  },
+  {
+   "start": 81.283,
+   "end": 82.121,
+   "text": "beer... Maybe remind",
+   "words": [
+    {
+     "w": "beer...",
+     "start": 81.283,
+     "end": 81.531
+    },
+    {
+     "w": "Maybe",
+     "start": 81.535,
+     "end": 81.802
+    },
+    {
+     "w": "remind",
+     "start": 81.806,
+     "end": 82.118
+    }
+   ]
+  },
+  {
+   "start": 82.122,
+   "end": 82.889,
+   "text": "them that London",
+   "words": [
+    {
+     "w": "them",
+     "start": 82.122,
+     "end": 82.344
+    },
+    {
+     "w": "that",
+     "start": 82.348,
+     "end": 82.57
+    },
+    {
+     "w": "London",
+     "start": 82.574,
+     "end": 82.886
+    }
+   ]
+  },
+  {
+   "start": 82.89,
+   "end": 84.002,
+   "text": "already tried",
+   "words": [
+    {
+     "w": "already",
+     "start": 82.89,
+     "end": 83.247
+    },
+    {
+     "w": "tried",
+     "start": 83.251,
+     "end": 83.422
+    }
+   ]
+  },
+  {
+   "start": 84.003,
+   "end": 85.125,
+   "text": "it. And trust",
+   "words": [
+    {
+     "w": "it.",
+     "start": 84.003,
+     "end": 84.184
+    },
+    {
+     "w": "And",
+     "start": 84.188,
+     "end": 84.364
+    },
+    {
+     "w": "trust",
+     "start": 84.368,
+     "end": 84.519
+    }
+   ]
+  },
+  {
+   "start": 85.126,
+   "end": 85.716,
+   "text": "me... Nobody",
+   "words": [
+    {
+     "w": "me...",
+     "start": 85.126,
+     "end": 85.397
+    },
+    {
+     "w": "Nobody",
+     "start": 85.401,
+     "end": 85.713
+    }
+   ]
+  },
+  {
+   "start": 85.717,
+   "end": 86.664,
+   "text": "ordered seconds!",
+   "words": [
+    {
+     "w": "ordered",
+     "start": 85.717,
+     "end": 86.075
+    },
+    {
+     "w": "seconds!",
+     "start": 86.079,
+     "end": 86.481
+    }
+   ]
+  }
+ ]
+}

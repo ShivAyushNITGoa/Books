@@ -1,0 +1,280 @@
+{
+ "bed": {
+  "gain": 0.4,
+  "duck": 0.3
+ },
+ "events": {
+  "gain": 0.3,
+  "duck": 0.3
+ },
+ "vo": {
+  "gain": 1.0
+ },
+ "cues": [
+  {
+   "t": 0.0,
+   "kind": "street-ambience",
+   "gain": 0.5
+  },
+  {
+   "t": 0.45,
+   "kind": "horse-hooves",
+   "gain": 0.5
+  },
+  {
+   "t": 2.2,
+   "kind": "horse-hooves-far",
+   "gain": 0.3
+  },
+  {
+   "t": 8.5,
+   "kind": "deep-rumble",
+   "gain": 0.9
+  },
+  {
+   "t": 10.6,
+   "kind": "wave-crash-far",
+   "gain": 0.5
+  },
+  {
+   "t": 16.9,
+   "kind": "brewery-room",
+   "gain": 0.4
+  },
+  {
+   "t": 17.2,
+   "kind": "wood-creak",
+   "gain": 0.7
+  },
+  {
+   "t": 18.9,
+   "kind": "wood-creak",
+   "gain": 0.5
+  },
+  {
+   "t": 17.0,
+   "kind": "beer-bubbles",
+   "gain": 0.55
+  },
+  {
+   "t": 21.5,
+   "kind": "wood-creak",
+   "gain": 0.5
+  },
+  {
+   "t": 22.1,
+   "kind": "beer-bubbles",
+   "gain": 0.4
+  },
+  {
+   "t": 24.5,
+   "kind": "deep-rumble",
+   "gain": 0.85
+  },
+  {
+   "t": 24.9,
+   "kind": "wood-creak",
+   "gain": 0.8
+  },
+  {
+   "t": 26.3,
+   "kind": "wood-creak",
+   "gain": 0.9
+  },
+  {
+   "t": 27.0,
+   "kind": "metal-tension",
+   "gain": 0.9
+  },
+  {
+   "t": 28.6,
+   "kind": "hoop-snap",
+   "gain": 1.15
+  },
+  {
+   "t": 28.64,
+   "kind": "wood-crack",
+   "gain": 1.2
+  },
+  {
+   "t": 28.9,
+   "kind": "debris",
+   "gain": 0.7
+  },
+  {
+   "t": 29.15,
+   "kind": "debris",
+   "gain": 0.55
+  },
+  {
+   "t": 29.7,
+   "kind": "small-leak",
+   "gain": 0.6
+  },
+  {
+   "t": 31.64,
+   "kind": "vat-burst",
+   "gain": 1.35
+  },
+  {
+   "t": 31.7,
+   "kind": "beer-splash",
+   "gain": 1.0
+  },
+  {
+   "t": 31.64,
+   "kind": "rush",
+   "gain": 0.8
+  },
+  {
+   "t": 36.45,
+   "kind": "vat-fall",
+   "gain": 1.0
+  },
+  {
+   "t": 36.5,
+   "kind": "beer-splash",
+   "gain": 0.8
+  },
+  {
+   "t": 37.65,
+   "kind": "vat-fall",
+   "gain": 1.0
+  },
+  {
+   "t": 37.7,
+   "kind": "beer-splash",
+   "gain": 0.8
+  },
+  {
+   "t": 38.5,
+   "kind": "debris",
+   "gain": 0.6
+  },
+  {
+   "t": 39.5,
+   "kind": "flood-rush",
+   "gain": 1.0
+  },
+  {
+   "t": 40.2,
+   "kind": "beer-splash",
+   "gain": 0.85
+  },
+  {
+   "t": 43.0,
+   "kind": "beer-splash",
+   "gain": 0.7
+  },
+  {
+   "t": 44.3,
+   "kind": "street-ambience",
+   "gain": 0.5
+  },
+  {
+   "t": 45.5,
+   "kind": "debris",
+   "gain": 0.5
+  },
+  {
+   "t": 47.15,
+   "kind": "door-tsunami",
+   "gain": 1.25
+  },
+  {
+   "t": 48.3,
+   "kind": "beer-splash",
+   "gain": 0.6
+  },
+  {
+   "t": 56.4,
+   "kind": "party-blower",
+   "gain": 0.55
+  },
+  {
+   "t": 57.7,
+   "kind": "party-blower",
+   "gain": 0.45
+  },
+  {
+   "t": 60.4,
+   "kind": "sombre-boom",
+   "gain": 0.7
+  },
+  {
+   "t": 64.9,
+   "kind": "aftermath-wind",
+   "gain": 0.4
+  },
+  {
+   "t": 66.5,
+   "kind": "cart-creak",
+   "gain": 0.5
+  },
+  {
+   "t": 67.4,
+   "kind": "bucket-thunk",
+   "gain": 0.45
+  },
+  {
+   "t": 68.6,
+   "kind": "bucket-thunk",
+   "gain": 0.4
+  },
+  {
+   "t": 70.66,
+   "kind": "paper-whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 71.6,
+   "kind": "headline-ding",
+   "gain": 0.5
+  },
+  {
+   "t": 74.3,
+   "kind": "night-street",
+   "gain": 0.35
+  },
+  {
+   "t": 74.5,
+   "kind": "sneak-pluck",
+   "gain": 0.5
+  },
+  {
+   "t": 75.4,
+   "kind": "sneak-pluck",
+   "gain": 0.45
+  },
+  {
+   "t": 76.6,
+   "kind": "sneak-pluck",
+   "gain": 0.5
+  },
+  {
+   "t": 79.5,
+   "kind": "deep-rumble",
+   "gain": 0.7
+  },
+  {
+   "t": 82.5,
+   "kind": "deep-rumble",
+   "gain": 0.55
+  },
+  {
+   "t": 84.0,
+   "kind": "flood-rush",
+   "gain": 0.75
+  },
+  {
+   "t": 85.75,
+   "kind": "comedy-sting",
+   "gain": 1.1
+  },
+  {
+   "t": 86.85,
+   "kind": "logo-boing",
+   "gain": 0.7
+  }
+ ]
+}
