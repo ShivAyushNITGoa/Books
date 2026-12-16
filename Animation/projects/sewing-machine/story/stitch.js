@@ -31,24 +31,24 @@ export const STITCH_KEYS = [
   [until('thread', 58) - .1, H + .878],// "…around the lower bobbin thread" — loop slips off
   [until('tight') - .1, H + .95],      // "the take-up lever pulls the upper thread tight"
   [until('inside', 63) + .1, H + .98], // "The two threads lock together inside the fabric"
-  [65.7, H + 1],                       // "forming one stitch."
-  [68.9, H + 3],                       // "keep sewing in a straight line?"
+  [65.94, H + 1],                       // "forming one stitch."
+  [69.35, H + 3],                       // "keep sewing in a straight line?"
   [B.riseDogs, H + 3.74],              // "feed dogs rise through the needle plate"
   [until('plate', 73) + .05, H + 3.82],
   [B.grip + .95, H + 3.84],            // "grip the fabric"
   [until('distance'), H + 4.1],        // "move it forward by a controlled distance"
   [until('way'), H + 4.16],            // "while the needle is out of the way"
-  [80.5, H + 4.22],                    // dogs drop
+  [80.76, H + 4.22],                    // dogs drop
   [B.cycle, H + 4.32],                 // "The presser foot holds the fabric down"
   [until('down', 83) - .1, H + 4.5],   // "needle down"
   [until('caught') - .2, H + 4.6],     // "loop caught"
   [until('tightened') - .2, H + 4.97], // "threads tightened"
   [until('moved') - .2, H + 5.15],     // "fabric moved"
-  [88.4, H + 7],
-  [92.6, 126],                         // "a line of tiny stitches becomes a strong seam!"
-  [95.6, 150],                         // "rattling away"
-  [99.4, 158],                         // "a miniature dance…"
-  [100.7, 160],
+  [88.27, H + 7],
+  [92.47, 126],                         // "a line of tiny stitches becomes a strong seam!"
+  [95.47, 150],                         // "rattling away"
+  [99.27, 158],                         // "a miniature dance…"
+  [100.57, 160],
   [DURATION, 160],
 ];
 for (let i = 1; i < STITCH_KEYS.length; i++) if (!(STITCH_KEYS[i][0] > STITCH_KEYS[i - 1][0]) || STITCH_KEYS[i][1] < STITCH_KEYS[i - 1][1]) throw new Error(`stitch key ${i} out of order`);

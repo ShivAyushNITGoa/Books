@@ -103,7 +103,8 @@ export function buildMachine(scene) {
   plateShape.holes = holes;
   const pg = new T.ExtrudeGeometry(plateShape, {depth: .002, bevelEnabled: false, curveSegments: 8}); pg.rotateX(-PI / 2);
   const plate = mesh(root, pg, plateM, [0, BED_Y - .002, 0]); plate.receiveShadow = true;
-  for (let i = 0; i < 4; i++) box(root, mat(0x5b6573, .4, .6), [X0 + .014 + i * .006, BED_Y + .00005, .02], [.0006, .0001, .018]);   // seam guide lines
+  const guideM = new T.MeshStandardMaterial({color: 0x5b6573, roughness: .4, metalness: .6, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1});
+  for (let i = 0; i < 4; i++) box(root, guideM, [X0 + .014 + i * .006, BED_Y + .00006, .02], [.0006, .00012, .018]).userData.keep = true;   // seam guide lines (fade with the plate)
   // ═════════ UPPER MECHANISM ═════════
   const upper = new T.Group(); upper.name = 'upper'; root.add(upper);
   const steel = c => S.m(c, 0xc9ced6, .3, .85), brass = c => S.m(c, 0xd9a63a, .3, .8);
@@ -281,7 +282,7 @@ export function buildMachine(scene) {
   const place = (o, a, b) => { const v = tmp.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.scale.set(o.userData.r, v.length(), o.userData.r); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize()); };
   const state = {S: 0};
   return {
-    root, pieces, upper, lower, drive, plate, plateM, footM, caseM, dogMats, shellMats, spoolFace, bobFace, dogFaces, state,
+    root, pieces, upper, lower, drive, plate, plateM, footM, caseM, guideM, dogMats, shellMats, spoolFace, bobFace, dogFaces, state,
     glow: (sys, v) => S.glow(sys, v),
     /** look: {explode, ghost, plateGhost, footGhost, caseGhost, legs, maestro, fast, press, shoe, t} */
     update(Sv, look) {
@@ -318,7 +319,7 @@ export function buildMachine(scene) {
       for (const p of Object.values(pieces)) p.g.position.set(p.dir[0] * look.explode, p.dir[1] * look.explode, p.dir[2] * look.explode);
       for (const m of shellMats) fade(m, look.ghost, !!m.userData.decal);
       for (const p of Object.values(pieces)) p.g.traverse(o => { if (o.isMesh) o.castShadow = look.ghost > .6; });
-      fade(plateM, look.plateGhost);
+      fade(plateM, look.plateGhost); fade(guideM, look.plateGhost);
       fade(footM, look.footGhost);
       fade(caseM, look.caseGhost);
       // subsystem spread in the exploded view

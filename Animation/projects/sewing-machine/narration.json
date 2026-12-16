@@ -3,8 +3,8 @@
  "thumbnail": "NO KNOTS?!",
  "voice": "voice-28 (same male voice as the vending-machine / elevator-doors shorts), six takes; delivered at 1.1x",
  "fps": 24,
- "duration": 104.70833333333333,
- "frames": 2513,
+ "duration": 104.58333333333333,
+ "frames": 2510,
  "chapters": [
   {
    "index": 1,
@@ -46,33 +46,33 @@
    "index": 4,
    "name": "hookloop",
    "start": 50.1556,
-   "speechStart": 50.2656,
-   "speechEnd": 65.7556,
-   "end": 66.3719,
-   "duration": 15.7664,
+   "speechStart": 50.2856,
+   "speechEnd": 65.9956,
+   "end": 66.5925,
+   "duration": 15.987,
    "text": "And here's the clever part! A rotating hook catches that loop and carries it around the bobbin case, bringing the upper thread around the lower bobbin thread. Then the take-up lever pulls the upper thread tight. The two threads lock together inside the fabric, forming one stitch.",
    "source": "audio/04.flac",
-   "sha256": "eca54599a47ee59824801420429c4e5946390d7654f9c2851a6c8e55c1896d2d"
+   "sha256": "d6b772565104ae5222738db81710d9df6abee373d1853f2279f38b6a476a7cb5"
   },
   {
    "index": 5,
    "name": "feed",
-   "start": 66.3719,
-   "speechStart": 66.3719,
-   "speechEnd": 87.5519,
-   "end": 88.1843,
-   "duration": 21.3624,
+   "start": 66.5925,
+   "speechStart": 66.5925,
+   "speechEnd": 87.4125,
+   "end": 88.0566,
+   "duration": 21.0141,
    "text": "But how does the machine keep sewing in a straight line? Look underneath! Tiny toothed bars called feed dogs rise through the needle plate, grip the fabric, and move it forward by a controlled distance while the needle is out of the way. The presser foot holds the fabric down, and the cycle repeats: needle down, loop caught, threads tightened, fabric moved.",
    "source": "audio/05.flac",
-   "sha256": "5487aa0dd36ab801fcbcedbcfc6ee4d11d07f0622d5a3af1f1e955cb2e7500b5"
+   "sha256": "091b397ba1fe2679112228736ec50f805244112a53015fe46455d429fbd88bca"
   },
   {
    "index": 6,
    "name": "payoff",
-   "start": 88.1843,
-   "speechStart": 88.3443,
-   "speechEnd": 102.3243,
-   "end": 104.6743,
+   "start": 88.0566,
+   "speechStart": 88.2166,
+   "speechEnd": 102.1966,
+   "end": 104.5466,
    "duration": 14.2919,
    "text": "And just like that, a line of tiny stitches becomes a strong seam! So the next time you hear a sewing machine rattling away, remember: there's a miniature dance happening above and below the fabric. This is Animation J S X!",
    "source": "audio/06.flac",
@@ -1048,7 +1048,7 @@
   },
   {
    "start": 48.4751,
-   "end": 50.2056,
+   "end": 50.2256,
    "text": "of thread underneath.",
    "words": [
     {
@@ -1069,1126 +1069,1126 @@
    ]
   },
   {
-   "start": 50.2056,
-   "end": 50.6856,
+   "start": 50.2256,
+   "end": 50.7956,
    "text": "And here's",
    "words": [
     {
      "text": "And",
-     "start": 50.2656,
-     "end": 50.3956
+     "start": 50.2856,
+     "end": 50.5656
     },
     {
      "text": "here's",
-     "start": 50.3956,
-     "end": 50.6856
+     "start": 50.5656,
+     "end": 50.7956
     }
    ]
   },
   {
-   "start": 50.6856,
-   "end": 51.7656,
+   "start": 50.7956,
+   "end": 51.8556,
    "text": "the clever part!",
    "words": [
     {
      "text": "the",
-     "start": 50.6856,
-     "end": 50.7756
+     "start": 50.7956,
+     "end": 50.8756
     },
     {
      "text": "clever",
-     "start": 50.7756,
-     "end": 51.0656
+     "start": 50.8756,
+     "end": 51.1456
     },
     {
      "text": "part!",
-     "start": 51.0656,
-     "end": 51.4856
+     "start": 51.1456,
+     "end": 51.5656
     }
    ]
   },
   {
-   "start": 51.7656,
-   "end": 52.9856,
+   "start": 51.8556,
+   "end": 52.9956,
    "text": "A rotating hook",
    "words": [
     {
      "text": "A",
-     "start": 51.8256,
-     "end": 51.9056
+     "start": 51.9156,
+     "end": 51.9956
     },
     {
      "text": "rotating",
-     "start": 51.9056,
-     "end": 52.5156
+     "start": 51.9956,
+     "end": 52.5756
     },
     {
      "text": "hook",
-     "start": 52.5156,
-     "end": 52.9856
+     "start": 52.5756,
+     "end": 52.9956
     }
    ]
   },
   {
-   "start": 52.9856,
-   "end": 54.1156,
+   "start": 52.9956,
+   "end": 53.9356,
    "text": "catches that loop",
    "words": [
     {
      "text": "catches",
-     "start": 52.9856,
-     "end": 53.5056
+     "start": 52.9956,
+     "end": 53.4256
     },
     {
      "text": "that",
-     "start": 53.5056,
-     "end": 53.6956
+     "start": 53.4256,
+     "end": 53.5856
     },
     {
      "text": "loop",
-     "start": 53.6956,
-     "end": 54.1156
+     "start": 53.5856,
+     "end": 53.9356
     }
    ]
   },
   {
-   "start": 54.1156,
-   "end": 54.8256,
+   "start": 53.9356,
+   "end": 54.6056,
    "text": "and carries it",
    "words": [
     {
      "text": "and",
-     "start": 54.1156,
-     "end": 54.2956
+     "start": 53.9356,
+     "end": 54.1256
     },
     {
      "text": "carries",
-     "start": 54.2956,
-     "end": 54.6956
+     "start": 54.1256,
+     "end": 54.5156
     },
     {
      "text": "it",
-     "start": 54.6956,
-     "end": 54.8256
+     "start": 54.5156,
+     "end": 54.6056
     }
    ]
   },
   {
-   "start": 54.8256,
-   "end": 55.5656,
+   "start": 54.6056,
+   "end": 55.2056,
    "text": "around the bobbin",
    "words": [
     {
      "text": "around",
-     "start": 54.8256,
-     "end": 55.1756
+     "start": 54.6056,
+     "end": 54.8556
     },
     {
      "text": "the",
-     "start": 55.1756,
-     "end": 55.2356
+     "start": 54.8556,
+     "end": 54.9156
     },
     {
      "text": "bobbin",
-     "start": 55.2356,
-     "end": 55.5656
+     "start": 54.9156,
+     "end": 55.2056
     }
    ]
   },
   {
-   "start": 55.5656,
-   "end": 56.6056,
+   "start": 55.2056,
+   "end": 56.2556,
    "text": "case, bringing",
    "words": [
     {
      "text": "case,",
-     "start": 55.5656,
-     "end": 56.0156
+     "start": 55.2056,
+     "end": 55.6156
     },
     {
      "text": "bringing",
-     "start": 56.2856,
-     "end": 56.6056
+     "start": 55.8656,
+     "end": 56.2556
     }
    ]
   },
   {
-   "start": 56.6056,
-   "end": 57.3356,
+   "start": 56.2556,
+   "end": 57.1056,
    "text": "the upper thread",
    "words": [
     {
      "text": "the",
-     "start": 56.6056,
-     "end": 56.7456
+     "start": 56.2556,
+     "end": 56.4256
     },
     {
      "text": "upper",
-     "start": 56.7456,
-     "end": 57.0156
+     "start": 56.4256,
+     "end": 56.6956
     },
     {
      "text": "thread",
-     "start": 57.0156,
-     "end": 57.3356
+     "start": 56.6956,
+     "end": 57.1056
     }
    ]
   },
   {
-   "start": 57.3356,
-   "end": 58.0856,
+   "start": 57.1056,
+   "end": 57.8756,
    "text": "around the lower",
    "words": [
     {
      "text": "around",
-     "start": 57.3356,
-     "end": 57.7156
+     "start": 57.1056,
+     "end": 57.4156
     },
     {
      "text": "the",
-     "start": 57.7156,
-     "end": 57.7756
+     "start": 57.4156,
+     "end": 57.4756
     },
     {
      "text": "lower",
-     "start": 57.7756,
-     "end": 58.0856
+     "start": 57.4756,
+     "end": 57.8756
     }
    ]
   },
   {
-   "start": 58.0856,
-   "end": 58.8656,
+   "start": 57.8756,
+   "end": 58.8456,
    "text": "bobbin thread.",
    "words": [
     {
      "text": "bobbin",
-     "start": 58.0856,
-     "end": 58.3856
+     "start": 57.8756,
+     "end": 58.2156
     },
     {
      "text": "thread.",
-     "start": 58.3856,
-     "end": 58.7456
+     "start": 58.2156,
+     "end": 58.5756
     }
    ]
   },
   {
-   "start": 58.8656,
-   "end": 59.8056,
+   "start": 58.8456,
+   "end": 59.7756,
    "text": "Then the take-up",
    "words": [
     {
      "text": "Then",
-     "start": 58.9256,
-     "end": 59.2856
+     "start": 58.9056,
+     "end": 59.2256
     },
     {
      "text": "the",
-     "start": 59.2856,
-     "end": 59.3756
+     "start": 59.2256,
+     "end": 59.3056
     },
     {
      "text": "take-up",
-     "start": 59.3756,
-     "end": 59.8056
+     "start": 59.3056,
+     "end": 59.7756
     }
    ]
   },
   {
-   "start": 59.8056,
-   "end": 60.5756,
+   "start": 59.7756,
+   "end": 60.7156,
    "text": "lever pulls the",
    "words": [
     {
      "text": "lever",
-     "start": 59.8056,
-     "end": 60.1056
+     "start": 59.7756,
+     "end": 60.0656
     },
     {
      "text": "pulls",
-     "start": 60.1056,
-     "end": 60.4556
+     "start": 60.0656,
+     "end": 60.5756
     },
     {
      "text": "the",
-     "start": 60.4556,
-     "end": 60.5756
+     "start": 60.5756,
+     "end": 60.7156
     }
    ]
   },
   {
-   "start": 60.5756,
-   "end": 61.7056,
+   "start": 60.7156,
+   "end": 61.9356,
    "text": "upper thread tight.",
    "words": [
     {
      "text": "upper",
-     "start": 60.5756,
-     "end": 60.7956
+     "start": 60.7156,
+     "end": 60.9456
     },
     {
      "text": "thread",
-     "start": 60.7956,
-     "end": 61.1556
+     "start": 60.9456,
+     "end": 61.3156
     },
     {
      "text": "tight.",
-     "start": 61.1556,
-     "end": 61.6156
+     "start": 61.3156,
+     "end": 61.7956
     }
    ]
   },
   {
-   "start": 61.7056,
-   "end": 62.5756,
+   "start": 61.9356,
+   "end": 63.0056,
    "text": "The two threads",
    "words": [
     {
      "text": "The",
-     "start": 61.7656,
-     "end": 61.9056
+     "start": 61.9956,
+     "end": 62.1156
     },
     {
      "text": "two",
-     "start": 61.9056,
-     "end": 62.1656
+     "start": 62.1156,
+     "end": 62.3856
     },
     {
      "text": "threads",
-     "start": 62.1656,
-     "end": 62.5756
+     "start": 62.3856,
+     "end": 63.0056
     }
    ]
   },
   {
-   "start": 62.5756,
-   "end": 63.6456,
+   "start": 63.0056,
+   "end": 64.0456,
    "text": "lock together inside",
    "words": [
     {
      "text": "lock",
-     "start": 62.5756,
-     "end": 62.8256
+     "start": 63.0056,
+     "end": 63.2256
     },
     {
      "text": "together",
-     "start": 62.8256,
-     "end": 63.2856
+     "start": 63.2256,
+     "end": 63.6856
     },
     {
      "text": "inside",
-     "start": 63.2856,
-     "end": 63.6456
+     "start": 63.6856,
+     "end": 64.0456
     }
    ]
   },
   {
-   "start": 63.6456,
-   "end": 64.5156,
+   "start": 64.0456,
+   "end": 64.8356,
    "text": "the fabric,",
    "words": [
     {
      "text": "the",
-     "start": 63.6456,
-     "end": 63.7156
+     "start": 64.0456,
+     "end": 64.1156
     },
     {
      "text": "fabric,",
-     "start": 63.7156,
-     "end": 64.2356
+     "start": 64.1156,
+     "end": 64.6456
     }
    ]
   },
   {
-   "start": 64.5156,
-   "end": 66.0556,
+   "start": 64.8356,
+   "end": 66.2956,
    "text": "forming one stitch.",
    "words": [
     {
      "text": "forming",
-     "start": 64.5756,
-     "end": 65.0156
+     "start": 64.8956,
+     "end": 65.2656
     },
     {
      "text": "one",
-     "start": 65.0156,
-     "end": 65.2256
+     "start": 65.2656,
+     "end": 65.4956
     },
     {
      "text": "stitch.",
-     "start": 65.2256,
-     "end": 65.7556
+     "start": 65.4956,
+     "end": 65.9956
     }
    ]
   },
   {
-   "start": 66.3719,
-   "end": 66.9719,
+   "start": 66.5925,
+   "end": 67.2925,
    "text": "But how does",
    "words": [
     {
      "text": "But",
-     "start": 66.3719,
-     "end": 66.5719
+     "start": 66.5925,
+     "end": 66.8425
     },
     {
      "text": "how",
-     "start": 66.5719,
-     "end": 66.8219
+     "start": 66.8425,
+     "end": 67.1225
     },
     {
      "text": "does",
-     "start": 66.8219,
-     "end": 66.9719
+     "start": 67.1225,
+     "end": 67.2925
     }
    ]
   },
   {
-   "start": 66.9719,
-   "end": 67.6919,
+   "start": 67.2925,
+   "end": 68.1025,
    "text": "the machine keep",
    "words": [
     {
      "text": "the",
-     "start": 66.9719,
-     "end": 67.0419
+     "start": 67.2925,
+     "end": 67.3725
     },
     {
      "text": "machine",
-     "start": 67.0419,
-     "end": 67.4719
+     "start": 67.3725,
+     "end": 67.8625
     },
     {
      "text": "keep",
-     "start": 67.4719,
-     "end": 67.6919
+     "start": 67.8625,
+     "end": 68.1025
     }
    ]
   },
   {
-   "start": 67.6919,
-   "end": 68.1419,
+   "start": 68.1025,
+   "end": 68.6025,
    "text": "sewing in",
    "words": [
     {
      "text": "sewing",
-     "start": 67.6919,
-     "end": 68.0419
+     "start": 68.1025,
+     "end": 68.5125
     },
     {
      "text": "in",
-     "start": 68.0419,
-     "end": 68.1419
+     "start": 68.5125,
+     "end": 68.6025
     }
    ]
   },
   {
-   "start": 68.1419,
-   "end": 69.2219,
+   "start": 68.6025,
+   "end": 69.7225,
    "text": "a straight line?",
    "words": [
     {
      "text": "a",
-     "start": 68.1419,
-     "end": 68.1719
+     "start": 68.6025,
+     "end": 68.6425
     },
     {
      "text": "straight",
-     "start": 68.1719,
-     "end": 68.5119
+     "start": 68.6425,
+     "end": 68.9925
     },
     {
      "text": "line?",
-     "start": 68.5119,
-     "end": 68.9719
+     "start": 68.9925,
+     "end": 69.4125
     }
    ]
   },
   {
-   "start": 69.2219,
-   "end": 70.2619,
+   "start": 69.7225,
+   "end": 70.7525,
    "text": "Look underneath!",
    "words": [
     {
      "text": "Look",
-     "start": 69.2819,
-     "end": 69.4519
+     "start": 69.7825,
+     "end": 69.9725
     },
     {
      "text": "underneath!",
-     "start": 69.4519,
-     "end": 70.0719
+     "start": 69.9725,
+     "end": 70.6025
     }
    ]
   },
   {
-   "start": 70.2619,
-   "end": 71.5819,
+   "start": 70.7525,
+   "end": 72.0225,
    "text": "Tiny toothed bars",
    "words": [
     {
      "text": "Tiny",
-     "start": 70.3219,
-     "end": 70.7619
+     "start": 70.8125,
+     "end": 71.2125
     },
     {
      "text": "toothed",
-     "start": 70.7619,
-     "end": 71.1519
+     "start": 71.2125,
+     "end": 71.6025
     },
     {
      "text": "bars",
-     "start": 71.1519,
-     "end": 71.5819
+     "start": 71.6025,
+     "end": 72.0225
     }
    ]
   },
   {
-   "start": 71.5819,
-   "end": 72.5519,
+   "start": 72.0225,
+   "end": 73.1625,
    "text": "called feed dogs",
    "words": [
     {
      "text": "called",
-     "start": 71.5819,
-     "end": 71.8619
+     "start": 72.0225,
+     "end": 72.3325
     },
     {
      "text": "feed",
-     "start": 71.8619,
-     "end": 72.2119
+     "start": 72.3325,
+     "end": 72.6525
     },
     {
      "text": "dogs",
-     "start": 72.2119,
-     "end": 72.5519
+     "start": 72.6525,
+     "end": 73.1625
     }
    ]
   },
   {
-   "start": 72.5519,
-   "end": 73.1519,
+   "start": 73.1625,
+   "end": 73.7425,
    "text": "rise through",
    "words": [
     {
      "text": "rise",
-     "start": 72.5519,
-     "end": 72.9519
+     "start": 73.1625,
+     "end": 73.5425
     },
     {
      "text": "through",
-     "start": 72.9519,
-     "end": 73.1519
+     "start": 73.5425,
+     "end": 73.7425
     }
    ]
   },
   {
-   "start": 73.1519,
-   "end": 74.3019,
+   "start": 73.7425,
+   "end": 74.7025,
    "text": "the needle plate,",
    "words": [
     {
      "text": "the",
-     "start": 73.1519,
-     "end": 73.2219
+     "start": 73.7425,
+     "end": 73.8125
     },
     {
      "text": "needle",
-     "start": 73.2219,
-     "end": 73.5019
+     "start": 73.8125,
+     "end": 74.1125
     },
     {
      "text": "plate,",
-     "start": 73.5019,
-     "end": 73.9219
+     "start": 74.1125,
+     "end": 74.4825
     }
    ]
   },
   {
-   "start": 74.3019,
-   "end": 75.5619,
+   "start": 74.7025,
+   "end": 75.7825,
    "text": "grip the fabric,",
    "words": [
     {
      "text": "grip",
-     "start": 74.3619,
-     "end": 74.5719
+     "start": 74.7625,
+     "end": 74.9525
     },
     {
      "text": "the",
-     "start": 74.5719,
-     "end": 74.6819
+     "start": 74.9525,
+     "end": 75.0425
     },
     {
      "text": "fabric,",
-     "start": 74.6819,
-     "end": 75.2719
+     "start": 75.0425,
+     "end": 75.5425
     }
    ]
   },
   {
-   "start": 75.5619,
-   "end": 76.1419,
+   "start": 75.7825,
+   "end": 76.3625,
    "text": "and move it",
    "words": [
     {
      "text": "and",
-     "start": 75.6219,
-     "end": 75.8119
+     "start": 75.8425,
+     "end": 76.0325
     },
     {
      "text": "move",
-     "start": 75.8119,
-     "end": 76.0419
+     "start": 76.0325,
+     "end": 76.2525
     },
     {
      "text": "it",
-     "start": 76.0419,
-     "end": 76.1419
+     "start": 76.2525,
+     "end": 76.3625
     }
    ]
   },
   {
-   "start": 76.1419,
-   "end": 76.7819,
+   "start": 76.3625,
+   "end": 77.0025,
    "text": "forward by",
    "words": [
     {
      "text": "forward",
-     "start": 76.1419,
-     "end": 76.5919
+     "start": 76.3625,
+     "end": 76.7925
     },
     {
      "text": "by",
-     "start": 76.5919,
-     "end": 76.7819
+     "start": 76.7925,
+     "end": 77.0025
     }
    ]
   },
   {
-   "start": 76.7819,
-   "end": 78.0619,
+   "start": 77.0025,
+   "end": 78.3625,
    "text": "a controlled distance",
    "words": [
     {
      "text": "a",
-     "start": 76.7819,
-     "end": 76.8219
+     "start": 77.0025,
+     "end": 77.0425
     },
     {
      "text": "controlled",
-     "start": 76.8219,
-     "end": 77.3519
+     "start": 77.0425,
+     "end": 77.5925
     },
     {
      "text": "distance",
-     "start": 77.3519,
-     "end": 77.9819
+     "start": 77.5925,
+     "end": 78.1825
     }
    ]
   },
   {
-   "start": 78.0619,
-   "end": 78.7119,
+   "start": 78.3625,
+   "end": 79.0325,
    "text": "while the needle",
    "words": [
     {
      "text": "while",
-     "start": 78.1219,
-     "end": 78.3119
+     "start": 78.4225,
+     "end": 78.6125
     },
     {
      "text": "the",
-     "start": 78.3119,
-     "end": 78.3819
+     "start": 78.6125,
+     "end": 78.6825
     },
     {
      "text": "needle",
-     "start": 78.3819,
-     "end": 78.7119
+     "start": 78.6825,
+     "end": 79.0325
     }
    ]
   },
   {
-   "start": 78.7119,
-   "end": 79.0119,
+   "start": 79.0325,
+   "end": 79.3125,
    "text": "is out",
    "words": [
     {
      "text": "is",
-     "start": 78.7119,
-     "end": 78.8219
+     "start": 79.0325,
+     "end": 79.1625
     },
     {
      "text": "out",
-     "start": 78.8219,
-     "end": 79.0119
+     "start": 79.1625,
+     "end": 79.3125
     }
    ]
   },
   {
-   "start": 79.0119,
-   "end": 79.7319,
+   "start": 79.3125,
+   "end": 80.0225,
    "text": "of the way.",
    "words": [
     {
      "text": "of",
-     "start": 79.0119,
-     "end": 79.0719
+     "start": 79.3125,
+     "end": 79.3825
     },
     {
      "text": "the",
-     "start": 79.0719,
-     "end": 79.1319
+     "start": 79.3825,
+     "end": 79.4525
     },
     {
      "text": "way.",
-     "start": 79.1319,
-     "end": 79.5719
+     "start": 79.4525,
+     "end": 79.8225
     }
    ]
   },
   {
-   "start": 79.7319,
-   "end": 80.4819,
+   "start": 80.0225,
+   "end": 80.7425,
    "text": "The presser foot",
    "words": [
     {
      "text": "The",
-     "start": 79.7919,
-     "end": 79.9019
+     "start": 80.0825,
+     "end": 80.2025
     },
     {
      "text": "presser",
-     "start": 79.9019,
-     "end": 80.2419
+     "start": 80.2025,
+     "end": 80.5125
     },
     {
      "text": "foot",
-     "start": 80.2419,
-     "end": 80.4819
+     "start": 80.5125,
+     "end": 80.7425
     }
    ]
   },
   {
-   "start": 80.4819,
-   "end": 81.2719,
+   "start": 80.7425,
+   "end": 81.4525,
    "text": "holds the fabric",
    "words": [
     {
      "text": "holds",
-     "start": 80.4819,
-     "end": 80.8019
+     "start": 80.7425,
+     "end": 81.0125
     },
     {
      "text": "the",
-     "start": 80.8019,
-     "end": 80.8919
+     "start": 81.0125,
+     "end": 81.0825
     },
     {
      "text": "fabric",
-     "start": 80.8919,
-     "end": 81.2719
+     "start": 81.0825,
+     "end": 81.4525
     }
    ]
   },
   {
-   "start": 81.2719,
-   "end": 82.0819,
+   "start": 81.4525,
+   "end": 82.3225,
    "text": "down, and",
    "words": [
     {
      "text": "down,",
-     "start": 81.2719,
-     "end": 81.6419
+     "start": 81.4525,
+     "end": 81.9025
     },
     {
      "text": "and",
-     "start": 81.9619,
-     "end": 82.0819
+     "start": 82.1925,
+     "end": 82.3225
     }
    ]
   },
   {
-   "start": 82.0819,
-   "end": 83.5119,
+   "start": 82.3225,
+   "end": 83.5425,
    "text": "the cycle repeats:",
    "words": [
     {
      "text": "the",
-     "start": 82.0819,
-     "end": 82.1419
+     "start": 82.3225,
+     "end": 82.3825
     },
     {
      "text": "cycle",
-     "start": 82.1419,
-     "end": 82.5519
+     "start": 82.3825,
+     "end": 82.7625
     },
     {
      "text": "repeats:",
-     "start": 82.5519,
-     "end": 83.2319
+     "start": 82.7625,
+     "end": 83.3625
     }
    ]
   },
   {
-   "start": 83.5119,
-   "end": 84.5019,
+   "start": 83.5425,
+   "end": 84.4725,
    "text": "needle down,",
    "words": [
     {
      "text": "needle",
-     "start": 83.5719,
-     "end": 83.8619
+     "start": 83.6025,
+     "end": 83.9325
     },
     {
      "text": "down,",
-     "start": 83.8619,
-     "end": 84.2719
+     "start": 83.9325,
+     "end": 84.4725
     }
    ]
   },
   {
-   "start": 84.5019,
-   "end": 85.4219,
+   "start": 84.4725,
+   "end": 85.3625,
    "text": "loop caught,",
    "words": [
     {
      "text": "loop",
-     "start": 84.5619,
-     "end": 84.8019
+     "start": 84.4725,
+     "end": 84.7225
     },
     {
      "text": "caught,",
-     "start": 84.8019,
-     "end": 85.2619
+     "start": 84.7225,
+     "end": 85.3625
     }
    ]
   },
   {
-   "start": 85.4219,
-   "end": 86.6219,
+   "start": 85.3625,
+   "end": 86.5425,
    "text": "threads tightened,",
    "words": [
     {
      "text": "threads",
-     "start": 85.4819,
-     "end": 85.8419
+     "start": 85.3625,
+     "end": 85.7025
     },
     {
      "text": "tightened,",
-     "start": 85.8419,
-     "end": 86.3919
+     "start": 85.7025,
+     "end": 86.3325
     }
    ]
   },
   {
-   "start": 86.6219,
-   "end": 87.8519,
+   "start": 86.5425,
+   "end": 87.7125,
    "text": "fabric moved.",
    "words": [
     {
      "text": "fabric",
-     "start": 86.6819,
-     "end": 87.0919
+     "start": 86.6025,
+     "end": 86.9525
     },
     {
      "text": "moved.",
-     "start": 87.0919,
-     "end": 87.5519
+     "start": 86.9525,
+     "end": 87.4125
     }
    ]
   },
   {
-   "start": 88.2843,
-   "end": 88.7343,
+   "start": 88.1566,
+   "end": 88.6066,
    "text": "And just",
    "words": [
     {
      "text": "And",
-     "start": 88.3443,
-     "end": 88.5043
+     "start": 88.2166,
+     "end": 88.3766
     },
     {
      "text": "just",
-     "start": 88.5043,
-     "end": 88.7343
+     "start": 88.3766,
+     "end": 88.6066
     }
    ]
   },
   {
-   "start": 88.7343,
-   "end": 89.5643,
+   "start": 88.6066,
+   "end": 89.4366,
    "text": "like that,",
    "words": [
     {
      "text": "like",
-     "start": 88.7343,
-     "end": 88.9643
+     "start": 88.6066,
+     "end": 88.8366
     },
     {
      "text": "that,",
-     "start": 88.9643,
-     "end": 89.3043
+     "start": 88.8366,
+     "end": 89.1766
     }
    ]
   },
   {
-   "start": 89.5643,
-   "end": 90.1143,
+   "start": 89.4366,
+   "end": 89.9866,
    "text": "a line of",
    "words": [
     {
      "text": "a",
-     "start": 89.6243,
-     "end": 89.7143
+     "start": 89.4966,
+     "end": 89.5866
     },
     {
      "text": "line",
-     "start": 89.7143,
-     "end": 90.0243
+     "start": 89.5866,
+     "end": 89.8966
     },
     {
      "text": "of",
-     "start": 90.0243,
-     "end": 90.1143
+     "start": 89.8966,
+     "end": 89.9866
     }
    ]
   },
   {
-   "start": 90.1143,
-   "end": 91.3543,
+   "start": 89.9866,
+   "end": 91.2266,
    "text": "tiny stitches becomes",
    "words": [
     {
      "text": "tiny",
-     "start": 90.1143,
-     "end": 90.4643
+     "start": 89.9866,
+     "end": 90.3366
     },
     {
      "text": "stitches",
-     "start": 90.4643,
-     "end": 90.9643
+     "start": 90.3366,
+     "end": 90.8366
     },
     {
      "text": "becomes",
-     "start": 90.9643,
-     "end": 91.3543
+     "start": 90.8366,
+     "end": 91.2266
     }
    ]
   },
   {
-   "start": 91.3543,
-   "end": 92.6643,
+   "start": 91.2266,
+   "end": 92.5366,
    "text": "a strong seam!",
    "words": [
     {
      "text": "a",
-     "start": 91.3543,
-     "end": 91.3843
+     "start": 91.2266,
+     "end": 91.2566
     },
     {
      "text": "strong",
-     "start": 91.3843,
-     "end": 91.7943
+     "start": 91.2566,
+     "end": 91.6666
     },
     {
      "text": "seam!",
-     "start": 91.7943,
-     "end": 92.3243
+     "start": 91.6666,
+     "end": 92.1966
     }
    ]
   },
   {
-   "start": 92.6643,
-   "end": 93.2343,
+   "start": 92.5366,
+   "end": 93.1066,
    "text": "So the next",
    "words": [
     {
      "text": "So",
-     "start": 92.7243,
-     "end": 92.9043
+     "start": 92.5966,
+     "end": 92.7766
     },
     {
      "text": "the",
-     "start": 92.9043,
-     "end": 92.9943
+     "start": 92.7766,
+     "end": 92.8666
     },
     {
      "text": "next",
-     "start": 92.9943,
-     "end": 93.2343
+     "start": 92.8666,
+     "end": 93.1066
     }
    ]
   },
   {
-   "start": 93.2343,
-   "end": 93.7943,
+   "start": 93.1066,
+   "end": 93.6666,
    "text": "time you hear",
    "words": [
     {
      "text": "time",
-     "start": 93.2343,
-     "end": 93.4643
+     "start": 93.1066,
+     "end": 93.3366
     },
     {
      "text": "you",
-     "start": 93.4643,
-     "end": 93.5943
+     "start": 93.3366,
+     "end": 93.4666
     },
     {
      "text": "hear",
-     "start": 93.5943,
-     "end": 93.7943
+     "start": 93.4666,
+     "end": 93.6666
     }
    ]
   },
   {
-   "start": 93.7943,
-   "end": 94.5543,
+   "start": 93.6666,
+   "end": 94.4266,
    "text": "a sewing machine",
    "words": [
     {
      "text": "a",
-     "start": 93.7943,
-     "end": 93.8243
+     "start": 93.6666,
+     "end": 93.6966
     },
     {
      "text": "sewing",
-     "start": 93.8243,
-     "end": 94.1943
+     "start": 93.6966,
+     "end": 94.0666
     },
     {
      "text": "machine",
-     "start": 94.1943,
-     "end": 94.5543
+     "start": 94.0666,
+     "end": 94.4266
     }
    ]
   },
   {
-   "start": 94.5543,
-   "end": 95.4943,
+   "start": 94.4266,
+   "end": 95.3666,
    "text": "rattling away,",
    "words": [
     {
      "text": "rattling",
-     "start": 94.5543,
-     "end": 94.9143
+     "start": 94.4266,
+     "end": 94.7866
     },
     {
      "text": "away,",
-     "start": 94.9143,
-     "end": 95.3343
+     "start": 94.7866,
+     "end": 95.2066
     }
    ]
   },
   {
-   "start": 95.4943,
-   "end": 96.6243,
+   "start": 95.3666,
+   "end": 96.4966,
    "text": "remember: there's",
    "words": [
     {
      "text": "remember:",
-     "start": 95.5543,
-     "end": 96.1343
+     "start": 95.4266,
+     "end": 96.0066
     },
     {
      "text": "there's",
-     "start": 96.4543,
-     "end": 96.6243
+     "start": 96.3266,
+     "end": 96.4966
     }
    ]
   },
   {
-   "start": 96.6243,
-   "end": 97.4343,
+   "start": 96.4966,
+   "end": 97.3066,
    "text": "a miniature dance",
    "words": [
     {
      "text": "a",
-     "start": 96.6243,
-     "end": 96.6643
+     "start": 96.4966,
+     "end": 96.5366
     },
     {
      "text": "miniature",
-     "start": 96.6643,
-     "end": 97.0543
+     "start": 96.5366,
+     "end": 96.9266
     },
     {
      "text": "dance",
-     "start": 97.0543,
-     "end": 97.4343
+     "start": 96.9266,
+     "end": 97.3066
     }
    ]
   },
   {
-   "start": 97.4343,
-   "end": 98.4343,
+   "start": 97.3066,
+   "end": 98.3066,
    "text": "happening above and",
    "words": [
     {
      "text": "happening",
-     "start": 97.4343,
-     "end": 97.8143
+     "start": 97.3066,
+     "end": 97.6866
     },
     {
      "text": "above",
-     "start": 97.8143,
-     "end": 98.2343
+     "start": 97.6866,
+     "end": 98.1066
     },
     {
      "text": "and",
-     "start": 98.2343,
-     "end": 98.4343
+     "start": 98.1066,
+     "end": 98.3066
     }
    ]
   },
   {
-   "start": 98.4343,
-   "end": 99.7043,
+   "start": 98.3066,
+   "end": 99.5766,
    "text": "below the fabric.",
    "words": [
     {
      "text": "below",
-     "start": 98.4343,
-     "end": 98.7943
+     "start": 98.3066,
+     "end": 98.6666
     },
     {
      "text": "the",
-     "start": 98.7943,
-     "end": 98.8743
+     "start": 98.6666,
+     "end": 98.7466
     },
     {
      "text": "fabric.",
-     "start": 98.8743,
-     "end": 99.3943
+     "start": 98.7466,
+     "end": 99.2666
     }
    ]
   },
   {
-   "start": 99.7043,
-   "end": 102.6243,
+   "start": 99.5766,
+   "end": 102.4966,
    "text": "This is AnimationJsx!",
    "words": [
     {
      "text": "This",
-     "start": 99.7643,
-     "end": 100.0743
+     "start": 99.6366,
+     "end": 99.9466
     },
     {
      "text": "is",
-     "start": 100.0743,
-     "end": 100.2943
+     "start": 99.9466,
+     "end": 100.1666
     },
     {
      "text": "AnimationJsx!",
-     "start": 100.2943,
-     "end": 102.3243
+     "start": 100.1666,
+     "end": 102.1966
     }
    ]
   }
  ],
  "captionTiming": "2\u20133 word cues, per-word times from PocketSphinx forced alignment (audio/words.json)",
- "voiceoverSha256": "2ee89232e07f352606452641dbcd0a964a2c77e10b3c22a2897d26408ab533b6"
+ "voiceoverSha256": "0c647c1f065f953a66961c4e4b85f712da2d99f084ad42c731ef9a099f114b1c"
 }

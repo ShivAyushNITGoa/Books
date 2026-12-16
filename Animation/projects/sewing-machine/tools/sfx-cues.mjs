@@ -62,14 +62,14 @@ ev('yankZip', B.tight - .25, A.takeup); ev('stampThud', B.tight - .08);
 ev('lockClick', B.lock2 + .05, A.needle); ev('successDing', B.oneStitch);
 // ── 5 · FEED
 ev('woof', B.feedDogs + .05, A.dogs);
-for (let t = B.feedDogs + .3; t < 79.3; t += .26) ev('tinyStep', t, A.dogs, {i: Math.round(t * 10)});
+for (let t = B.feedDogs + .3; t < 79.59; t += .26) ev('tinyStep', t, A.dogs, {i: Math.round(t * 10)});
 ev('cardPop', at('controlled') - .1); ev('pressDown', B.holds - .03, A.foot);
 ev('cardPop', B.cycle - .1);
 for (const w of [at('needle', 83), at('loop', 84), at('threads', 85), at('fabric', 86)]) ev('stepDing', w - .05, null, {i: Math.round(w)});
 // ── 6 · PAYOFF
 ev('speedRiser', B.just - .3); ev('stampThud', B.strong - .08); ev('cardPop', B.just - .1);
-ev('shellClunk', 93.4, [0, .95, 0]); ev('xraySweep', 95.6); ev('shellClunk', 99.5, [0, .95, 0]);
-ev('powerDown', 99.6, A.needle);
+ev('shellClunk', 93.27, [0, .95, 0]); ev('xraySweep', 95.47); ev('shellClunk', 99.37, [0, .95, 0]);
+ev('powerDown', 99.47, A.needle);
 ev('logoWhoosh', B.brand - .45); ev('brandChime', B.brand - .45 + .32);
 // labels + bubbles
 for (const [, a, , p] of CALLOUTS) ev('calloutTick', a - .1, typeof p === 'function' ? p(stitches(a)) : p);
@@ -82,8 +82,8 @@ const w = (a, b, f = .2) => t => Math.max(0, Math.min(1, (t - (a - f)) / f, (b +
 const curves = {
   motor: curve(t => rate(t)),                                                     // stitches/s: whirr pitch + level
   motorPan: curve(t => panAt(t, A.motor)),
-  rattle: curve(t => Math.max(lookAt(t).fast, w(93, 95.4, .3)(t))),               // the machine rattling away
-  xray: curve(t => Math.max(w(11.05, 13.3, .25)(t), w(95.7, 99.0, .3)(t), .6 * w(17.0, 19.7, .3)(t))),
+  rattle: curve(t => Math.max(lookAt(t).fast, w(93, 95.27, .3)(t))),               // the machine rattling away
+  xray: curve(t => Math.max(w(11.05, 13.3, .25)(t), w(95.57, 98.87, .3)(t), .6 * w(17.0, 19.7, .3)(t))),
 };
 const musicCuts = [[B.threads - .08, B.threads + .75], [B.catches - .05, B.catches + .55], [B.tight - .08, B.tight + .4]];
 const transfers = TRANSFERS.map(x => ({ta: r3(x.ta), tb: r3(x.tb), size: +x.total.toFixed(2)})).filter(x => x.size > 1.6);

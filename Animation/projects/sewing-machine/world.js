@@ -5,6 +5,7 @@
 import {T, mesh} from './world/kit.js';
 import {buildRoom} from './world/room.js';
 import {buildMachine, ANCHORS as A, SYSTEMS, fade} from './world/machine.js';
+import {buildDetails} from './world/details.js';
 import {buildThreads} from './world/threads.js';
 import * as TX from './world/textures.js';
 import * as K from './world/kinematics.js';
@@ -15,7 +16,7 @@ import {at} from './story/words.js';
 import {CALLOUTS, BUBBLES} from './story/callouts.js';
 import {clamp, smooth, ramp} from './direction/math.js';
 
-const PI = Math.PI, X0 = N[0];
+const PI = Math.PI, TAU = PI * 2, X0 = N[0];
 export const win = (t, a, b, fi = .25, fo = .3) => Math.min(ramp(a - fi, a, t), 1 - ramp(b, b + fo, t));
 export const pop = (t, a, d = .5) => { const u = clamp((t - a) / d); return u <= 0 ? 0 : 1 + Math.sin(u * PI) * .18 * (1 - u) - (1 - smooth(u * 1.6)) * 1; };
 const keys = (t, list) => { let v = list[0][1]; for (let i = 1; i < list.length; i++) { const [ta, va] = list[i - 1], [tb, vb] = list[i]; if (t >= tb) v = vb; else if (t > ta) { v = va + (vb - va) * smooth((t - ta) / (tb - ta)); break; } else break; } return v; };
@@ -23,17 +24,20 @@ const keys = (t, list) => { let v = list[0][1]; for (let i = 1; i < list.length;
 // ── the look timeline (narration seconds) ──
 export function lookAt(t) {
   const explode = win(t, B.open + .45, 19.75, .45, .55);
-  const ghost = keys(t, [[0, 1], [B.open, 1], [B.open + .6, .35], [19.7, .35], [20.3, .07], [92.75, .07], [93.5, 1], [95.6, 1], [96.2, .12], [98.9, .12], [99.6, 1]]);
-  const plateGhost = keys(t, [[0, 1], [29.9, 1], [30.4, .18], [34.5, .18], [34.9, 1], [45.4, 1], [45.8, .16], [58.7, .16], [59.0, .5], [61.6, .5], [61.8, 1], [82.0, 1], [82.4, .35], [87.6, .35], [88.0, 1], [97.0, 1], [97.5, .25], [99.0, .25], [99.5, 1]]);
-  const fabricO = keys(t, [[0, 1], [10.95, 1], [11.6, .2], [13.3, .2], [13.8, 1], [61.7, 1], [62.2, .32], [66.1, .32], [66.5, 1], [82.0, 1], [82.4, .3], [87.6, .3], [88.0, 1]]);
-  const footGhost = keys(t, [[0, 1], [10.95, 1], [11.5, .22], [13.3, .22], [13.8, 1], [42.6, 1], [42.9, .3], [45.3, .3], [45.6, 1], [50.2, 1], [50.6, .3], [58.7, .3], [59.0, 1], [61.7, 1], [62.0, .2], [66.1, .2], [66.5, 1]]);
-  const caseGhost = keys(t, [[0, 1], [30.2, 1], [30.6, .4], [34.3, .4], [34.6, 1], [52.0, 1], [52.6, .45], [58.7, .45], [59.0, 1]]);
+  const ghost = keys(t, [[0, 1], [B.open, 1], [B.open + .6, .35], [19.7, .35], [20.3, .07], [92.62, .07], [93.37, 1], [95.47, 1], [96.07, .12], [98.77, .12], [99.47, 1]]);
+  const plateGhost = keys(t, [[0, 1], [29.9, 1], [30.4, .18], [34.5, .18], [34.9, 1], [45.4, 1], [45.8, .16], [58.53, .16], [58.97, .5], [61.78, .5], [62.03, 1], [82.23, 1], [82.62, .35], [87.46, .35], [87.87, 1], [96.87, 1], [97.37, .25], [98.87, .25], [99.37, 1]]);
+  // the cloth also turns see-through for the moments the camera dives under the plate / climbs back out
+  const fabricO = keys(t, [[0, 1], [10.95, 1], [11.6, .2], [13.3, .2], [13.8, 1], [30.25, 1], [30.5, .22], [30.95, .22], [31.25, 1], [34.0, 1], [34.22, .22], [34.5, .22], [34.75, 1], [45.25, 1], [45.5, .22], [45.95, .22], [46.25, 1], [57.1, 1], [57.35, .22], [57.85, .22], [58.1, 1], [61.91, 1], [62.44, .32], [66.33, .32], [66.75, 1], [82.23, 1], [82.62, .3], [87.46, .3], [87.87, 1], [96.87, 1], [97.37, .3], [98.87, .3], [99.37, 1]]);
+  const footGhost = keys(t, [[0, 1], [10.95, 1], [11.5, .22], [13.3, .22], [13.8, 1], [42.6, 1], [42.9, .3], [45.3, .3], [45.6, 1], [50.22, 1], [50.73, .3], [58.53, .3], [58.97, 1], [61.91, 1], [62.21, .2], [66.33, .2], [66.75, 1]]);
+  const caseGhost = keys(t, [[0, 1], [30.2, 1], [30.6, .4], [34.3, .4], [34.6, 1], [52.09, 1], [52.65, .45], [58.53, .45], [58.97, 1]]);
   // cross-section cut: x ≤ cut is kept (camera looks from +x)
-  const cut = t > 61.75 && t < 66.25 ? X0 + .0009 : t > 69.25 && t < 79.65 ? X0 + .0064 : 10;
-  const plateCut = t > 69.25 && t < 79.65 ? X0 + .0064 : 10;
+  // the cut plane SLIDES in from beyond the cloth's edge and back out (no whole-slab pop)
+  const kA = win(t, 61.97, 66.47, .3, .3), kB = win(t, 69.74, 79.91, .35, .35), slide = k => (1 - smooth(k)) * .26;
+  const cut = kA > 0 ? X0 + .0009 + slide(kA) : kB > 0 ? X0 + .0064 + slide(kB) : 10;
+  const plateCut = kB > 0 ? X0 + .0064 + slide(kB) : 10;
   const r = rate(t), fast = smooth((r - 2.4) / 1.8);
   return {t, explode, ghost, plateGhost, fabricO, footGhost, caseGhost, cut, plateCut, fast,
-    legs: pop(t, B.feedDogs - .15, .45) * (1 - ramp(79.4, 79.8, t)),
+    legs: pop(t, B.feedDogs - .15, .45) * (1 - ramp(79.68, 80.09, t)),
     maestro: pop(t, B.shaft - .35, .45) * (1 - ramp(B.linkages + .1, B.linkages + .45, t)),
     shoe: win(t, B.now - .55, 36.9, .35, .3), press: ramp(B.now - .05, B.now + .2, t) * (1 - ramp(36.6, 36.9, t)),
     live: t > B.open + .1 && t < 20.35 ? 0 : 1};
@@ -46,15 +50,19 @@ export function glowAt(t) {
   add('spool', B.spool - .1, 23.7); add('guides', B.guides - .1, 25.5); add('tension', B.tension - .1, 26.9); add('takeup', B.takeup - .1, 28.5); add('needle', B.reaching, 29.95);
   add('bobbin', B.second, 34.5, .35);
   add('motor', B.motor - .1, 36.85); add('shaft', 36.85, 38.0); add('link', B.linkages - .05, 41.4); add('needle', B.pushes - .1, 45.4, .6);
-  add('hook', B.hook - .1, 58.7, .3); add('takeup', B.takeup2 - .1, 61.5); add('dogs', B.tiny, 79.5, .7); add('foot', B.presser - .05, 81.7);
-  add('needle', at('needle', 83) - .05, at('loop', 84) - .1); add('hook', at('loop', 84) - .1, at('threads', 85) - .1); add('takeup', at('threads', 85) - .1, at('fabric', 86) - .1); add('dogs', at('fabric', 86) - .1, 87.6);
-  if (t > 95.6 && t < 99.3) { const order = ['motor', 'shaft', 'link', 'needle', 'takeup', 'hook', 'bobbin', 'dogs'], i = Math.floor((t - 95.6) / .45) % order.length; g[order[i]] = Math.max(g[order[i]], .85 * win(t, 95.7, 99.1, .2, .2)); }
+  add('hook', B.hook - .1, 58.53, .3); add('takeup', B.takeup2 - .1, 61.67); add('dogs', B.tiny, 79.76, .7); add('foot', B.presser - .05, 81.96);
+  add('needle', at('needle', 83) - .05, at('loop', 84) - .1); add('hook', at('loop', 84) - .1, at('threads', 85) - .1); add('takeup', at('threads', 85) - .1, at('fabric', 86) - .1); add('dogs', at('fabric', 86) - .1, 87.46);
+  if (t > 95.3 && t < 99.3) {   // chase light through the systems: smooth overlapping bumps (no hard switching)
+    const order = ['motor', 'shaft', 'link', 'needle', 'takeup', 'hook', 'bobbin', 'dogs'], u = (t - 95.47) / .45, env = .85 * win(t, 95.57, 98.97, .2, .2);
+    order.forEach((s, k) => { const d = ((u - k) % 8 + 8) % 8; if (d < 1.6) g[s] = Math.max(g[s], env * Math.sin(PI * d / 1.6)); });
+  }
   return g;
 }
 
 export function buildWorld(scene) {
   buildRoom(scene);
   const machine = buildMachine(scene);
+  const details = buildDetails(machine);
   // ── fabric: denim on top, mustard cotton underneath, fed toward the back (−z) one stitch at a time
   const fabric = new T.Group(); fabric.name = 'fabric'; scene.add(fabric);
   const clipX = new T.Plane(new T.Vector3(-1, 0, 0), 10), clipP = new T.Plane(new T.Vector3(-1, 0, 0), 10);
@@ -66,6 +74,8 @@ export function buildWorld(scene) {
   const bot = mesh(fabric, new T.BoxGeometry(W + .006, FAB.layer * .999, Lz), cottonM, [(FAB.x0 + FAB.x1) / 2 - .002, BED_Y + FAB.layer * .5, (FAB.z0 + FAB.z1) / 2]);
   top.receiveShadow = bot.receiveShadow = true;
   machine.plateM.clippingPlanes = [clipP]; for (const m of machine.dogMats) m.clippingPlanes = [clipX]; machine.footM.clippingPlanes = [clipX];
+  for (const m of details.clipMats) m.clippingPlanes = [clipX];
+  for (const m of [...details.plateMats, machine.guideM]) m.clippingPlanes = [clipP];
   const threads = buildThreads(scene, fabric);
   // ── logo medallion (AnimationJsx badge, circular part only) for the sign-off
   const logo = new T.Group(); scene.add(logo); logo.position.set(0, 1.2, .1);
@@ -86,17 +96,18 @@ export function buildWorld(scene) {
       const t = state.t, S = stitches(t), look = lookAt(t), glow = glowAt(t);
       ctx.S = S;
       // rattle: the whole machine buzzes in the wide "rattling away" shot only
-      const rat = win(t, 93.0, 95.4, .3, .3);
-      machine.root.position.set(Math.sin(t * 97) * .0007 * rat, Math.abs(Math.sin(t * 131)) * .0009 * rat, 0);
+      const rat = win(t, 92.87, 95.27, .3, .3);
+      machine.root.position.set(Math.sin(t * TAU * 5.3) * .0006 * rat, (.5 + .5 * Math.sin(t * TAU * 7.1 + 1)) * .0007 * rat, 0);   // a readable buzz (no frame-rate aliasing)
       const m = machine.update(S, look);
+      details.update(S, look);
       for (const s of SYSTEMS) machine.glow(s, glow[s]);
       fabric.position.z = K.fabricOffset(S);
       clipX.constant = look.cut; clipP.constant = look.plateCut;
       fade(denimM, look.fabricO); fade(cottonM, look.fabricO);
       const camDist = camera ? camera.position.distanceTo(new T.Vector3(X0, BED_Y, 0)) : .3;
       const rFar = Math.max(THREAD.r, Math.min(.0014, camDist * .0021)), rNear = Math.max(THREAD.r, Math.min(.0009, camDist * .0016));
-      const hero = win(t, B.hook - .1, 58.7, .2, .3), lockG = win(t, 61.7, 66.2, .2, .3);
-      threads.update(S, {fast: look.fast, rFar, rNear, live: look.live, glowU: .18 + .4 * Math.max(hero, lockG, win(t, 45.6, 50.1)), glowB: .18 + .45 * Math.max(win(t, B.second, 34.5), win(t, until('lower') - .6, 58.7), lockG)});
+      const hero = win(t, B.hook - .1, 58.53, .2, .3), lockG = win(t, 61.91, 66.43, .2, .3);
+      threads.update(S, {fast: look.fast, rFar, rNear, live: look.live, glowU: .18 + .4 * Math.max(hero, lockG, win(t, 45.6, 50.11)), glowB: .18 + .45 * Math.max(win(t, B.second, 34.5), win(t, until('lower') - .6, 58.53), lockG)});
       // spark on the hook point during the catch
       const hp = K.hookPoint(S); spark.position.set(hp[0], hp[1], hp[2]); spark.material.opacity = .85 * win(t, B.catches - .35, B.catches + .7, .1, .3);
       // logo medallion: spins in on "This is AnimationJsx!"
@@ -115,7 +126,7 @@ export function buildWorld(scene) {
       const stamps = [
         ['NO KNOTS!', B.knot, until('hand') + .3, '#e8412f', 560, -.1],
         ['YANK!', B.tight - .05, until('tight') + .25, '#e8412f', 540, .08],
-        ['LOCKSTITCH ✓', B.oneStitch - .05, 66.3, '#2a9a4a', 540, -.05],
+        ['LOCKSTITCH ✓', B.oneStitch - .05, 66.52, '#2a9a4a', 540, -.05],
         ['STRONG SEAM ✓', B.strong - .05, until('seam', 91) + .35, '#2a9a4a', 540, .05],
       ];
       fx.stamps = stamps.map(([s, a, b, color, y, rot]) => ({s, k: win(t, a, b, .06, .18), u: t - a, color, y, rot})).filter(s => s.k > 0);
@@ -130,11 +141,21 @@ export function buildWorld(scene) {
       add('slowmo', B.needle - .1, B.up + .5, {});
       add('note', B.threads + .3, B.cloth + .2, {text: 'THREADS DRAWN THICKER THAN REAL (≈0.2 mm)'});
       const ph = K.frac(S);
-      add('phase', 42.8, 66.3, {phi: S >= HERO_STITCH + 1 ? 1 : clamp(S - HERO_STITCH, 0, 1), stage: S >= HERO_STITCH + K.PH.done ? 'done' : K.stage(S)});
+      add('phase', 42.8, 66.52, {phi: S >= HERO_STITCH + 1 ? 1 : clamp(S - HERO_STITCH, 0, 1), stage: S >= HERO_STITCH + K.PH.done ? 'done' : K.stage(S)});
       add('note', B.carries - .1, until('case') + .5, {text: 'THE HOOK TURNS TWICE FOR EVERY STITCH'});
+      // deeper teaching notes, one at a time, each on the phrase it explains
+      add('note', B.discs - .1, B.takeup - .2, {text: 'MORE DISC PRESSURE = TIGHTER UPPER THREAD'});
+      add('note', B.takeup - .1, B.under - .3, {text: 'THE LEVER FEEDS SLACK DOWN, THEN REELS IT BACK'});
+      add('note', B.second - .1, until('bobbin', 33) + .4, {text: 'A SPRING ON THE CASE SETS THE LOWER TENSION'});
+      add('note', B.shaft - .1, B.linkages - .15, {text: '1 SHAFT TURN = 1 STITCH'});
+      add('note', B.linkages - .1, until('motion', 40) + .3, {text: 'CRANK + LINK: TURNING → 24 mm UP-AND-DOWN'});
+      add('note', B.pushes - .1, B.rise - .3, {text: 'THE EYE IS AT THE NEEDLE\'S TIP, NOT THE TOP!'});
+      add('note', B.rise - .1, until('underneath', 48) + .3, {text: 'FRICTION HOLDS THE THREAD AS THE NEEDLE RISES'});
+      add('note', B.lock2 - .1, B.oneStitch + .6, {text: 'THE LOCK SITS IN THE MIDDLE OF THE CLOTH'});
+      add('note', B.presser - .1, until('down', 81) + .3, {text: 'THE FOOT PRESSES THE CLOTH ONTO THE TEETH'});
       add('length', at('controlled') - .1, until('way') + .3, {});
       const steps = [at('needle', 83), at('loop', 84), at('threads', 85), at('fabric', 86)];
-      add('cycle', B.cycle - .1, 87.8, {on: steps.filter(s => t >= s - .05).length});
+      add('cycle', B.cycle - .1, 87.66, {on: steps.filter(s => t >= s - .05).length});
       add('spm', B.just - .1, until('away') + .2, {spm: Math.round(rate(t) * 60)});
       state.ui = ui;
       stats.hero = HERO_STITCH; stats.S = S; stats.stage = K.stage(S); stats.ph = ph;

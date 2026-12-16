@@ -26,7 +26,7 @@ test('every script word survives into narration and captions, in order', () => {
 });
 
 test('voice-28 drives the film: six takes, 24 fps, ~1:45 narration clock / ~1:35 delivered at 1.1x', () => {
-  assert.ok(Math.abs(DURATION - 104.7083) < 1e-3);
+  assert.ok(Math.abs(DURATION - 104.5833) < 1e-3);
   assert.equal(FPS, 24); assert.equal(SPEED, 1.1);
   assert.deepEqual(CHAPTERS.map(c => c.name), ['hook', 'threads', 'needle', 'hookloop', 'feed', 'payoff']);
   for (const c of narration.chapters) assert.ok(existsSync(file(c.source)), c.source);
@@ -54,7 +54,7 @@ test('beats are locked to spoken words, in story order', () => {
     'linkages', 'rapid', 'pushes', 'rise', 'loop', 'clever', 'rotating', 'catches', 'carries', 'bcase', 'takeup2', 'tight', 'lock2', 'oneStitch', 'straight', 'feedDogs',
     'grip', 'controlled', 'presser', 'holds', 'cycle', 'needleDown', 'caught', 'tightened', 'moved', 'just', 'strong', 'seam', 'rattling', 'dance', 'brand'];
   for (let i = 1; i < order.length; i++) assert.ok(TIMES[order[i]] > TIMES[order[i - 1]], `${order[i]} after ${order[i - 1]}`);
-  assert.ok(Math.abs(TIMES.catches - 52.99) < .05 && Math.abs(TIMES.feedDogs - 71.86) < .05 && Math.abs(TIMES.brand - 100.29) < .05);
+  assert.ok(Math.abs(TIMES.catches - 52.99) < .05 && Math.abs(TIMES.feedDogs - 72.33) < .05 && Math.abs(TIMES.brand - 100.17) < .05);
 });
 
 test('shots follow the narration (14-scene plan) and the camera audit passes at 1.1x', () => {

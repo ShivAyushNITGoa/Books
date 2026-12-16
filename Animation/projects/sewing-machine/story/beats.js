@@ -53,50 +53,50 @@ export const TIMES = {
   rise: at('rise'),                        // 46.32
   loop: at('loop'),                        // 48.09
   // HOOK + LOOP
-  clever: at('clever'),                    // 50.78
-  rotating: at('rotating'),                // 51.91
-  hook: at('hook', 52),                    // 52.52
-  catches: at('catches'),                  // 52.99 GOTCHA
-  carries: at('carries'),                  // 54.30
-  bcase: at('case'),                       // 55.57
-  bringing: at('bringing'),                // 56.29
-  lower: at('lower'),                      // 57.78
-  takeup2: at('takeup', 59),              // 59.38
-  pulls: at('pulls'),                      // 60.11
-  tight: at('tight'),                      // 61.16 YANK
-  lock2: at('lock', 62),                   // 62.58
-  inside2: at('inside', 63),               // 63.29
-  forming: at('forming'),                  // 64.58
-  oneStitch: at('stitch', 65),             // 65.23 LOCKSTITCH ✓
+  clever: at('clever'),                    // 50.88
+  rotating: at('rotating'),                // 52.00
+  hook: at('hook', 52),                    // 52.58
+  catches: at('catches'),                  // 53.00 GOTCHA
+  carries: at('carries'),                  // 54.13
+  bcase: at('case'),                       // 55.21
+  bringing: at('bringing'),                // 55.87
+  lower: at('lower'),                      // 57.48
+  takeup2: at('takeup', 59),              // 59.31
+  pulls: at('pulls'),                      // 60.07
+  tight: at('tight'),                      // 61.32 YANK
+  lock2: at('lock', 62),                   // 63.01
+  inside2: at('inside', 63),               // 63.69
+  forming: at('forming'),                  // 64.90
+  oneStitch: at('stitch', 65),             // 65.50 LOCKSTITCH ✓
   // FEED
-  straight: at('straight'),                // 68.17
-  look: at('look'),                        // 69.28
-  tiny: at('tiny', 70),                    // 70.32
-  feedDogs: at('feed'),                    // 71.86 WOOF
-  riseDogs: at('rise', 72),                // 72.55
-  grip: at('grip'),                        // 74.36
-  move: at('move'),                        // 75.81
-  controlled: at('controlled'),            // 76.82
-  distance: at('distance'),                // 77.35
-  out: at('out', 78),                      // 78.82
-  presser: at('presser'),                  // 79.90
-  holds: at('holds'),                      // 80.48
-  cycle: at('cycle'),                      // 82.14
-  needleDown: at('needle', 83),            // 83.57
-  caught: at('caught'),                    // 84.80
-  tightened: at('tightened'),              // 85.84
-  moved: at('moved'),                      // 87.09
+  straight: at('straight'),                // 68.64
+  look: at('look'),                        // 69.78
+  tiny: at('tiny', 70),                    // 70.81
+  feedDogs: at('feed'),                    // 72.33 WOOF
+  riseDogs: at('rise', 72),                // 73.16
+  grip: at('grip'),                        // 74.76
+  move: at('move'),                        // 76.03
+  controlled: at('controlled'),            // 77.04
+  distance: at('distance'),                // 77.59
+  out: at('out', 78),                      // 79.16
+  presser: at('presser'),                  // 80.20
+  holds: at('holds'),                      // 80.74
+  cycle: at('cycle'),                      // 82.38
+  needleDown: at('needle', 83),            // 83.60
+  caught: at('caught'),                    // 84.72
+  tightened: at('tightened'),              // 85.70
+  moved: at('moved'),                      // 86.95
   // PAYOFF
-  just: at('just'),                        // 88.50
-  stitches: at('stitches'),                // 90.46
-  strong: at('strong'),                    // 91.38
-  seam: at('seam'),                        // 91.79
-  hear: at('hear'),                        // 93.59
-  rattling: at('rattling'),                // 94.55
-  remember: at('remember'),                // 95.55
-  dance: at('dance'),                      // 97.05
-  above: at('above'),                      // 97.81
-  below: at('below'),                      // 98.43
-  brand: at('animation'),                  // 100.29 AnimationJsx medallion
+  just: at('just'),                        // 88.38
+  stitches: at('stitches'),                // 90.34
+  strong: at('strong'),                    // 91.26
+  seam: at('seam'),                        // 91.67
+  hear: at('hear'),                        // 93.47
+  rattling: at('rattling'),                // 94.43
+  remember: at('remember'),                // 95.43
+  dance: at('dance'),                      // 96.93
+  above: at('above'),                      // 97.69
+  below: at('below'),                      // 98.31
+  brand: at('animation'),                  // 100.17 AnimationJsx medallion
   end: ch('payoff').end,
 };

@@ -1,34 +1,34 @@
 {
  "description": "Sewing-machine Short sound design per SOUND_DESIGN_GUIDE.md: centre VO, ducked procedural music with comedy hard-cuts, panned picture-locked SFX, tanh glue + loudnorm.",
  "method": "Procedural numpy (seed 28), cues from tools/sfx-cues.mjs; SFX levels re speech RMS (peak cap -6 dB re speech peak); music envelope-follower ducked (25/350 ms).",
- "speechRms": 0.18009,
- "effectsUnderSpeechDb": -29.2,
- "musicUnderSpeechDb": -19.0,
- "musicInGapsDb": -16.1,
+ "speechRms": 0.17994,
+ "effectsUnderSpeechDb": -29.1,
+ "musicUnderSpeechDb": -19.1,
+ "musicInGapsDb": -15.9,
  "musicCuts": [
   [
    10.91,
    11.74
   ],
   [
-   52.9356,
-   53.535599999999995
+   52.945600000000006,
+   53.5456
   ],
   [
-   61.0756,
-   61.5556
+   61.235600000000005,
+   61.7156
   ]
  ],
  "minimumMarginUnderVoiceDb": 16.5,
  "belowSixteen": [],
  "master": {
   "integratedLufs": -16.0,
-  "truePeakDb": -6.17,
-  "lra": 2.4,
+  "truePeakDb": -6.12,
+  "lra": 2.3,
   "sampleRate": 48000,
   "channels": 2
  },
- "voiceoverSha256": "2ee89232e07f352606452641dbcd0a964a2c77e10b3c22a2897d26408ab533b6",
+ "voiceoverSha256": "0c647c1f065f953a66961c4e4b85f712da2d99f084ad42c731ef9a099f114b1c",
  "beds": [
   {
    "bed": "motor + belt whirr (pitch/level = the picture stitch rate)",
@@ -193,7 +193,7 @@
    "time": 2.83,
    "pan": -0.08,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 30.6
+   "marginUnderVoiceDb": 30.7
   },
   {
    "kind": "needleTap",
@@ -214,7 +214,7 @@
    "time": 3.145,
    "pan": -0.08,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 37.0
+   "marginUnderVoiceDb": 37.1
   },
   {
    "kind": "needleTap",
@@ -326,7 +326,7 @@
    "time": 4.7,
    "pan": -0.08,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 34.4
+   "marginUnderVoiceDb": 34.5
   },
   {
    "kind": "needleTap",
@@ -410,7 +410,7 @@
    "time": 6.235,
    "pan": -0.08,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.6
+   "marginUnderVoiceDb": 35.7
   },
   {
    "kind": "needleTap",
@@ -508,7 +508,7 @@
    "time": 10.84,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 34.8
+   "marginUnderVoiceDb": 34.9
   },
   {
    "kind": "freezeHit",
@@ -813,10 +813,10 @@
   },
   {
    "kind": "calloutTick",
-   "time": 33.452,
+   "time": 33.352,
    "pan": 0.02,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 32.8
+   "marginUnderVoiceDb": 23.4
   },
   {
    "kind": "bobbinPlip",
@@ -1019,7 +1019,7 @@
    "time": 38.645,
    "pan": -0.05,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 32.2
+   "marginUnderVoiceDb": 32.3
   },
   {
    "kind": "feedClick",
@@ -1061,7 +1061,7 @@
    "time": 39.51,
    "pan": -0.05,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 17.4
+   "marginUnderVoiceDb": 17.5
   },
   {
    "kind": "needleTap",
@@ -1103,7 +1103,7 @@
    "time": 40.86,
    "pan": -0.03,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 30.9
+   "marginUnderVoiceDb": 31.0
   },
   {
    "kind": "feedClick",
@@ -1247,808 +1247,808 @@
   },
   {
    "kind": "riser",
-   "time": 49.876,
+   "time": 49.976,
    "pan": 0,
    "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 31.8
+   "marginUnderVoiceDb": 27.7
   },
   {
    "kind": "calloutTick",
-   "time": 51.706,
+   "time": 51.796,
    "pan": -0.13,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "shoutPop",
-   "time": 52.866,
-   "pan": -0.21,
+   "time": 52.876,
+   "pan": -0.2,
    "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 16.5
+   "marginUnderVoiceDb": 19.5
   },
   {
    "kind": "gotcha",
-   "time": 52.956,
-   "pan": -0.23,
+   "time": 52.966,
+   "pan": -0.22,
    "targetReSpeechDb": -21,
-   "marginUnderVoiceDb": 16.5
+   "marginUnderVoiceDb": 18.4
   },
   {
    "kind": "hookSwish",
-   "time": 53.22,
-   "pan": -0.19,
+   "time": 53.23,
+   "pan": -0.18,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 32.7
+   "marginUnderVoiceDb": 31.9
   },
   {
    "kind": "bubblePop",
-   "time": 54.246,
-   "pan": -0.4,
+   "time": 54.076,
+   "pan": -0.39,
    "targetReSpeechDb": -28,
-   "marginUnderVoiceDb": 25.0
+   "marginUnderVoiceDb": 21.9
   },
   {
    "kind": "carryWhoosh",
-   "time": 54.296,
+   "time": 54.126,
    "pan": -0.39,
    "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 29.9
+   "marginUnderVoiceDb": 28.5
   },
   {
    "kind": "calloutTick",
-   "time": 54.986,
+   "time": 54.666,
    "pan": -0.46,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 31.2
+   "marginUnderVoiceDb": 33.4
   },
   {
    "kind": "feedClick",
-   "time": 57.715,
-   "pan": 0.63,
+   "time": 57.43,
+   "pan": 0.62,
    "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 33.5
+   "marginUnderVoiceDb": 36.3
   },
   {
    "kind": "slipOff",
-   "time": 58.626,
+   "time": 58.456,
    "pan": -0.26,
    "targetReSpeechDb": -28,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "calloutTick",
-   "time": 59.176,
-   "pan": 0.45,
+   "time": 59.106,
+   "pan": 0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.6
+   "marginUnderVoiceDb": 33.4
   },
   {
    "kind": "takeupSnap",
-   "time": 59.36,
-   "pan": 0.13,
+   "time": 59.27,
+   "pan": 0.14,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 26.0
+   "marginUnderVoiceDb": 32.8
   },
   {
    "kind": "yankZip",
-   "time": 60.906,
+   "time": 61.066,
    "pan": -0.05,
    "targetReSpeechDb": -24,
-   "marginUnderVoiceDb": 22.3
+   "marginUnderVoiceDb": 19.7
   },
   {
    "kind": "stampThud",
-   "time": 61.076,
+   "time": 61.236,
    "pan": 0,
    "targetReSpeechDb": -19,
-   "marginUnderVoiceDb": 17.2
+   "marginUnderVoiceDb": 18.4
   },
   {
    "kind": "calloutTick",
-   "time": 62.376,
+   "time": 62.806,
    "pan": 0.48,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 31.3
+   "marginUnderVoiceDb": 22.9
   },
   {
    "kind": "bubblePop",
-   "time": 62.426,
+   "time": 62.856,
    "pan": 0.48,
    "targetReSpeechDb": -28,
-   "marginUnderVoiceDb": 23.3
+   "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "lockClick",
-   "time": 62.626,
+   "time": 63.056,
    "pan": -0.06,
    "targetReSpeechDb": -25,
-   "marginUnderVoiceDb": 28.5
+   "marginUnderVoiceDb": 31.3
   },
   {
    "kind": "successDing",
-   "time": 65.226,
+   "time": 65.496,
    "pan": 0,
    "targetReSpeechDb": -22,
-   "marginUnderVoiceDb": 20.0
+   "marginUnderVoiceDb": 21.9
   },
   {
    "kind": "needleTap",
-   "time": 66.315,
+   "time": 66.59,
    "pan": -0.24,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "hookSwish",
-   "time": 66.94,
+   "time": 67.26,
    "pan": -0.1,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 28.3
+   "marginUnderVoiceDb": 31.9
   },
   {
    "kind": "feedClick",
-   "time": 67.25,
+   "time": 67.59,
    "pan": 0,
    "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 36.3
+   "marginUnderVoiceDb": 30.5
   },
   {
    "kind": "takeupSnap",
-   "time": 67.32,
+   "time": 67.665,
    "pan": 0,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 34.4
+   "marginUnderVoiceDb": 29.7
   },
   {
    "kind": "needleTap",
-   "time": 67.63,
+   "time": 67.995,
    "pan": -0.11,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 26.6
+   "marginUnderVoiceDb": 35.0
   },
   {
    "kind": "hookSwish",
-   "time": 68.145,
+   "time": 68.55,
    "pan": -0.1,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 27.2
+   "marginUnderVoiceDb": 29.7
   },
   {
    "kind": "feedClick",
-   "time": 68.535,
+   "time": 68.965,
    "pan": 0.01,
    "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 36.0
+   "marginUnderVoiceDb": 27.4
   },
   {
    "kind": "takeupSnap",
-   "time": 68.65,
+   "time": 69.085,
    "pan": 0,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 37.2
+   "marginUnderVoiceDb": 36.6
   },
   {
    "kind": "needleTap",
-   "time": 69.495,
-   "pan": -0.16,
+   "time": 69.975,
+   "pan": -0.17,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 37.0
+   "marginUnderVoiceDb": 36.6
   },
   {
    "kind": "hookSwish",
-   "time": 71.42,
+   "time": 72,
    "pan": 0.04,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 29.9
+   "marginUnderVoiceDb": 31.4
   },
   {
    "kind": "calloutTick",
-   "time": 71.662,
+   "time": 72.133,
    "pan": -0.06,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 31.5
+   "marginUnderVoiceDb": 29.5
   },
   {
    "kind": "shoutPop",
-   "time": 71.812,
+   "time": 72.282,
    "pan": -0.07,
    "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 23.2
+   "marginUnderVoiceDb": 26.2
   },
   {
    "kind": "woof",
-   "time": 71.912,
+   "time": 72.382,
    "pan": -0.18,
    "targetReSpeechDb": -25,
-   "marginUnderVoiceDb": 22.9
+   "marginUnderVoiceDb": 26.1
   },
   {
    "kind": "tinyStep",
-   "time": 72.162,
+   "time": 72.632,
    "pan": -0.19,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 27.2
+   "marginUnderVoiceDb": 29.1
   },
   {
    "kind": "tinyStep",
-   "time": 72.422,
+   "time": 72.892,
    "pan": -0.19,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 25.5
+   "marginUnderVoiceDb": 23.0
   },
   {
    "kind": "tinyStep",
-   "time": 72.682,
+   "time": 73.153,
    "pan": -0.2,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.5
+   "marginUnderVoiceDb": 30.7
   },
   {
    "kind": "tinyStep",
-   "time": 72.942,
+   "time": 73.413,
    "pan": -0.21,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 32.2
+  },
+  {
+   "kind": "calloutTick",
+   "time": 73.613,
+   "pan": 0.42,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 31.8
+  },
+  {
+   "kind": "tinyStep",
+   "time": 73.673,
+   "pan": -0.21,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 33.5
+  },
+  {
+   "kind": "tinyStep",
+   "time": 73.933,
+   "pan": -0.21,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 35.7
+  },
+  {
+   "kind": "tinyStep",
+   "time": 74.193,
+   "pan": -0.22,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 27.5
+  },
+  {
+   "kind": "tinyStep",
+   "time": 74.453,
+   "pan": -0.22,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "tinyStep",
+   "time": 74.713,
+   "pan": -0.22,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 25.1
+  },
+  {
+   "kind": "tinyStep",
+   "time": 74.973,
+   "pan": -0.22,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 23.9
+  },
+  {
+   "kind": "tinyStep",
+   "time": 75.233,
+   "pan": -0.22,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 34.0
+  },
+  {
+   "kind": "tinyStep",
+   "time": 75.493,
+   "pan": -0.22,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "feedClick",
+   "time": 75.715,
+   "pan": -0.21,
+   "targetReSpeechDb": -36,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "tinyStep",
+   "time": 75.753,
+   "pan": -0.21,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": null
+  },
+  {
+   "kind": "tinyStep",
+   "time": 76.013,
+   "pan": -0.21,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 38.3
+  },
+  {
+   "kind": "tinyStep",
+   "time": 76.273,
+   "pan": -0.21,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 33.4
+  },
+  {
+   "kind": "takeupSnap",
+   "time": 76.47,
+   "pan": 0,
+   "targetReSpeechDb": -34,
+   "marginUnderVoiceDb": 35.8
+  },
+  {
+   "kind": "tinyStep",
+   "time": 76.533,
+   "pan": -0.2,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 34.8
+  },
+  {
+   "kind": "tinyStep",
+   "time": 76.793,
+   "pan": -0.2,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 31.4
+  },
+  {
+   "kind": "cardPop",
+   "time": 76.943,
+   "pan": 0,
+   "targetReSpeechDb": -27,
+   "marginUnderVoiceDb": 26.7
+  },
+  {
+   "kind": "tinyStep",
+   "time": 77.053,
+   "pan": -0.2,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 26.1
   },
   {
-   "kind": "calloutTick",
-   "time": 73.022,
-   "pan": 0.42,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.2
-  },
-  {
    "kind": "tinyStep",
-   "time": 73.202,
-   "pan": -0.21,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 37.4
-  },
-  {
-   "kind": "tinyStep",
-   "time": 73.462,
-   "pan": -0.21,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 27.7
-  },
-  {
-   "kind": "tinyStep",
-   "time": 73.722,
-   "pan": -0.22,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 22.8
-  },
-  {
-   "kind": "tinyStep",
-   "time": 73.982,
-   "pan": -0.22,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "tinyStep",
-   "time": 74.242,
-   "pan": -0.22,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "tinyStep",
-   "time": 74.502,
-   "pan": -0.22,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 24.8
-  },
-  {
-   "kind": "tinyStep",
-   "time": 74.762,
-   "pan": -0.22,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.3
-  },
-  {
-   "kind": "tinyStep",
-   "time": 75.022,
-   "pan": -0.22,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 30.6
-  },
-  {
-   "kind": "tinyStep",
-   "time": 75.282,
-   "pan": -0.21,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "feedClick",
-   "time": 75.315,
-   "pan": -0.21,
-   "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "tinyStep",
-   "time": 75.542,
-   "pan": -0.21,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "tinyStep",
-   "time": 75.802,
-   "pan": -0.21,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 40.1
-  },
-  {
-   "kind": "tinyStep",
-   "time": 76.062,
-   "pan": -0.21,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 27.1
-  },
-  {
-   "kind": "takeupSnap",
-   "time": 76.14,
-   "pan": 0,
-   "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "tinyStep",
-   "time": 76.322,
-   "pan": -0.2,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.3
-  },
-  {
-   "kind": "tinyStep",
-   "time": 76.582,
-   "pan": -0.2,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.3
-  },
-  {
-   "kind": "cardPop",
-   "time": 76.722,
-   "pan": 0,
-   "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 27.7
-  },
-  {
-   "kind": "tinyStep",
-   "time": 76.842,
+   "time": 77.313,
    "pan": -0.19,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 34.6
+   "marginUnderVoiceDb": 33.2
   },
   {
    "kind": "tinyStep",
-   "time": 77.102,
+   "time": 77.573,
    "pan": -0.19,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 32.9
+   "marginUnderVoiceDb": 33.9
   },
   {
    "kind": "tinyStep",
-   "time": 77.362,
+   "time": 77.833,
    "pan": -0.19,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 32.9
+   "marginUnderVoiceDb": 28.8
   },
   {
    "kind": "tinyStep",
-   "time": 77.622,
-   "pan": -0.19,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 29.3
-  },
-  {
-   "kind": "tinyStep",
-   "time": 77.882,
+   "time": 78.093,
    "pan": -0.18,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 18.1
+   "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "bubblePop",
-   "time": 77.972,
+   "time": 78.273,
    "pan": 0,
    "targetReSpeechDb": -28,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "tinyStep",
-   "time": 78.142,
+   "time": 78.353,
    "pan": -0.18,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.8
+   "marginUnderVoiceDb": 20.4
   },
   {
    "kind": "tinyStep",
-   "time": 78.402,
+   "time": 78.613,
    "pan": -0.18,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 37.5
+   "marginUnderVoiceDb": 33.2
   },
   {
    "kind": "tinyStep",
-   "time": 78.662,
+   "time": 78.873,
    "pan": -0.18,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.6
+   "marginUnderVoiceDb": 29.4
   },
   {
    "kind": "tinyStep",
-   "time": 78.922,
+   "time": 79.133,
    "pan": -0.17,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 26.6
+   "marginUnderVoiceDb": 31.3
   },
   {
    "kind": "tinyStep",
-   "time": 79.182,
+   "time": 79.393,
    "pan": -0.17,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.3
+   "marginUnderVoiceDb": 27.6
   },
   {
    "kind": "calloutTick",
-   "time": 79.702,
+   "time": 80.003,
    "pan": -0.41,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 79.83,
+   "time": 80.085,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.8
+   "marginUnderVoiceDb": null
   },
   {
    "kind": "bubblePop",
-   "time": 80.332,
+   "time": 80.593,
    "pan": -0.26,
    "targetReSpeechDb": -28,
-   "marginUnderVoiceDb": 27.3
+   "marginUnderVoiceDb": 29.0
   },
   {
    "kind": "pressDown",
-   "time": 80.452,
+   "time": 80.713,
    "pan": -0.26,
    "targetReSpeechDb": -24,
-   "marginUnderVoiceDb": 21.6
+   "marginUnderVoiceDb": 23.6
   },
   {
    "kind": "cardPop",
-   "time": 82.042,
+   "time": 82.282,
    "pan": 0,
    "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 30.7
+   "marginUnderVoiceDb": 32.3
   },
   {
    "kind": "stepDing",
-   "time": 83.522,
+   "time": 83.553,
    "pan": 0,
    "targetReSpeechDb": -26,
    "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "stepDing",
-   "time": 84.512,
+   "time": 84.422,
    "pan": 0,
    "targetReSpeechDb": -26,
-   "marginUnderVoiceDb": 18.8
+   "marginUnderVoiceDb": 18.4
   },
   {
    "kind": "hookSwish",
-   "time": 85.045,
+   "time": 85.145,
    "pan": -0.08,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 30.4
+   "marginUnderVoiceDb": 30.9
   },
   {
    "kind": "stepDing",
-   "time": 85.432,
+   "time": 85.313,
    "pan": 0,
    "targetReSpeechDb": -26,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "feedClick",
-   "time": 85.785,
+   "time": 85.78,
    "pan": -0.05,
    "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 30.6
+   "marginUnderVoiceDb": 38.0
   },
   {
    "kind": "takeupSnap",
-   "time": 85.945,
+   "time": 85.92,
    "pan": -0.14,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 34.0
+   "marginUnderVoiceDb": 29.4
   },
   {
    "kind": "stepDing",
-   "time": 86.632,
+   "time": 86.553,
    "pan": 0,
    "targetReSpeechDb": -26,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 87.405,
+   "time": 87.265,
    "pan": -0.08,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 16.5
+   "marginUnderVoiceDb": null
   },
   {
    "kind": "hookSwish",
-   "time": 87.78,
+   "time": 87.64,
    "pan": -0.08,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "feedClick",
-   "time": 87.93,
-   "pan": -0.04,
+   "time": 87.795,
+   "pan": -0.03,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "takeupSnap",
-   "time": 87.96,
-   "pan": -0.36,
+   "time": 87.825,
+   "pan": -0.43,
    "targetReSpeechDb": -34,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 88.075,
-   "pan": -0.09,
+   "time": 87.94,
+   "pan": -0.11,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "speedRiser",
-   "time": 88.204,
+   "time": 88.077,
    "pan": 0,
    "targetReSpeechDb": -25,
-   "marginUnderVoiceDb": 25.8
+   "marginUnderVoiceDb": 25.9
   },
   {
    "kind": "hookSwish",
-   "time": 88.235,
-   "pan": -0.12,
+   "time": 88.105,
+   "pan": -0.16,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": 28.0
   },
   {
    "kind": "feedClick",
-   "time": 88.345,
-   "pan": -0.07,
+   "time": 88.215,
+   "pan": -0.04,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": 36.5
   },
   {
    "kind": "takeupSnap",
-   "time": 88.365,
+   "time": 88.235,
    "pan": 0,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 34.0
+   "marginUnderVoiceDb": 34.3
   },
   {
    "kind": "cardPop",
-   "time": 88.404,
+   "time": 88.277,
    "pan": 0,
    "targetReSpeechDb": -27,
-   "marginUnderVoiceDb": 24.6
+   "marginUnderVoiceDb": 24.7
   },
   {
    "kind": "needleTap",
-   "time": 88.45,
-   "pan": -0.2,
+   "time": 88.32,
+   "pan": -0.3,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 31.0
+   "marginUnderVoiceDb": 31.1
   },
   {
    "kind": "needleTap",
-   "time": 88.73,
-   "pan": -0.32,
+   "time": 88.605,
+   "pan": -0.51,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 25.9
+   "marginUnderVoiceDb": 26.2
   },
   {
    "kind": "needleTap",
-   "time": 88.955,
-   "pan": -0.46,
+   "time": 88.825,
+   "pan": -0.7,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 29.7
+   "marginUnderVoiceDb": 28.8
   },
   {
    "kind": "needleTap",
-   "time": 89.15,
-   "pan": -0.64,
+   "time": 89.025,
+   "pan": -0.7,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 20.7
+   "marginUnderVoiceDb": 20.3
   },
   {
    "kind": "needleTap",
-   "time": 89.325,
+   "time": 89.2,
    "pan": -0.7,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 89.49,
+   "time": 89.365,
    "pan": -0.7,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 89.645,
+   "time": 89.515,
    "pan": -0.7,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.1
+   "marginUnderVoiceDb": 34.9
   },
   {
    "kind": "needleTap",
-   "time": 89.79,
+   "time": 89.66,
    "pan": -0.7,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.6
+   "marginUnderVoiceDb": 36.4
   },
   {
    "kind": "needleTap",
-   "time": 89.93,
-   "pan": -0.7,
+   "time": 89.8,
+   "pan": 0,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 39.1
   },
   {
    "kind": "needleTap",
-   "time": 90.065,
-   "pan": -0.7,
+   "time": 89.935,
+   "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 26.5
+   "marginUnderVoiceDb": 27.2
+  },
+  {
+   "kind": "needleTap",
+   "time": 90.07,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 24.0
   },
   {
    "kind": "needleTap",
    "time": 90.195,
-   "pan": -0.7,
+   "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 23.4
+   "marginUnderVoiceDb": 36.5
   },
   {
    "kind": "needleTap",
-   "time": 90.325,
-   "pan": -0.7,
+   "time": 90.32,
+   "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.1
+   "marginUnderVoiceDb": 26.9
   },
   {
    "kind": "needleTap",
-   "time": 90.45,
-   "pan": -0.7,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 25.9
-  },
-  {
-   "kind": "needleTap",
-   "time": 90.57,
-   "pan": -0.7,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 28.0
-  },
-  {
-   "kind": "needleTap",
-   "time": 90.695,
-   "pan": -0.7,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 16.5
-  },
-  {
-   "kind": "needleTap",
-   "time": 90.815,
-   "pan": -0.7,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.3
-  },
-  {
-   "kind": "needleTap",
-   "time": 90.93,
-   "pan": -0.7,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 21.0
-  },
-  {
-   "kind": "needleTap",
-   "time": 91.05,
+   "time": 90.445,
    "pan": 0,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 28.4
   },
   {
    "kind": "needleTap",
-   "time": 91.165,
-   "pan": 0,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 34.9
-  },
-  {
-   "kind": "needleTap",
-   "time": 91.28,
-   "pan": 0,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 32.3
-  },
-  {
-   "kind": "stampThud",
-   "time": 91.304,
-   "pan": 0,
-   "targetReSpeechDb": -19,
-   "marginUnderVoiceDb": 20.6
-  },
-  {
-   "kind": "needleTap",
-   "time": 91.4,
-   "pan": 0,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 29.2
-  },
-  {
-   "kind": "needleTap",
-   "time": 91.515,
+   "time": 90.565,
    "pan": 0,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "needleTap",
-   "time": 91.63,
+   "time": 90.685,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 37.8
+   "marginUnderVoiceDb": 33.4
   },
   {
    "kind": "needleTap",
-   "time": 91.75,
+   "time": 90.8,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.5
+   "marginUnderVoiceDb": 21.6
   },
   {
    "kind": "needleTap",
-   "time": 91.87,
+   "time": 90.92,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 28.5
+   "marginUnderVoiceDb": 28.9
   },
   {
    "kind": "needleTap",
-   "time": 91.985,
+   "time": 91.035,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 37.0
+   "marginUnderVoiceDb": 34.6
   },
   {
    "kind": "needleTap",
-   "time": 92.11,
+   "time": 91.155,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.1
+   "marginUnderVoiceDb": 32.1
+  },
+  {
+   "kind": "stampThud",
+   "time": 91.177,
+   "pan": 0,
+   "targetReSpeechDb": -19,
+   "marginUnderVoiceDb": 20.6
   },
   {
    "kind": "needleTap",
-   "time": 92.23,
+   "time": 91.27,
    "pan": 0,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 19.0
+   "marginUnderVoiceDb": 29.5
+  },
+  {
+   "kind": "needleTap",
+   "time": 91.385,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 16.5
+  },
+  {
+   "kind": "needleTap",
+   "time": 91.5,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 37.9
+  },
+  {
+   "kind": "needleTap",
+   "time": 91.62,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 36.8
+  },
+  {
+   "kind": "needleTap",
+   "time": 91.74,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 28.9
+  },
+  {
+   "kind": "needleTap",
+   "time": 91.855,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 37.1
+  },
+  {
+   "kind": "needleTap",
+   "time": 91.98,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 33.2
+  },
+  {
+   "kind": "needleTap",
+   "time": 92.1,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 19.7
+  },
+  {
+   "kind": "needleTap",
+   "time": 92.225,
+   "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
@@ -2060,7 +2060,7 @@
   {
    "kind": "needleTap",
    "time": 92.485,
-   "pan": 0,
+   "pan": -0.7,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
@@ -2069,469 +2069,462 @@
    "time": 92.615,
    "pan": -0.7,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": null
-  },
-  {
-   "kind": "needleTap",
-   "time": 92.745,
-   "pan": -0.7,
-   "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 24.9
   },
   {
    "kind": "needleTap",
-   "time": 92.865,
-   "pan": -0.46,
+   "time": 92.735,
+   "pan": -0.49,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 38.6
+   "marginUnderVoiceDb": 38.7
   },
   {
    "kind": "needleTap",
-   "time": 92.98,
+   "time": 92.85,
    "pan": -0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.9
+   "marginUnderVoiceDb": 36.1
   },
   {
    "kind": "needleTap",
-   "time": 93.095,
+   "time": 92.965,
    "pan": -0.36,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 30.7
+   "marginUnderVoiceDb": 31.2
   },
   {
    "kind": "needleTap",
-   "time": 93.205,
+   "time": 93.075,
    "pan": -0.36,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 23.6
+   "marginUnderVoiceDb": 23.8
   },
   {
    "kind": "needleTap",
-   "time": 93.31,
+   "time": 93.18,
    "pan": -0.37,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 35.5
   },
   {
    "kind": "shellClunk",
-   "time": 93.4,
+   "time": 93.27,
    "pan": -0.08,
    "targetReSpeechDb": -23,
-   "marginUnderVoiceDb": 26.8
+   "marginUnderVoiceDb": 26.9
   },
   {
    "kind": "needleTap",
-   "time": 93.42,
+   "time": 93.29,
    "pan": -0.37,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 36.9
+   "marginUnderVoiceDb": 36.8
   },
   {
    "kind": "needleTap",
-   "time": 93.525,
+   "time": 93.395,
    "pan": -0.37,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 38.6
   },
   {
    "kind": "needleTap",
-   "time": 93.63,
+   "time": 93.5,
    "pan": -0.37,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.6
+   "marginUnderVoiceDb": 35.5
   },
   {
    "kind": "needleTap",
-   "time": 93.735,
+   "time": 93.605,
    "pan": -0.37,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.2
+   "marginUnderVoiceDb": 35.1
   },
   {
    "kind": "needleTap",
-   "time": 93.835,
+   "time": 93.705,
    "pan": -0.37,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 24.7
+   "marginUnderVoiceDb": 24.9
   },
   {
    "kind": "needleTap",
-   "time": 93.945,
+   "time": 93.815,
    "pan": -0.37,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 31.7
+   "marginUnderVoiceDb": 31.5
   },
   {
    "kind": "needleTap",
-   "time": 94.05,
+   "time": 93.92,
    "pan": -0.37,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 35.8
   },
   {
    "kind": "needleTap",
-   "time": 94.155,
+   "time": 94.025,
    "pan": -0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 34.4
+   "marginUnderVoiceDb": 34.8
   },
   {
    "kind": "needleTap",
-   "time": 94.265,
+   "time": 94.135,
    "pan": -0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 25.5
+   "marginUnderVoiceDb": 26.2
   },
   {
    "kind": "needleTap",
-   "time": 94.38,
+   "time": 94.25,
    "pan": -0.38,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 31.5
   },
   {
    "kind": "needleTap",
-   "time": 94.495,
+   "time": 94.365,
    "pan": -0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 27.9
+   "marginUnderVoiceDb": 28.3
+  },
+  {
+   "kind": "needleTap",
+   "time": 94.485,
+   "pan": -0.38,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 32.7
   },
   {
    "kind": "needleTap",
    "time": 94.615,
    "pan": -0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 32.3
+   "marginUnderVoiceDb": 22.4
   },
   {
    "kind": "needleTap",
-   "time": 94.745,
+   "time": 94.75,
    "pan": -0.38,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 22.7
+   "marginUnderVoiceDb": 27.3
   },
   {
    "kind": "needleTap",
-   "time": 94.88,
-   "pan": -0.38,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 27.1
-  },
-  {
-   "kind": "needleTap",
-   "time": 95.025,
+   "time": 94.895,
    "pan": -0.39,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.9
+   "marginUnderVoiceDb": 34.1
   },
   {
    "kind": "needleTap",
-   "time": 95.19,
+   "time": 95.06,
    "pan": -0.39,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 30.2
+   "marginUnderVoiceDb": 30.5
   },
   {
    "kind": "needleTap",
-   "time": 95.385,
+   "time": 95.255,
    "pan": -0.4,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "xraySweep",
-   "time": 95.6,
+   "time": 95.47,
    "pan": 0,
    "targetReSpeechDb": -27,
    "marginUnderVoiceDb": 30.9
   },
   {
    "kind": "needleTap",
-   "time": 95.645,
+   "time": 95.515,
    "pan": -0.7,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 38.8
   },
   {
    "kind": "needleTap",
-   "time": 95.97,
+   "time": 95.84,
    "pan": -0.7,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 28.1
+   "marginUnderVoiceDb": 28.4
   },
   {
    "kind": "hookSwish",
-   "time": 96.105,
+   "time": 95.975,
    "pan": -0.7,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "feedClick",
-   "time": 96.215,
+   "time": 96.085,
    "pan": -0.7,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "takeupSnap",
-   "time": 96.235,
+   "time": 96.105,
    "pan": -0.7,
    "targetReSpeechDb": -34,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 96.33,
+   "time": 96.2,
    "pan": -0.7,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "hookSwish",
-   "time": 96.485,
+   "time": 96.355,
    "pan": -0.7,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": 31.9
   },
   {
    "kind": "feedClick",
-   "time": 96.605,
+   "time": 96.475,
    "pan": -0.54,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": 35.3
   },
   {
    "kind": "takeupSnap",
-   "time": 96.63,
+   "time": 96.5,
    "pan": -0.7,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 33.7
+   "marginUnderVoiceDb": 33.8
   },
   {
    "kind": "needleTap",
-   "time": 96.735,
+   "time": 96.605,
    "pan": -0.41,
    "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 35.3
+   "marginUnderVoiceDb": 35.5
   },
   {
    "kind": "hookSwish",
-   "time": 96.915,
+   "time": 96.785,
    "pan": -0.2,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": 30.6
   },
   {
    "kind": "feedClick",
-   "time": 97.05,
+   "time": 96.92,
    "pan": -0.05,
    "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 28.8
+   "marginUnderVoiceDb": 29.4
   },
   {
    "kind": "takeupSnap",
-   "time": 97.08,
+   "time": 96.95,
    "pan": -0.23,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 35.5
+   "marginUnderVoiceDb": 35.4
   },
   {
    "kind": "needleTap",
-   "time": 97.205,
+   "time": 97.075,
    "pan": 0,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 33.6
+  },
+  {
+   "kind": "hookSwish",
+   "time": 97.28,
+   "pan": 0,
+   "targetReSpeechDb": -31,
+   "marginUnderVoiceDb": 26.4
+  },
+  {
+   "kind": "feedClick",
+   "time": 97.425,
+   "pan": 0.04,
+   "targetReSpeechDb": -36,
+   "marginUnderVoiceDb": 30.2
+  },
+  {
+   "kind": "takeupSnap",
+   "time": 97.46,
+   "pan": -0.17,
+   "targetReSpeechDb": -34,
+   "marginUnderVoiceDb": 28.4
+  },
+  {
+   "kind": "needleTap",
+   "time": 97.6,
+   "pan": -0.01,
+   "targetReSpeechDb": -33,
+   "marginUnderVoiceDb": 30.7
+  },
+  {
+   "kind": "hookSwish",
+   "time": 97.83,
+   "pan": -0.02,
+   "targetReSpeechDb": -31,
+   "marginUnderVoiceDb": 29.7
+  },
+  {
+   "kind": "feedClick",
+   "time": 97.99,
+   "pan": 0.02,
+   "targetReSpeechDb": -36,
+   "marginUnderVoiceDb": 30.6
+  },
+  {
+   "kind": "takeupSnap",
+   "time": 98.025,
+   "pan": -0.7,
+   "targetReSpeechDb": -34,
+   "marginUnderVoiceDb": 21.3
+  },
+  {
+   "kind": "needleTap",
+   "time": 98.18,
+   "pan": -0.06,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 33.3
   },
   {
    "kind": "hookSwish",
-   "time": 97.41,
-   "pan": 0,
-   "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 26.3
-  },
-  {
-   "kind": "feedClick",
-   "time": 97.555,
-   "pan": 0.04,
-   "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 28.9
-  },
-  {
-   "kind": "takeupSnap",
-   "time": 97.59,
-   "pan": -0.17,
-   "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 28.5
-  },
-  {
-   "kind": "needleTap",
-   "time": 97.73,
-   "pan": -0.01,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 30.6
-  },
-  {
-   "kind": "hookSwish",
-   "time": 97.96,
-   "pan": -0.02,
-   "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 29.6
-  },
-  {
-   "kind": "feedClick",
-   "time": 98.12,
-   "pan": 0.02,
-   "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 29.6
-  },
-  {
-   "kind": "takeupSnap",
-   "time": 98.155,
-   "pan": -0.7,
-   "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 21.0
-  },
-  {
-   "kind": "needleTap",
-   "time": 98.31,
-   "pan": -0.06,
-   "targetReSpeechDb": -33,
-   "marginUnderVoiceDb": 33.7
-  },
-  {
-   "kind": "hookSwish",
-   "time": 98.555,
+   "time": 98.425,
    "pan": -0.09,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 32.2
+   "marginUnderVoiceDb": 32.3
   },
   {
    "kind": "feedClick",
-   "time": 98.72,
+   "time": 98.59,
    "pan": -0.04,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": 38.5
   },
   {
    "kind": "takeupSnap",
-   "time": 98.76,
+   "time": 98.63,
    "pan": 0,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 31.7
+   "marginUnderVoiceDb": 32.3
   },
   {
    "kind": "needleTap",
-   "time": 98.915,
+   "time": 98.785,
    "pan": -0.19,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "hookSwish",
-   "time": 99.155,
+   "time": 99.025,
    "pan": -0.31,
    "targetReSpeechDb": -31,
-   "marginUnderVoiceDb": 22.5
+   "marginUnderVoiceDb": 22.8
   },
   {
    "kind": "feedClick",
-   "time": 99.31,
+   "time": 99.18,
    "pan": -0.37,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "takeupSnap",
-   "time": 99.345,
+   "time": 99.215,
    "pan": -0.52,
    "targetReSpeechDb": -34,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "needleTap",
-   "time": 99.485,
+   "time": 99.355,
    "pan": -0.5,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": null
   },
   {
    "kind": "shellClunk",
-   "time": 99.5,
+   "time": 99.37,
    "pan": 0.59,
    "targetReSpeechDb": -23,
    "marginUnderVoiceDb": 16.5
   },
   {
    "kind": "powerDown",
-   "time": 99.6,
+   "time": 99.47,
    "pan": -0.54,
    "targetReSpeechDb": -28,
    "marginUnderVoiceDb": 29.5
   },
   {
    "kind": "hookSwish",
-   "time": 99.69,
+   "time": 99.56,
    "pan": -0.56,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": 32.5
   },
   {
    "kind": "feedClick",
-   "time": 99.825,
+   "time": 99.695,
    "pan": -0.57,
    "targetReSpeechDb": -36,
-   "marginUnderVoiceDb": 41.7
+   "marginUnderVoiceDb": 41.5
   },
   {
    "kind": "logoWhoosh",
-   "time": 99.844,
+   "time": 99.717,
    "pan": 0,
    "targetReSpeechDb": -21,
    "marginUnderVoiceDb": 22.0
   },
   {
    "kind": "takeupSnap",
-   "time": 99.855,
+   "time": 99.725,
    "pan": -0.59,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 38.3
+   "marginUnderVoiceDb": 38.4
   },
   {
    "kind": "needleTap",
-   "time": 99.985,
+   "time": 99.855,
    "pan": -0.6,
    "targetReSpeechDb": -33,
    "marginUnderVoiceDb": 22.1
   },
   {
    "kind": "brandChime",
-   "time": 100.164,
+   "time": 100.037,
    "pan": 0,
    "targetReSpeechDb": -18,
-   "marginUnderVoiceDb": 21.8
+   "marginUnderVoiceDb": 21.9
   },
   {
    "kind": "hookSwish",
-   "time": 100.215,
+   "time": 100.085,
    "pan": -0.6,
    "targetReSpeechDb": -31,
    "marginUnderVoiceDb": 33.4
   },
   {
    "kind": "feedClick",
-   "time": 100.415,
+   "time": 100.285,
    "pan": -0.59,
    "targetReSpeechDb": -36,
    "marginUnderVoiceDb": 41.0
   },
   {
    "kind": "takeupSnap",
-   "time": 100.48,
+   "time": 100.35,
    "pan": -0.6,
    "targetReSpeechDb": -34,
-   "marginUnderVoiceDb": 39.0
+   "marginUnderVoiceDb": 39.1
   },
   {
    "kind": "camera transfer whoosh",
@@ -2585,53 +2578,53 @@
    "kind": "camera transfer whoosh",
    "time": 49.8,
    "targetReSpeechDb": -28.4,
-   "marginUnderVoiceDb": 33.3
-  },
-  {
-   "kind": "camera transfer whoosh",
-   "time": 57.55,
-   "targetReSpeechDb": -25,
-   "marginUnderVoiceDb": 27.0
-  },
-  {
-   "kind": "camera transfer whoosh",
-   "time": 61.05,
-   "targetReSpeechDb": -25,
-   "marginUnderVoiceDb": 26.7
-  },
-  {
-   "kind": "camera transfer whoosh",
-   "time": 65.75,
-   "targetReSpeechDb": -27.3,
    "marginUnderVoiceDb": 29.1
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 68.75,
+   "time": 57.28,
+   "targetReSpeechDb": -25,
+   "marginUnderVoiceDb": 27.1
+  },
+  {
+   "kind": "camera transfer whoosh",
+   "time": 61.21,
+   "targetReSpeechDb": -25,
+   "marginUnderVoiceDb": 25.3
+  },
+  {
+   "kind": "camera transfer whoosh",
+   "time": 65.99,
+   "targetReSpeechDb": -27.3,
+   "marginUnderVoiceDb": 29.2
+  },
+  {
+   "kind": "camera transfer whoosh",
+   "time": 69.21,
    "targetReSpeechDb": -28.3,
-   "marginUnderVoiceDb": 32.0
+   "marginUnderVoiceDb": 31.7
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 81.85,
+   "time": 82.09,
    "targetReSpeechDb": -27.6,
-   "marginUnderVoiceDb": 30.2
+   "marginUnderVoiceDb": 31.8
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 87.6,
-   "targetReSpeechDb": -27.9,
-   "marginUnderVoiceDb": 24.7
+   "time": 87.46,
+   "targetReSpeechDb": -27.1,
+   "marginUnderVoiceDb": 23.9
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 92.35,
-   "targetReSpeechDb": -25.5,
-   "marginUnderVoiceDb": 28.8
+   "time": 92.22,
+   "targetReSpeechDb": -25,
+   "marginUnderVoiceDb": 28.4
   },
   {
    "kind": "camera transfer whoosh",
-   "time": 98.65,
+   "time": 98.52,
    "targetReSpeechDb": -25,
    "marginUnderVoiceDb": 26.5
   }

@@ -143,11 +143,11 @@ function hudCard(c, h, t) {
   } else if (h.kind === 'slowmo') {
     card(c, 400, 170, 280, 70, k, RED); c.fillStyle = Math.sin(t * 8) > 0 ? RED : '#7a1a14'; c.beginPath(); c.arc(430, 205, 11, 0, Math.PI * 2); c.fill(); text(c, 'SLOW MOTION', 450, 206, 26, CREAM);
   } else if (h.kind === 'note') {
-    c.globalAlpha = k * .9; c.fillStyle = '#0c1424c0'; c.beginPath(); c.roundRect(90, 980, 540, 44, 12); c.fill(); text(c, h.text, 360, 1003, 21, '#ffd9a8', 'center');
+    c.globalAlpha = k * .9; c.fillStyle = '#0c1424c0'; c.beginPath(); c.roundRect(50, 976, 620, 50, 14); c.fill(); text(c, h.text, 360, 1002, 24, '#ffd9a8', 'center');
   } else if (h.kind === 'phase') {          // one-stitch clock: the needle crank angle and the five beats of a lockstitch
     const cx = 610, cy = 255, R = 62; hudBottom = Math.max(hudBottom, cy + R + 40);
     c.globalAlpha = clamp(k * 1.4); c.fillStyle = '#0c1424e0'; c.beginPath(); c.arc(cx, cy, R + 22, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#66e6ff'; c.lineWidth = 4; c.stroke();
-    const seg = [[0, .205, '#9fb2c4'], [.205, .505, '#ff6b7a'], [.505, .6, '#ffd25a'], [.6, .878, '#ffb43a'], [.878, .98, '#7dffb0'], [.98, 1, '#66e6ff']];
+    const seg = [[0, .175, '#9fb2c4'], [.175, .505, '#ff6b7a'], [.505, .6, '#ffd25a'], [.6, .878, '#ffb43a'], [.878, .98, '#7dffb0'], [.98, 1, '#66e6ff']];
     for (const [a0, a1, col] of seg) { c.strokeStyle = col; c.lineWidth = 12; c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2 + a0 * Math.PI * 2, -Math.PI / 2 + a1 * Math.PI * 2); c.stroke(); }
     const a = -Math.PI / 2 + h.phi * Math.PI * 2; c.strokeStyle = CREAM; c.lineWidth = 5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * (R - 4), cy + Math.sin(a) * (R - 4)); c.stroke();
     c.fillStyle = CREAM; c.beginPath(); c.arc(cx, cy, 7, 0, Math.PI * 2); c.fill();

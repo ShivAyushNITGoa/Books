@@ -666,238 +666,238 @@
    "words": [
     {
      "text": "And",
-     "start": 0.11,
-     "end": 0.24
+     "start": 0.13,
+     "end": 0.41
     },
     {
      "text": "here's",
-     "start": 0.24,
-     "end": 0.53
+     "start": 0.41,
+     "end": 0.64
     },
     {
      "text": "the",
-     "start": 0.53,
-     "end": 0.62
+     "start": 0.64,
+     "end": 0.72
     },
     {
      "text": "clever",
-     "start": 0.62,
-     "end": 0.91
+     "start": 0.72,
+     "end": 0.99
     },
     {
      "text": "part!",
-     "start": 0.91,
-     "end": 1.33
+     "start": 0.99,
+     "end": 1.41
     },
     {
      "text": "A",
-     "start": 1.67,
-     "end": 1.75
+     "start": 1.76,
+     "end": 1.84
     },
     {
      "text": "rotating",
-     "start": 1.75,
-     "end": 2.36
+     "start": 1.84,
+     "end": 2.42
     },
     {
      "text": "hook",
-     "start": 2.36,
-     "end": 2.83
+     "start": 2.42,
+     "end": 2.84
     },
     {
      "text": "catches",
-     "start": 2.83,
-     "end": 3.35
+     "start": 2.84,
+     "end": 3.27
     },
     {
      "text": "that",
-     "start": 3.35,
-     "end": 3.54
+     "start": 3.27,
+     "end": 3.43
     },
     {
      "text": "loop",
-     "start": 3.54,
-     "end": 3.96
+     "start": 3.43,
+     "end": 3.78
     },
     {
      "text": "and",
-     "start": 3.96,
-     "end": 4.14
+     "start": 3.78,
+     "end": 3.97
     },
     {
      "text": "carries",
-     "start": 4.14,
-     "end": 4.54
+     "start": 3.97,
+     "end": 4.36
     },
     {
      "text": "it",
-     "start": 4.54,
-     "end": 4.67
+     "start": 4.36,
+     "end": 4.45
     },
     {
      "text": "around",
-     "start": 4.67,
-     "end": 5.02
+     "start": 4.45,
+     "end": 4.7
     },
     {
      "text": "the",
-     "start": 5.02,
-     "end": 5.08
+     "start": 4.7,
+     "end": 4.76
     },
     {
      "text": "bobbin",
-     "start": 5.08,
-     "end": 5.41
+     "start": 4.76,
+     "end": 5.05
     },
     {
      "text": "case,",
-     "start": 5.41,
-     "end": 5.86
+     "start": 5.05,
+     "end": 5.46
     },
     {
      "text": "bringing",
-     "start": 6.13,
-     "end": 6.45
+     "start": 5.71,
+     "end": 6.1
     },
     {
      "text": "the",
-     "start": 6.45,
-     "end": 6.59
+     "start": 6.1,
+     "end": 6.27
     },
     {
      "text": "upper",
-     "start": 6.59,
-     "end": 6.86
+     "start": 6.27,
+     "end": 6.54
     },
     {
      "text": "thread",
-     "start": 6.86,
-     "end": 7.18
+     "start": 6.54,
+     "end": 6.95
     },
     {
      "text": "around",
-     "start": 7.18,
-     "end": 7.56
+     "start": 6.95,
+     "end": 7.26
     },
     {
      "text": "the",
-     "start": 7.56,
-     "end": 7.62
+     "start": 7.26,
+     "end": 7.32
     },
     {
      "text": "lower",
-     "start": 7.62,
-     "end": 7.93
+     "start": 7.32,
+     "end": 7.72
     },
     {
      "text": "bobbin",
-     "start": 7.93,
-     "end": 8.23
+     "start": 7.72,
+     "end": 8.06
     },
     {
      "text": "thread.",
-     "start": 8.23,
-     "end": 8.59
+     "start": 8.06,
+     "end": 8.42
     },
     {
      "text": "Then",
-     "start": 8.77,
-     "end": 9.13
+     "start": 8.75,
+     "end": 9.07
     },
     {
      "text": "the",
-     "start": 9.13,
-     "end": 9.22
+     "start": 9.07,
+     "end": 9.15
     },
     {
      "text": "take-up",
-     "start": 9.22,
-     "end": 9.65
+     "start": 9.15,
+     "end": 9.62
     },
     {
      "text": "lever",
-     "start": 9.65,
-     "end": 9.95
+     "start": 9.62,
+     "end": 9.91
     },
     {
      "text": "pulls",
-     "start": 9.95,
-     "end": 10.3
-    },
-    {
-     "text": "the",
-     "start": 10.3,
+     "start": 9.91,
      "end": 10.42
     },
     {
-     "text": "upper",
+     "text": "the",
      "start": 10.42,
-     "end": 10.64
+     "end": 10.56
+    },
+    {
+     "text": "upper",
+     "start": 10.56,
+     "end": 10.79
     },
     {
      "text": "thread",
-     "start": 10.64,
-     "end": 11.0
+     "start": 10.79,
+     "end": 11.16
     },
     {
      "text": "tight.",
-     "start": 11.0,
-     "end": 11.46
+     "start": 11.16,
+     "end": 11.64
     },
     {
      "text": "The",
-     "start": 11.61,
-     "end": 11.75
+     "start": 11.84,
+     "end": 11.96
     },
     {
      "text": "two",
-     "start": 11.75,
-     "end": 12.01
+     "start": 11.96,
+     "end": 12.23
     },
     {
      "text": "threads",
-     "start": 12.01,
-     "end": 12.42
+     "start": 12.23,
+     "end": 12.85
     },
     {
      "text": "lock",
-     "start": 12.42,
-     "end": 12.67
+     "start": 12.85,
+     "end": 13.07
     },
     {
      "text": "together",
-     "start": 12.67,
-     "end": 13.13
+     "start": 13.07,
+     "end": 13.53
     },
     {
      "text": "inside",
-     "start": 13.13,
-     "end": 13.49
+     "start": 13.53,
+     "end": 13.89
     },
     {
      "text": "the",
-     "start": 13.49,
-     "end": 13.56
+     "start": 13.89,
+     "end": 13.96
     },
     {
      "text": "fabric,",
-     "start": 13.56,
-     "end": 14.08
+     "start": 13.96,
+     "end": 14.49
     },
     {
      "text": "forming",
-     "start": 14.42,
-     "end": 14.86
+     "start": 14.74,
+     "end": 15.11
     },
     {
      "text": "one",
-     "start": 14.86,
-     "end": 15.07
+     "start": 15.11,
+     "end": 15.34
     },
     {
      "text": "stitch.",
-     "start": 15.07,
-     "end": 15.6
+     "start": 15.34,
+     "end": 15.84
     }
    ]
   },
@@ -907,137 +907,137 @@
     {
      "text": "But",
      "start": 0.0,
-     "end": 0.2
+     "end": 0.25
     },
     {
      "text": "how",
-     "start": 0.2,
-     "end": 0.45
+     "start": 0.25,
+     "end": 0.53
     },
     {
      "text": "does",
-     "start": 0.45,
-     "end": 0.6
+     "start": 0.53,
+     "end": 0.7
     },
     {
      "text": "the",
-     "start": 0.6,
-     "end": 0.67
+     "start": 0.7,
+     "end": 0.78
     },
     {
      "text": "machine",
-     "start": 0.67,
-     "end": 1.1
+     "start": 0.78,
+     "end": 1.27
     },
     {
      "text": "keep",
-     "start": 1.1,
-     "end": 1.32
+     "start": 1.27,
+     "end": 1.51
     },
     {
      "text": "sewing",
-     "start": 1.32,
-     "end": 1.67
+     "start": 1.51,
+     "end": 1.92
     },
     {
      "text": "in",
-     "start": 1.67,
-     "end": 1.77
+     "start": 1.92,
+     "end": 2.01
     },
     {
      "text": "a",
-     "start": 1.77,
-     "end": 1.8
+     "start": 2.01,
+     "end": 2.05
     },
     {
      "text": "straight",
-     "start": 1.8,
-     "end": 2.14
+     "start": 2.05,
+     "end": 2.4
     },
     {
      "text": "line?",
-     "start": 2.14,
-     "end": 2.6
+     "start": 2.4,
+     "end": 2.82
     },
     {
      "text": "Look",
-     "start": 2.91,
-     "end": 3.08
+     "start": 3.19,
+     "end": 3.38
     },
     {
      "text": "underneath!",
-     "start": 3.08,
-     "end": 3.7
+     "start": 3.38,
+     "end": 4.01
     },
     {
      "text": "Tiny",
-     "start": 3.95,
-     "end": 4.39
+     "start": 4.22,
+     "end": 4.62
     },
     {
      "text": "toothed",
-     "start": 4.39,
-     "end": 4.78
+     "start": 4.62,
+     "end": 5.01
     },
     {
      "text": "bars",
-     "start": 4.78,
-     "end": 5.21
+     "start": 5.01,
+     "end": 5.43
     },
     {
      "text": "called",
-     "start": 5.21,
-     "end": 5.49
+     "start": 5.43,
+     "end": 5.74
     },
     {
      "text": "feed",
-     "start": 5.49,
-     "end": 5.84
+     "start": 5.74,
+     "end": 6.06
     },
     {
      "text": "dogs",
-     "start": 5.84,
-     "end": 6.18
+     "start": 6.06,
+     "end": 6.57
     },
     {
      "text": "rise",
-     "start": 6.18,
-     "end": 6.58
+     "start": 6.57,
+     "end": 6.95
     },
     {
      "text": "through",
-     "start": 6.58,
-     "end": 6.78
+     "start": 6.95,
+     "end": 7.15
     },
     {
      "text": "the",
-     "start": 6.78,
-     "end": 6.85
+     "start": 7.15,
+     "end": 7.22
     },
     {
      "text": "needle",
-     "start": 6.85,
-     "end": 7.13
+     "start": 7.22,
+     "end": 7.52
     },
     {
      "text": "plate,",
-     "start": 7.13,
-     "end": 7.55
+     "start": 7.52,
+     "end": 7.89
     },
     {
      "text": "grip",
-     "start": 7.99,
-     "end": 8.2
+     "start": 8.17,
+     "end": 8.36
     },
     {
      "text": "the",
-     "start": 8.2,
-     "end": 8.31
+     "start": 8.36,
+     "end": 8.45
     },
     {
      "text": "fabric,",
-     "start": 8.31,
-     "end": 8.9
+     "start": 8.45,
+     "end": 8.95
     },
     {
      "text": "and",
@@ -1047,21 +1047,21 @@
     {
      "text": "move",
      "start": 9.44,
-     "end": 9.67
+     "end": 9.66
     },
     {
      "text": "it",
-     "start": 9.67,
+     "start": 9.66,
      "end": 9.77
     },
     {
      "text": "forward",
      "start": 9.77,
-     "end": 10.22
+     "end": 10.2
     },
     {
      "text": "by",
-     "start": 10.22,
+     "start": 10.2,
      "end": 10.41
     },
     {
@@ -1072,147 +1072,147 @@
     {
      "text": "controlled",
      "start": 10.45,
-     "end": 10.98
+     "end": 11.0
     },
     {
      "text": "distance",
-     "start": 10.98,
-     "end": 11.61
+     "start": 11.0,
+     "end": 11.59
     },
     {
      "text": "while",
-     "start": 11.75,
-     "end": 11.94
+     "start": 11.83,
+     "end": 12.02
     },
     {
      "text": "the",
-     "start": 11.94,
-     "end": 12.01
+     "start": 12.02,
+     "end": 12.09
     },
     {
      "text": "needle",
-     "start": 12.01,
-     "end": 12.34
+     "start": 12.09,
+     "end": 12.44
     },
     {
      "text": "is",
-     "start": 12.34,
-     "end": 12.45
+     "start": 12.44,
+     "end": 12.57
     },
     {
      "text": "out",
-     "start": 12.45,
-     "end": 12.64
+     "start": 12.57,
+     "end": 12.72
     },
     {
      "text": "of",
-     "start": 12.64,
-     "end": 12.7
+     "start": 12.72,
+     "end": 12.79
     },
     {
      "text": "the",
-     "start": 12.7,
-     "end": 12.76
+     "start": 12.79,
+     "end": 12.86
     },
     {
      "text": "way.",
-     "start": 12.76,
-     "end": 13.2
+     "start": 12.86,
+     "end": 13.23
     },
     {
      "text": "The",
-     "start": 13.42,
-     "end": 13.53
+     "start": 13.49,
+     "end": 13.61
     },
     {
      "text": "presser",
-     "start": 13.53,
-     "end": 13.87
+     "start": 13.61,
+     "end": 13.92
     },
     {
      "text": "foot",
-     "start": 13.87,
-     "end": 14.11
+     "start": 13.92,
+     "end": 14.15
     },
     {
      "text": "holds",
-     "start": 14.11,
-     "end": 14.43
+     "start": 14.15,
+     "end": 14.42
     },
     {
      "text": "the",
-     "start": 14.43,
-     "end": 14.52
+     "start": 14.42,
+     "end": 14.49
     },
     {
      "text": "fabric",
-     "start": 14.52,
-     "end": 14.9
+     "start": 14.49,
+     "end": 14.86
     },
     {
      "text": "down,",
-     "start": 14.9,
-     "end": 15.27
+     "start": 14.86,
+     "end": 15.31
     },
     {
      "text": "and",
-     "start": 15.59,
-     "end": 15.71
+     "start": 15.6,
+     "end": 15.73
     },
     {
      "text": "the",
-     "start": 15.71,
-     "end": 15.77
+     "start": 15.73,
+     "end": 15.79
     },
     {
      "text": "cycle",
-     "start": 15.77,
-     "end": 16.18
+     "start": 15.79,
+     "end": 16.17
     },
     {
      "text": "repeats:",
-     "start": 16.18,
-     "end": 16.86
+     "start": 16.17,
+     "end": 16.77
     },
     {
      "text": "needle",
-     "start": 17.2,
-     "end": 17.49
+     "start": 17.01,
+     "end": 17.34
     },
     {
      "text": "down,",
-     "start": 17.49,
-     "end": 17.9
+     "start": 17.34,
+     "end": 17.88
     },
     {
      "text": "loop",
-     "start": 18.19,
-     "end": 18.43
+     "start": 17.88,
+     "end": 18.13
     },
     {
      "text": "caught,",
-     "start": 18.43,
-     "end": 18.89
+     "start": 18.13,
+     "end": 18.77
     },
     {
      "text": "threads",
-     "start": 19.11,
-     "end": 19.47
+     "start": 18.77,
+     "end": 19.11
     },
     {
      "text": "tightened,",
-     "start": 19.47,
-     "end": 20.02
+     "start": 19.11,
+     "end": 19.74
     },
     {
      "text": "fabric",
-     "start": 20.31,
-     "end": 20.72
+     "start": 20.01,
+     "end": 20.36
     },
     {
      "text": "moved.",
-     "start": 20.72,
-     "end": 21.18
+     "start": 20.36,
+     "end": 20.82
     }
    ]
   },

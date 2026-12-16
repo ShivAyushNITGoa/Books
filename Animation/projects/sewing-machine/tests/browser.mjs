@@ -21,7 +21,7 @@ try {
   assert.ok(audit.pass, 'camera audit at the page aspect: ' + JSON.stringify(audit).slice(0, 500));
   assert.equal(await page.evaluate(() => document.querySelector('#vo').getAttribute('src')), 'delivery/mix.flac');
   for (const t of [0.5, 2, 4, 6, 8, 10, 12, 14.5, 16.5, 18.5, 21, 23, 25, 26.5, 28, 29.5, 31, 33, 35, 36.8, 38, 39.5, 41.5, 44, 46.5, 48.5, 50.5, 52, 53.2, 54.5,
-    56, 57.2, 59, 61, 63.5, 65.5, 68, 70.5, 72, 74, 76, 78.5, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 100.5, 102.5, 104.6]) {
+    56, 57.2, 59, 61, 63.5, 65.5, 68, 70.5, 72, 74, 76, 78.5, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99, 100.5, 102.5, 104.55]) {
     const f = await page.evaluate(t => { window.setT(t); return window.frameInfo; }, t);
     assert.equal(f.time, t); assert.ok(f.drawCalls > 0 && f.triangles > 0 && f.triangles < 1.2e6, `budget at ${t}: ${f.triangles}`);
     if (f.settled) assert.ok(f.focusInFront && Math.abs(f.focusNdc[0]) < .9, `focus framed at ${t}`);
