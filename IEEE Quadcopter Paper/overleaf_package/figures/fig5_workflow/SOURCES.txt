@@ -1,0 +1,12 @@
+Figure 5 image notes
+
+01_frame_image.jpeg: Edited image supplied by the user. User-provided thumbnail
+URL: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKFBi4xRHLU5SzKjQtmhynL3v2YK_eUNrCUDh9-f6DPYBIRtiRGFdW1Vez&s=10
+This thumbnail URL does not identify the original creator or establish reuse
+permission. Confirm the original source and rights before publication.
+
+Other photos and screenshots: Supplied by the user. The aircraft firmware is
+ArduCopter V4.7.1 per the user. The radio-calibration screenshot visibly shows
+V4.8.0-dev; the figure uses a title-bar-cropped copy, not a relabelled image.
+The original is retained as 06_03_radio_calibration.jpeg. ESC calibration used the
+transmitter; the described setup does not use a telemetry radio.
