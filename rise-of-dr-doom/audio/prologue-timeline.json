@@ -1,0 +1,61 @@
+{
+  "act": "PROLOGUE",
+  "title": "THE FRACTURED TREE",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 19.693,
+  "totalFrames": 591,
+  "shots": [
+    {
+      "id": "P1",
+      "name": "Yggdrasil Cosmic Dive",
+      "start": 0,
+      "end": 3.215
+    },
+    {
+      "id": "P2",
+      "name": "Earth-616 Stolen Dance",
+      "start": 3.215,
+      "end": 6.774
+    },
+    {
+      "id": "P3",
+      "name": "Loki's Golden Mercy",
+      "start": 6.774,
+      "end": 12.293
+    },
+    {
+      "id": "P4",
+      "name": "Rift Over Earth-828",
+      "start": 12.293,
+      "end": 15.843
+    },
+    {
+      "id": "P5",
+      "name": "Title Smash: Rise of Dr. Doom",
+      "start": 15.843,
+      "end": 19.693
+    }
+  ],
+  "cues": [
+    {
+      "id": "C01",
+      "speaker": "THE CHRONICLER",
+      "voice_id": "voice-23",
+      "color": "#94f5c8",
+      "start": 0.85,
+      "end": 6.2240589569161,
+      "text": "They believed one stolen dance in the past could never break eternity. They were wrong."
+    },
+    {
+      "id": "C02",
+      "speaker": "LOKI · GOD OF STORIES",
+      "voice_id": "voice-04",
+      "color": "#ffd972",
+      "start": 7.624,
+      "end": 11.843,
+      "text": "Just one quiet world. Let the soldier keep his peace."
+    }
+  ]
+}

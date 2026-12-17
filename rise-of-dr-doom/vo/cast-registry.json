@@ -1,0 +1,36 @@
+{
+  "project": "Rise of Dr. Doom: The Bridge to Doomsday",
+  "locked": true,
+  "cast": {
+    "chronicler": {
+      "role": "The Chronicler (Narrator)",
+      "voice_id": "voice-23",
+      "language": "en",
+      "notes": "User-selected (Battle #23)"
+    },
+    "doom": {
+      "role": "Victor von Doom / Doctor Doom",
+      "voice_id": "voice-11",
+      "language": "en",
+      "notes": "User-selected (Battle #11); subtle metallic mask resonance applied in Acts II-VIII"
+    },
+    "sue": {
+      "role": "Sue Storm (Invisible Woman)",
+      "voice_id": "voice-13",
+      "language": "en",
+      "notes": "User-selected (Battle #13)"
+    },
+    "loki": {
+      "role": "Loki (God of Stories)",
+      "voice_id": "voice-04",
+      "language": "en-GB",
+      "notes": "User-selected (Battle #04)"
+    },
+    "strange_ob": {
+      "role": "Doctor Strange / O.B. (TVA)",
+      "voice_id": "voice-21",
+      "language": "en-GB",
+      "notes": "User-selected (Battle #21)"
+    }
+  }
+}

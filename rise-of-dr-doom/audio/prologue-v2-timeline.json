@@ -1,0 +1,127 @@
+{
+  "act": "PROLOGUE",
+  "title": "THE MERCY THAT BROKE ETERNITY",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 68.703,
+  "totalFrames": 2062,
+  "shots": [
+    {
+      "id": "P01",
+      "name": "Yggdrasil World Tree",
+      "start": 0,
+      "end": 6.425
+    },
+    {
+      "id": "P02",
+      "name": "Earth-616 Divergence",
+      "start": 6.425,
+      "end": 9.213
+    },
+    {
+      "id": "P03",
+      "name": "1949 Stolen Dance & Crack",
+      "start": 9.213,
+      "end": 15.381
+    },
+    {
+      "id": "P04",
+      "name": "TVA Red Alert (O.B.)",
+      "start": 15.381,
+      "end": 30.114
+    },
+    {
+      "id": "P05",
+      "name": "Loki · Throne of Stories",
+      "start": 30.114,
+      "end": 39.081
+    },
+    {
+      "id": "P05b",
+      "name": "O.B.'s Shockwave Warning",
+      "start": 39.081,
+      "end": 48.829
+    },
+    {
+      "id": "P06",
+      "name": "Loki's Golden Mercy",
+      "start": 48.829,
+      "end": 58.553
+    },
+    {
+      "id": "P07",
+      "name": "3D Hyperspace Rift",
+      "start": 58.553,
+      "end": 60.103
+    },
+    {
+      "id": "P08",
+      "name": "Sky Wound Over Latveria",
+      "start": 60.103,
+      "end": 64.253
+    },
+    {
+      "id": "P09",
+      "name": "Title Smash · Rise of Doom",
+      "start": 64.253,
+      "end": 68.703
+    }
+  ],
+  "cues": [
+    {
+      "id": "C01",
+      "speaker": "THE CHRONICLER",
+      "voice_id": "voice-23",
+      "color": "#94f5c8",
+      "start": 0.85,
+      "end": 13.521,
+      "text": "Across infinity, every war leaves a scar. They believed the snap of iron fingers bought peace forever. They believed one stolen dance in the past was too small to tip the scales of eternity."
+    },
+    {
+      "id": "C02",
+      "speaker": "THE CHRONICLER",
+      "voice_id": "voice-23",
+      "color": "#ff7a90",
+      "start": 13.941,
+      "end": 14.731,
+      "text": "They were wrong."
+    },
+    {
+      "id": "C03",
+      "speaker": "O.B. · TVA CONTROL",
+      "voice_id": "voice-21",
+      "color": "#ffb266",
+      "start": 15.801,
+      "end": 29.864,
+      "text": "Loki, can you hear me? The Earth-616 divergence just went supercritical! Captain Rogers is still off-branch with Peggy Carter—and now they have a child! The automated loom is locking on to prune the whole branch!"
+    },
+    {
+      "id": "C04",
+      "speaker": "LOKI · GOD OF STORIES",
+      "voice_id": "voice-04",
+      "color": "#88ffbe",
+      "start": 30.464,
+      "end": 38.861,
+      "text": "Stand down, Ouroboros. He bled for every soul on this tree. I will not erase his family."
+    },
+    {
+      "id": "C05",
+      "speaker": "O.B. · TVA CONTROL",
+      "voice_id": "voice-21",
+      "color": "#ffb266",
+      "start": 39.301,
+      "end": 48.589,
+      "text": "Wait—if you relocate three temporal anomalies into a clean reality without dampening the mass displacement, the energy shockwave has to discharge somewhere!"
+    },
+    {
+      "id": "C06",
+      "speaker": "LOKI · GOD OF STORIES",
+      "voice_id": "voice-04",
+      "color": "#ffe17d",
+      "start": 49.209,
+      "end": 58.103,
+      "text": "Earth-828 has no Steve Rogers. Its skies are quiet. Just one safe world, old friend. Let the soldier keep his peace."
+    }
+  ]
+}
