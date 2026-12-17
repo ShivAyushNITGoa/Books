@@ -1,0 +1,16 @@
+% Standalone, tightly cropped PDF; compile with pdfLaTeX.
+% In the full IEEE paper, put the TikZ input in a figure environment and use
+% an automatically numbered \caption instead of the standalone caption below.
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx} % Times-compatible font.
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{minipage}{8.8cm}
+\centering
+\resizebox{\linewidth}{!}{\input{figure3_diagram.tex}}\par\smallskip
+\raggedright\footnotesize
+Fig.~4.\ Top view of the standard ArduPilot Quad-X layout. CW/CCW are rotation directions viewed from above; A--D indicate motor-test order. Remove propellers before testing.
+\end{minipage}
+\end{document}
