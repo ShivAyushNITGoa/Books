@@ -41,9 +41,10 @@ export const CALLOUTS = [
   ['NEEDLE PLATE', at('needle', 73) - .1, until('plate', 73) + .2, [X0 + .006, BED_Y - .0012, -.0035], -1],
   ['PRESSER FOOT', B.presser - .1, B.holds + .15, A.foot, 1],
 ];
+// [text, start, end, anchor, shout, place?]  place = fixed spot index (overlay bubble() tries) for the whole life
 export const BUBBLES = [
   ['I\'M RED — THE UPPER THREAD!', B.upper - .05, B.guides - .3, [SPOOL.x, 1.13, SPOOL.z], false],
-  ['AND I\'M BLUE — DOWN HERE!', B.second - .1, B.bobbin - .25, [HOOK.cx, BED_Y - .006, HOOK.cz], false],
+  ['AND I\'M BLUE — DOWN HERE!', B.second - .1, B.bobbin - .25, [HOOK.cx, BED_Y - .006, HOOK.cz], false, 1],   // pinned below: the CASE TENSION SPRING label arrives mid-line and used to make it jump
   ['AND… A-ONE, A-TWO!', at('main') - .05, B.linkages + .1, [.03, 1.06, 0], true],
   ['GOTCHA!', B.catches - .02, until('loop', 53) + .3, hookTip, true],
   ['WHEEE!', B.carries + .05, until('case') - .05, hookTip, false],

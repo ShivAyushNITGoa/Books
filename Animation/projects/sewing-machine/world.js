@@ -9,7 +9,7 @@ import {buildDetails} from './world/details.js';
 import {buildThreads} from './world/threads.js';
 import * as TX from './world/textures.js';
 import * as K from './world/kinematics.js';
-import {N, BED_Y, FAB, FAB_TOP, THREAD, TAKEUP} from './world/layout.js';
+import {N, BED_Y, FAB, FAB_TOP, FAB_MID, THREAD, TAKEUP} from './world/layout.js';
 import {TIMES as B, until} from './story/beats.js';
 import {stitches, rate, HERO_STITCH} from './story/stitch.js';
 import {at} from './story/words.js';
@@ -105,8 +105,21 @@ export function buildWorld(scene) {
   const scr = (p, camera) => { const v = new T.Vector3(...p); const inFront = v.clone().applyMatrix4(camera.matrixWorldInverse).z < 0; v.project(camera); return {x: (v.x + 1) * 360, y: (1 - v.y) * 640, inFront}; };
   const stats = {};
   const ctx = {}; // dynamic anchors read by callouts/bubbles
+  // the two translucent cloth layers are almost concentric, so the default centre-depth sort flipped their order
+  // from frame to frame (blue/yellow flicker). Fixed order instead: the layer NEAREST the camera is drawn first and
+  // (depth-writing) hides the far layer, so x-ray views show one clean see-through sheet; decided by which side of
+  // the cloth the camera is on. Every other transparent object keeps three.js' stable back-to-front sort.
+  let camAbove = true;
+  const transparentSort = (a, b) => {
+    if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
+    if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
+    const pair = (a.object === top && b.object === bot) || (a.object === bot && b.object === top);
+    if (pair) return (a.object === (camAbove ? top : bot)) ? -1 : 1;
+    if (a.z !== b.z) return b.z - a.z;
+    return a.id - b.id;
+  };
   return {
-    machine, threads, stats, fabric,
+    machine, threads, stats, fabric, transparentSort,
     update(state, camera) {
       const t = state.t, S = stitches(t), look = lookAt(t), glow = glowAt(t);
       ctx.S = S;
@@ -119,6 +132,7 @@ export function buildWorld(scene) {
       fabric.position.z = K.fabricOffset(S);
       clipX.constant = look.cut; clipP.constant = look.plateCut;
       fade(denimM, look.fabricO); fade(cottonM, look.fabricO);
+      if (camera) camAbove = camera.position.y > FAB_MID;
       denimM.depthWrite = cottonM.depthWrite = true;   // the nearer cloth layer always hides the farther one (no pop when it turns opaque again)
       // fast sewing: the weave is sampled softer (acts like motion blur, no strobing); a camera skimming the
       // cloth sees it at a grazing angle, where the fine twill beats into moiré waves — soften that too
@@ -145,7 +159,7 @@ export function buildWorld(scene) {
       const ui = {callouts: [], bubbles: [], fx: {}, hud: []};
       if (camera) {
         for (const [text, a, b, p, side] of CALLOUTS) { const k = win(t, a, b, .18, .2); if (k > 0) ui.callouts.push({text, k, side, at: scr(typeof p === 'function' ? p(S) : p, camera)}); }
-        for (const [text, a, b, p, shout] of BUBBLES) { const k = win(t, a, b, .12, .18); if (k > 0) ui.bubbles.push({text, k, shout, at: scr(typeof p === 'function' ? p(S) : p, camera)}); }
+        for (const [text, a, b, p, shout, place] of BUBBLES) { const k = win(t, a, b, .12, .18); if (k > 0) ui.bubbles.push({text, k, shout, place, at: scr(typeof p === 'function' ? p(S) : p, camera)}); }
       }
       const fx = ui.fx;
       fx.freeze = win(t, B.threads - .05, B.cloth - .2, .1, .45);   // long, soft release (no 4-frame pop)

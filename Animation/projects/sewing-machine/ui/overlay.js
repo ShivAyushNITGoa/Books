@@ -70,7 +70,8 @@ function bubble(c, b) {
   // preferred spot above the anchor; if a callout label is there, try below it, then shifted sideways
   const tries = [[b.at.x, b.at.y - h / 2 - 70], [b.at.x, b.at.y + h / 2 + 90], [b.at.x - w * .75, b.at.y - h / 2 - 40], [b.at.x + w * .75, b.at.y - h / 2 - 40], [b.at.x, b.at.y - h * 1.5 - 150]]
     .map(([x, y]) => [clamp(x, w / 2 + 24, 720 - w / 2 - 24), clamp(y, top, 900)]);
-  let [cx, cy] = tries.find(([x, y]) => !hit(x, y)) || tries[0];
+  // a pinned bubble never moves (labels arriving mid-line used to make free bubbles jump)
+  let [cx, cy] = b.place != null ? tries[b.place] : tries.find(([x, y]) => !hit(x, y)) || tries[0];
   c.translate(cx, cy); c.scale(s, s); c.translate(-cx, -cy);
   const x0 = cx - w / 2, y0 = cy - h / 2;
   c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 6; c.lineJoin = 'round';

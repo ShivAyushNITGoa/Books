@@ -68,7 +68,7 @@ async function init() {
     renderer.localClippingEnabled = true;   // cross-section cuts (fabric, plate, foot)
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     applyEnvironment(renderer, scene);
-    world = buildWorld(scene);
+    world = buildWorld(scene); renderer.setTransparentSort(world.transparentSort);
     await texturesReady();
     window.__dbg = {scene, camera, renderer, world, stateAt};
     window.setT = render; window.setCaptions = on => { cc = on; render(time); };
