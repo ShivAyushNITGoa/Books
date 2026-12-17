@@ -42,79 +42,79 @@
 
 \begin{figure*}[!t]
 \centering
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{tabular}{m{0.40\textwidth} m{0.54\textwidth}}
+\begin{tabular}{m{0.39\textwidth} >{\centering\arraybackslash}m{0.035\textwidth} m{0.52\textwidth}}
 
 \centering\textbf{Process and brief description}
-& \centering\textbf{Real photographs and software screenshots}
+& & \centering\textbf{Real photographs and software screenshots}
 \tabularnewline
 
 \workflowbox{hardwarecolor}{HARDWARE}{1. Frame and power}
 {Assemble the frame and connect the battery and power system.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/01_frame_image.jpeg}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/01_power_connection.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{hardwarecolor}{HARDWARE}{2. Component assembly}
 {Mount the motors, ESCs, Pixhawk, receiver and GPS module.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.80\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/02_component_assembly.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{hardwarecolor}{HARDWARE}{3. Wiring}
 {Connect the ESC outputs, receiver, sensors and power module to the Pixhawk.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio,angle=180]{figures/fig5_workflow/03_wiring_motor_outputs.png}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{hardwarecolor}{HARDWARE}{4. Radio setup}
 {Configure the FlySky transmitter and receiver output settings.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.80\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/04_radio_output_setup.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{softwarecolor}{SOFTWARE}{5. Firmware and frame}
 {Connect by USB; use Mission Planner for ArduCopter firmware and Quad-X frame selection.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/05_firmware_screen.jpeg}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/05_quad_x_frame_selection.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{combinedcolor}{HARDWARE AND SOFTWARE}{6. Calibration and flight modes}
 {Calibrate the accelerometer, compass and radio. Calibrate the ESCs using the transmitter, then configure flight modes.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_01_accelerometer_calibration.jpeg}\hfill
 \includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_02_compass_calibration.jpeg}
 \par\smallskip
 \includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_03_radio_calibration_cropped.png}\hfill
 \includegraphics[width=0.47\linewidth,height=1.10cm,keepaspectratio]{figures/fig5_workflow/06_05_flight_modes.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{combinedcolor}{HARDWARE AND SOFTWARE}{7. Parameters and motor test}
 {Review initial parameters and failsafes; check motor order and direction.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/07_initial_parameters.jpeg}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/07_motor_test.jpeg}
 \tabularnewline
-\flowarrow & \tabularnewline
+\flowarrow & & \tabularnewline
 
 \workflowbox{combinedcolor}{HARDWARE AND SOFTWARE}{8. Pre-flight and flight}
 {Inspect the aircraft, check readiness and conduct the flight in an authorized area.}
-& \centering
+& $\longrightarrow$ & \centering
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/08_aircraft_on_ground.jpeg}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/08_aircraft_in_flight.jpeg}
 \tabularnewline
 
-\multicolumn{2}{l}{%
+\multicolumn{3}{l}{%
   \fbox{%
     \parbox{0.94\textwidth}{\scriptsize\textbf{Safety:} Remove all propellers during ESC calibration and motor tests.}%
   }%
