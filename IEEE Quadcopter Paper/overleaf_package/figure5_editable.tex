@@ -1,18 +1,10 @@
 \documentclass[conference]{IEEEtran}
-% pdfLaTeX-compatible Times-style font; see README for exact Times New Roman.
+% pdfLaTeX-compatible Times-style font; exact Times New Roman requires fontspec and licensed font files.
 \usepackage{mathptmx}
 
 \usepackage{graphicx}
-\usepackage[table]{xcolor}
 \usepackage{array}
 \usepackage{amsmath}
-
-% Category colors: hardware, software, and combined activities.
-\definecolor{hardwarecolor}{RGB}{225,238,246}
-\definecolor{softwarecolor}{RGB}{228,241,226}
-\definecolor{combinedcolor}{RGB}{221,241,236}
-\definecolor{headercolor}{RGB}{225,234,239}
-\definecolor{safetycolor}{RGB}{255,242,221}
 
 % #1 color, #2 category, #3 title, #4 description.
 \newcommand{\workflowbox}[4]{%
@@ -60,7 +52,7 @@
 \workflowbox{hardwarecolor}{HARDWARE}{3. Wiring}
 {Connect the ESC outputs, receiver, sensors and power module to the Pixhawk.}
 & $\longrightarrow$ & \centering
-\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio,angle=180]{figures/fig5_workflow/03_wiring_motor_outputs.png}\hfill
+\includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_motor_outputs_rotated.png}\hfill
 \includegraphics[width=0.47\linewidth,height=1.55cm,keepaspectratio]{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}
 \tabularnewline
 \flowarrow & & \tabularnewline
