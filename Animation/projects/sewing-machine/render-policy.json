@@ -1,7 +1,7 @@
 {
   "film": "sewing-machine",
-  "mode": "authorized-full-2k",
-  "note": "User (this turn): \"deeply analyze the whole video frame by frame and fix errors and bugs, then render the video at 2K\". Authorized for this delivery only; set back to \"preview-only\" after delivery.",
+  "mode": "preview-only",
+  "note": "2K delivered (sewing-machine-2k.mp4, 1440x2560, 2282 frames, -16.1 LUFS). Re-locked: live preview only until the user explicitly asks for another render.",
   "target": {
     "width": 1440,
     "height": 2560,
@@ -12,5 +12,14 @@
     "final": "output/sewing-machine/sewing-machine-2k.mp4",
     "audio": "projects/sewing-machine/delivery/mix.flac"
   },
-  "delivered": []
+  "delivered": [
+    {
+      "file": "output/sewing-machine/sewing-machine-2k.mp4",
+      "width": 1440,
+      "height": 2560,
+      "frames": 2282,
+      "lufs": -16.1,
+      "sha256": "c1f496047ce6fd7bcba1e32c360681007788a07b434aae52a57cc8183a4253dd"
+    }
+  ]
 }
