@@ -1,29 +1,27 @@
-QUAD-X MOTOR LAYOUT — EDITABLE LATEX AND VISUAL PREVIEW
+QUAD-X MOTOR LAYOUT — OVERLEAF PROJECT
 
-Figure_3_Quad_X_LaTeX_Preview.pdf is a visual preview independently generated
-from the editable TikZ source, not a LaTeX compilation. It embeds Times New
-Roman. In the user's current draft the motor layout is Fig. 4; numbering will
-change if preceding figures are added or removed.
+Quick start:
+1. Upload this ZIP as a new Overleaf project.
+2. Set the compiler to pdfLaTeX (Menu > Settings > Compiler).
+3. Set main.tex as the main document and click Recompile.
+No additional font files or XeLaTeX are required for main.tex. It embeds the
+supplied quad_x_diagram.pdf, whose diagram labels use Times New Roman. The
+caption uses a Times-compatible LaTeX font, not exact Times New Roman.
 
-For the editable standalone project, upload your licensed Times New Roman
-font files into a fonts/ folder in Overleaf, with these exact names:
-  Times New Roman.ttf
-  Times New Roman - Bold.ttf
-  Times New Roman - Italic.ttf
-  Times New Roman - Bold Italic.ttf
-Then compile main.tex with XeLaTeX. The font files are not included in this
-package. The LaTeX has not been compiled here. The standalone figure counter
-sets Fig. 4 for preview only; omit that counter in the full paper.
+The ZIP also contains editable.tex and figure3_diagram.tex. To edit the TikZ
+layout, set editable.tex as the main document and use pdfLaTeX; it uses a
+Times-compatible substitute rather than exact Times New Roman. To use exact
+Times New Roman for editable LaTeX, configure fontspec with licensed font files
+and XeLaTeX. Font files are not included. The main wrapper was test-compiled with JavaScript pdfTeX and substituted
+fonts; the editable variant has not been compiled here. Neither has been
+tested on Overleaf.
 
-To insert the source into the main paper: include fontspec and configure the
-same font in the preamble, add \usepackage{tikz} and
-\usetikzlibrary{arrows.meta}, then \input{figure3_diagram.tex} within a figure
-environment. Compile the entire paper with XeLaTeX and check pagination.
-This alternative does not change the existing manuscript or original figure.
+For the full paper, copy quad_x_diagram.pdf and insert it with graphicx and
+an ordinary figure/caption. Omit the standalone figure-counter line. The
+current draft numbers this motor figure 4, but numbering will change if
+preceding figures change. The original manuscript remains unchanged.
 
 Standard ArduPilot Quad-X viewed from above: front-left M3 CW/test D;
 front-right M1 CCW/test A; rear-left M2 CCW/test C; rear-right M4 CW/test B.
-CW and CCW denote clockwise and counterclockwise rotation viewed from above.
-Source: https://ardupilot.org/copter/docs/connect-escs-and-motors.html
-Confirm the aircraft's configured motor mapping and check motor order and
-rotation with all propellers removed.
+Reference: https://ardupilot.org/copter/docs/connect-escs-and-motors.html
+Confirm motor mapping and test rotation with propellers removed.

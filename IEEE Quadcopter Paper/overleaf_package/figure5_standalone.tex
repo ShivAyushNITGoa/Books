@@ -1,29 +1,13 @@
 \documentclass[conference]{IEEEtran}
-% Use XeLaTeX. Upload licensed font files as described in README.txt.
-\usepackage{fontspec}
-\setmainfont{Times New Roman}[
-  Path=fonts/,
-  Extension=.ttf,
-  UprightFont=*,
-  BoldFont={Times New Roman - Bold},
-  ItalicFont={Times New Roman - Italic},
-  BoldItalicFont={Times New Roman - Bold Italic}
-]
 \usepackage{graphicx}
-
+\usepackage{mathptmx} % Times-compatible text; figure PDF embeds Times New Roman.
 \begin{document}
-% For this standalone preview only. Remove this line in the full paper.
+% Standalone preview only; remove this counter in the paper.
 \setcounter{figure}{5}
-
 \begin{figure*}[!t]
 \centering
-% The compact PDF is already cropped to its content.
-\includegraphics[
-  width=\textwidth,
-  height=0.86\textheight,
-  keepaspectratio
-]{figures/fig5_workflow/fig5_organized_workflow.pdf}
-\caption{Quadcopter assembly, configuration, calibration and flight workflow. The left column lists each stage and the right column shows the supplied photographs and screenshots.}
+\includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{figures/fig5_workflow/fig5_organized_workflow.pdf}
+\caption{Quadcopter assembly, configuration, calibration and flight workflow. Each stage is connected to its corresponding photographs and screenshots.}
 \label{fig:setup_workflow}
 \end{figure*}
 \clearpage

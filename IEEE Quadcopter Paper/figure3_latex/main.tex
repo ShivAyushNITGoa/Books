@@ -1,23 +1,12 @@
 \documentclass[conference]{IEEEtran}
-% Use XeLaTeX. Upload licensed font files as described in README.txt.
-\usepackage{fontspec}
-\setmainfont{Times New Roman}[
-  Path=fonts/,
-  Extension=.ttf,
-  UprightFont=*,
-  BoldFont={Times New Roman - Bold},
-  ItalicFont={Times New Roman - Italic},
-  BoldItalicFont={Times New Roman - Bold Italic}
-]
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-
+\usepackage{graphicx}
+\usepackage{mathptmx} % Times-compatible text; figure PDF embeds Times New Roman.
 \begin{document}
-% Standalone preview only: remove this line when inserting into the paper.
+% Standalone preview only; remove this counter in the paper.
 \setcounter{figure}{3}
 \begin{figure}[!t]
 \centering
-\input{figure3_diagram.tex}
+\includegraphics[width=\columnwidth]{quad_x_diagram.pdf}
 \caption{Top view of the standard ArduPilot Quad-X layout. CW/CCW are rotation directions viewed from above; A--D indicate motor-test order. Remove propellers before testing.}
 \label{fig:quadx_latex}
 \end{figure}
