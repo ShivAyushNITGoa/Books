@@ -76,7 +76,215 @@
       "color": "#94f5c8",
       "start": 0.85,
       "end": 13.521,
-      "text": "Across infinity, every war leaves a scar. They believed the snap of iron fingers bought peace forever. They believed one stolen dance in the past was too small to tip the scales of eternity."
+      "text": "Across infinity, every war leaves a scar. They believed the snap of iron fingers bought peace forever. They believed one stolen dance in the past was too small to tip the scales of eternity.",
+      "chunks": [
+        {
+          "start": 0.875,
+          "end": 3.56,
+          "text": "Across infinity, every war leaves a scar.",
+          "words": [
+            {
+              "text": "Across",
+              "start": 0.875,
+              "end": 1.148
+            },
+            {
+              "text": "infinity,",
+              "start": 1.148,
+              "end": 1.89
+            },
+            {
+              "text": "every",
+              "start": 2.175,
+              "end": 2.486
+            },
+            {
+              "text": "war",
+              "start": 2.486,
+              "end": 2.69
+            },
+            {
+              "text": "leaves",
+              "start": 2.69,
+              "end": 2.976
+            },
+            {
+              "text": "a",
+              "start": 2.976,
+              "end": 3.148
+            },
+            {
+              "text": "scar.",
+              "start": 3.148,
+              "end": 3.56
+            }
+          ],
+          "displayStart": 0.835,
+          "displayEnd": 3.935
+        },
+        {
+          "start": 3.985,
+          "end": 7.28,
+          "text": "They believed the snap of iron fingers bought peace forever.",
+          "words": [
+            {
+              "text": "They",
+              "start": 3.985,
+              "end": 4.134
+            },
+            {
+              "text": "believed",
+              "start": 4.134,
+              "end": 4.422
+            },
+            {
+              "text": "the",
+              "start": 4.422,
+              "end": 4.624
+            },
+            {
+              "text": "snap",
+              "start": 4.624,
+              "end": 4.834
+            },
+            {
+              "text": "of",
+              "start": 4.834,
+              "end": 4.92
+            },
+            {
+              "text": "iron",
+              "start": 4.92,
+              "end": 5.35
+            },
+            {
+              "text": "fingers",
+              "start": 5.35,
+              "end": 5.925
+            },
+            {
+              "text": "bought",
+              "start": 6.165,
+              "end": 6.254
+            },
+            {
+              "text": "peace",
+              "start": 6.254,
+              "end": 6.494
+            },
+            {
+              "text": "forever.",
+              "start": 6.494,
+              "end": 7.28
+            }
+          ],
+          "displayStart": 3.935,
+          "displayEnd": 8.05
+        },
+        {
+          "start": 8.1,
+          "end": 10.64,
+          "text": "They believed one stolen dance in the past",
+          "words": [
+            {
+              "text": "They",
+              "start": 8.1,
+              "end": 8.218
+            },
+            {
+              "text": "believed",
+              "start": 8.218,
+              "end": 8.69
+            },
+            {
+              "text": "one",
+              "start": 8.875,
+              "end": 9.074
+            },
+            {
+              "text": "stolen",
+              "start": 9.074,
+              "end": 9.56
+            },
+            {
+              "text": "dance",
+              "start": 9.56,
+              "end": 9.766
+            },
+            {
+              "text": "in",
+              "start": 9.766,
+              "end": 10.001
+            },
+            {
+              "text": "the",
+              "start": 10.001,
+              "end": 10.215
+            },
+            {
+              "text": "past",
+              "start": 10.215,
+              "end": 10.64
+            }
+          ],
+          "displayStart": 8.05,
+          "displayEnd": 10.9
+        },
+        {
+          "start": 10.95,
+          "end": 13.44,
+          "text": "was too small to tip the scales of eternity.",
+          "words": [
+            {
+              "text": "was",
+              "start": 10.95,
+              "end": 11.042
+            },
+            {
+              "text": "too",
+              "start": 11.042,
+              "end": 11.285
+            },
+            {
+              "text": "small",
+              "start": 11.285,
+              "end": 11.406
+            },
+            {
+              "text": "to",
+              "start": 11.406,
+              "end": 11.521
+            },
+            {
+              "text": "tip",
+              "start": 11.521,
+              "end": 11.629
+            },
+            {
+              "text": "the",
+              "start": 11.629,
+              "end": 11.733
+            },
+            {
+              "text": "scales",
+              "start": 11.733,
+              "end": 12.267
+            },
+            {
+              "text": "of",
+              "start": 12.267,
+              "end": 12.35
+            },
+            {
+              "text": "eternity.",
+              "start": 12.35,
+              "end": 13.44
+            }
+          ],
+          "displayStart": 10.9,
+          "displayEnd": 13.56
+        }
+      ]
     },
     {
       "id": "C02",
@@ -85,7 +293,33 @@
       "color": "#ff7a90",
       "start": 13.941,
       "end": 14.731,
-      "text": "They were wrong."
+      "text": "They were wrong.",
+      "chunks": [
+        {
+          "start": 13.981,
+          "end": 14.591,
+          "text": "They were wrong.",
+          "words": [
+            {
+              "text": "They",
+              "start": 13.981,
+              "end": 14.184
+            },
+            {
+              "text": "were",
+              "start": 14.184,
+              "end": 14.343
+            },
+            {
+              "text": "wrong.",
+              "start": 14.343,
+              "end": 14.591
+            }
+          ],
+          "displayStart": 13.941,
+          "displayEnd": 14.731
+        }
+      ]
     },
     {
       "id": "C03",
@@ -94,7 +328,225 @@
       "color": "#ffb266",
       "start": 15.801,
       "end": 29.864,
-      "text": "Loki, can you hear me? The Earth-616 divergence just went supercritical! Captain Rogers is still off-branch with Peggy Carter—and now they have a child! The automated loom is locking on to prune the whole branch!"
+      "text": "Loki, can you hear me? The Earth-616 divergence just went supercritical! Captain Rogers is still off-branch with Peggy Carter—and now they have a child! The automated loom is locking on to prune the whole branch!",
+      "chunks": [
+        {
+          "start": 15.836,
+          "end": 17.336,
+          "text": "Loki, can you hear me?",
+          "words": [
+            {
+              "text": "Loki,",
+              "start": 15.836,
+              "end": 16.281
+            },
+            {
+              "text": "can",
+              "start": 16.621,
+              "end": 16.74
+            },
+            {
+              "text": "you",
+              "start": 16.74,
+              "end": 16.99
+            },
+            {
+              "text": "hear",
+              "start": 16.99,
+              "end": 17.141
+            },
+            {
+              "text": "me?",
+              "start": 17.141,
+              "end": 17.336
+            }
+          ],
+          "displayStart": 15.796000000000001,
+          "displayEnd": 17.611
+        },
+        {
+          "start": 17.661,
+          "end": 21.106,
+          "text": "The Earth-616 divergence just went supercritical!",
+          "words": [
+            {
+              "text": "The",
+              "start": 17.661,
+              "end": 17.764
+            },
+            {
+              "text": "Earth-616",
+              "start": 17.764,
+              "end": 18.672
+            },
+            {
+              "text": "divergence",
+              "start": 18.672,
+              "end": 19.36
+            },
+            {
+              "text": "just",
+              "start": 19.36,
+              "end": 19.52
+            },
+            {
+              "text": "went",
+              "start": 19.52,
+              "end": 19.703
+            },
+            {
+              "text": "supercritical!",
+              "start": 19.703,
+              "end": 21.106
+            }
+          ],
+          "displayStart": 17.611,
+          "displayEnd": 21.466
+        },
+        {
+          "start": 21.516,
+          "end": 26.026,
+          "text": "Captain Rogers is still off-branch with Peggy Carter—and now they have a child!",
+          "words": [
+            {
+              "text": "Captain",
+              "start": 21.516,
+              "end": 21.877
+            },
+            {
+              "text": "Rogers",
+              "start": 21.877,
+              "end": 22.202
+            },
+            {
+              "text": "is",
+              "start": 22.202,
+              "end": 22.336
+            },
+            {
+              "text": "still",
+              "start": 22.336,
+              "end": 22.612
+            },
+            {
+              "text": "off-branch",
+              "start": 22.612,
+              "end": 23.097
+            },
+            {
+              "text": "with",
+              "start": 23.097,
+              "end": 23.248
+            },
+            {
+              "text": "Peggy",
+              "start": 23.248,
+              "end": 23.738
+            },
+            {
+              "text": "Carter—",
+              "start": 23.738,
+              "end": 24.291
+            },
+            {
+              "text": "and",
+              "start": 24.621,
+              "end": 24.778
+            },
+            {
+              "text": "now",
+              "start": 24.778,
+              "end": 24.917
+            },
+            {
+              "text": "they",
+              "start": 24.917,
+              "end": 25.138
+            },
+            {
+              "text": "have",
+              "start": 25.138,
+              "end": 25.372
+            },
+            {
+              "text": "a",
+              "start": 25.372,
+              "end": 25.646
+            },
+            {
+              "text": "child!",
+              "start": 25.646,
+              "end": 26.026
+            }
+          ],
+          "displayStart": 21.466,
+          "displayEnd": 26.461
+        },
+        {
+          "start": 26.511,
+          "end": 29.786,
+          "text": "The automated loom is locking on to prune the whole branch!",
+          "words": [
+            {
+              "text": "The",
+              "start": 26.511,
+              "end": 26.697
+            },
+            {
+              "text": "automated",
+              "start": 26.697,
+              "end": 27.407
+            },
+            {
+              "text": "loom",
+              "start": 27.407,
+              "end": 27.673
+            },
+            {
+              "text": "is",
+              "start": 27.673,
+              "end": 27.804
+            },
+            {
+              "text": "locking",
+              "start": 27.804,
+              "end": 28.206
+            },
+            {
+              "text": "on",
+              "start": 28.206,
+              "end": 28.447
+            },
+            {
+              "text": "to",
+              "start": 28.447,
+              "end": 28.571
+            },
+            {
+              "text": "prune",
+              "start": 28.571,
+              "end": 28.872
+            },
+            {
+              "text": "the",
+              "start": 28.872,
+              "end": 28.985
+            },
+            {
+              "text": "whole",
+              "start": 28.985,
+              "end": 29.377
+            },
+            {
+              "text": "branch!",
+              "start": 29.377,
+              "end": 29.786
+            }
+          ],
+          "displayStart": 26.461,
+          "displayEnd": 29.906
+        }
+      ]
     },
     {
       "id": "C04",
@@ -103,7 +555,121 @@
       "color": "#88ffbe",
       "start": 30.464,
       "end": 38.861,
-      "text": "Stand down, Ouroboros. He bled for every soul on this tree. I will not erase his family."
+      "text": "Stand down, Ouroboros. He bled for every soul on this tree. I will not erase his family.",
+      "chunks": [
+        {
+          "start": 30.509,
+          "end": 32.789,
+          "text": "Stand down, Ouroboros.",
+          "words": [
+            {
+              "text": "Stand",
+              "start": 30.509,
+              "end": 31.067
+            },
+            {
+              "text": "down,",
+              "start": 31.067,
+              "end": 31.809
+            },
+            {
+              "text": "Ouroboros.",
+              "start": 31.969,
+              "end": 32.789
+            }
+          ],
+          "displayStart": 30.464,
+          "displayEnd": 33.434
+        },
+        {
+          "start": 33.484,
+          "end": 36.369,
+          "text": "He bled for every soul on this tree.",
+          "words": [
+            {
+              "text": "He",
+              "start": 33.484,
+              "end": 33.793
+            },
+            {
+              "text": "bled",
+              "start": 33.793,
+              "end": 34.113
+            },
+            {
+              "text": "for",
+              "start": 34.113,
+              "end": 34.385
+            },
+            {
+              "text": "every",
+              "start": 34.385,
+              "end": 34.98
+            },
+            {
+              "text": "soul",
+              "start": 34.98,
+              "end": 35.264
+            },
+            {
+              "text": "on",
+              "start": 35.264,
+              "end": 35.495
+            },
+            {
+              "text": "this",
+              "start": 35.495,
+              "end": 35.914
+            },
+            {
+              "text": "tree.",
+              "start": 35.914,
+              "end": 36.369
+            }
+          ],
+          "displayStart": 33.434,
+          "displayEnd": 36.924
+        },
+        {
+          "start": 36.974,
+          "end": 38.729,
+          "text": "I will not erase his family.",
+          "words": [
+            {
+              "text": "I",
+              "start": 36.974,
+              "end": 37.16
+            },
+            {
+              "text": "will",
+              "start": 37.16,
+              "end": 37.301
+            },
+            {
+              "text": "not",
+              "start": 37.301,
+              "end": 37.44
+            },
+            {
+              "text": "erase",
+              "start": 37.44,
+              "end": 37.849
+            },
+            {
+              "text": "his",
+              "start": 37.849,
+              "end": 37.97
+            },
+            {
+              "text": "family.",
+              "start": 37.97,
+              "end": 38.729
+            }
+          ],
+          "displayStart": 36.924,
+          "displayEnd": 38.861
+        }
+      ]
     },
     {
       "id": "C05",
@@ -112,7 +678,151 @@
       "color": "#ffb266",
       "start": 39.301,
       "end": 48.589,
-      "text": "Wait—if you relocate three temporal anomalies into a clean reality without dampening the mass displacement, the energy shockwave has to discharge somewhere!"
+      "text": "Wait—if you relocate three temporal anomalies into a clean reality without dampening the mass displacement, the energy shockwave has to discharge somewhere!",
+      "chunks": [
+        {
+          "start": 39.341,
+          "end": 43.666,
+          "text": "Wait—if you relocate three temporal anomalies into a clean reality",
+          "words": [
+            {
+              "text": "Wait—",
+              "start": 39.341,
+              "end": 39.631
+            },
+            {
+              "text": "if",
+              "start": 39.916,
+              "end": 40.068
+            },
+            {
+              "text": "you",
+              "start": 40.068,
+              "end": 40.224
+            },
+            {
+              "text": "relocate",
+              "start": 40.224,
+              "end": 40.786
+            },
+            {
+              "text": "three",
+              "start": 41.001,
+              "end": 41.123
+            },
+            {
+              "text": "temporal",
+              "start": 41.123,
+              "end": 41.598
+            },
+            {
+              "text": "anomalies",
+              "start": 41.598,
+              "end": 42.074
+            },
+            {
+              "text": "into",
+              "start": 42.074,
+              "end": 42.522
+            },
+            {
+              "text": "a",
+              "start": 42.522,
+              "end": 42.61
+            },
+            {
+              "text": "clean",
+              "start": 42.61,
+              "end": 42.87
+            },
+            {
+              "text": "reality",
+              "start": 42.87,
+              "end": 43.666
+            }
+          ],
+          "displayStart": 39.301,
+          "displayEnd": 43.786
+        },
+        {
+          "start": 43.836,
+          "end": 45.626,
+          "text": "without dampening the mass displacement,",
+          "words": [
+            {
+              "text": "without",
+              "start": 43.836,
+              "end": 44.069
+            },
+            {
+              "text": "dampening",
+              "start": 44.069,
+              "end": 44.558
+            },
+            {
+              "text": "the",
+              "start": 44.558,
+              "end": 44.64
+            },
+            {
+              "text": "mass",
+              "start": 44.64,
+              "end": 44.778
+            },
+            {
+              "text": "displacement,",
+              "start": 44.778,
+              "end": 45.626
+            }
+          ],
+          "displayStart": 43.786,
+          "displayEnd": 45.856
+        },
+        {
+          "start": 45.906,
+          "end": 48.386,
+          "text": "the energy shockwave has to discharge somewhere!",
+          "words": [
+            {
+              "text": "the",
+              "start": 45.906,
+              "end": 46.044
+            },
+            {
+              "text": "energy",
+              "start": 46.044,
+              "end": 46.507
+            },
+            {
+              "text": "shockwave",
+              "start": 46.507,
+              "end": 47.074
+            },
+            {
+              "text": "has",
+              "start": 47.074,
+              "end": 47.172
+            },
+            {
+              "text": "to",
+              "start": 47.172,
+              "end": 47.336
+            },
+            {
+              "text": "discharge",
+              "start": 47.336,
+              "end": 47.802
+            },
+            {
+              "text": "somewhere!",
+              "start": 47.802,
+              "end": 48.386
+            }
+          ],
+          "displayStart": 45.856,
+          "displayEnd": 48.589
+        }
+      ]
     },
     {
       "id": "C06",
@@ -121,7 +831,132 @@
       "color": "#ffe17d",
       "start": 49.209,
       "end": 58.103,
-      "text": "Earth-828 has no Steve Rogers. Its skies are quiet. Just one safe world, old friend. Let the soldier keep his peace."
+      "text": "Earth-828 has no Steve Rogers. Its skies are quiet. Just one safe world, old friend. Let the soldier keep his peace.",
+      "chunks": [
+        {
+          "start": 49.234,
+          "end": 53.404,
+          "text": "Earth-828 has no Steve Rogers. Its skies are quiet.",
+          "words": [
+            {
+              "text": "Earth-828",
+              "start": 49.234,
+              "end": 50.599
+            },
+            {
+              "text": "has",
+              "start": 50.599,
+              "end": 50.741
+            },
+            {
+              "text": "no",
+              "start": 50.741,
+              "end": 50.946
+            },
+            {
+              "text": "Steve",
+              "start": 50.946,
+              "end": 51.18
+            },
+            {
+              "text": "Rogers.",
+              "start": 51.18,
+              "end": 51.859
+            },
+            {
+              "text": "Its",
+              "start": 52.179,
+              "end": 52.338
+            },
+            {
+              "text": "skies",
+              "start": 52.338,
+              "end": 52.56
+            },
+            {
+              "text": "are",
+              "start": 52.56,
+              "end": 52.702
+            },
+            {
+              "text": "quiet.",
+              "start": 52.702,
+              "end": 53.404
+            }
+          ],
+          "displayStart": 49.194,
+          "displayEnd": 53.734
+        },
+        {
+          "start": 53.784,
+          "end": 58.009,
+          "text": "Just one safe world, old friend. Let the soldier keep his peace.",
+          "words": [
+            {
+              "text": "Just",
+              "start": 53.784,
+              "end": 54.095
+            },
+            {
+              "text": "one",
+              "start": 54.095,
+              "end": 54.3
+            },
+            {
+              "text": "safe",
+              "start": 54.3,
+              "end": 54.562
+            },
+            {
+              "text": "world,",
+              "start": 54.562,
+              "end": 54.957
+            },
+            {
+              "text": "old",
+              "start": 54.957,
+              "end": 55.314
+            },
+            {
+              "text": "friend.",
+              "start": 55.314,
+              "end": 55.734
+            },
+            {
+              "text": "Let",
+              "start": 56.189,
+              "end": 56.448
+            },
+            {
+              "text": "the",
+              "start": 56.448,
+              "end": 56.595
+            },
+            {
+              "text": "soldier",
+              "start": 56.595,
+              "end": 57.148
+            },
+            {
+              "text": "keep",
+              "start": 57.148,
+              "end": 57.437
+            },
+            {
+              "text": "his",
+              "start": 57.437,
+              "end": 57.706
+            },
+            {
+              "text": "peace.",
+              "start": 57.706,
+              "end": 58.009
+            }
+          ],
+          "displayStart": 53.734,
+          "displayEnd": 58.129
+        }
+      ]
     }
   ]
 }

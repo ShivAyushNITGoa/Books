@@ -131,7 +131,7 @@
     <div class="title">
       <h1>RISE OF DR. DOOM</h1>
       <span class="badge">PROLOGUE · THE MERCY THAT BROKE ETERNITY</span>
-      <span class="badge">LOCKED V7 · 100% CODE</span>
+      <span class="badge">LOCKED V8 · ACOUSTIC SYNC</span>
     </div>
     <div class="badge" id="shotLabel">Loading 3D engine…</div>
   </div>
@@ -159,8 +159,8 @@
   <audio id="audio" preload="auto" src="/audio/prologue-v2-master.mp3"></audio>
 
   <script type="module">
-    import { setLogoImage } from "/src/cinema-engine.js?v=locked-v7";
-    import { renderPrologueCodeFrame } from "/src/prologue-code-scenes.js?v=locked-v7";
+    import { setLogoImage } from "/src/cinema-engine.js?v=locked-v8";
+    import { renderPrologueCodeFrame } from "/src/prologue-code-scenes.js?v=locked-v8";
 
     const params = new URLSearchParams(location.search);
     if (params.get("capture") === "1") document.body.classList.add("capture-mode");
@@ -184,8 +184,8 @@
     setLogoImage(logoImg);
 
     const [timeline, envelopes] = await Promise.all([
-      fetch("/audio/prologue-v2-timeline.json").then((r) => r.json()),
-      fetch("/audio/prologue-v2-envelopes.json").then((r) => r.json())
+      fetch("/audio/prologue-v2-timeline.json?v=locked-v8", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/audio/prologue-v2-envelopes.json?v=locked-v8", { cache: "no-store" }).then((r) => r.json())
     ]);
 
     scrubber.max = timeline.duration;

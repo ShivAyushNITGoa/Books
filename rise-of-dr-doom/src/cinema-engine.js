@@ -127,7 +127,39 @@ export function setLogoImage(img) {
   cachedLogo = img;
 }
 
-// Balanced 2-line wrap so there is never an awkward 1-word orphan line!
+// Balanced 2-line wrap for acoustic word-timed tokens (preserves exact per-word {text,start,end}!)
+function joinWordTokens(wordSlice) {
+  let s = "";
+  for (let i = 0; i < wordSlice.length; i++) {
+    const t = wordSlice[i].text;
+    if (i === 0) s = t;
+    else if (wordSlice[i - 1].text.endsWith("—")) s += t;
+    else s += " " + t;
+  }
+  return s;
+}
+
+function balancedWrapWords(ctx, words, maxW) {
+  if (ctx.measureText(joinWordTokens(words)).width <= maxW) return [words];
+  let bestSplit = Math.ceil(words.length / 2);
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const l1 = words.slice(0, i);
+    const l2 = words.slice(i);
+    const w1 = ctx.measureText(joinWordTokens(l1)).width;
+    const w2 = ctx.measureText(joinWordTokens(l2)).width;
+    if (w1 <= maxW && w2 <= maxW) {
+      const diff = Math.abs(w1 - w2);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestSplit = i;
+      }
+    }
+  }
+  return [words.slice(0, bestSplit), words.slice(bestSplit)];
+}
+
+// Balanced 2-line wrap fallback for plain strings
 function balancedWrap(ctx, text, maxW) {
   if (ctx.measureText(text).width <= maxW) return [text];
   const words = text.split(" ");
@@ -213,42 +245,58 @@ export function drawCinemaPost(ctx, t, timeline, opts = {}) {
     ctx.restore();
   }
 
-  // 6. Premium Theatrical Cinema Subtitles (frosted accent pill, crisp stroked typography, smooth chunk transitions & subtle live word emphasis!)
+  // 6. Acoustic Word-Synced Theatrical Cinema Subtitles (transparent background, enlarged speaker tag, exact voice-matched word highlight!)
   if (timeline && timeline.cues) {
     const active = timeline.cues.find((c) => t >= c.start - 0.10 && t <= c.end + 0.25);
     if (active) {
-      const fadeIn = smoothstep(invLerp(active.start - 0.10, active.start + 0.16, t));
-      const fadeOut = 1 - smoothstep(invLerp(active.end - 0.05, active.end + 0.25, t));
+      const fadeIn = smoothstep(invLerp(active.start - 0.10, active.start + 0.12, t));
+      const fadeOut = 1 - smoothstep(invLerp(active.end - 0.04, active.end + 0.25, t));
 
-      // Split cue into balanced cinema chunks proportional to spoken character length
-      const chunks = splitSubtitleChunks(active.text, 72);
-      const totalChars = chunks.reduce((acc, s) => acc + s.length, 0) || 1;
-      const cueDur = Math.max(0.25, active.end - active.start);
-      const uCue = clamp((t - active.start) / cueDur, 0, 0.9999);
+      let wordObjs = null;
+      let chunkElapsed = 0;
+      let chunkDurSec = 1;
 
-      let accPrev = 0;
-      let displayText = chunks[0];
-      let chunkStartFrac = 0;
-      let chunkEndFrac = 1;
-      for (const ch of chunks) {
-        const nextAcc = accPrev + ch.length / totalChars;
-        if (uCue <= nextAcc || ch === chunks[chunks.length - 1]) {
-          displayText = ch;
-          chunkStartFrac = accPrev;
-          chunkEndFrac = nextAcc;
-          break;
+      if (active.chunks && active.chunks.length) {
+        // Exact acoustically aligned chunk & word timestamps from narration audio!
+        let curChunk = active.chunks[0];
+        for (const ch of active.chunks) {
+          if (t >= ch.displayStart && t < ch.displayEnd) { curChunk = ch; break; }
+          if (t >= ch.displayEnd) curChunk = ch;
         }
-        accPrev = nextAcc;
+        wordObjs = curChunk.words;
+        chunkElapsed = Math.max(0, t - curChunk.displayStart);
+        chunkDurSec = Math.max(0.25, curChunk.displayEnd - curChunk.displayStart);
+      } else {
+        // Fallback proportional chunking if a cue has no acoustic word timestamps yet
+        const chunks = splitSubtitleChunks(active.text, 72);
+        const totalChars = chunks.reduce((acc, s) => acc + s.length, 0) || 1;
+        const cueDur = Math.max(0.25, active.end - active.start);
+        const uCue = clamp((t - active.start) / cueDur, 0, 0.9999);
+        let accPrev = 0, displayText = chunks[0], c0 = 0, c1 = 1;
+        for (const ch of chunks) {
+          const nextAcc = accPrev + ch.length / totalChars;
+          if (uCue <= nextAcc || ch === chunks[chunks.length - 1]) {
+            displayText = ch; c0 = accPrev; c1 = nextAcc; break;
+          }
+          accPrev = nextAcc;
+        }
+        const cs = active.start + c0 * cueDur;
+        const ce = active.start + c1 * cueDur;
+        chunkDurSec = Math.max(0.2, ce - cs);
+        chunkElapsed = Math.max(0, t - cs);
+        const toks = displayText.split(/\s+/).filter(Boolean);
+        wordObjs = toks.map((w, idx) => ({
+          text: w,
+          start: cs + (idx / toks.length) * chunkDurSec,
+          end: cs + ((idx + 1) / toks.length) * chunkDurSec
+        }));
       }
 
-      const chunkDurSec = Math.max(0.2, (chunkEndFrac - chunkStartFrac) * cueDur);
-      const chunkElapsed = (uCue - chunkStartFrac) * cueDur;
-      const chunkLocalU = clamp(chunkElapsed / chunkDurSec, 0, 1);
-      const chunkFade = smoothstep(invLerp(0, Math.min(0.16, chunkDurSec * 0.28), chunkElapsed));
-      const riseY = (1 - chunkFade) * 6;
+      const chunkFade = smoothstep(invLerp(0, Math.min(0.11, chunkDurSec * 0.22), chunkElapsed));
+      const riseY = (1 - chunkFade) * 5;
       const alpha = fadeIn * fadeOut * chunkFade;
 
-      if (alpha > 0.01) {
+      if (alpha > 0.01 && wordObjs && wordObjs.length) {
         const accent = active.color || "#94f5c8";
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -261,12 +309,12 @@ export function drawCinemaPost(ctx, t, timeline, opts = {}) {
         ctx.fillRect(0, H - letterbox - 175, W, 175);
 
         ctx.font = '600 32px "Inter", "Helvetica Neue", Arial, sans-serif';
-        const lines = balancedWrap(ctx, displayText, 1240);
+        const wordLines = balancedWrapWords(ctx, wordObjs, 1240);
         const lineH = 44;
 
         // Clean short speaker display label (e.g., "THE CHRONICLER", "O.B.", "LOKI")
         const shortSpeaker = (active.speaker || "").split("·")[0].trim().toUpperCase();
-        const topY = H - letterbox - 24 - lines.length * lineH - 38 + riseY;
+        const topY = H - letterbox - 24 - wordLines.length * lineH - 38 + riseY;
 
         // Larger, Crisp Stroked Speaker Tag with Optically Centered Accent Dot (transparent background!)
         const spY = topY + 10;
@@ -303,24 +351,23 @@ export function drawCinemaPost(ctx, t, timeline, opts = {}) {
         ctx.fillStyle = accent;
         ctx.fillText(shortSpeaker, groupLeft + dotR * 2 + dotGap, spY);
 
-        // Crisp Stroked Cinema Dialogue Lines with Subtle Live Spoken-Word Brightness Progression!
+        // Crisp Stroked Cinema Dialogue Lines synced to EXACT acoustic word timestamps!
         ctx.font = '600 32px "Inter", "Helvetica Neue", Arial, sans-serif';
         ctx.textBaseline = "alphabetic";
-        const totalWords = displayText.split(/\s+/).filter(Boolean).length || 1;
-        const activeWordIdx = Math.floor(chunkLocalU * totalWords);
-        let wordCursor = 0;
 
-        lines.forEach((line, idx) => {
+        wordLines.forEach((lineWords, idx) => {
           const ly = topY + 60 + idx * lineH;
-          const words = line.split(" ");
-          const fullW = ctx.measureText(line).width;
+          const lineStr = joinWordTokens(lineWords);
+          const fullW = ctx.measureText(lineStr).width;
           let wx = W * 0.5 - fullW * 0.5;
           ctx.textAlign = "left";
 
-          for (let wi = 0; wi < words.length; wi++) {
-            const tok = words[wi] + (wi < words.length - 1 ? " " : "");
-            const isCurrent = wordCursor === activeWordIdx;
-            const isSpoken = wordCursor <= activeWordIdx;
+          for (let wi = 0; wi < lineWords.length; wi++) {
+            const wObj = lineWords[wi];
+            const needsSpace = wi < lineWords.length - 1 && !wObj.text.endsWith("—");
+            const tok = wObj.text + (needsSpace ? " " : "");
+            const isCurrent = t >= wObj.start - 0.02 && t <= wObj.end + 0.03;
+            const isSpoken = t >= wObj.start - 0.02;
 
             // Strong dark outline pass for 100% legibility on transparent background over any bright frame
             ctx.lineJoin = "round";
@@ -330,16 +377,15 @@ export function drawCinemaPost(ctx, t, timeline, opts = {}) {
             ctx.shadowBlur = 12;
             ctx.strokeText(tok, wx, ly);
 
-            // Bright warm-white highlight on currently spoken word, crisp ivory on spoken, soft silver-white on upcoming
-            ctx.fillStyle = isCurrent ? "#ffffff" : (isSpoken ? "#f4faf7" : "rgba(222, 236, 232, 0.84)");
+            // Bright crisp highlight on the exact word being spoken right now, clean white on already-spoken words, soft silver on upcoming words
+            ctx.fillStyle = isCurrent ? "#ffffff" : (isSpoken ? "#f4faf7" : "rgba(214, 230, 226, 0.72)");
             if (isCurrent) {
               ctx.shadowColor = accent;
-              ctx.shadowBlur = 14;
+              ctx.shadowBlur = 16;
             }
             ctx.fillText(tok, wx, ly);
 
             wx += ctx.measureText(tok).width;
-            wordCursor++;
           }
         });
         ctx.restore();

@@ -5,9 +5,9 @@
 import {
   W, H, clamp, lerp, invLerp, smoothstep, easeOutCubic, easeInCubic, easeOutExpo,
   hash, rotY, rotX, project3D, drawCosmicStars, drawBolt, drawCinemaPost
-} from "./cinema-engine.js?v=locked-v7";
-import { drawWaltzingCouple, drawOBRig, drawLokiRig, drawDoomBust3D } from "./rigs-prologue.js?v=locked-v7";
-import { renderDetailedYggdrasil3D } from "./world-tree-3d.js?v=locked-v7";
+} from "./cinema-engine.js?v=locked-v8";
+import { drawWaltzingCouple, drawOBRig, drawLokiRig, drawDoomBust3D } from "./rigs-prologue.js?v=locked-v8";
+import { renderDetailedYggdrasil3D } from "./world-tree-3d.js?v=locked-v8";
 
 // ============================================================================
 // PRECOMPUTED 3D ASSETS (Forge Sparks, Earth-828 Continents, Alpine Pines, Village Cottages)
