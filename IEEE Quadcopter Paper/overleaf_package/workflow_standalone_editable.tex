@@ -8,9 +8,9 @@
 
 % Each step and its image group share the same height, so they stay aligned.
 \newlength{\workflowwidth}
-\setlength{\workflowwidth}{9.0cm}
+\setlength{\workflowwidth}{8.3cm}
 \newlength{\rowheight}
-\setlength{\rowheight}{1.44cm}
+\setlength{\rowheight}{1.38cm}
 \newcommand{\stepbox}[3]{%
   \fbox{\parbox[c][\rowheight][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
     \raggedright\footnotesize\textbf{#1}\\[-1pt]
@@ -21,8 +21,8 @@
 \newcommand{\photocell}[3]{%
   \begin{minipage}[c]{#1\linewidth}
     \centering
-    \parbox[c][1.21cm][c]{\linewidth}{\centering
-      \includegraphics[width=\linewidth,height=1.19cm,keepaspectratio]{#2}}\\[1pt]
+    \parbox[c][1.07cm][c]{\linewidth}{\centering
+      \includegraphics[width=\linewidth,height=1.05cm,keepaspectratio]{#2}}\\[1pt]
     {\tiny #3}
   \end{minipage}%
 }
@@ -37,13 +37,13 @@
 \setlength{\tabcolsep}{1pt}
 \setlength{\fboxsep}{1pt}
 \renewcommand{\arraystretch}{1}
-\begin{tabular}{m{0.46\workflowwidth} >{\centering\arraybackslash}m{0.04\workflowwidth} m{0.46\workflowwidth}}
-\centering\textbf{Process} & & \centering\textbf{Photos and screenshots}\tabularnewline
+\begin{tabular}{m{0.455\workflowwidth} >{\centering\arraybackslash}m{0.045\workflowwidth} m{0.46\workflowwidth}}
+\centering\textbf{Process} & & \centering\textbf{Images}\tabularnewline
 
 \stepbox{1. Frame and power}{Assemble the frame and connect the power system.}{Hardware}
 & $\rightarrow$ &
 \imagegroup{\photocell{0.47}{figures/fig5_workflow/01_frame_image.jpeg}{Frame}\hspace{0.02\linewidth}
-\photocell{0.47}{figures/fig5_workflow/01_power_connection.jpeg}{Power connection}}\tabularnewline
+\photocell{0.47}{figures/fig5_workflow/01_power_connection.jpeg}{Power}}\tabularnewline
 \nextstep & & \tabularnewline[-7pt]
 
 \stepbox{2. Component assembly}{Mount the motors, ESCs, Pixhawk and receiver.}{Hardware}
@@ -53,7 +53,7 @@
 
 \stepbox{3. Wiring}{Connect ESCs, receiver, GPS and power module.}{Hardware}
 & $\rightarrow$ &
-\imagegroup{\photocell{0.47}{figures/fig5_workflow/03_wiring_motor_outputs_rotated.png}{Pixhawk outputs}\hspace{0.02\linewidth}
+\imagegroup{\photocell{0.47}{figures/fig5_workflow/03_wiring_motor_outputs_rotated.png}{Outputs}\hspace{0.02\linewidth}
 \photocell{0.47}{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}{Pixhawk / RX}}\tabularnewline
 \nextstep & & \tabularnewline[-7pt]
 
@@ -64,23 +64,23 @@
 
 \stepbox{5. Firmware and frame}{Connect by USB; set up ArduCopter and Quad-X in Mission Planner.}{Software}
 & $\rightarrow$ &
-\imagegroup{\photocell{0.47}{figures/fig5_workflow/05_firmware_screen.jpeg}{Firmware screen}\hspace{0.02\linewidth}
-\photocell{0.47}{figures/fig5_workflow/05_quad_x_frame_selection.jpeg}{Quad-X selection}}\tabularnewline
+\imagegroup{\photocell{0.47}{figures/fig5_workflow/05_firmware_screen.jpeg}{Firmware}\hspace{0.02\linewidth}
+\photocell{0.47}{figures/fig5_workflow/05_quad_x_frame_selection.jpeg}{Quad-X}}\tabularnewline
 \nextstep & & \tabularnewline[-7pt]
 
-\noalign{\global\setlength{\rowheight}{2.90cm}}
-\stepbox{6. Calibration and modes}{Calibrate accelerometer, compass and radio; calibrate ESCs via transmitter; set flight modes.}{Hardware and software}
+\noalign{\global\setlength{\rowheight}{2.72cm}}
+\stepbox{6. Calibration}{Calibrate accelerometer, compass and radio; calibrate ESCs via transmitter; set flight modes.}{Hardware and software}
 & $\rightarrow$ &
 \imagegroup{\photocell{0.47}{figures/fig5_workflow/06_01_accelerometer_calibration.jpeg}{Accelerometer}\hspace{0.02\linewidth}
 \photocell{0.47}{figures/fig5_workflow/06_02_compass_calibration.jpeg}{Compass}\par\vspace{1pt}
 \photocell{0.47}{figures/fig5_workflow/06_03_radio_calibration_cropped.png}{Radio}\hspace{0.02\linewidth}
 \photocell{0.47}{figures/fig5_workflow/06_05_flight_modes.jpeg}{Flight modes}}\tabularnewline
-\noalign{\global\setlength{\rowheight}{1.44cm}}
+\noalign{\global\setlength{\rowheight}{1.38cm}}
 \nextstep & & \tabularnewline[-7pt]
 
-\stepbox{7. Settings and motor test}{Review parameters and failsafes; check motor order and rotation.}{Hardware and software}
+\stepbox{7. Motor test}{Check settings and failsafes; test motor order and rotation.}{Hardware and software}
 & $\rightarrow$ &
-\imagegroup{\photocell{0.47}{figures/fig5_workflow/07_initial_parameters.jpeg}{Initial parameters}\hspace{0.02\linewidth}
+\imagegroup{\photocell{0.47}{figures/fig5_workflow/07_initial_parameters.jpeg}{Parameters}\hspace{0.02\linewidth}
 \photocell{0.47}{figures/fig5_workflow/07_motor_test.jpeg}{Motor test}}\tabularnewline
 \nextstep & & \tabularnewline[-7pt]
 
@@ -89,8 +89,8 @@
 \imagegroup{\photocell{0.47}{figures/fig5_workflow/08_aircraft_on_ground.jpeg}{On ground}\hspace{0.02\linewidth}
 \photocell{0.47}{figures/fig5_workflow/08_aircraft_in_flight.jpeg}{In flight}}\tabularnewline
 
-\multicolumn{3}{l}{\scriptsize\textbf{Safety:} Remove propellers during ESC calibration and motor tests.}\tabularnewline
-\multicolumn{3}{l}{\scriptsize ESC calibration was performed using the transmitter.}\tabularnewline
+\multicolumn{3}{l}{\scriptsize\textbf{Safety:} Remove propellers for ESC calibration and motor tests.}\tabularnewline
+\multicolumn{3}{l}{\scriptsize ESC calibration used the transmitter.}\tabularnewline
 \end{tabular}
 \end{minipage}
 \end{document}
