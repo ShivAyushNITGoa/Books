@@ -1,9 +1,19 @@
 \documentclass[conference]{IEEEtran}
+% Use XeLaTeX. Upload licensed font files as described in README.txt.
+\usepackage{fontspec}
+\setmainfont{Times New Roman}[
+  Path=fonts/,
+  Extension=.ttf,
+  UprightFont=*,
+  BoldFont={Times New Roman - Bold},
+  ItalicFont={Times New Roman - Italic},
+  BoldItalicFont={Times New Roman - Bold Italic}
+]
 \usepackage{graphicx}
 
 \begin{document}
 % For this standalone preview only. Remove this line in the full paper.
-\setcounter{figure}{4}
+\setcounter{figure}{5}
 
 \begin{figure*}[!t]
 \centering

@@ -1,0 +1,36 @@
+TIMES NEW ROMAN — APPLYING TO THE CURRENT DRAFT
+
+The two separately generated figure PDFs embed Times New Roman for all labels
+we added. Text already embedded in photos and Mission Planner screenshots is
+not editable and retains its original appearance. The current user-provided
+main.tex has not been changed.
+
+For editable TikZ figure text and the main manuscript to use the exact font:
+1. Upload licensed Times New Roman regular, bold, italic and bold-italic font
+   files to an Overleaf folder named fonts/ using the names listed below.
+2. Compile the project with XeLaTeX. In main.tex, remove
+   \usepackage[T1]{fontenc} and add the following in the preamble:
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}[
+  Path=fonts/, Extension=.ttf,
+  UprightFont=*, BoldFont={Times New Roman - Bold},
+  ItalicFont={Times New Roman - Italic},
+  BoldItalicFont={Times New Roman - Bold Italic}
+]
+\setsansfont{Times New Roman}[
+  Path=fonts/, Extension=.ttf,
+  UprightFont=*, BoldFont={Times New Roman - Bold},
+  ItalicFont={Times New Roman - Italic},
+  BoldItalicFont={Times New Roman - Bold Italic}
+]
+
+Expected names: Times New Roman.ttf; Times New Roman - Bold.ttf;
+Times New Roman - Italic.ttf; Times New Roman - Bold Italic.ttf.
+The setsansfont line matters because the two TikZ diagrams use \sffamily.
+Do not add a second fontspec configuration when importing the diagram code.
+The independently supplied circuit.tex and loop1.tex need equivalent fontspec
+settings and XeLaTeX if compiled separately. Exact font files are not packaged.
+
+This integration has not been compiled here: check citations, figures,
+rendering and the six-page limit after changing the engine and font.
