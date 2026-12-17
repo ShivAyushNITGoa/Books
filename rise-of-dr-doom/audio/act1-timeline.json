@@ -1,0 +1,1229 @@
+{
+  "act": "ACT_1",
+  "title": "THE MAN BEFORE THE IRON",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 91.01,
+  "totalFrames": 2731,
+  "shots": [
+    {
+      "id": "A101",
+      "name": "Iron Mask, Doomstadt & Broken Sky",
+      "start": 0,
+      "end": 9.55
+    },
+    {
+      "id": "A102",
+      "name": "Victor, Sue & Family (Golden Hr)",
+      "start": 9.55,
+      "end": 22.534
+    },
+    {
+      "id": "A103",
+      "name": "Photo, Winter Shield & Promise",
+      "start": 22.534,
+      "end": 49.032
+    },
+    {
+      "id": "A104",
+      "name": "Quantum Reactor Ignition (Night)",
+      "start": 49.032,
+      "end": 53.332
+    },
+    {
+      "id": "A105",
+      "name": "Radiation Spike & Redline",
+      "start": 53.332,
+      "end": 57.982
+    },
+    {
+      "id": "A106",
+      "name": "Sky Breach & Override Breakdown",
+      "start": 57.982,
+      "end": 64.901
+    },
+    {
+      "id": "A107",
+      "name": "Slow-Mo Glass Shatter & Plasma",
+      "start": 64.901,
+      "end": 71.097
+    },
+    {
+      "id": "A108",
+      "name": "Silence, Heartbeat & White Ash",
+      "start": 71.097,
+      "end": 78.397
+    },
+    {
+      "id": "A109",
+      "name": "UN Summit · Empty Latveria Chair",
+      "start": 78.397,
+      "end": 91.01
+    }
+  ],
+  "cues": [
+    {
+      "id": "C07",
+      "speaker": "SUE STORM",
+      "voice_id": "voice-13",
+      "color": "#8ee8ff",
+      "start": 0.9,
+      "end": 16.034,
+      "text": "Everyone remembers the iron mask and the emerald fire. They forget the man who stood beside us before the sky broke. Victor was always the smartest mind in every room, and back then, he used to be kind.",
+      "chunks": [
+        {
+          "start": 0.93,
+          "end": 4.485,
+          "text": "Everyone remembers the iron mask and the emerald fire.",
+          "words": [
+            {
+              "text": "Everyone",
+              "start": 0.93,
+              "end": 1.497
+            },
+            {
+              "text": "remembers",
+              "start": 1.497,
+              "end": 2.154
+            },
+            {
+              "text": "the",
+              "start": 2.154,
+              "end": 2.393
+            },
+            {
+              "text": "iron",
+              "start": 2.393,
+              "end": 2.863
+            },
+            {
+              "text": "mask",
+              "start": 2.863,
+              "end": 3.255
+            },
+            {
+              "text": "and",
+              "start": 3.395,
+              "end": 3.47
+            },
+            {
+              "text": "the",
+              "start": 3.47,
+              "end": 3.538
+            },
+            {
+              "text": "emerald",
+              "start": 3.538,
+              "end": 4.005
+            },
+            {
+              "text": "fire.",
+              "start": 4.005,
+              "end": 4.485
+            }
+          ],
+          "displayStart": 0.89,
+          "displayEnd": 5.22
+        },
+        {
+          "start": 5.27,
+          "end": 8.925,
+          "text": "They forget the man who stood beside us before the sky broke.",
+          "words": [
+            {
+              "text": "They",
+              "start": 5.27,
+              "end": 5.646
+            },
+            {
+              "text": "forget",
+              "start": 5.646,
+              "end": 6.103
+            },
+            {
+              "text": "the",
+              "start": 6.103,
+              "end": 6.219
+            },
+            {
+              "text": "man",
+              "start": 6.219,
+              "end": 6.449
+            },
+            {
+              "text": "who",
+              "start": 6.449,
+              "end": 6.68
+            },
+            {
+              "text": "stood",
+              "start": 6.68,
+              "end": 6.933
+            },
+            {
+              "text": "beside",
+              "start": 6.933,
+              "end": 7.407
+            },
+            {
+              "text": "us",
+              "start": 7.407,
+              "end": 7.665
+            },
+            {
+              "text": "before",
+              "start": 7.85,
+              "end": 8.094
+            },
+            {
+              "text": "the",
+              "start": 8.094,
+              "end": 8.259
+            },
+            {
+              "text": "sky",
+              "start": 8.259,
+              "end": 8.437
+            },
+            {
+              "text": "broke.",
+              "start": 8.437,
+              "end": 8.925
+            }
+          ],
+          "displayStart": 5.22,
+          "displayEnd": 9.7
+        },
+        {
+          "start": 9.75,
+          "end": 12.69,
+          "text": "Victor was always the smartest mind in every room,",
+          "words": [
+            {
+              "text": "Victor",
+              "start": 9.75,
+              "end": 10.315
+            },
+            {
+              "text": "was",
+              "start": 10.46,
+              "end": 10.563
+            },
+            {
+              "text": "always",
+              "start": 10.563,
+              "end": 11.009
+            },
+            {
+              "text": "the",
+              "start": 11.009,
+              "end": 11.145
+            },
+            {
+              "text": "smartest",
+              "start": 11.145,
+              "end": 11.633
+            },
+            {
+              "text": "mind",
+              "start": 11.633,
+              "end": 11.94
+            },
+            {
+              "text": "in",
+              "start": 12.07,
+              "end": 12.121
+            },
+            {
+              "text": "every",
+              "start": 12.121,
+              "end": 12.447
+            },
+            {
+              "text": "room,",
+              "start": 12.447,
+              "end": 12.69
+            }
+          ],
+          "displayStart": 9.7,
+          "displayEnd": 13.475
+        },
+        {
+          "start": 13.525,
+          "end": 15.91,
+          "text": "and back then, he used to be kind.",
+          "words": [
+            {
+              "text": "and",
+              "start": 13.525,
+              "end": 13.67
+            },
+            {
+              "text": "back",
+              "start": 13.67,
+              "end": 13.945
+            },
+            {
+              "text": "then,",
+              "start": 13.945,
+              "end": 14.2
+            },
+            {
+              "text": "he",
+              "start": 14.885,
+              "end": 14.975
+            },
+            {
+              "text": "used",
+              "start": 14.975,
+              "end": 15.158
+            },
+            {
+              "text": "to",
+              "start": 15.158,
+              "end": 15.317
+            },
+            {
+              "text": "be",
+              "start": 15.317,
+              "end": 15.553
+            },
+            {
+              "text": "kind.",
+              "start": 15.553,
+              "end": 15.91
+            }
+          ],
+          "displayStart": 13.475,
+          "displayEnd": 16.034
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "speaker": "SUE STORM",
+      "voice_id": "voice-13",
+      "color": "#8ee8ff",
+      "start": 16.584,
+      "end": 27.494,
+      "text": "Reed still says your containment harmonics are ten years ahead of the Baxter Building, Victor. Are you sure you won't bring Valeria and Malachi to New York for the summit?",
+      "chunks": [
+        {
+          "start": 16.609,
+          "end": 22.444,
+          "text": "Reed still says your containment harmonics are ten years ahead of the Baxter Building, Victor.",
+          "words": [
+            {
+              "text": "Reed",
+              "start": 16.609,
+              "end": 16.805
+            },
+            {
+              "text": "still",
+              "start": 16.805,
+              "end": 16.968
+            },
+            {
+              "text": "says",
+              "start": 16.968,
+              "end": 17.207
+            },
+            {
+              "text": "your",
+              "start": 17.207,
+              "end": 17.669
+            },
+            {
+              "text": "containment",
+              "start": 17.669,
+              "end": 18.453
+            },
+            {
+              "text": "harmonics",
+              "start": 18.453,
+              "end": 19.669
+            },
+            {
+              "text": "are",
+              "start": 19.784,
+              "end": 19.975
+            },
+            {
+              "text": "ten",
+              "start": 19.975,
+              "end": 20.14
+            },
+            {
+              "text": "years",
+              "start": 20.14,
+              "end": 20.39
+            },
+            {
+              "text": "ahead",
+              "start": 20.39,
+              "end": 20.729
+            },
+            {
+              "text": "of",
+              "start": 20.839,
+              "end": 20.93
+            },
+            {
+              "text": "the",
+              "start": 20.93,
+              "end": 21.033
+            },
+            {
+              "text": "Baxter",
+              "start": 21.033,
+              "end": 21.36
+            },
+            {
+              "text": "Building,",
+              "start": 21.36,
+              "end": 21.862
+            },
+            {
+              "text": "Victor.",
+              "start": 21.862,
+              "end": 22.444
+            }
+          ],
+          "displayStart": 16.569000000000003,
+          "displayEnd": 23.114
+        },
+        {
+          "start": 23.164,
+          "end": 27.394,
+          "text": "Are you sure you won't bring Valeria and Malachi to New York for the summit?",
+          "words": [
+            {
+              "text": "Are",
+              "start": 23.164,
+              "end": 23.246
+            },
+            {
+              "text": "you",
+              "start": 23.246,
+              "end": 23.441
+            },
+            {
+              "text": "sure",
+              "start": 23.441,
+              "end": 23.685
+            },
+            {
+              "text": "you",
+              "start": 23.685,
+              "end": 23.916
+            },
+            {
+              "text": "won't",
+              "start": 23.916,
+              "end": 24.104
+            },
+            {
+              "text": "bring",
+              "start": 24.104,
+              "end": 24.321
+            },
+            {
+              "text": "Valeria",
+              "start": 24.321,
+              "end": 25.134
+            },
+            {
+              "text": "and",
+              "start": 25.134,
+              "end": 25.238
+            },
+            {
+              "text": "Malachi",
+              "start": 25.238,
+              "end": 25.808
+            },
+            {
+              "text": "to",
+              "start": 25.808,
+              "end": 26.004
+            },
+            {
+              "text": "New",
+              "start": 26.004,
+              "end": 26.217
+            },
+            {
+              "text": "York",
+              "start": 26.217,
+              "end": 26.369
+            },
+            {
+              "text": "for",
+              "start": 26.369,
+              "end": 26.497
+            },
+            {
+              "text": "the",
+              "start": 26.497,
+              "end": 26.603
+            },
+            {
+              "text": "summit?",
+              "start": 26.603,
+              "end": 27.394
+            }
+          ],
+          "displayStart": 23.114,
+          "displayEnd": 27.514
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "speaker": "VICTOR VON DOOM",
+      "voice_id": "voice-11",
+      "color": "#7effbe",
+      "start": 27.894,
+      "end": 42.273,
+      "text": "Tell Reed he can have the applause, Susan. One clean ignition tonight, and Latveria will never fear the winter again. I'm not building this for glory. I'm building a safe world for my wife and my son.",
+      "chunks": [
+        {
+          "start": 27.924,
+          "end": 30.674,
+          "text": "Tell Reed he can have the applause, Susan.",
+          "words": [
+            {
+              "text": "Tell",
+              "start": 27.924,
+              "end": 28.098
+            },
+            {
+              "text": "Reed",
+              "start": 28.098,
+              "end": 28.246
+            },
+            {
+              "text": "he",
+              "start": 28.246,
+              "end": 28.377
+            },
+            {
+              "text": "can",
+              "start": 28.377,
+              "end": 28.528
+            },
+            {
+              "text": "have",
+              "start": 28.528,
+              "end": 28.765
+            },
+            {
+              "text": "the",
+              "start": 28.765,
+              "end": 28.911
+            },
+            {
+              "text": "applause,",
+              "start": 28.911,
+              "end": 29.786
+            },
+            {
+              "text": "Susan.",
+              "start": 29.786,
+              "end": 30.674
+            }
+          ],
+          "displayStart": 27.884,
+          "displayEnd": 31.264
+        },
+        {
+          "start": 31.314,
+          "end": 36.259,
+          "text": "One clean ignition tonight, and Latveria will never fear the winter again.",
+          "words": [
+            {
+              "text": "One",
+              "start": 31.314,
+              "end": 31.527
+            },
+            {
+              "text": "clean",
+              "start": 31.527,
+              "end": 31.699
+            },
+            {
+              "text": "ignition",
+              "start": 31.699,
+              "end": 32.431
+            },
+            {
+              "text": "tonight,",
+              "start": 32.431,
+              "end": 33.074
+            },
+            {
+              "text": "and",
+              "start": 33.424,
+              "end": 33.556
+            },
+            {
+              "text": "Latveria",
+              "start": 33.556,
+              "end": 34.237
+            },
+            {
+              "text": "will",
+              "start": 34.237,
+              "end": 34.487
+            },
+            {
+              "text": "never",
+              "start": 34.487,
+              "end": 34.846
+            },
+            {
+              "text": "fear",
+              "start": 34.846,
+              "end": 35.007
+            },
+            {
+              "text": "the",
+              "start": 35.007,
+              "end": 35.207
+            },
+            {
+              "text": "winter",
+              "start": 35.207,
+              "end": 35.566
+            },
+            {
+              "text": "again.",
+              "start": 35.566,
+              "end": 36.259
+            }
+          ],
+          "displayStart": 31.264,
+          "displayEnd": 36.929
+        },
+        {
+          "start": 36.979,
+          "end": 38.654,
+          "text": "I'm not building this for glory.",
+          "words": [
+            {
+              "text": "I'm",
+              "start": 36.979,
+              "end": 37.174
+            },
+            {
+              "text": "not",
+              "start": 37.304,
+              "end": 37.377
+            },
+            {
+              "text": "building",
+              "start": 37.377,
+              "end": 37.631
+            },
+            {
+              "text": "this",
+              "start": 37.631,
+              "end": 37.777
+            },
+            {
+              "text": "for",
+              "start": 37.777,
+              "end": 37.961
+            },
+            {
+              "text": "glory.",
+              "start": 37.961,
+              "end": 38.654
+            }
+          ],
+          "displayStart": 36.929,
+          "displayEnd": 39.069
+        },
+        {
+          "start": 39.119,
+          "end": 42.154,
+          "text": "I'm building a safe world for my wife and my son.",
+          "words": [
+            {
+              "text": "I'm",
+              "start": 39.119,
+              "end": 39.358
+            },
+            {
+              "text": "building",
+              "start": 39.358,
+              "end": 39.754
+            },
+            {
+              "text": "a",
+              "start": 39.754,
+              "end": 39.884
+            },
+            {
+              "text": "safe",
+              "start": 39.884,
+              "end": 40.222
+            },
+            {
+              "text": "world",
+              "start": 40.222,
+              "end": 40.369
+            },
+            {
+              "text": "for",
+              "start": 40.369,
+              "end": 40.615
+            },
+            {
+              "text": "my",
+              "start": 40.615,
+              "end": 40.887
+            },
+            {
+              "text": "wife",
+              "start": 40.887,
+              "end": 41.239
+            },
+            {
+              "text": "and",
+              "start": 41.404,
+              "end": 41.563
+            },
+            {
+              "text": "my",
+              "start": 41.563,
+              "end": 41.743
+            },
+            {
+              "text": "son.",
+              "start": 41.743,
+              "end": 42.154
+            }
+          ],
+          "displayStart": 39.069,
+          "displayEnd": 42.274
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "speaker": "SUE STORM",
+      "voice_id": "voice-13",
+      "color": "#8ee8ff",
+      "start": 42.623,
+      "end": 48.382,
+      "text": "Then let's see history made. I'll save Latveria's seat right beside ours.",
+      "chunks": [
+        {
+          "start": 42.658,
+          "end": 48.278,
+          "text": "Then let's see history made. I'll save Latveria's seat right beside ours.",
+          "words": [
+            {
+              "text": "Then",
+              "start": 42.658,
+              "end": 42.863
+            },
+            {
+              "text": "let's",
+              "start": 42.863,
+              "end": 43.05
+            },
+            {
+              "text": "see",
+              "start": 43.05,
+              "end": 43.351
+            },
+            {
+              "text": "history",
+              "start": 43.351,
+              "end": 44.263
+            },
+            {
+              "text": "made.",
+              "start": 44.263,
+              "end": 44.713
+            },
+            {
+              "text": "I'll",
+              "start": 45.273,
+              "end": 45.481
+            },
+            {
+              "text": "save",
+              "start": 45.481,
+              "end": 45.698
+            },
+            {
+              "text": "Latveria's",
+              "start": 45.698,
+              "end": 46.53
+            },
+            {
+              "text": "seat",
+              "start": 46.53,
+              "end": 46.968
+            },
+            {
+              "text": "right",
+              "start": 47.338,
+              "end": 47.587
+            },
+            {
+              "text": "beside",
+              "start": 47.587,
+              "end": 47.926
+            },
+            {
+              "text": "ours.",
+              "start": 47.926,
+              "end": 48.278
+            }
+          ],
+          "displayStart": 42.618,
+          "displayEnd": 48.398
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "speaker": "VICTOR VON DOOM",
+      "voice_id": "voice-11",
+      "color": "#ff8c72",
+      "start": 53.882,
+      "end": 64.701,
+      "text": "Wait! That radiation spike isn't coming from my core! Something foreign just breached our atmosphere! Override the magnetic locks! Shut down the containment rings, now!",
+      "chunks": [
+        {
+          "start": 54.002,
+          "end": 57.492,
+          "text": "Wait! That radiation spike isn't coming from my core!",
+          "words": [
+            {
+              "text": "Wait!",
+              "start": 54.002,
+              "end": 54.452
+            },
+            {
+              "text": "That",
+              "start": 54.957,
+              "end": 55.154
+            },
+            {
+              "text": "radiation",
+              "start": 55.154,
+              "end": 55.982
+            },
+            {
+              "text": "spike",
+              "start": 55.982,
+              "end": 56.286
+            },
+            {
+              "text": "isn't",
+              "start": 56.286,
+              "end": 56.509
+            },
+            {
+              "text": "coming",
+              "start": 56.509,
+              "end": 56.872
+            },
+            {
+              "text": "from",
+              "start": 56.872,
+              "end": 56.987
+            },
+            {
+              "text": "my",
+              "start": 56.987,
+              "end": 57.202
+            },
+            {
+              "text": "core!",
+              "start": 57.202,
+              "end": 57.492
+            }
+          ],
+          "displayStart": 53.882,
+          "displayEnd": 57.997
+        },
+        {
+          "start": 58.047,
+          "end": 60.297,
+          "text": "Something foreign just breached our atmosphere!",
+          "words": [
+            {
+              "text": "Something",
+              "start": 58.047,
+              "end": 58.442
+            },
+            {
+              "text": "foreign",
+              "start": 58.572,
+              "end": 59.072
+            },
+            {
+              "text": "just",
+              "start": 59.192,
+              "end": 59.326
+            },
+            {
+              "text": "breached",
+              "start": 59.326,
+              "end": 59.521
+            },
+            {
+              "text": "our",
+              "start": 59.521,
+              "end": 59.603
+            },
+            {
+              "text": "atmosphere!",
+              "start": 59.603,
+              "end": 60.297
+            }
+          ],
+          "displayStart": 57.997,
+          "displayEnd": 60.852
+        },
+        {
+          "start": 60.902,
+          "end": 64.612,
+          "text": "Override the magnetic locks! Shut down the containment rings, now!",
+          "words": [
+            {
+              "text": "Override",
+              "start": 60.902,
+              "end": 61.379
+            },
+            {
+              "text": "the",
+              "start": 61.379,
+              "end": 61.502
+            },
+            {
+              "text": "magnetic",
+              "start": 61.502,
+              "end": 62.079
+            },
+            {
+              "text": "locks!",
+              "start": 62.079,
+              "end": 62.367
+            },
+            {
+              "text": "Shut",
+              "start": 62.782,
+              "end": 63.047
+            },
+            {
+              "text": "down",
+              "start": 63.047,
+              "end": 63.216
+            },
+            {
+              "text": "the",
+              "start": 63.216,
+              "end": 63.376
+            },
+            {
+              "text": "containment",
+              "start": 63.376,
+              "end": 64.075
+            },
+            {
+              "text": "rings,",
+              "start": 64.075,
+              "end": 64.281
+            },
+            {
+              "text": "now!",
+              "start": 64.281,
+              "end": 64.612
+            }
+          ],
+          "displayStart": 60.852,
+          "displayEnd": 64.732
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "speaker": "VICTOR VON DOOM",
+      "voice_id": "voice-11",
+      "color": "#ff5c77",
+      "start": 65.051,
+      "end": 69.197,
+      "text": "Valeria! Malachi! Run! Get away from the glass!",
+      "chunks": [
+        {
+          "start": 65.116,
+          "end": 69.086,
+          "text": "Valeria! Malachi! Run! Get away from the glass!",
+          "words": [
+            {
+              "text": "Valeria!",
+              "start": 65.116,
+              "end": 65.741
+            },
+            {
+              "text": "Malachi!",
+              "start": 65.976,
+              "end": 66.786
+            },
+            {
+              "text": "Run!",
+              "start": 66.946,
+              "end": 67.641
+            },
+            {
+              "text": "Get",
+              "start": 67.886,
+              "end": 68.068
+            },
+            {
+              "text": "away",
+              "start": 68.068,
+              "end": 68.485
+            },
+            {
+              "text": "from",
+              "start": 68.485,
+              "end": 68.648
+            },
+            {
+              "text": "the",
+              "start": 68.648,
+              "end": 68.778
+            },
+            {
+              "text": "glass!",
+              "start": 68.778,
+              "end": 69.086
+            }
+          ],
+          "displayStart": 65.051,
+          "displayEnd": 69.206
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "speaker": "SUE STORM",
+      "voice_id": "voice-13",
+      "color": "#8ee8ff",
+      "start": 73.247,
+      "end": 88.76,
+      "text": "In a single heartbeat, everything Victor loved turned to ash. When Latveria's chair stood empty at the summit, I knew he was lost. I never realized he had already declared war on creation itself.",
+      "chunks": [
+        {
+          "start": 73.277,
+          "end": 77.952,
+          "text": "In a single heartbeat, everything Victor loved turned to ash.",
+          "words": [
+            {
+              "text": "In",
+              "start": 73.277,
+              "end": 73.391
+            },
+            {
+              "text": "a",
+              "start": 73.391,
+              "end": 73.496
+            },
+            {
+              "text": "single",
+              "start": 73.496,
+              "end": 73.907
+            },
+            {
+              "text": "heartbeat,",
+              "start": 73.907,
+              "end": 74.967
+            },
+            {
+              "text": "everything",
+              "start": 75.277,
+              "end": 75.892
+            },
+            {
+              "text": "Victor",
+              "start": 75.892,
+              "end": 76.447
+            },
+            {
+              "text": "loved",
+              "start": 76.447,
+              "end": 76.661
+            },
+            {
+              "text": "turned",
+              "start": 76.661,
+              "end": 77.162
+            },
+            {
+              "text": "to",
+              "start": 77.162,
+              "end": 77.471
+            },
+            {
+              "text": "ash.",
+              "start": 77.471,
+              "end": 77.952
+            }
+          ],
+          "displayStart": 73.237,
+          "displayEnd": 78.657
+        },
+        {
+          "start": 78.707,
+          "end": 83.217,
+          "text": "When Latveria's chair stood empty at the summit, I knew he was lost.",
+          "words": [
+            {
+              "text": "When",
+              "start": 78.707,
+              "end": 78.857
+            },
+            {
+              "text": "Latveria's",
+              "start": 78.857,
+              "end": 79.477
+            },
+            {
+              "text": "chair",
+              "start": 79.477,
+              "end": 79.71
+            },
+            {
+              "text": "stood",
+              "start": 79.71,
+              "end": 79.925
+            },
+            {
+              "text": "empty",
+              "start": 79.925,
+              "end": 80.44
+            },
+            {
+              "text": "at",
+              "start": 80.44,
+              "end": 80.525
+            },
+            {
+              "text": "the",
+              "start": 80.525,
+              "end": 80.725
+            },
+            {
+              "text": "summit,",
+              "start": 80.725,
+              "end": 81.407
+            },
+            {
+              "text": "I",
+              "start": 81.962,
+              "end": 82.138
+            },
+            {
+              "text": "knew",
+              "start": 82.138,
+              "end": 82.28
+            },
+            {
+              "text": "he",
+              "start": 82.28,
+              "end": 82.392
+            },
+            {
+              "text": "was",
+              "start": 82.392,
+              "end": 82.654
+            },
+            {
+              "text": "lost.",
+              "start": 82.654,
+              "end": 83.217
+            }
+          ],
+          "displayStart": 78.657,
+          "displayEnd": 84.082
+        },
+        {
+          "start": 84.132,
+          "end": 88.417,
+          "text": "I never realized he had already declared war on creation itself.",
+          "words": [
+            {
+              "text": "I",
+              "start": 84.132,
+              "end": 84.264
+            },
+            {
+              "text": "never",
+              "start": 84.264,
+              "end": 84.616
+            },
+            {
+              "text": "realized",
+              "start": 84.616,
+              "end": 85.23
+            },
+            {
+              "text": "he",
+              "start": 85.23,
+              "end": 85.46
+            },
+            {
+              "text": "had",
+              "start": 85.46,
+              "end": 85.571
+            },
+            {
+              "text": "already",
+              "start": 85.571,
+              "end": 86.212
+            },
+            {
+              "text": "declared",
+              "start": 86.212,
+              "end": 86.626
+            },
+            {
+              "text": "war",
+              "start": 86.626,
+              "end": 86.788
+            },
+            {
+              "text": "on",
+              "start": 86.788,
+              "end": 86.893
+            },
+            {
+              "text": "creation",
+              "start": 86.893,
+              "end": 87.79
+            },
+            {
+              "text": "itself.",
+              "start": 87.79,
+              "end": 88.417
+            }
+          ],
+          "displayStart": 84.082,
+          "displayEnd": 88.76
+        }
+      ]
+    }
+  ],
+  "events": {
+    "blastTime": 69.447
+  }
+}

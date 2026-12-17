@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 
 const PORT = Number(process.env.PORT || 4210);
+const DEFAULT_PAGE = process.env.DEFAULT_PAGE || "src/prologue-preview.html";
 const ROOT = path.resolve("rise-of-dr-doom");
 
 const MIME = {
@@ -38,7 +39,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const rel = urlPath === "/" ? "src/prologue-preview.html" : urlPath.replace(/^\/+/, "");
+  const rel = urlPath === "/" ? DEFAULT_PAGE : urlPath.replace(/^\/+/, "");
   const filePath = path.join(ROOT, rel);
 
   if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
