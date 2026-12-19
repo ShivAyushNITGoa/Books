@@ -1,0 +1,99 @@
+% Editable workflow figure for inclusion via \input{workflow_figure}.
+% Requires graphicx, array, and amsmath in the main document preamble.
+% Image paths are relative to the main project directory.
+\begin{figure}[!t]
+\centering
+\begingroup
+% Each step and its image group share the same height, so they stay aligned.
+\newlength{\wfFigureWidth}
+\setlength{\wfFigureWidth}{8.3cm}
+\newlength{\wfRowHeight}
+\setlength{\wfRowHeight}{1.38cm}
+\newcommand{\wfStepBox}[3]{%
+  \fbox{\parbox[c][\wfRowHeight][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \raggedright\footnotesize\textbf{#1}\\[-1pt]
+    \scriptsize #2\par\vspace{1pt}{\scriptsize\textit{#3}}%
+  }}%
+}
+% #1 is the width as a fraction of its image-group width.
+\newcommand{\wfPhotoCell}[3]{%
+  \begin{minipage}[c]{#1\linewidth}
+    \centering
+    \parbox[c][1.07cm][c]{\linewidth}{\centering
+      \includegraphics[width=\linewidth,height=1.05cm,keepaspectratio]{#2}}\\[1pt]
+    {\tiny #3}
+  \end{minipage}%
+}
+\newcommand{\wfImageGroup}[1]{%
+  \fbox{\parbox[c][\wfRowHeight][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering #1}}%
+}
+\newcommand{\wfNextStep}{\centering\scriptsize$\downarrow$\par}
+
+
+\resizebox{0.98\columnwidth}{!}{%
+\begin{minipage}{\wfFigureWidth}
+\centering
+\setlength{\tabcolsep}{1pt}
+\setlength{\fboxsep}{1pt}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{m{0.455\wfFigureWidth} >{\centering\arraybackslash}m{0.045\wfFigureWidth} m{0.46\wfFigureWidth}}
+\centering\textbf{Process} & & \centering\textbf{Images}\tabularnewline
+
+\wfStepBox{1. Frame and power}{Assemble the frame and connect the power system.}{Hardware}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.47}{figures/fig5_workflow/01_frame_image.jpeg}{Frame}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/01_power_connection.jpeg}{Power}}\tabularnewline
+\wfNextStep & & \tabularnewline[-7pt]
+
+\wfStepBox{2. Component assembly}{Mount the motors, ESCs, Pixhawk and receiver.}{Hardware}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.96}{figures/fig5_workflow/02_component_assembly.jpeg}{Assembly without propellers}}\tabularnewline
+\wfNextStep & & \tabularnewline[-7pt]
+
+\wfStepBox{3. Wiring}{Connect ESCs, receiver, GPS and power module.}{Hardware}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.47}{figures/fig5_workflow/03_wiring_motor_outputs_rotated.png}{Outputs}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}{Pixhawk / RX}}\tabularnewline
+\wfNextStep & & \tabularnewline[-7pt]
+
+\wfStepBox{4. Radio setup}{Configure the FlySky transmitter output.}{Hardware}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.96}{figures/fig5_workflow/04_radio_output_setup.jpeg}{Transmitter output mode}}\tabularnewline
+\wfNextStep & & \tabularnewline[-7pt]
+
+\wfStepBox{5. Firmware and frame}{Connect by USB; set up ArduCopter and Quad-X in Mission Planner.}{Software}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.47}{figures/fig5_workflow/05_firmware_screen.jpeg}{Firmware}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/05_quad_x_frame_selection.jpeg}{Quad-X}}\tabularnewline
+\wfNextStep & & \tabularnewline[-7pt]
+
+\noalign{\global\setlength{\wfRowHeight}{2.72cm}}
+\wfStepBox{6. Calibration}{Calibrate accelerometer, compass and radio; calibrate ESCs via transmitter; set flight modes.}{Hardware and software}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.47}{figures/fig5_workflow/06_01_accelerometer_calibration.jpeg}{Accelerometer}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/06_02_compass_calibration.jpeg}{Compass}\par\vspace{1pt}
+\wfPhotoCell{0.47}{figures/fig5_workflow/06_03_radio_calibration_cropped.png}{Radio}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/06_05_flight_modes.jpeg}{Flight modes}}\tabularnewline
+\noalign{\global\setlength{\wfRowHeight}{1.38cm}}
+\wfNextStep & & \tabularnewline[-7pt]
+
+\wfStepBox{7. Motor test}{Check settings and failsafes; test motor order and rotation.}{Hardware and software}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.47}{figures/fig5_workflow/07_initial_parameters.jpeg}{Parameters}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/07_motor_test.jpeg}{Motor test}}\tabularnewline
+\wfNextStep & & \tabularnewline[-7pt]
+
+\wfStepBox{8. Pre-flight and flight}{Check readiness and fly in an authorized area.}{Hardware and software}
+& $\rightarrow$ &
+\wfImageGroup{\wfPhotoCell{0.47}{figures/fig5_workflow/08_aircraft_on_ground.jpeg}{On ground}\hspace{0.02\linewidth}
+\wfPhotoCell{0.47}{figures/fig5_workflow/08_aircraft_in_flight.jpeg}{In flight}}\tabularnewline
+
+\multicolumn{3}{l}{\scriptsize\textbf{Safety:} Remove propellers for ESC calibration and motor tests.}\tabularnewline
+\multicolumn{3}{l}{\scriptsize ESC calibration used the transmitter.}\tabularnewline
+\end{tabular}
+\end{minipage}%
+} % end resizebox
+\endgroup
+\caption{Assembly, configuration, calibration, and flight-test workflow.}
+\label{fig:workflow}
+\end{figure}
