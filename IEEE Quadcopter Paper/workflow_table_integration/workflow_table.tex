@@ -1,0 +1,73 @@
+% Editable IEEE single-column workflow table.
+% Requires graphicx, array, and booktabs (already loaded by the supplied paper).
+% Keep the image paths relative to the project's main.tex.
+\begin{table}[!t]
+\caption{Quadcopter Assembly, Calibration, and Flight Workflow}
+\label{tab:workflow}
+\centering
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1}
+% The step text and its image group occupy the same row.
+\newcommand{\wfTableStep}[3]{%
+  \raggedright\textbf{#1}\\[-1pt]#2\\[-1pt]{\itshape #3}%
+}
+\newcommand{\wfTablePic}[3]{%
+  \begin{minipage}[c]{#1\linewidth}
+    \centering
+    \parbox[c][1.08cm][c]{\linewidth}{\centering
+      \includegraphics[width=\linewidth,height=1.00cm,keepaspectratio]{#2}}\\[1pt]
+    {\tiny #3}%
+  \end{minipage}%
+}
+\newcommand{\wfTableNext}{\centering\scriptsize$\downarrow$\par}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}m{0.36\columnwidth} >{\centering\arraybackslash}m{0.045\columnwidth} >{\centering\arraybackslash}m{0.555\columnwidth}@{}}
+\toprule
+\multicolumn{1}{c}{\textbf{Process}} & & \textbf{Images} \\
+\midrule
+\wfTableStep{1. Frame and power}{Assemble frame; connect power.}{Hardware}
+& $\rightarrow$ &
+\wfTablePic{0.48}{figures/fig5_workflow/01_frame_image.jpeg}{Frame}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/01_power_connection.jpeg}{Power} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{2. Assembly}{Mount motors, ESCs, Pixhawk and receiver.}{Hardware}
+& $\rightarrow$ &
+\wfTablePic{0.98}{figures/fig5_workflow/02_component_assembly.jpeg}{Assembly without propellers} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{3. Wiring}{Connect ESCs, receiver, GPS and power.}{Hardware}
+& $\rightarrow$ &
+\wfTablePic{0.48}{figures/fig5_workflow/03_wiring_motor_outputs_rotated.png}{Outputs}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/03_wiring_pixhawk_connections.jpeg}{Pixhawk / RX} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{4. Radio setup}{Configure transmitter output.}{Hardware}
+& $\rightarrow$ &
+\wfTablePic{0.98}{figures/fig5_workflow/04_radio_output_setup.jpeg}{Transmitter output mode} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{5. Firmware and frame}{Set up ArduCopter and Quad-X in Mission Planner.}{Software}
+& $\rightarrow$ &
+\wfTablePic{0.48}{figures/fig5_workflow/05_firmware_screen.jpeg}{Firmware}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/05_quad_x_frame_selection.jpeg}{Quad-X} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{6. Calibration}{Accelerometer, compass and radio; ESCs via transmitter; flight modes.}{Hardware and software}
+& $\rightarrow$ &
+\parbox{\linewidth}{\centering
+\wfTablePic{0.48}{figures/fig5_workflow/06_01_accelerometer_calibration.jpeg}{Accelerometer}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/06_02_compass_calibration.jpeg}{Compass}\\[1pt]
+\wfTablePic{0.48}{figures/fig5_workflow/06_03_radio_calibration_cropped.png}{Radio}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/06_05_flight_modes.jpeg}{Flight modes}} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{7. Motor test}{Check settings and failsafes; test motor order and rotation.}{Hardware and software}
+& $\rightarrow$ &
+\wfTablePic{0.48}{figures/fig5_workflow/07_initial_parameters.jpeg}{Parameters}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/07_motor_test.jpeg}{Motor test} \\
+\wfTableNext & & \\[-8pt]
+\wfTableStep{8. Pre-flight and flight}{Check readiness; fly in an authorized area.}{Hardware and software}
+& $\rightarrow$ &
+\wfTablePic{0.48}{figures/fig5_workflow/08_aircraft_on_ground.jpeg}{On ground}\hfill
+\wfTablePic{0.48}{figures/fig5_workflow/08_aircraft_in_flight.jpeg}{In flight} \\
+\bottomrule
+\end{tabular}\par\vspace{1pt}
+\raggedright\textbf{Safety:} Remove propellers for ESC calibration and motor tests. ESC calibration used the transmitter.\par
+\endgroup
+\end{table}
