@@ -31,7 +31,7 @@ WHAT CHANGED
 - Replaced manually typed reference numbers with BibTeX citations; the seven
   supplied research papers appear first, followed by five technical references.
   Navigation interference is cited only as related work; it was not tested here.
-  The Loiter and radio-failsafe documentation pages are grouped as chapters of
+  The Loiter, radio-failsafe and ESC-calibration pages are grouped as chapters of
   the ArduPilot Copter manual in one bibliographic entry.
 - Kept the six figures, image order, and eight tables. Diagrams were separated
   into editable TikZ files. The supplied radio screenshot crop is retained.

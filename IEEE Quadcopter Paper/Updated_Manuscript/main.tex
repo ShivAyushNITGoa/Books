@@ -89,7 +89,7 @@ Payload capacity & To be established \\
 Flight height & Depends on airspace zone and authorization \\
 Flight controller & Pixhawk 2.4.8, ArduCopter V4.7.1 \\
 Motors & 4 $\times$ A2212/13T, 1000~KV, brushless DC \\
-ESCs & 4 $\times$ 30~A \\
+ESCs & 4 $\times$ SimonK 30~A, standard PWM \\
 Propellers & 10 $\times$ 4.5~in (marking 1045); one CW and one CCW type \\
 Battery & 3S lithium-ion; 11.1~V nominal; charge limit per cell specification \\
 Positioning & M8N GPS module with compass \\
@@ -202,7 +202,7 @@ Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} 
 4. Accelerometer & Hold the aircraft in each position shown on screen (level, left, right, nose down, nose up, back); then Calibrate Level on a flat surface; reboot. & Keep still in each position \\
 5. Compass & Rotate the aircraft through all orientations until both compass bars are full; accept; reboot. & Outdoors, away from metal \\
 6. Radio & Move sticks and switches to their extremes; check that Channels 1--5 respond. & Transmitter on \\
-7. ESC & Calibrate from the transmitter (see below). & Propellers removed; full throttle \\
+7. ESC & Calibrate all four together using transmitter and receiver, without the flight controller (see below). & Propellers removed \\
 8. Flight modes & Set Stabilize, Loiter and RTL for up, middle and down positions of SwB; toggle and check; Save Modes. & Check live PWM \\
 9. Failsafe & Enable radio (throttle) failsafe and set battery low-voltage values. & Before first flight \\
 10. Initial tune & Enter propeller size, cell count, battery type and cell voltages; calculate and write parameters. & --- \\
@@ -233,7 +233,7 @@ Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} 
 {\fontsize{5}{6}\selectfont (13) Parameters} & {\fontsize{5}{6}\selectfont (14) Motor test} & {\fontsize{5}{6}\selectfont (15) Ground} & {\fontsize{5}{6}\selectfont (16) Flight} \\
 \end{tabular}
 \caption{Photographic documentation of quadcopter assembly, configuration, calibration, and flight testing.}\label{fig:quadcopter_workflow}\end{figure}
-The transmitter-based ESC procedure in Table~\ref{tab:steps} is specific to compatible equipment; not all ESC protocols use throttle-range calibration. Receiver loss-of-link behaviour and flight-controller failsafe response must be checked separately \cite{arducopter}. The reported flight sequence used Stabilize for take-off, followed by Loiter and RTL. Operations require an appropriate position estimate, home location, inspection and applicable airspace authorization \cite{rules}.
+The reported successful ESC calibration used the transmitter and receiver for all four standard-PWM ESCs together, without the flight controller; the signal distribution connections were not documented. Remove propellers and follow the compatible ESC and Copter calibration instructions; not all ESC protocols use throttle-range calibration. Receiver loss-of-link behaviour and flight-controller failsafe response must be checked separately \cite{arducopter}. The reported flight sequence used Stabilize for take-off, followed by Loiter and RTL. Operations require an appropriate position estimate, home location, inspection and applicable airspace authorization \cite{rules}.
 
 \section{Results and Performance Analysis}\label{sec:results}
 Table~\ref{tab:outcome} records the reported setup outcomes, and Fig.~\ref{fig:quadcopter_workflow} supplies photographic context. The observations are qualitative; a configuration screen does not by itself prove calibration success, flight-mode performance or a failsafe response. The ESC comparison reflects this build and does not establish a general superiority of one calibration method.
@@ -247,7 +247,7 @@ Frame type & Quad X selected & Frame type page \\
 Accelerometer & Six positions and level completed & On-screen prompts \\
 Compass & Both compasses calibrated & Both bars full \\
 Radio & All channels respond to sticks and switches & Radio page bars move \\
-ESC & Transmitter method worked; Mission Planner method inaccurate & All motors start together \\
+ESC & Receiver/transmitter method worked; Mission Planner attempt inaccurate & Author report \\
 Flight modes & Three modes assigned to switch & Author report; mode setup page \\
 Initial tune & Parameters calculated and written & Confirmation message \\
 Motor test & Direction checked against Table~\ref{tab:motors} & Observed rotation \\
@@ -261,7 +261,7 @@ Table~\ref{tab:problems} documents reported case-specific symptoms and correctiv
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\columnwidth}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.35\columnwidth}}
 \toprule\textbf{Problem} & \textbf{Identified Cause} & \textbf{Corrective Measure} \\\midrule
-Inaccurate ESC calibration & Calibration performed through Mission Planner & Calibrate the ESCs using the transmitter with the throttle at maximum. \\
+Inaccurate ESC calibration & Mission Planner attempt inaccurate; cause not established & Calibrate using the transmitter and receiver with propellers removed. \\
 ESCs not responding & ESC signal leads connected to AUX OUT ports & Connect the ESC signal leads to MAIN OUT channels 1--4. \\
 GPS not functioning & GPS module incorrectly connected as a CAN device & Connect the GPS module to the dedicated GPS port and the compass to the I$^2$C port. \\
 Radio connectivity and arming issues & Separate radio check; low satellite count and safety-switch state & Verify the radio link and calibration; check the safety switch and position status. \\
