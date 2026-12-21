@@ -38,14 +38,18 @@ WHAT CHANGED
 - Corrected the rough 3-kg payload claim to capacity not yet established, and
   made two small table clarifications: RTL behaviour depends on settings, and
   a low satellite count by itself is not diagnosed as a radio-link failure.
-  No performance results or new tests were invented.
+  No performance results or new tests were invented. The editable architecture
+  diagram was subsequently corrected from LiPo to Li-ion at the author's request.
 
 AUTHOR CHECKS BEFORE SUBMISSION
 1. The preserved system diagram says 35 A while the component photograph and
    specifications say 30 A. The narrative explicitly flags the discrepancy;
    the diagram was not changed. Update the diagram after author approval.
-2. The table states lithium-ion while the diagram says LiPo. Confirm the actual
-   battery label, continuous/burst limits and chemistry, and revise consistently.
+2. The table and editable architecture diagram now state Li-ion, as confirmed
+   by the author. The original component photograph still has a LiPo annotation
+   and was left unchanged because the figures were designated fixed. Correct
+   that annotation with the author's approval. Confirm the exact cell charge
+   limits and pack continuous/burst current ratings from its documentation.
 3. Confirm whether the approximately 2.5-kg value includes the flight battery;
    establish takeoff mass and payload only by appropriate measurements.
 4. Confirm the reported test outcomes in the abstract and setup tables against

@@ -91,7 +91,7 @@ Flight controller & Pixhawk 2.4.8, ArduCopter V4.7.1 \\
 Motors & 4 $\times$ A2212/13T, 1000~KV, brushless DC \\
 ESCs & 4 $\times$ 30~A \\
 Propellers & 10 $\times$ 4.5~in (marking 1045); one CW and one CCW type \\
-Battery & 3S lithium-ion; 11.1~V nominal, 12.6~V full \\
+Battery & 3S lithium-ion; 11.1~V nominal; charge limit per cell specification \\
 Positioning & M8N GPS module with compass \\
 Radio & FlySky FS-i6S transmitter, FS-iA10B receiver (PPM) \\
 Ground software & Mission Planner 1.3.83 \\
@@ -103,7 +103,7 @@ Flight modes & Stabilize, Loiter, Return to Launch (RTL) \\
 \caption{Identification of Major components of the developed Quad-X UAV}\label{fig2}
 \end{figure}
 
-The component photograph and Table~\ref{tab1} identify 30-A ESCs; the preserved architecture diagram labels them 35~A. The battery is described as lithium-ion in the table and LiPo in the diagram; the actual pack chemistry and discharge ratings should be confirmed from its label. A 3S, 5200-mAh pack has a nominal energy of 57.72~Wh at 11.1~V, not a measurement of usable flight energy. Motor, battery, connector and wiring limits must all be considered independently of the ESC rating.
+The component photograph and Table~\ref{tab1} identify 30-A ESCs; the architecture diagram labels them 35~A. The installed pack is specified as 3S lithium-ion, although the annotation in Fig.~\ref{fig2} says LiPo. A 3S, 5200-mAh pack has a nominal energy of 57.72~Wh at 11.1~V, not a measurement of usable flight energy. Charging limits and discharge capability depend on the actual pack. Motor, battery, connector and wiring limits must all be considered independently of the ESC rating.
 
 \subsection{Propulsion and Connections}
 Fig.~\ref{fig4} and Table~\ref{tab:motors} show the configured Quad-X motor numbering and rotation. The 1045 marking denotes a nominal 10-in diameter and 4.5-in pitch. Motor KV indicates approximate unloaded speed per volt, not thrust. Verify motor order and rotation with propellers removed \cite{motors}. The GPS and compass mounting orientation and power-path polarity must also match their configuration and connections in Table~\ref{tab:wiring}.
