@@ -1,0 +1,28 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  every node/.style={font=\fontsize{7}{8}\selectfont\rmfamily},
+  motor/.style={circle,draw=black,line width=0.7pt,minimum size=6.5mm,inner sep=0pt,fill=white,font=\fontsize{8}{9}\selectfont\bfseries\rmfamily},
+  spin/.style={-{Stealth[length=2.0mm,width=1.4mm]},line width=0.7pt},
+  label/.style={font=\fontsize{7}{8}\selectfont\rmfamily,align=center}
+]
+\draw[line width=2.6pt,black!45,line cap=round] (0,0)--(-1.35,0.9);
+\draw[line width=2.6pt,black!45,line cap=round] (0,0)--(1.35,0.9);
+\draw[line width=2.6pt,black!45,line cap=round] (0,0)--(-1.35,-0.9);
+\draw[line width=2.6pt,black!45,line cap=round] (0,0)--(1.35,-0.9);
+\draw[fill=white,line width=0.6pt] (-0.65,-0.27) rectangle (0.65,0.27);
+\node[font=\fontsize{7}{8}\selectfont\rmfamily] at (0,0) {Pixhawk};
+\draw[-{Stealth[length=1.8mm]},line width=0.7pt] (0,0.32)--(0,0.96);
+\node[font=\fontsize{8}{9}\selectfont\bfseries\rmfamily,anchor=south] at (0,0.98) {FRONT};
+\node[motor] (m3) at (-1.35,0.90) {3};
+\node[motor] (m1) at (1.35,0.90) {1};
+\node[motor] (m2) at (-1.35,-0.90) {2};
+\node[motor] (m4) at (1.35,-0.90) {4};
+\draw[spin] ([shift={(45:0.43)}]m3.center) arc[start angle=45,end angle=-225,radius=0.43];
+\draw[spin] ([shift={(-45:0.43)}]m1.center) arc[start angle=-45,end angle=225,radius=0.43];
+\draw[spin] ([shift={(-45:0.43)}]m2.center) arc[start angle=-45,end angle=225,radius=0.43];
+\draw[spin] ([shift={(45:0.43)}]m4.center) arc[start angle=45,end angle=-225,radius=0.43];
+\node[label,anchor=east] at (-1.86,0.90) {Front left\\M3: CW\\Test D};
+\node[label,anchor=west] at (1.86,0.90) {Front right\\M1: CCW\\Test A};
+\node[label,anchor=east] at (-1.86,-0.90) {Rear left\\M2: CCW\\Test C};
+\node[label,anchor=west] at (1.86,-0.90) {Rear right\\M4: CW\\Test B};
+\end{tikzpicture}

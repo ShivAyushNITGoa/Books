@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+ hwbox/.style={rectangle,rounded corners=3pt,thick,minimum width=2.55cm,minimum height=0.92cm,align=center,font=\scriptsize\rmfamily,text=black!85},
+ rcbox/.style={hwbox,fill=rcAmberFill,draw=rcAmberBorder},
+ navbox/.style={hwbox,fill=navIndigoFill,draw=navIndigoBorder},
+ propbox/.style={hwbox,fill=propMintFill,draw=propMintBorder},
+ pwrbox/.style={hwbox,fill=pwrRoseFill,draw=pwrRoseBorder},
+ gcsbox/.style={hwbox,fill=gcsLilacFill,draw=gcsLilacBorder},
+ corebox/.style={rectangle,rounded corners=4pt,very thick,fill=fcSkyFill,draw=fcSkyBorder,text=black!90,minimum width=2.65cm,minimum height=3.8cm,align=center,font=\scriptsize\bfseries\rmfamily},
+ zonebox/.style={rectangle,rounded corners=4pt,dashed,thick,fill=zoneBg,draw=zoneBorder,inner sep=0.22cm},
+ biline/.style={Stealth-Stealth,thick,draw=navIndigoBorder},
+ rcline/.style={-Stealth,thick,draw=rcAmberBorder},
+ pwrline/.style={-Stealth,thick,draw=pwrRoseBorder},
+ lbl/.style={font=\tiny\bfseries\rmfamily,fill=white,inner sep=1.2pt}
+]
+\node[corebox] (pixhawk) {Pixhawk 2.4.8\\[0.5em]\tiny\normalfont Firmware:\\\textbf{ArduCopter V4.7.1}};
+\node[rcbox,left=1.85cm of pixhawk.west,yshift=1.35cm] (rx) {FS-iA10B\\Receiver};
+\node[rcbox,left=1.25cm of rx] (tx) {FlySky FS-i6S\\Transmitter};
+\node[navbox,left=1.85cm of pixhawk.west,yshift=0cm] (gps) {M8N GPS\\+ Compass};
+\node[navbox,left=1.85cm of pixhawk.west,yshift=-1.35cm] (buzzer) {Buzzer \&\\Safety Switch};
+\node[gcsbox,minimum width=3.1cm,above=1.05cm of pixhawk] (laptop) {Ground Control Station\\(Laptop -- Mission Planner)};
+\node[propbox,right=1.85cm of pixhawk.east,yshift=0.65cm] (esc) {$4 \times$ BLDC ESC\\(35 A Rating)};
+\node[propbox,right=1.35cm of esc] (motor) {$4 \times$ BLDC Motor\\+ Propellers};
+\node[pwrbox,below=1.45cm of pixhawk] (pm) {Power Module\\(5 V Regulator)};
+\node[pwrbox,left=1.85cm of pm] (bat) {3S LiPo Battery\\(11.1 V)};
+\node[pwrbox,right=1.85cm of pm] (pdb) {Power Distribution\\Board (Main Plate)};
+\begin{scope}[on background layer]
+\node[zonebox,fit=(tx)(rx)(gps)(buzzer),label={[font=\tiny\bfseries\rmfamily,text=gray!75!black,anchor=south west]north west:Command \& Navigation Inputs}] {};
+\node[zonebox,fit=(esc)(motor),label={[font=\tiny\bfseries\rmfamily,text=gray!75!black,anchor=south east]north east:Propulsion System}] {};
+\node[zonebox,fit=(bat)(pm)(pdb),label={[font=\tiny\bfseries\rmfamily,text=gray!75!black,anchor=north west]south west:Power Supply \& Distribution}] {};
+\end{scope}
+\draw[rcline,dashed] (tx.east)--node[lbl,text=rcAmberBorder,above=2pt]{2.4 GHz}(rx.west);
+\draw[rcline] (rx.east)--node[lbl,text=rcAmberBorder,pos=0.60,above=2pt]{PPM} ($(pixhawk.west)+(0,1.35)$);
+\draw[biline] (gps.east)--node[lbl,text=navIndigoBorder,pos=0.60,above=2pt]{UART + I$^2$C}(pixhawk.west);
+\draw[biline] (buzzer.east)--node[lbl,text=navIndigoBorder,pos=0.60,above=2pt]{GPIO} ($(pixhawk.west)+(0,-1.35)$);
+\draw[Stealth-Stealth,thick,draw=gcsLilacBorder] (laptop.south)--node[lbl,text=gcsLilacBorder,right=3pt]{USB Telemetry}(pixhawk.north);
+\draw[-Stealth,thick,draw=propMintBorder] ($(pixhawk.east)+(0,0.65)$)--node[lbl,text=propMintBorder!85!black,pos=0.40,above=2pt]{PWM}(esc.west);
+\draw[-Stealth,thick,draw=propMintBorder] (esc.east)--node[lbl,text=propMintBorder!85!black,above=2pt]{3-Phase AC}(motor.west);
+\draw[pwrline] (bat.east)--node[lbl,text=pwrRoseBorder,above=2pt]{11.1 V}(pm.west);
+\draw[pwrline] (pm.east)--node[lbl,text=pwrRoseBorder,above=2pt]{11.1 V}(pdb.west);
+\draw[pwrline] (pm.north)--node[lbl,text=pwrRoseBorder,pos=0.45,right=3pt]{5 V Regulated}(pixhawk.south);
+\draw[pwrline] (pdb.north)--node[lbl,text=pwrRoseBorder,pos=0.42,right=3pt]{High-Current DC}(esc.south);
+\end{tikzpicture}

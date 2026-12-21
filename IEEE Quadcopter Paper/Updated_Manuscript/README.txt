@@ -1,0 +1,57 @@
+PIXHAWK QUAD-X PAPER — EDITABLE SOURCE
+
+CONTENTS
+- main.tex: revised paper, with its six original figures and eight tables.
+- bib.bib: supplied research entries and the cited technical sources.
+- figure_motor.tex, figure_system.tex, figure_control.tex: editable TikZ
+  recreations of the three diagrams from the supplied manuscript source.
+- figures/: the supplied photographs and screenshots used in the paper.
+
+OVERLEAF
+Upload the ZIP as a new project, select main.tex as the main document and use
+pdfLaTeX. The figure inputs and image folder must remain alongside main.tex.
+Overleaf normally runs BibTeX and reruns LaTeX automatically; for a local TeX
+installation run pdflatex, bibtex, then pdflatex twice. IEEEtran.cls,
+IEEEtran.bst, cite, TikZ and booktabs must be installed.
+
+The locally generated PDF is a six-page preview, not a verified Overleaf
+build. The local test used IEEEtran, the supplied IEEEtran BibTeX style and
+multiple reference-resolution passes, but T1 fonts were unavailable locally,
+so T1 font encoding was omitted in that preview. The source retains T1.
+The preview uses Computer Modern rather than exact Times New Roman. The source
+does not bundle or guarantee a Times New Roman font. Consequently font
+appearance, float placement and page count can differ on Overleaf. The reference section is intentionally started on the sixth page;
+if another environment changes pagination, review the final page and adjust
+or remove the clearpage/IEEEtriggeratref commands near the end of main.tex.
+
+WHAT CHANGED
+- Rewrote and condensed the narrative across all seven sections, making each
+  table and figure relevant in the surrounding text and avoiding unnecessary
+  restatement. The supplied title and abstract remain unchanged in meaning.
+- Replaced manually typed reference numbers with BibTeX citations; 12 sources
+  are cited. The seventh supplied article is retained but not cited because
+  navigation attacks are not discussed in the revised text.
+- Kept the six figures, image order, and eight tables. Diagrams were separated
+  into editable TikZ files. The supplied radio screenshot crop is retained.
+- Corrected the rough 3-kg payload claim to capacity not yet established, and
+  made two small table clarifications: RTL behaviour depends on settings, and
+  a low satellite count by itself is not diagnosed as a radio-link failure.
+  No performance results or new tests were invented.
+
+AUTHOR CHECKS BEFORE SUBMISSION
+1. The preserved system diagram says 35 A while the component photograph and
+   specifications say 30 A. The narrative explicitly flags the discrepancy;
+   the diagram was not changed. Update the diagram after author approval.
+2. The table states lithium-ion while the diagram says LiPo. Confirm the actual
+   battery label, continuous/burst limits and chemistry, and revise consistently.
+3. Confirm whether the approximately 2.5-kg value includes the flight battery;
+   establish takeoff mass and payload only by appropriate measurements.
+4. Confirm the reported test outcomes in the abstract and setup tables against
+   flight records or firsthand observations. Screenshots alone cannot prove
+   motor tests, all calibrations, mode performance or failsafe operation.
+5. Confirm the frame image is representative of this build and that its reuse
+   is authorized. A thumbnail or edited image alone does not establish rights.
+6. Review all supplied bibliographic metadata against the original publications,
+   check current aviation rules and venue requirements, and run the institution's
+   approved similarity checker. Wording and attribution were reviewed, but no
+   comprehensive plagiarism/similarity check has been performed.
