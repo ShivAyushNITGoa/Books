@@ -19,7 +19,7 @@
 \node[navbox,left=1.85cm of pixhawk.west,yshift=-1.35cm] (buzzer) {Buzzer \&\\Safety Switch};
 \node[gcsbox,minimum width=3.1cm,above=1.05cm of pixhawk] (laptop) {Ground Control Station\\(Laptop -- Mission Planner)};
 \node[propbox,right=1.85cm of pixhawk.east,yshift=0.65cm] (esc) {$4 \times$ BLDC ESC\\(30 A Rating)};
-\node[propbox,right=1.35cm of esc] (motor) {$4 \times$ BLDC Motor\\+ Propellers};
+\node[propbox,right=1.85cm of esc] (motor) {$4 \times$ BLDC Motor\\+ Propellers};
 \node[pwrbox,below=1.45cm of pixhawk] (pm) {Power Module\\(5 V Regulator)};
 \node[pwrbox,left=1.85cm of pm] (bat) {3S Li-ion Battery\\(11.1 V nominal)};
 \node[pwrbox,right=1.85cm of pm] (pdb) {Power Distribution\\Board (Main Plate)};
@@ -34,7 +34,7 @@
 \draw[biline] (buzzer.east)--node[lbl,text=navIndigoBorder,pos=0.60,above=2pt]{GPIO} ($(pixhawk.west)+(0,-1.35)$);
 \draw[Stealth-Stealth,thick,draw=gcsLilacBorder] (laptop.south)--node[lbl,text=gcsLilacBorder,right=3pt]{USB Telemetry}(pixhawk.north);
 \draw[-Stealth,thick,draw=propMintBorder] ($(pixhawk.east)+(0,0.65)$)--node[lbl,text=propMintBorder!85!black,pos=0.40,above=2pt]{PWM}(esc.west);
-\draw[-Stealth,thick,draw=propMintBorder] (esc.east)--node[lbl,text=propMintBorder!85!black,above=2pt]{3-Phase AC}(motor.west);
+\draw[-Stealth,thick,draw=propMintBorder] (esc.east)--node[lbl,text=propMintBorder!85!black,align=center,above=2pt]{Three-phase\\output}(motor.west);
 % Author-reported power path: battery, power module, distribution board.
 \draw[pwrline] (bat.east)--node[lbl,text=pwrRoseBorder,above=2pt]{Battery DC}(pm.west);
 \draw[pwrline] (pm.east)--node[lbl,text=pwrRoseBorder,above=2pt]{Battery DC}(pdb.west);
