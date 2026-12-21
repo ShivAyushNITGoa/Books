@@ -262,7 +262,7 @@ Table~\ref{tab:problems} documents reported case-specific symptoms and correctiv
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\columnwidth}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.35\columnwidth}}
 \toprule\textbf{Problem} & \textbf{Identified Cause} & \textbf{Corrective Measure} \\\midrule
 Inaccurate ESC calibration & Mission Planner attempt inaccurate; cause not established & Calibrate using the transmitter and receiver with propellers removed. \\
-ESCs not responding & ESC signal leads connected to AUX OUT ports & Connect the ESC signal leads to MAIN OUT channels 1--4. \\
+ESCs not responding & AUX outputs were not mapped to motor functions & Connect the ESC signal leads to MAIN OUT channels 1--4. \\
 GPS not functioning & GPS module incorrectly connected as a CAN device & Connect the GPS module to the dedicated GPS port and the compass to the I$^2$C port. \\
 Radio connectivity and arming issues & Separate radio check; low satellite count and safety-switch state & Verify the radio link and calibration; check the safety switch and position status. \\
 Failsafe malfunction & Failsafe configuration and initial parameter tuning not completed & Configure the failsafe settings and complete the initial parameter tuning before flight. \\
