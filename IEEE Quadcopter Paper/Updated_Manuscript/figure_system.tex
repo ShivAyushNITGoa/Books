@@ -35,10 +35,9 @@
 \draw[Stealth-Stealth,thick,draw=gcsLilacBorder] (laptop.south)--node[lbl,text=gcsLilacBorder,right=3pt]{USB Telemetry}(pixhawk.north);
 \draw[-Stealth,thick,draw=propMintBorder] ($(pixhawk.east)+(0,0.65)$)--node[lbl,text=propMintBorder!85!black,pos=0.40,above=2pt]{PWM}(esc.west);
 \draw[-Stealth,thick,draw=propMintBorder] (esc.east)--node[lbl,text=propMintBorder!85!black,above=2pt]{3-Phase AC}(motor.west);
-% Propulsion power follows the author-supplied path directly to the PDB.
-\draw[pwrline] (bat.south) |- ++(0,-0.75) -| node[lbl,text=pwrRoseBorder,pos=0.25,below=2pt]{Battery DC} (pdb.south);
-% The power module's exact input and current-sensing location remain unconfirmed.
-\draw[dashed,thick,draw=pwrRoseBorder] (pdb.west)--(pm.east);
+% Author-reported power path: battery, power module, distribution board.
+\draw[pwrline] (bat.east)--node[lbl,text=pwrRoseBorder,above=2pt]{Battery DC}(pm.west);
+\draw[pwrline] (pm.east)--node[lbl,text=pwrRoseBorder,above=2pt]{Battery DC}(pdb.west);
 \draw[pwrline] (pm.north)--node[lbl,text=pwrRoseBorder,pos=0.45,right=3pt]{5 V Regulated}(pixhawk.south);
 \draw[pwrline] (pdb.north)--node[lbl,text=pwrRoseBorder,pos=0.42,right=3pt]{High-Current DC}(esc.south);
 \end{tikzpicture}

@@ -48,9 +48,9 @@ AUTHOR CHECKS BEFORE SUBMISSION
 2. The table, architecture diagram, and TeX overlay on the component photo now
    state Li-ion. The original photo remains unchanged. Confirm the exact cell
    charge limits and pack continuous/burst current ratings from documentation.
-   The author-specified propulsion path is battery to distribution board to
-   ESCs to motors. The power module input and current-sensing location remain
-   unverified and are shown as a dashed connection in the architecture diagram.
+   The author-reported propulsion path is battery to power module to
+   distribution board to ESCs to motors. The power module also connects to
+   the Pixhawk power port. Verify current-sensing calibration and readings.
 3. Confirm whether the approximately 2.5-kg value includes the flight battery;
    establish takeoff mass and payload only by appropriate measurements.
 4. Confirm the reported test outcomes in the abstract and setup tables against

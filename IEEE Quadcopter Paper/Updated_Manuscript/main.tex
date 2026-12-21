@@ -75,7 +75,7 @@ The developed aircraft is shown in Fig.~\ref{fig1}. The following sections descr
 \end{figure}
 
 \section{System Architecture and Hardware Configuration}\label{sec:hardware}
-Table~\ref{tab1} summarizes the aircraft specifications, and Fig.~\ref{fig2} identifies the main components. The approximate 2.5-kg mass excludes payload; maximum takeoff mass and payload capacity remain to be established. Fig.~\ref{fig3} illustrates the power and signal paths, while Table~\ref{tab:wiring} lists their endpoints. The power module input and current-sensing location remain to be verified. The system uses a wired USB connection to Mission Planner; no separate wireless telemetry link was used.
+Table~\ref{tab1} summarizes the aircraft specifications, and Fig.~\ref{fig2} identifies the main components. The approximate 2.5-kg mass excludes payload; maximum takeoff mass and payload capacity remain to be established. Fig.~\ref{fig3} illustrates the power and signal paths, while Table~\ref{tab:wiring} lists their endpoints. The reported propulsion power path runs from the battery through the power module and distribution board to the ESCs. The system uses a wired USB connection to Mission Planner; no separate wireless telemetry link was used.
 
 \begin{table}[!t]
 \caption{Main Specifications of the Quadcopter}\label{tab1}
@@ -125,7 +125,8 @@ Fig.~\ref{fig4} and Table~\ref{tab:motors} show the configured Quad-X motor numb
 \caption{Wiring Summary}\label{tab:wiring}\centering\footnotesize
 \begin{tabular}{L{0.2\columnwidth} L{0.35\columnwidth} L{0.3\columnwidth}}
 \toprule\textbf{From} & \textbf{To} & \textbf{Signal} \\\midrule
-Battery & Distribution board (main plate) & DC power \\
+Battery & Power module & DC power \\
+Power module & Distribution board (main plate) & DC power \\
 Distribution board & 4 ESCs & DC power \\
 4 ESCs & 4 motors & Three-phase output \\
 4 ESC leads & Pixhawk Main Out 1--4 & PWM \\
@@ -137,7 +138,7 @@ Buzzer, Safety switch & Pixhawk ports & Alerts, Arming \\
 \bottomrule\end{tabular}\end{table}
 \begin{figure*}[!t]
 \centering\resizebox{\textwidth}{!}{\input{figure_system}}
-\caption{System architecture and interconnection diagram of the developed quadcopter platform. The dashed power-module connection requires verification.}\label{fig3}
+\caption{System architecture and interconnection diagram of the developed quadcopter platform.}\label{fig3}
 \end{figure*}
 
 \section{Quadcopter Modelling and Flight Control}\label{sec:model}
