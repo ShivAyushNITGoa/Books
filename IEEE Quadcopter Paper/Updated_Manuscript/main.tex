@@ -183,9 +183,9 @@ Fig.~\ref{fig5} shows a simplified cascaded architecture: position and velocity 
 \caption{Flight Modes Used}\label{tab:modes}\centering\scriptsize
 \begin{tabular}{L{0.14\columnwidth} L{0.12\columnwidth} L{0.46\columnwidth} L{0.08\columnwidth}}
 \toprule\textbf{Mode} & \textbf{\rlap{Switch}} & \textbf{Behaviour} & \textbf{GPS} \\\midrule
-Stabilize & Low & Pilot flies manually; aircraft self-levels. Used for take-off. & No \\
+Stabilize & Up & Pilot flies manually; aircraft self-levels. Used for take-off. & No \\
 Loiter & Middle & Holds position and height when the sticks are centred. & Yes \\
-RTL & High & Returns toward home using configured RTL altitude and behaviour. & Yes \\
+RTL & Down & Returns toward home using configured RTL altitude and behaviour. & Yes \\
 \bottomrule\end{tabular}\end{table}
 The return path and altitude depend on saved parameters and aircraft state.
 
@@ -203,7 +203,7 @@ Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} 
 5. Compass & Rotate the aircraft through all orientations until both compass bars are full; accept; reboot. & Outdoors, away from metal \\
 6. Radio & Move sticks and switches to their extremes; check that Channels 1--5 respond. & Transmitter on \\
 7. ESC & Calibrate from the transmitter (see below). & Propellers removed; full throttle \\
-8. Flight modes & Set Stabilize, Loiter and RTL for low, middle and high SwB; toggle and check; Save Modes. & Check live PWM \\
+8. Flight modes & Set Stabilize, Loiter and RTL for up, middle and down positions of SwB; toggle and check; Save Modes. & Check live PWM \\
 9. Failsafe & Enable radio (throttle) failsafe and set battery low-voltage values. & Before first flight \\
 10. Initial tune & Enter propeller size, cell count, battery type and cell voltages; calculate and write parameters. & --- \\
 11. Motor test & Run each motor at 5\% throttle for 2~s; compare direction with Table~\ref{tab:motors}; swap any two motor wires to reverse a motor. & Propellers removed \\
@@ -248,7 +248,7 @@ Accelerometer & Six positions and level completed & On-screen prompts \\
 Compass & Both compasses calibrated & Both bars full \\
 Radio & All channels respond to sticks and switches & Radio page bars move \\
 ESC & Transmitter method worked; Mission Planner method inaccurate & All motors start together \\
-Flight modes & Three modes switch correctly & Current Mode display \\
+Flight modes & Three modes assigned to switch & Author report; mode setup page \\
 Initial tune & Parameters calculated and written & Confirmation message \\
 Motor test & Direction checked against Table~\ref{tab:motors} & Observed rotation \\
 \bottomrule\end{tabular}\end{table}
