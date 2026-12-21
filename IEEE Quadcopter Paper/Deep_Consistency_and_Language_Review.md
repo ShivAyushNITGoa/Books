@@ -2,6 +2,10 @@
 
 **Reviewed version:** manuscript and six-page preview at commit `badff7b`. This is an analysis, not a manuscript revision or a flight-safety certification. The author's latest choices—Li-ion, 30-A ESCs, ArduCopter V4.7.1, PEMD 2020 published in 2021, and the specified propulsion wiring—are treated as authoritative descriptions, with remaining hardware details unverified. References to figures and tables use their compiled numbers. `main.tex` line numbers below refer to this reviewed version.
 
+## Update: reference [1] supplied
+
+The author subsequently supplied the six-page Matosse et al. paper. Its printed conference pages are **396–401**, and its DOI is **10.1109/ICMIMT69639.2026.11642871**; these were corrected in the current bibliography. A separate normalized exact-token comparison of the current manuscript text against this paper, excluding references where detected, found three shared six-token sequences and no shared eight-token sequences. Two six-token matches arise from the common model name “Pixhawk 2.4.8 flight controller”; the other is a generic power-path phrase. This narrow extraction-based check is not a plagiarism assessment or clearance. The original findings below are historical and some have since been resolved or explicitly deferred by the author.
+
 ## 1. Direct conflicts and potentially misleading statements
 
 ### 1.1 Throttle versus climb — Table IV and Section III (lines 163 and 174)
