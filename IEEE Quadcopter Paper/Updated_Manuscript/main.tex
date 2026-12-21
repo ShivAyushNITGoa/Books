@@ -152,11 +152,11 @@ Buzzer, Safety switch & Pixhawk ports & Alerts, Arming \\
 4 & Rear-right & White & Clockwise (CW) \\
 \bottomrule\end{tabular}\end{table}
 
-A quadcopter changes its motion by varying rotor thrust, as summarized in Table~\ref{tab:move}. In a simplified near-hover model, rotor $i$ produces $T_i=k_T\omega_i^2$, where $\omega_i$ is its angular speed and $k_T$ depends on the rotor and operating conditions \cite{mahony}. For total thrust $T=\sum_i T_i$, near-level flight and negligible aerodynamic drag,
+A quadcopter changes its motion by varying rotor thrust, as summarized in Table~\ref{tab:move}. In a simplified near-hover model, rotor $i$ produces $T_i=k_T\omega_i^2$, where $\omega_i$ is its angular speed and $k_T$ depends on the rotor and operating conditions \cite{mahony}. Let $z$ be upward inertial position, $m$ mass, and $g$ gravitational acceleration. For total thrust $T=\sum_i T_i$, near-level flight and negligible aerodynamic drag,
 \begin{equation}\label{eq:vertical}
-m\ddot z=T-mg.
+m\ddot z\approx T-mg.
 \end{equation}
-Ideal level hover requires $T=mg$. For the approximately 2.5-kg aircraft, equal load sharing implies about 6.1~N per motor. This is a calculated hover requirement, not measured available thrust or a payload rating.
+Ideal level hover requires $T=mg$. At about 2.5~kg, equal load sharing requires about 6.1~N per motor; this is not measured thrust or a payload rating.
 \begin{table}[!t]
 \caption{How Motor Speed Changes Produce Movement}\label{tab:move}\centering\scriptsize
 \begin{tabular}{L{0.2\columnwidth} L{0.4\columnwidth} L{0.32\columnwidth}}
@@ -166,13 +166,13 @@ Pitch forward & Rear speed up, front slow down & Nose down, moves forward \\
 Roll right & Left speed up, right slow down & Tilts and moves right \\
 Yaw & One diagonal pair speeds up, the other slows down & Turns on the spot \\
 \bottomrule\end{tabular}\end{table}
-For the motor positions in Table~\ref{tab:motors}, idealized body-axis torques with arm length $l$ are
+For the Quad-X motor positions in Table~\ref{tab:motors}, let $l$ be the common centre-to-motor distance. Assuming 45$^\circ$ arm angles and upward body-axis rotor thrust, the idealized rotor-generated torques are
 \begin{align}
 \tau_\phi &= \frac{l}{\sqrt{2}}(T_2+T_3-T_1-T_4),\\
 \tau_\theta &= \frac{l}{\sqrt{2}}(T_2+T_4-T_1-T_3),\\
 \tau_\psi &= Q_3+Q_4-Q_1-Q_2,
 \end{align}
-where $Q_i$ is the magnitude of rotor reaction torque. The axes are $x$ forward, $y$ left and $z$ upward; positive roll lowers the right side, positive pitch lowers the nose, and positive yaw is counter-clockwise from above. The model assumes comparable rotors and neglects aerodynamic drag. A climb requires total vertical thrust to exceed weight; the movement descriptions in Table~\ref{tab:move} are qualitative.
+where $Q_i$ is the magnitude of rotor reaction torque, opposite the rotor's spin as viewed from above. The body axes point forward ($x_b$), left ($y_b$) and upward relative to the aircraft ($z_b$); positive roll lowers the right side, positive pitch lowers the nose, and positive yaw is counter-clockwise from above. The model assumes equal arm lengths and neglects aerodynamic drag. A climb requires total vertical thrust to exceed weight; the movement descriptions in Table~\ref{tab:move} are qualitative.
 
 \subsection{Control Architecture and Flight Modes}
 Fig.~\ref{fig5} shows a simplified cascaded architecture: position and velocity loops can generate motion requests, while attitude and rate control determine motor commands. The active control paths depend on the flight mode; Stabilize does not use the position-control chain in the same way as Loiter. Table~\ref{tab:modes} summarizes the modes. Position-based operation depends on estimator health, home position and configuration, not satellite count alone \cite{arducopter}.
