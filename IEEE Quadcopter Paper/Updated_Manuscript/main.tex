@@ -178,7 +178,7 @@ where $Q_i$ is the magnitude of rotor reaction torque. The axes are $x$ forward,
 Fig.~\ref{fig5} shows a simplified cascaded architecture: position and velocity loops can generate motion requests, while attitude and rate control determine motor commands. The active control paths depend on the flight mode; Stabilize does not use the position-control chain in the same way as Loiter. Table~\ref{tab:modes} summarizes the modes. Position-based operation depends on estimator health, home position and configuration, not satellite count alone \cite{arducopter}.
 \begin{figure}[!t]
 \centering\resizebox{0.99\columnwidth}{!}{\input{figure_control}}
-\caption{Cascaded control structure of the flight controller. Dashed lines show state feedback.}\label{fig5}
+\caption{Simplified, mode-dependent flight-control structure. The collective-thrust demand bypasses the attitude and rate loops; dashed lines show state feedback.}\label{fig5}
 \end{figure}
 \begin{table}[!t]
 \caption{Flight Modes Used}\label{tab:modes}\centering\scriptsize

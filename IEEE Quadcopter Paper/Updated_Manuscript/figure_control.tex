@@ -21,13 +21,18 @@
 \node[plantbox,below=1.55cm of mixer] (motors) {Drive Motors \& Propellers};
 \node[plantbox,below=of motors] (airframe) {Multirotor Airframe};
 \node[ekfbox,right=3.5cm of motors] (ekf) {State Estimator / EKF\\{\tiny\normalfont(IMU, Barometer, GPS)}};
+% Reserve space for the thrust bypass inside the controller group.
+\coordinate (thrustlane) at ($(mixer.west)+(-1.1,0)$);
 \begin{scope}[on background layer]
-\node[groupbox,fit=(pos)(mixer),label={[font=\scriptsize\bfseries\rmfamily,text=ctrlBorder!85!black,rotate=90,anchor=south,yshift=3pt]west:Cascaded Flight Controller}] (fc_group) {};
+\node[groupbox,fit=(pos)(mixer)(thrustlane),label={[font=\scriptsize\bfseries\rmfamily,text=ctrlBorder!85!black,rotate=90,anchor=south,yshift=3pt]west:Cascaded Flight Controller}] (fc_group) {};
 \node[groupbox,fit=(motors)(airframe),label={[font=\scriptsize\bfseries\rmfamily,text=plantBorder!85!black,rotate=90,anchor=south,yshift=3pt]west:Actuation \& Physical Plant}] (plant_group) {};
 \end{scope}
 \draw[line] (setpoint)--node[fwdlabel,pos=0.45]{Target Position}(pos);
 \draw[line] (pos)--node[fwdlabel]{Desired Velocity}(vel);
 \draw[line] (vel)--node[fwdlabel]{Desired Attitude \& Thrust}(att);
+% Simplified mode-dependent thrust demand bypasses the attitude/rate loops.
+\draw[line] ($(vel.south)+(0,-0.16)$) -| ($(mixer.west)+(-0.65,0)$)
+  -- node[fwdlabel,pos=0.15,above=2pt]{Collective Thrust} (mixer.west);
 \draw[line] (att)--node[fwdlabel]{Desired Angular Rates}(rate);
 \draw[line] (rate)--node[fwdlabel]{Torque Commands}(mixer);
 \draw[line] (mixer)--node[fwdlabel,pos=0.48]{PWM / DShot Signals}(motors);
