@@ -18,10 +18,10 @@
 \node[navbox,left=1.85cm of pixhawk.west,yshift=0cm] (gps) {M8N GPS\\+ Compass};
 \node[navbox,left=1.85cm of pixhawk.west,yshift=-1.35cm] (buzzer) {Buzzer \&\\Safety Switch};
 \node[gcsbox,minimum width=3.1cm,above=1.05cm of pixhawk] (laptop) {Ground Control Station\\(Laptop -- Mission Planner)};
-\node[propbox,right=1.85cm of pixhawk.east,yshift=0.65cm] (esc) {$4 \times$ BLDC ESC\\(35 A Rating)};
+\node[propbox,right=1.85cm of pixhawk.east,yshift=0.65cm] (esc) {$4 \times$ BLDC ESC\\(30 A Rating)};
 \node[propbox,right=1.35cm of esc] (motor) {$4 \times$ BLDC Motor\\+ Propellers};
 \node[pwrbox,below=1.45cm of pixhawk] (pm) {Power Module\\(5 V Regulator)};
-\node[pwrbox,left=1.85cm of pm] (bat) {3S Li-ion Battery\\(11.1 V)};
+\node[pwrbox,left=1.85cm of pm] (bat) {3S Li-ion Battery\\(11.1 V nominal)};
 \node[pwrbox,right=1.85cm of pm] (pdb) {Power Distribution\\Board (Main Plate)};
 \begin{scope}[on background layer]
 \node[zonebox,fit=(tx)(rx)(gps)(buzzer),label={[font=\tiny\bfseries\rmfamily,text=gray!75!black,anchor=south west]north west:Command \& Navigation Inputs}] {};
@@ -35,8 +35,10 @@
 \draw[Stealth-Stealth,thick,draw=gcsLilacBorder] (laptop.south)--node[lbl,text=gcsLilacBorder,right=3pt]{USB Telemetry}(pixhawk.north);
 \draw[-Stealth,thick,draw=propMintBorder] ($(pixhawk.east)+(0,0.65)$)--node[lbl,text=propMintBorder!85!black,pos=0.40,above=2pt]{PWM}(esc.west);
 \draw[-Stealth,thick,draw=propMintBorder] (esc.east)--node[lbl,text=propMintBorder!85!black,above=2pt]{3-Phase AC}(motor.west);
-\draw[pwrline] (bat.east)--node[lbl,text=pwrRoseBorder,above=2pt]{11.1 V}(pm.west);
-\draw[pwrline] (pm.east)--node[lbl,text=pwrRoseBorder,above=2pt]{11.1 V}(pdb.west);
+% Propulsion power follows the author-supplied path directly to the PDB.
+\draw[pwrline] (bat.south) |- ++(0,-0.75) -| node[lbl,text=pwrRoseBorder,pos=0.25,below=2pt]{Battery DC} (pdb.south);
+% The power module's exact input and current-sensing location remain unconfirmed.
+\draw[dashed,thick,draw=pwrRoseBorder] (pdb.west)--(pm.east);
 \draw[pwrline] (pm.north)--node[lbl,text=pwrRoseBorder,pos=0.45,right=3pt]{5 V Regulated}(pixhawk.south);
 \draw[pwrline] (pdb.north)--node[lbl,text=pwrRoseBorder,pos=0.42,right=3pt]{High-Current DC}(esc.south);
 \end{tikzpicture}

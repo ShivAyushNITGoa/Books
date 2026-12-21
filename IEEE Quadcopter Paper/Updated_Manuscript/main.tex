@@ -75,7 +75,7 @@ The developed aircraft is shown in Fig.~\ref{fig1}. The following sections descr
 \end{figure}
 
 \section{System Architecture and Hardware Configuration}\label{sec:hardware}
-Table~\ref{tab1} summarizes the aircraft specifications, and Fig.~\ref{fig2} identifies the main components. The approximate 2.5-kg mass excludes payload; maximum takeoff mass and payload capacity remain to be established. Fig.~\ref{fig3} illustrates the power and signal paths, while Table~\ref{tab:wiring} lists their endpoints. The system uses a wired USB connection to Mission Planner; no separate wireless telemetry link was used.
+Table~\ref{tab1} summarizes the aircraft specifications, and Fig.~\ref{fig2} identifies the main components. The approximate 2.5-kg mass excludes payload; maximum takeoff mass and payload capacity remain to be established. Fig.~\ref{fig3} illustrates the power and signal paths, while Table~\ref{tab:wiring} lists their endpoints. The power module input and current-sensing location remain to be verified. The system uses a wired USB connection to Mission Planner; no separate wireless telemetry link was used.
 
 \begin{table}[!t]
 \caption{Main Specifications of the Quadcopter}\label{tab1}
@@ -99,11 +99,21 @@ Flight modes & Stabilize, Loiter, Return to Launch (RTL) \\
 \bottomrule\end{tabular}\end{table}
 
 \begin{figure}[!t]
-\centering\includegraphics[width=0.9\columnwidth]{Quad_Component_Marking.jpeg}
+\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (componentphoto) at (0,0)
+ {\includegraphics[width=0.9\columnwidth]{Quad_Component_Marking.jpeg}};
+% Correct the annotation without altering the original photograph.
+\begin{scope}[x={(componentphoto.south east)},y={(componentphoto.north west)}]
+\fill[white] (0.046,0.540) rectangle (0.105,0.557);
+\node[anchor=west,inner sep=0,font=\fontfamily{cmss}\fontsize{3.3}{4}\selectfont]
+ at (0.048,0.5485) {3S Li-ion};
+\end{scope}
+\end{tikzpicture}
 \caption{Identification of Major components of the developed Quad-X UAV}\label{fig2}
 \end{figure}
 
-The component photograph and Table~\ref{tab1} identify 30-A ESCs; the architecture diagram labels them 35~A. The installed pack is specified as 3S lithium-ion, although the annotation in Fig.~\ref{fig2} says LiPo. A 3S, 5200-mAh pack has a nominal energy of 57.72~Wh at 11.1~V, not a measurement of usable flight energy. Charging limits and discharge capability depend on the actual pack. Motor, battery, connector and wiring limits must all be considered independently of the ESC rating.
+The installed pack is specified as 3S lithium-ion. At 11.1~V nominal, a 5200-mAh pack has a nominal energy of 57.72~Wh, not a measurement of usable flight energy. Charging limits and discharge capability depend on the actual pack. Motor, battery, connector and wiring limits must all be considered independently of the ESC rating.
 
 \subsection{Propulsion and Connections}
 Fig.~\ref{fig4} and Table~\ref{tab:motors} show the configured Quad-X motor numbering and rotation. The 1045 marking denotes a nominal 10-in diameter and 4.5-in pitch. Motor KV indicates approximate unloaded speed per volt, not thrust. Verify motor order and rotation with propellers removed \cite{motors}. The GPS and compass mounting orientation and power-path polarity must also match their configuration and connections in Table~\ref{tab:wiring}.
@@ -115,8 +125,9 @@ Fig.~\ref{fig4} and Table~\ref{tab:motors} show the configured Quad-X motor numb
 \caption{Wiring Summary}\label{tab:wiring}\centering\footnotesize
 \begin{tabular}{L{0.2\columnwidth} L{0.35\columnwidth} L{0.3\columnwidth}}
 \toprule\textbf{From} & \textbf{To} & \textbf{Signal} \\\midrule
-Battery & Power module, main plate & Power \\
-Main plate & 4 ESCs, then 4 motors & Power, 3-phase \\
+Battery & Distribution board (main plate) & DC power \\
+Distribution board & 4 ESCs & DC power \\
+4 ESCs & 4 motors & Three-phase output \\
 4 ESC leads & Pixhawk Main Out 1--4 & PWM \\
 Receiver & Pixhawk RC IN & PPM \\
 GPS module & Pixhawk GPS port & GPS data \\
@@ -126,7 +137,7 @@ Buzzer, Safety switch & Pixhawk ports & Alerts, Arming \\
 \bottomrule\end{tabular}\end{table}
 \begin{figure*}[!t]
 \centering\resizebox{\textwidth}{!}{\input{figure_system}}
-\caption{System architecture and interconnection diagram of the developed quadcopter platform.}\label{fig3}
+\caption{System architecture and interconnection diagram of the developed quadcopter platform. The dashed power-module connection requires verification.}\label{fig3}
 \end{figure*}
 
 \section{Quadcopter Modelling and Flight Control}\label{sec:model}

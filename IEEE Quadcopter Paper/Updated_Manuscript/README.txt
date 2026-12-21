@@ -39,17 +39,18 @@ WHAT CHANGED
   made two small table clarifications: RTL behaviour depends on settings, and
   a low satellite count by itself is not diagnosed as a radio-link failure.
   No performance results or new tests were invented. The editable architecture
-  diagram was subsequently corrected from LiPo to Li-ion at the author's request.
+  diagram was subsequently corrected to Li-ion and 30 A; its power path and
+  the photo annotation overlay follow the author's later directions. Reference
+  [3] identifies PEMD 2020 and its 2021 publication year.
 
 AUTHOR CHECKS BEFORE SUBMISSION
-1. The preserved system diagram says 35 A while the component photograph and
-   specifications say 30 A. The narrative explicitly flags the discrepancy;
-   the diagram was not changed. Update the diagram after author approval.
-2. The table and editable architecture diagram now state Li-ion, as confirmed
-   by the author. The original component photograph still has a LiPo annotation
-   and was left unchanged because the figures were designated fixed. Correct
-   that annotation with the author's approval. Confirm the exact cell charge
-   limits and pack continuous/burst current ratings from its documentation.
+1. The architecture diagram now states 30 A, as specified by the author.
+2. The table, architecture diagram, and TeX overlay on the component photo now
+   state Li-ion. The original photo remains unchanged. Confirm the exact cell
+   charge limits and pack continuous/burst current ratings from documentation.
+   The author-specified propulsion path is battery to distribution board to
+   ESCs to motors. The power module input and current-sensing location remain
+   unverified and are shown as a dashed connection in the architecture diagram.
 3. Confirm whether the approximately 2.5-kg value includes the flight battery;
    establish takeoff mass and payload only by appropriate measurements.
 4. Confirm the reported test outcomes in the abstract and setup tables against
