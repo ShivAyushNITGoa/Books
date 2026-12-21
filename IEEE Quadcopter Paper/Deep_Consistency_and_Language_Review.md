@@ -4,7 +4,13 @@
 
 ## Update: reference [1] supplied
 
-The author subsequently supplied the six-page Matosse et al. paper. Its printed conference pages are **396–401**, and its DOI is **10.1109/ICMIMT69639.2026.11642871**; these were corrected in the current bibliography. A separate normalized exact-token comparison of the current manuscript text against this paper, excluding references where detected, found three shared six-token sequences and no shared eight-token sequences. Two six-token matches arise from the common model name “Pixhawk 2.4.8 flight controller”; the other is a generic power-path phrase. This narrow extraction-based check is not a plagiarism assessment or clearance. The original findings below are historical and some have since been resolved or explicitly deferred by the author.
+The author subsequently supplied the six-page Matosse et al. paper. Its printed conference pages are **396–401**, and its DOI is **10.1109/ICMIMT69639.2026.11642871**; these were corrected in the current bibliography. A separate normalized exact-token comparison of the current manuscript text against this paper, excluding references where detected, found three shared six-token sequences and no shared eight-token sequences. Two six-token matches arise from the common model name “Pixhawk 2.4.8 flight controller”; the other is a generic power-path phrase. A check against the other six supplied papers found no shared six- or eight-token sequences. These narrow extraction-based checks are not a plagiarism assessment or clearance.
+
+## Revision status
+
+The original findings below are historical. Subsequent changes clarified climb and yaw, mode assignment and Loiter, ESC calibration, AUX mapping, post-crash calibration loss, power wiring, control-model assumptions and the collective-thrust path. The author confirmed firsthand radio, accelerometer and motor observations. Reference [1] pages and references [3] and [7] author initials were corrected. Related-work wording, signal terminology, firmware-installation wording and safety notes were also revised.
+
+The author chose to retain the existing compass-evidence row, GPS-troubleshooting row and single-column workflow figure, and deferred decisions on the radio/arming row, aircraft mass and “low-cost” wording. Still needed before submission: battery and mass documentation, flight and failsafe records, signal-distribution details, image permissions, and confirmation of venue reference requirements. Do not treat missing records as proof that reported events did not occur.
 
 ## 1. Direct conflicts and potentially misleading statements
 

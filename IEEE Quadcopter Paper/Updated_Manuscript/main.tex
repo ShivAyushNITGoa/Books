@@ -64,11 +64,9 @@ Pixhawk, Quad-X UAV, ArduPilot, ESC calibration, Flight testing.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Quadcopters combine vertical take-off, hovering and manoeuvrability in a mechanically compact platform. Related work includes Pixhawk-based platforms for different applications \cite{matosse2026design}, autonomous quadcopter development \cite{velagic2025development}, autopilot implementation of a controller \cite{fareha2020hardware}, multi-drone formation \cite{natayu2025development}, precision agriculture \cite{muliady2023quadcopter}, gesture control \cite{sri2025gesture}, and navigation interference \cite{abhishek2025evaluating}. These studies address objectives distinct from the implementation-oriented account presented here; navigation attacks were not evaluated in this work.
+Quadcopters combine vertical take-off, hovering and manoeuvrability in a mechanically compact platform. Related work includes Pixhawk-based platforms for different applications \cite{matosse2026design}, autonomous quadcopter development \cite{velagic2025development}, autopilot implementation of a controller \cite{fareha2020hardware}, multi-drone formation \cite{natayu2025development}, precision agriculture \cite{muliady2023quadcopter}, gesture control \cite{sri2025gesture}, and navigation interference \cite{abhishek2025evaluating}. These studies address related designs and applications; this paper focuses on the assembly, configuration and troubleshooting of the present aircraft. Navigation interference was not evaluated here.
 
-ArduPilot provides the flight-control software, while Mission Planner supports configuration and log analysis \cite{missionplanner}. Developing an aircraft from individual components requires consistent wiring, sensor orientation, calibration and failsafe configuration. This paper documents one Quad-X build, emphasizing its configuration, commissioning sequence, observed integration problems and corrective measures. It does not propose a new flight-control algorithm or claim a quantitative performance advantage over prior systems.
-
-The developed aircraft is shown in Fig.~\ref{fig1}. The following sections describe its hardware and flight-control principles, the setup and test procedure, the qualitative observations and troubleshooting, and potential applications and future measurements.
+ArduPilot provides the flight-control software, while Mission Planner supports configuration and log analysis \cite{missionplanner}. Integrating individual components requires consistent wiring, sensor orientation, calibration and failsafe configuration. This case study records the commissioning sequence and reported corrective measures; it does not propose a new flight-control algorithm or claim a quantitative advantage over prior systems. The developed aircraft is shown in Fig.~\ref{fig1}.
 \begin{figure}[!t]
 \centering\includegraphics[width=0.9\columnwidth]{Overallview_Designed_Drone.jpeg}
 \caption{Overall view of the developed Quad-X UAV}\label{fig1}
@@ -95,7 +93,7 @@ Battery & 3S lithium-ion; 11.1~V nominal; charge limit per cell specification \\
 Positioning & M8N GPS module with compass \\
 Radio & FlySky FS-i6S transmitter, FS-iA10B receiver (PPM) \\
 Ground software & Mission Planner 1.3.83 \\
-Flight modes & Stabilize, Loiter, Return to Launch (RTL) \\
+Flight modes & Stabilize, Loiter, Return-to-Launch (RTL) \\
 \bottomrule\end{tabular}\end{table}
 
 \begin{figure}[!t]
@@ -110,7 +108,7 @@ Flight modes & Stabilize, Loiter, Return to Launch (RTL) \\
  at (0.048,0.5485) {3S Li-ion};
 \end{scope}
 \end{tikzpicture}
-\caption{Identification of Major components of the developed Quad-X UAV}\label{fig2}
+\caption{Identification of major components of the developed Quad-X UAV.}\label{fig2}
 \end{figure}
 
 The installed pack is specified as 3S lithium-ion. At 11.1~V nominal, a 5200-mAh pack has a nominal energy of 57.72~Wh, not a measurement of usable flight energy. Charging limits and discharge capability depend on the actual pack. Motor, battery, connector and wiring limits must all be considered independently of the ESC rating.
@@ -152,7 +150,7 @@ Buzzer, Safety switch & Pixhawk ports & Alerts, Arming \\
 4 & Rear-right & White & Clockwise (CW) \\
 \bottomrule\end{tabular}\end{table}
 
-A quadcopter changes its motion by varying rotor thrust, as summarized in Table~\ref{tab:move}. In a simplified near-hover model, rotor $i$ produces $T_i=k_T\omega_i^2$, where $\omega_i$ is its angular speed and $k_T$ depends on the rotor and operating conditions \cite{mahony}. Let $z$ be upward inertial position, $m$ mass, and $g$ gravitational acceleration. For total thrust $T=\sum_i T_i$, near-level flight and negligible aerodynamic drag,
+Rotor thrust controls quadcopter motion (Table~\ref{tab:move}). In a simplified near-hover model, rotor $i$ produces $T_i=k_T\omega_i^2$, where $\omega_i$ is its angular speed and $k_T$ depends on the rotor and operating conditions \cite{mahony}. Let $z$ be upward inertial position, $m$ mass, and $g$ gravitational acceleration. For total thrust $T=\sum_i T_i$, near-level flight and negligible aerodynamic drag,
 \begin{equation}\label{eq:vertical}
 m\ddot z\approx T-mg.
 \end{equation}
@@ -191,7 +189,7 @@ RTL & Down & Returns toward home using configured RTL altitude and behaviour. & 
 RTL depends on settings and aircraft state.
 
 \section{Experimental Setup and Testing Methodology}\label{sec:method}
-Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} summarizes the supplied configuration and calibration sequence; Fig.~\ref{fig:quadcopter_workflow} documents its principal stages. Calibration procedures depend on the installed hardware and firmware. Propellers must be removed during ESC calibration, motor tests and radio-failsafe bench checks \cite{motors,arducopter}.
+Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} summarizes the configuration and calibration sequence; Fig.~\ref{fig:quadcopter_workflow} illustrates its principal stages. Calibration procedures depend on the installed hardware and firmware. Propellers must be removed during ESC calibration, motor tests and radio-failsafe bench checks \cite{motors,arducopter}.
 \begin{table}[!t]
 \caption{Setup and Calibration Sequence}\label{tab:steps}\centering\footnotesize
 \renewcommand{\arraystretch}{1.2}
@@ -207,7 +205,7 @@ Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} 
 8. Flight modes & Set Stabilize, Loiter and RTL for up, middle and down positions of SwB; toggle and check; Save Modes. & Check live PWM \\
 9. Failsafe & Enable radio (throttle) failsafe and set battery low-voltage values. & Before first flight \\
 10. Initial tune & Enter propeller size, cell count, battery type and cell voltages; calculate and write parameters. & --- \\
-11. Motor test & Run each motor at 5\% throttle for 2~s; compare direction with Table~\ref{tab:motors}; swap any two motor wires to reverse a motor. & Propellers removed \\
+11. Motor test & Run each motor at 5\% throttle for 2~s; compare direction with Table~\ref{tab:motors}. To reverse rotation, disconnect power before swapping any two motor wires. & Propellers removed \\
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[!t]
 \centering\setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1}
@@ -234,7 +232,7 @@ Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} 
 {\fontsize{5}{6}\selectfont (13) Parameters} & {\fontsize{5}{6}\selectfont (14) Motor test} & {\fontsize{5}{6}\selectfont (15) Ground} & {\fontsize{5}{6}\selectfont (16) Flight} \\
 \end{tabular}
 \caption{Illustration of quadcopter assembly, configuration, calibration, and flight testing.}\label{fig:quadcopter_workflow}\end{figure}
-The reported successful ESC calibration used the transmitter and receiver for all four standard-PWM ESCs together, without the flight controller; the signal distribution connections were not documented. Remove propellers and follow the compatible ESC and Copter calibration instructions; not all ESC protocols use throttle-range calibration. Receiver loss-of-link behaviour and flight-controller failsafe response must be checked separately \cite{arducopter}. The reported flight sequence used Stabilize for take-off, followed by Loiter and RTL. Operations require an appropriate position estimate, home location, inspection and applicable airspace authorization \cite{rules}.
+The reported successful ESC calibration used the transmitter and receiver for all four standard-PWM ESCs together, without the flight controller; the signal distribution connections were not documented. Remove propellers and follow the compatible ESC and Copter calibration instructions; not all ESC protocols use throttle-range calibration. Receiver loss-of-link behaviour and flight-controller failsafe response must be checked separately \cite{arducopter}. The reported flight sequence used Stabilize for take-off, followed by Loiter and RTL. Preflight checks and compliance with applicable airspace rules are required; position-based modes also depend on a suitable position estimate and, for RTL, an appropriate return destination \cite{rules,arducopter}.
 
 \section{Results and Performance Analysis}\label{sec:results}
 Table~\ref{tab:outcome} records the reported setup outcomes, and Fig.~\ref{fig:quadcopter_workflow} supplies photographic context. The observations are qualitative; a configuration screen does not by itself prove calibration success, flight-mode performance or a failsafe response. The ESC comparison reflects this build and does not establish a general superiority of one calibration method.
@@ -276,7 +274,7 @@ Solder joint failure & Weak solder joints subjected to high current & Ensure str
 \section{Potential Future Applications}
 The platform may support education, aerial observation, agricultural monitoring and infrastructure inspection after appropriate operational and payload checks. Such uses would require suitable equipment and relevant permissions; they were not demonstrated in this study. Future work can measure ready-to-fly mass, propulsion limits, flight energy and positioning behaviour with documented conditions and calibrated instruments. Original logs and unsuccessful attempts should be retained to support reproducibility.
 \section{Conclusion}
-This paper presented the assembly, configuration and initial flight testing of a Pixhawk-based Quad-X UAV. The hardware arrangement, commissioning sequence and reported integration issues provide a practical case study, while the flight account remains qualitative. The work does not establish a new controller, a measured payload capacity or quantitative performance bounds. Future work should verify the aircraft's mass and propulsion capability and use flight logs to evaluate endurance, position behaviour and electrical performance.
+This paper presented the assembly, configuration and initial flight testing of a Pixhawk-based Quad-X UAV. The hardware arrangement, commissioning sequence and reported integration issues provide a practical case study, while the flight account remains qualitative. The work does not establish a new controller, a measured payload capacity or quantitative performance bounds. Further measurements and flight logs are needed to evaluate performance under documented conditions.
 \section*{Acknowledgment}
 The authors acknowledge Tinkering Lab-1, Department of Electrical and Electronics Engineering, NIT Goa, for providing the components and facilities required for this work.
 \clearpage

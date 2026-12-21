@@ -56,8 +56,9 @@ AUTHOR CHECKS BEFORE SUBMISSION
 4. Confirm the reported test outcomes in the abstract and setup tables against
    flight records or firsthand observations. Screenshots alone cannot prove
    motor tests, all calibrations, mode performance or failsafe operation.
-5. Confirm the frame image is representative of this build and that its reuse
-   is authorized. A thumbnail or edited image alone does not establish rights.
+5. Confirm the frame image is representative of this build. Verify attribution
+   and reuse rights for third-party images; a thumbnail or edited image alone
+   does not establish permission.
 6. Review all supplied bibliographic metadata against the original publications,
    check current aviation rules and venue requirements, and run the institution's
    approved similarity checker. Wording and attribution were reviewed, but no
