@@ -185,10 +185,10 @@ Fig.~\ref{fig5} shows a simplified cascaded architecture: position and velocity 
 \begin{tabular}{L{0.14\columnwidth} L{0.12\columnwidth} L{0.46\columnwidth} L{0.08\columnwidth}}
 \toprule\textbf{Mode} & \textbf{\rlap{Switch}} & \textbf{Behaviour} & \textbf{GPS} \\\midrule
 Stabilize & Up & Pilot flies manually; aircraft self-levels. Used for take-off. & No \\
-Loiter & Middle & Holds position and height when the sticks are centred. & Yes \\
+Loiter & Middle & Attempts to hold position and height when the sticks are centred and a suitable position estimate is available. & Yes \\
 RTL & Down & Returns toward home using configured RTL altitude and behaviour. & Yes \\
 \bottomrule\end{tabular}\end{table}
-The return path and altitude depend on saved parameters and aircraft state.
+RTL depends on settings and aircraft state.
 
 \section{Experimental Setup and Testing Methodology}\label{sec:method}
 Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} summarizes the supplied configuration and calibration sequence; Fig.~\ref{fig:quadcopter_workflow} documents its principal stages. Calibration procedures depend on the installed hardware and firmware. Propellers must be removed during ESC calibration, motor tests and radio-failsafe bench checks \cite{motors,arducopter}.
