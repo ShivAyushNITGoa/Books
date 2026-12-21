@@ -35,7 +35,7 @@
   -- node[fwdlabel,pos=0.15,above=2pt]{Collective Thrust} (mixer.west);
 \draw[line] (att)--node[fwdlabel]{Desired Angular Rates}(rate);
 \draw[line] (rate)--node[fwdlabel]{Torque Commands}(mixer);
-\draw[line] (mixer)--node[fwdlabel,pos=0.48]{PWM / DShot Signals}(motors);
+\draw[line] (mixer)--node[fwdlabel,pos=0.48]{PWM Signals}(motors);
 \draw[line] (motors)--node[fwdlabel]{Thrust \& Torques}(airframe);
 \draw[line,draw=ekfBorder] (airframe.east) -| node[fblabel,pos=0.25,below=3pt]{Raw Sensor Data} (ekf.south);
 \coordinate (bus_bottom) at (ekf.north);
