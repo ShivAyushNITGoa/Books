@@ -64,9 +64,9 @@ Pixhawk, Quad-X UAV, ArduPilot, ESC calibration, Flight testing.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Quadcopters combine vertical take-off, hovering and manoeuvrability in a mechanically compact platform. Pixhawk-based aircraft have been developed for multiple applications, including agricultural monitoring \cite{matosse2026design,muliady2023quadcopter}. ArduPilot provides the flight-control software, while Mission Planner supports configuration and log analysis \cite{missionplanner}. Developing an aircraft from individual components also requires consistent wiring, sensor orientation, calibration and failsafe configuration.
+Quadcopters combine vertical take-off, hovering and manoeuvrability in a mechanically compact platform. Related work includes Pixhawk-based platforms for different applications \cite{matosse2026design}, autonomous quadcopter development \cite{velagic2025development}, autopilot implementation of a controller \cite{fareha2020hardware}, multi-drone formation \cite{natayu2025development}, precision agriculture \cite{muliady2023quadcopter}, gesture control \cite{sri2025gesture}, and navigation interference \cite{abhishek2025evaluating}. These studies address objectives distinct from the implementation-oriented account presented here; navigation attacks were not evaluated in this work.
 
-Previous studies have considered autonomous quadcopter development \cite{velagic2025development}, autopilot implementation of a controller \cite{fareha2020hardware}, multi-drone formation \cite{natayu2025development}, and vision-based gesture control \cite{sri2025gesture}. These address objectives distinct from this paper's implementation-oriented account. The present work documents one Quad-X build, emphasizing its configuration, commissioning sequence, observed integration problems and corrective measures. It does not propose a new flight-control algorithm or claim a quantitative performance advantage over prior systems.
+ArduPilot provides the flight-control software, while Mission Planner supports configuration and log analysis \cite{missionplanner}. Developing an aircraft from individual components requires consistent wiring, sensor orientation, calibration and failsafe configuration. This paper documents one Quad-X build, emphasizing its configuration, commissioning sequence, observed integration problems and corrective measures. It does not propose a new flight-control algorithm or claim a quantitative performance advantage over prior systems.
 
 The developed aircraft is shown in Fig.~\ref{fig1}. The following sections describe its hardware and flight-control principles, the setup and test procedure, the qualitative observations and troubleshooting, and potential applications and future measurements.
 \begin{figure}[!t]
@@ -163,7 +163,7 @@ For the motor positions in Table~\ref{tab:motors}, idealized body-axis torques w
 where $Q_i$ is the magnitude of rotor reaction torque. The axes are $x$ forward, $y$ left and $z$ upward; positive roll lowers the right side, positive pitch lowers the nose, and positive yaw is counter-clockwise from above. The model assumes comparable rotors and neglects aerodynamic drag. A climb requires total vertical thrust to exceed weight; the movement descriptions in Table~\ref{tab:move} are qualitative.
 
 \subsection{Control Architecture and Flight Modes}
-Fig.~\ref{fig5} shows a simplified cascaded architecture: position and velocity loops can generate motion requests, while attitude and rate control determine motor commands. The active control paths depend on the flight mode; Stabilize does not use the position-control chain in the same way as Loiter. Table~\ref{tab:modes} summarizes the modes. Position-based operation depends on estimator health, home position and configuration, not satellite count alone \cite{loiter}.
+Fig.~\ref{fig5} shows a simplified cascaded architecture: position and velocity loops can generate motion requests, while attitude and rate control determine motor commands. The active control paths depend on the flight mode; Stabilize does not use the position-control chain in the same way as Loiter. Table~\ref{tab:modes} summarizes the modes. Position-based operation depends on estimator health, home position and configuration, not satellite count alone \cite{arducopter}.
 \begin{figure}[!t]
 \centering\resizebox{0.99\columnwidth}{!}{\input{figure_control}}
 \caption{Cascaded control structure of the flight controller. Dashed lines show state feedback.}\label{fig5}
@@ -179,7 +179,7 @@ RTL & High & Returns toward home using configured RTL altitude and behaviour. & 
 The return path and altitude depend on saved parameters and aircraft state.
 
 \section{Experimental Setup and Testing Methodology}\label{sec:method}
-Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} summarizes the supplied configuration and calibration sequence; Fig.~\ref{fig:quadcopter_workflow} documents its principal stages. Calibration procedures depend on the installed hardware and firmware. Propellers must be removed during ESC calibration, motor tests and radio-failsafe bench checks \cite{motors,failsafe}.
+Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} summarizes the supplied configuration and calibration sequence; Fig.~\ref{fig:quadcopter_workflow} documents its principal stages. Calibration procedures depend on the installed hardware and firmware. Propellers must be removed during ESC calibration, motor tests and radio-failsafe bench checks \cite{motors,arducopter}.
 \begin{table}[!t]
 \caption{Setup and Calibration Sequence}\label{tab:steps}\centering\footnotesize
 \renewcommand{\arraystretch}{1.2}
@@ -222,7 +222,7 @@ Mission Planner connects to the flight controller by USB. Table~\ref{tab:steps} 
 {\fontsize{5}{6}\selectfont (13) Parameters} & {\fontsize{5}{6}\selectfont (14) Motor test} & {\fontsize{5}{6}\selectfont (15) Ground} & {\fontsize{5}{6}\selectfont (16) Flight} \\
 \end{tabular}
 \caption{Photographic documentation of quadcopter assembly, configuration, calibration, and flight testing.}\label{fig:quadcopter_workflow}\end{figure}
-The transmitter-based ESC procedure in Table~\ref{tab:steps} is specific to compatible equipment; not all ESC protocols use throttle-range calibration. Receiver loss-of-link behaviour and flight-controller failsafe response must be checked separately \cite{failsafe}. The reported flight sequence used Stabilize for take-off, followed by Loiter and RTL. Operations require an appropriate position estimate, home location, inspection and applicable airspace authorization \cite{rules}.
+The transmitter-based ESC procedure in Table~\ref{tab:steps} is specific to compatible equipment; not all ESC protocols use throttle-range calibration. Receiver loss-of-link behaviour and flight-controller failsafe response must be checked separately \cite{arducopter}. The reported flight sequence used Stabilize for take-off, followed by Loiter and RTL. Operations require an appropriate position estimate, home location, inspection and applicable airspace authorization \cite{rules}.
 
 \section{Results and Performance Analysis}\label{sec:results}
 Table~\ref{tab:outcome} records the reported setup outcomes, and Fig.~\ref{fig:quadcopter_workflow} supplies photographic context. The observations are qualitative; a configuration screen does not by itself prove calibration success, flight-mode performance or a failsafe response. The ESC comparison reflects this build and does not establish a general superiority of one calibration method.
@@ -244,7 +244,7 @@ Motor test & Direction checked against Table~\ref{tab:motors} & Observed rotatio
 \subsection{Flight Observations}
 The flight account reports operation in Stabilize, Loiter and RTL; the flight photograph does not identify the active mode. No numerical endurance, position error, vibration or energy-use results are available for this paper. Consequently, the observations establish neither a quantitative performance comparison nor a payload capacity. Flight logs with recorded mass, conditions, mode and intervals would support subsequent analysis; an independent reference would be needed to assess absolute position accuracy.
 \subsection{Problems and Solutions}
-Table~\ref{tab:problems} documents reported case-specific symptoms and corrective actions. Similar symptoms can have different causes; the entries should not be treated as general diagnostic rules. In particular, compatible AUX outputs can drive motors when correctly mapped, and satellite count alone does not establish radio-link health or positioning readiness. Failsafe configuration and initial tuning are separate checks \cite{failsafe}.
+Table~\ref{tab:problems} documents reported case-specific symptoms and corrective actions. Similar symptoms can have different causes; the entries should not be treated as general diagnostic rules. In particular, compatible AUX outputs can drive motors when correctly mapped, and satellite count alone does not establish radio-link health or positioning readiness. Failsafe configuration and initial tuning are separate checks \cite{arducopter}.
 \begin{table}[!t]
 \caption{Identified Problems, Causes, and Corrective Measures}\label{tab:problems}\centering\footnotesize
 \renewcommand{\arraystretch}{1.2}

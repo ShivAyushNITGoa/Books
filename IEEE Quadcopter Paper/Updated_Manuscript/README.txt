@@ -28,9 +28,11 @@ WHAT CHANGED
 - Rewrote and condensed the narrative across all seven sections, making each
   table and figure relevant in the surrounding text and avoiding unnecessary
   restatement. The supplied title and abstract remain unchanged in meaning.
-- Replaced manually typed reference numbers with BibTeX citations; 12 sources
-  are cited. The seventh supplied article is retained but not cited because
-  navigation attacks are not discussed in the revised text.
+- Replaced manually typed reference numbers with BibTeX citations; the seven
+  supplied research papers appear first, followed by five technical references.
+  Navigation interference is cited only as related work; it was not tested here.
+  The Loiter and radio-failsafe documentation pages are grouped as chapters of
+  the ArduPilot Copter manual in one bibliographic entry.
 - Kept the six figures, image order, and eight tables. Diagrams were separated
   into editable TikZ files. The supplied radio screenshot crop is retained.
 - Corrected the rough 3-kg payload claim to capacity not yet established, and
